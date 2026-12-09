@@ -7,5 +7,5 @@ general accessibility checkers like axe by checking how USWDS components themsel
 
 | Folder | Contents |
 |---|---|
-| [`extension/`](extension/) | Chrome, Firefox and Safari extension ([README](extension/README.md)) |
+| [`extension/`](extension/) | Chrome and Firefox extension ([README](extension/README.md)) |
 | [`docs/`](docs/) | Project context, rubric and [task list](docs/TASKS.md) |

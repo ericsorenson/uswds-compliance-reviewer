@@ -6,7 +6,7 @@ Check items off as they're done, and add notes under each task.
 **Due:** ~Dec 21, 2026 (confirm the exact date)
 
 **Approach (decided Dec 9):** build in small vertical slices, each one working end to end before the next starts.
-The extension comes first, without AI, and runs in Chrome, Firefox and Safari. Model work follows. The model,
+The extension comes first, without AI, and runs in Chrome and Firefox (Safari dropped Dec 9). Model work follows. The model,
 its evaluation and the sampling experiment are worth 40+ of the 100 rubric points, so keep extension slices short.
 
 Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
@@ -20,20 +20,19 @@ Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
 
 ---
 
-## Slice 1 · Rules-only extension in three browsers `extension` (Dec 9)
+## Slice 1 · Rules-only extension in Chrome and Firefox `extension` (Dec 9)
 - [x] WXT + TypeScript scaffold in `extension/`, Manifest V3 for all browsers, `activeTab` + `scripting` only
 - [x] Popup: Scan button, findings list, click a finding to scroll to it, Clear
 - [x] Content script: run rules, outline flagged elements
 - [x] Rules: unknown `usa-` class (list generated from the USWDS package), alert structure, accordion button/ARIA, button element
 - [x] Unit tests, including zero false positives on the official USWDS test templates
-- [x] End-to-end tests of the content script in Chromium, Firefox and WebKit
+- [x] End-to-end tests of the content script in Chromium and Firefox
 - [x] Local test page with correct and broken components
 - [x] README disclaimer (independent student project, not affiliated with GSA/USWDS)
 - [x] Manual check in Chrome
-- [ ] Manual check in Firefox
-- [ ] Manual check in Safari (needs `xcode-select` and the Xcode license accepted)
+- [x] Manual check in Firefox
 - [ ] Try it on a real .gov site
-- **Done when:** scanning the test page shows the expected findings in all three browsers
+- **Done when:** scanning the test page shows the expected findings in Chrome and Firefox
 
 ## Slice 2 · axe-core alongside the rules `extension`
 - [ ] Run axe-core in the content script; show its results in the same findings list, labeled by source
@@ -100,7 +99,7 @@ Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
 
 ## Stretch (only if the schedule gets ahead) `stretch`
 - [ ] WebLLM in-browser model: merge the LoRA, quantize to 4-bit, convert with MLC-LLM, run it in the extension. One day maximum.
-  WebGPU support differs across Chrome, Firefox and Safari; check before starting.
+  WebGPU support differs between Chrome and Firefox; check before starting.
 
 ## Fallbacks
 - **The LoRA barely beats the base model:** present the cost argument and analyze where small models fall short

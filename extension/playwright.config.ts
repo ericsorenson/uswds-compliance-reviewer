@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Runs the built content script in Chromium, Firefox and WebKit (Safari's engine).
+// Runs the built content script in Chromium and Firefox.
 // Build first: `npm run build`.
 export default defineConfig({
   testDir: 'e2e',
@@ -13,6 +13,5 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
   ],
 });

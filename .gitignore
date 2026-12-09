@@ -165,9 +165,6 @@ web-ext.config.ts
 test-results
 playwright-report
 
-# Generated Safari Xcode wrapper (npm run safari:xcode)
-extension/safari
-
 # macOS
 .DS_Store
 

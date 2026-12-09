@@ -7,11 +7,9 @@
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
-    "dev:safari": "wxt -b safari",
     "build": "wxt build",
     "build:firefox": "wxt build -b firefox",
-    "build:safari": "wxt build -b safari",
-    "build:all": "wxt build && wxt build -b firefox && wxt build -b safari",
+    "build:all": "wxt build && wxt build -b firefox",
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
     "generate:classes": "node scripts/generate-known-classes.mjs",
@@ -19,8 +17,7 @@
     "test": "vitest run",
     "postinstall": "wxt prepare",
     "test-page": "echo \"Test page: http://localhost:8080/test-pages/\" && python3 -m http.server 8080 --bind 127.0.0.1",
-    "test:e2e": "wxt build && playwright test",
-    "safari:xcode": "wxt build -b safari && xcrun safari-web-extension-converter .output/safari-mv3 --project-location safari --app-name \"USWDS Compliance Reviewer\" --bundle-identifier com.example.uswds-compliance-reviewer --macos-only --swift --force"
+    "test:e2e": "wxt build && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

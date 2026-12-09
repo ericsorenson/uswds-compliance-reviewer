@@ -1,8 +1,8 @@
 # USWDS Compliance Reviewer – browser extension
 
 Scans the current page for incorrect use of [USWDS](https://designsystem.digital.gov/) components,
-highlights the problem elements, and lists each finding with a suggested fix. Runs in Chrome,
-Firefox and Safari from one codebase using [WXT](https://wxt.dev/).
+highlights the problem elements, and lists each finding with a suggested fix. Runs in Chrome
+and Firefox from one codebase using [WXT](https://wxt.dev/).
 
 This slice is rules only; nothing leaves the browser.
 
@@ -47,26 +47,18 @@ npm run test-page      # serves a page of correct and broken components at http:
 ### Loading a build by hand
 
 ```sh
-npm run build:all      # writes .output/chrome-mv3, .output/firefox-mv3, .output/safari-mv3
+npm run build:all      # writes .output/chrome-mv3 and .output/firefox-mv3
 ```
 
 - **Chrome:** `chrome://extensions` → turn on Developer mode → **Load unpacked** → choose `.output/chrome-mv3`.
 - **Firefox (140+):** `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → choose
   `.output/firefox-mv3/manifest.json`. It is removed when Firefox quits.
-- **Safari:** Safari extensions must be wrapped in a macOS app. One-time setup:
-  `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer` and `sudo xcodebuild -license accept`.
-  Then:
-  1. `npm run safari:xcode` builds and generates an Xcode project in `safari/`.
-  2. Open it in Xcode, and run the app target (⌘R) once.
-  3. In Safari: **Settings → Advanced →** turn on **Show features for web developers**, then
-     **Develop → Developer Settings → Allow unsigned extensions** (resets each time Safari quits).
-  4. **Settings → Extensions →** enable **USWDS Compliance Reviewer**, and allow it on the site when asked.
 
 ## Tests
 
 ```sh
 npm test               # rule unit tests (Vitest + happy-dom)
-npm run test:e2e       # builds, then runs the content script in Chromium, Firefox and WebKit (Playwright)
+npm run test:e2e       # builds, then runs the content script in Chromium and Firefox (Playwright)
 npm run typecheck
 ```
 

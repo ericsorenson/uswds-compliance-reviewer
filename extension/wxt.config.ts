@@ -3,8 +3,8 @@ import { defineConfig } from 'wxt';
 // https://wxt.dev/api/config.html
 export default defineConfig({
   srcDir: 'src',
-  // Use Manifest V3 everywhere (WXT defaults Firefox and Safari to MV2) so all three
-  // browsers share the same `scripting` + `activeTab` permission model.
+  // Use Manifest V3 everywhere (WXT defaults Firefox to MV2) so both browsers share the
+  // same `scripting` + `activeTab` permission model.
   manifestVersion: 3,
   manifest: ({ browser }) => ({
     name: 'USWDS Compliance Reviewer',
