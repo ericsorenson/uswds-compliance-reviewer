@@ -1,0 +1,96 @@
+:root {
+  --text: #1b1b1b;
+  --muted: #565c65;
+  --surface: #ffffff;
+  --border: #dfe1e2;
+  --hover: #f0f0f0;
+  --primary: #005ea2;
+  --primary-hover: #1a4480;
+  --error: #b50909;
+  --warning: #936f38;
+  --code-bg: #f0f0f0;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f0f0f0;
+    --muted: #a9aeb1;
+    --surface: #1b1b1b;
+    --border: #3d4551;
+    --hover: #2d2e2f;
+    --primary: #73b3e7;
+    --primary-hover: #97d4ea;
+    --error: #f8817a;
+    --warning: #ffbe2e;
+    --code-bg: #2d2e2f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 400px;
+  max-height: 580px;
+  margin: 0;
+  padding: 12px;
+  font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--surface);
+}
+
+header { display: flex; flex-direction: column; gap: 8px; }
+
+h1 { margin: 0; font-size: 16px; }
+
+.actions { display: flex; gap: 8px; }
+
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+  font-weight: 600;
+}
+button.primary:hover { background: var(--primary-hover); }
+button:disabled { opacity: 0.6; cursor: progress; }
+button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+#status { margin: 12px 0 8px; color: var(--muted); }
+#status:empty { display: none; }
+
+#findings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+
+.finding button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  border-left-width: 4px;
+}
+.finding button:hover { background: var(--hover); }
+.finding.error button { border-left-color: var(--error); }
+.finding.warning button { border-left-color: var(--warning); }
+
+.rule { font-weight: 600; font-size: 13px; }
+.finding.error .rule { color: var(--error); }
+.finding.warning .rule { color: var(--warning); }
+.fix { color: var(--muted); }
+
+code {
+  font-size: 11px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: var(--code-bg);
+  overflow-wrap: anywhere;
+}

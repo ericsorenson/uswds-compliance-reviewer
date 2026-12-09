@@ -155,3 +155,21 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# WXT build output and generated types
+.output
+.wxt
+web-ext.config.ts
+
+# Playwright
+test-results
+playwright-report
+
+# Generated Safari Xcode wrapper (npm run safari:xcode)
+extension/safari
+
+# macOS
+.DS_Store
+
+# Local screenshots
+screenshots/

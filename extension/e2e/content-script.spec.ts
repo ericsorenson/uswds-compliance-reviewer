@@ -1,0 +1,74 @@
+import { expect, test, type Page } from '@playwright/test';
+import type { PopupMessage, ScanResult } from '../src/lib/messages';
+
+// Loads the built content script into the test page with a minimal stand-in for the
+// extension messaging API, then drives it the way the popup does. This checks the real
+// bundle and the highlighting in each browser engine; the popup and executeScript
+// injection still need a manual check in the real browsers.
+const SCANNER = '.output/chrome-mv3/content-scripts/scanner.js';
+
+async function loadScanner(page: Page) {
+  await page.addInitScript(() => {
+    const w = window as any;
+    w.chrome = {
+      runtime: {
+        id: 'test-extension',
+        onMessage: { addListener: (fn: unknown) => { w.__listener = fn; } },
+      },
+    };
+    w.__send = (message: unknown) =>
+      new Promise((resolve) => w.__listener(message, {}, resolve));
+  });
+  await page.goto('/test-pages/');
+  await page.addScriptTag({ path: SCANNER });
+}
+
+function send<T>(page: Page, message: PopupMessage): Promise<T> {
+  return page.evaluate((m) => (window as any).__send(m), message) as Promise<T>;
+}
+
+test('scans the test page and highlights findings', async ({ page }) => {
+  await loadScanner(page);
+  const result = await send<ScanResult>(page, { type: 'scan' });
+
+  const count = (rule: string) => result.findings.filter((f) => f.rule === rule).length;
+  expect(count('alert-missing-body')).toBe(2);
+  expect(count('alert-missing-variant')).toBe(1);
+  expect(count('unknown-usa-class')).toBe(2);
+  expect(count('accordion-button-not-button')).toBe(1);
+  expect(count('accordion-missing-aria-expanded')).toBe(1);
+  expect(count('accordion-missing-aria-controls')).toBe(1);
+  expect(count('accordion-aria-controls-missing-target')).toBe(1);
+  expect(count('button-wrong-element')).toBe(1);
+  expect(count('button-link-missing-href')).toBe(1);
+  expect(result.findings).toHaveLength(11);
+
+  // Every selector resolves to exactly one element.
+  for (const finding of result.findings) {
+    await expect(page.locator(finding.selector)).toHaveCount(1);
+  }
+
+  // Highlights are applied with the right style. One element can have several findings
+  // (the broken accordion toggle has three), and errors win over warnings.
+  await expect(page.locator('[data-uswds-reviewer="error"]')).toHaveCount(5);
+  await expect(page.locator('[data-uswds-reviewer="warning"]')).toHaveCount(3);
+  const outline = await page
+    .locator('[data-uswds-reviewer="error"]')
+    .first()
+    .evaluate((el) => getComputedStyle(el).outlineStyle);
+  expect(outline).toBe('solid');
+
+  // Focusing a finding marks it; clearing removes all marks.
+  await send(page, { type: 'focus', index: 0 });
+  await expect(page.locator('[data-uswds-reviewer-focus]')).toHaveCount(1);
+  await send(page, { type: 'clear' });
+  await expect(page.locator('[data-uswds-reviewer], [data-uswds-reviewer-focus]')).toHaveCount(0);
+});
+
+test('re-injecting the script does not duplicate listeners', async ({ page }) => {
+  await loadScanner(page);
+  const first = await send<ScanResult>(page, { type: 'scan' });
+  await page.addScriptTag({ path: SCANNER });
+  const second = await send<ScanResult>(page, { type: 'scan' });
+  expect(second.findings).toEqual(first.findings);
+});

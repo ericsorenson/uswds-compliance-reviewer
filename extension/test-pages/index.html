@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>USWDS Compliance Reviewer – test page</title>
+    <link rel="stylesheet" href="/node_modules/@uswds/uswds/dist/css/uswds.min.css" />
+    <style>
+      .label { font-weight: bold; margin-top: 2rem; }
+      .label.ok { color: #00a91c; }
+      .label.bad { color: #d83933; }
+    </style>
+  </head>
+  <body>
+    <main class="grid-container usa-prose padding-bottom-6">
+      <h1>Extension test page</h1>
+      <p>
+        Each section is labeled with what the extension should report. Serve this from the
+        <code>extension/</code> folder with <code>npm run test-page</code>.
+      </p>
+
+      <p class="label ok">Correct alert: no findings</p>
+      <div class="usa-alert usa-alert--info">
+        <div class="usa-alert__body">
+          <h2 class="usa-alert__heading">Informative status</h2>
+          <p class="usa-alert__text">This alert is built correctly.</p>
+        </div>
+      </div>
+
+      <p class="label bad">Alert with no body and no type: 1 error, 1 warning</p>
+      <div class="usa-alert">
+        <p class="usa-alert__text">This alert's text is not inside a usa-alert__body.</p>
+      </div>
+
+      <p class="label bad">Misspelled class: 1 warning (suggests usa-alert__body), 1 error (missing body)</p>
+      <div class="usa-alert usa-alert--warning">
+        <div class="usa-alrt__body">
+          <p class="usa-alert__text">Spot the typo.</p>
+        </div>
+      </div>
+
+      <p class="label ok">Correct accordion: no findings</p>
+      <div class="usa-accordion">
+        <h3 class="usa-accordion__heading">
+          <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="good-panel">
+            Working accordion
+          </button>
+        </h3>
+        <div id="good-panel" class="usa-accordion__content usa-prose" hidden>
+          <p>Panel content.</p>
+        </div>
+      </div>
+
+      <p class="label bad">Accordion with a div toggle and broken ARIA: 3 errors</p>
+      <div class="usa-accordion">
+        <h3 class="usa-accordion__heading">
+          <div class="usa-accordion__button">Broken accordion</div>
+        </h3>
+        <div class="usa-accordion__content usa-prose">
+          <p>Nothing points at this panel.</p>
+        </div>
+      </div>
+
+      <p class="label bad">Accordion pointing at a missing panel: 1 error</p>
+      <div class="usa-accordion">
+        <h3 class="usa-accordion__heading">
+          <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="no-such-panel">
+            Points nowhere
+          </button>
+        </h3>
+      </div>
+
+      <p class="label ok">Correct buttons: no findings</p>
+      <button type="button" class="usa-button">Real button</button>
+      <a class="usa-button usa-button--outline" href="#top">Link styled as a button</a>
+
+      <p class="label bad">Wrong button elements: 1 error, 1 warning</p>
+      <div class="usa-button">Div styled as a button</div>
+      <a class="usa-button usa-button--secondary">Link with no href</a>
+
+      <p class="label bad">Custom class using the usa- prefix: 1 warning, no suggestion</p>
+      <div class="usa-my-custom-widget">Team-specific widget</div>
+    </main>
+    <!-- uswds.js is left out on purpose: on load it adds aria-expanded to the broken
+         accordion toggle and then throws on the missing panel, which would change the
+         expected findings above. -->
+  </body>
+</html>
