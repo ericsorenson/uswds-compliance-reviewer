@@ -16,8 +16,10 @@ export const buttonRule: Rule = {
             rule: 'button-link-missing-href',
             severity: 'warning',
             element,
-            explanation: 'This link is styled as a button but has no href, so it is not focusable or announced as a link.',
-            suggestedFix: 'Add an href. If it triggers an action rather than navigating, use <button type="button"> instead.',
+            explanation:
+              'This link is styled as a button but has no href, so it is not focusable or announced as a link.',
+            suggestedFix:
+              'Add an href. If it triggers an action rather than navigating, use <button type="button"> instead.',
           });
         }
         continue;

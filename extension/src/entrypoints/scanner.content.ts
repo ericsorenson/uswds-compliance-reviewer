@@ -1,7 +1,7 @@
-import { defineContentScript } from 'wxt/utils/define-content-script';
 import { browser } from 'wxt/browser';
-import { cssSelector } from '../lib/selector';
+import { defineContentScript } from 'wxt/utils/define-content-script';
 import type { PopupMessage, ScanResult } from '../lib/messages';
+import { cssSelector } from '../lib/selector';
 import { runRules } from '../rules';
 import type { ElementFinding } from '../rules/types';
 

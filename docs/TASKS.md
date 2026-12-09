@@ -31,7 +31,10 @@ Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
 - [x] README disclaimer (independent student project, not affiliated with GSA/USWDS)
 - [x] Manual check in Chrome
 - [x] Manual check in Firefox
-- [ ] Try it on a real .gov site
+- [x] Try it on a real .gov site: designsystem.digital.gov found 0 errors and 2 warnings in 243 USWDS elements
+  - The warnings are `usa-nav__primary--mobile` / `--desktop`, site-specific modifiers the USWDS team added to
+    its own nav. Technically not USWDS classes, but intentional, which is a gray area a class-list rule can't judge.
+    Good example of a judgment-type case for the model track and the write-up.
 - **Done when:** scanning the test page shows the expected findings in Chrome and Firefox
 
 ## Slice 2 · axe-core alongside the rules `extension`

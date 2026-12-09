@@ -5,7 +5,7 @@
 //  - class names used in the official component Twig templates (e.g. `usa-summary-box__body`
 //    is part of the documented markup but has no CSS rule of its own).
 // Rerun after upgrading @uswds/uswds.
-import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,8 +41,5 @@ for (const pkg of readdirSync(packagesDir)) {
 }
 
 const output = { uswdsVersion: version, classes: [...classes].sort() };
-writeFileSync(
-  new URL('../src/rules/known-classes.json', import.meta.url),
-  JSON.stringify(output, null, 2) + '\n',
-);
+writeFileSync(new URL('../src/rules/known-classes.json', import.meta.url), `${JSON.stringify(output, null, 2)}\n`);
 console.log(`Wrote ${classes.size} classes from USWDS ${version}`);

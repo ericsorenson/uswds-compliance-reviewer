@@ -6,20 +6,22 @@ const KNOWN = new Set(knownClasses.classes);
 /** Levenshtein distance, capped: returns `max + 1` as soon as the distance exceeds `max`. */
 function editDistance(a: string, b: string, max: number): number {
   if (Math.abs(a.length - b.length) > max) return max + 1;
+  // Every index read below is in bounds; the fallback only satisfies noUncheckedIndexedAccess.
+  const at = (row: number[], j: number) => row[j] ?? Number.POSITIVE_INFINITY;
   let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const current = [i];
     let rowMin = i;
     for (let j = 1; j <= b.length; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      const value = Math.min(previous[j]! + 1, current[j - 1]! + 1, previous[j - 1]! + cost);
+      const value = Math.min(at(previous, j) + 1, at(current, j - 1) + 1, at(previous, j - 1) + cost);
       current[j] = value;
       rowMin = Math.min(rowMin, value);
     }
     if (rowMin > max) return max + 1;
     previous = current;
   }
-  return previous[b.length]!;
+  return at(previous, b.length);
 }
 
 export function closestKnownClass(name: string, maxDistance = 3): string | undefined {

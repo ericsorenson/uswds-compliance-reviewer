@@ -19,8 +19,10 @@ export const accordionRule: Rule = {
           rule: 'accordion-missing-aria-expanded',
           severity: 'error',
           element: button,
-          explanation: 'The accordion button has no aria-expanded attribute, so screen readers cannot tell whether its panel is open. USWDS JavaScript normally sets this on page load, so the USWDS script may not be running.',
-          suggestedFix: 'Add aria-expanded="false" (or "true" if the panel starts open) to the markup, and make sure uswds.js is loaded.',
+          explanation:
+            'The accordion button has no aria-expanded attribute, so screen readers cannot tell whether its panel is open. USWDS JavaScript normally sets this on page load, so the USWDS script may not be running.',
+          suggestedFix:
+            'Add aria-expanded="false" (or "true" if the panel starts open) to the markup, and make sure uswds.js is loaded.',
         });
       }
       const controls = button.getAttribute('aria-controls');
@@ -29,7 +31,8 @@ export const accordionRule: Rule = {
           rule: 'accordion-missing-aria-controls',
           severity: 'error',
           element: button,
-          explanation: 'The accordion button has no aria-controls attribute, so USWDS JavaScript cannot find the panel it opens.',
+          explanation:
+            'The accordion button has no aria-controls attribute, so USWDS JavaScript cannot find the panel it opens.',
           suggestedFix: 'Set aria-controls to the id of the matching .usa-accordion__content element.',
         });
       } else if (!button.ownerDocument.getElementById(controls)) {

@@ -17,9 +17,14 @@
     "test": "vitest run",
     "postinstall": "wxt prepare",
     "test-page": "echo \"Test page: http://localhost:8080/test-pages/\" && python3 -m http.server 8080 --bind 127.0.0.1",
-    "test:e2e": "wxt build && playwright test"
+    "test:e2e": "wxt build && playwright test",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "check": "npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@playwright/test": "^1.65.2",
     "@uswds/uswds": "^3.14.0",
     "happy-dom": "^21.0.4",

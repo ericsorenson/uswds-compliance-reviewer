@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import type { PopupMessage, ScanResult } from '../src/lib/messages';
 
 // Loads the built content script into the test page with a minimal stand-in for the
@@ -7,24 +7,36 @@ import type { PopupMessage, ScanResult } from '../src/lib/messages';
 // injection still need a manual check in the real browsers.
 const SCANNER = '.output/chrome-mv3/content-scripts/scanner.js';
 
+type Listener = (message: unknown, sender: unknown, sendResponse: (response: unknown) => void) => void;
+
+/** Globals the stub adds to the test page. */
+interface TestWindow {
+  chrome: unknown;
+  __listener: Listener;
+  __send: (message: unknown) => Promise<unknown>;
+}
+
 async function loadScanner(page: Page) {
   await page.addInitScript(() => {
-    const w = window as any;
+    const w = window as unknown as TestWindow;
     w.chrome = {
       runtime: {
         id: 'test-extension',
-        onMessage: { addListener: (fn: unknown) => { w.__listener = fn; } },
+        onMessage: {
+          addListener: (fn: Listener) => {
+            w.__listener = fn;
+          },
+        },
       },
     };
-    w.__send = (message: unknown) =>
-      new Promise((resolve) => w.__listener(message, {}, resolve));
+    w.__send = (message: unknown) => new Promise((resolve) => w.__listener(message, {}, resolve));
   });
   await page.goto('/test-pages/');
   await page.addScriptTag({ path: SCANNER });
 }
 
 function send<T>(page: Page, message: PopupMessage): Promise<T> {
-  return page.evaluate((m) => (window as any).__send(m), message) as Promise<T>;
+  return page.evaluate((m) => (window as unknown as TestWindow).__send(m), message) as Promise<T>;
 }
 
 test('scans the test page and highlights findings', async ({ page }) => {

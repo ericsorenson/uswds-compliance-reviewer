@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { runRules } from '../src/rules';
 import { closestKnownClass } from '../src/rules/unknown-class';
@@ -48,7 +48,7 @@ describe('official USWDS markup (false-positive check)', () => {
     expect(templates.length).toBeGreaterThan(20);
   });
 
-  it.each(templates.map((path) => [path.split('/packages/')[1]!, path]))(
+  it.each(templates.map((path) => [relative(packagesDir, path), path]))(
     '%s has only expected findings',
     (name, path) => {
       const expected = EXPECTED_IN_TEMPLATES[name] ?? [];
@@ -116,7 +116,9 @@ describe('button', () => {
 
   it('accepts buttons, links and input buttons', () => {
     expect(
-      ruleIds('<button class="usa-button">A</button><a class="usa-button" href="/x">B</a><input type="submit" class="usa-button">'),
+      ruleIds(
+        '<button class="usa-button">A</button><a class="usa-button" href="/x">B</a><input type="submit" class="usa-button">',
+      ),
     ).toEqual([]);
   });
 });

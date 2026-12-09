@@ -2,10 +2,16 @@ import { browser } from 'wxt/browser';
 import type { PopupMessage, ScanResult } from '../../lib/messages';
 import type { Finding } from '../../rules/types';
 
-const scanButton = document.querySelector<HTMLButtonElement>('#scan')!;
-const clearButton = document.querySelector<HTMLButtonElement>('#clear')!;
-const status = document.querySelector<HTMLParagraphElement>('#status')!;
-const list = document.querySelector<HTMLOListElement>('#findings')!;
+function requireElement<T extends Element>(selector: string): T {
+  const element = document.querySelector<T>(selector);
+  if (!element) throw new Error(`Popup markup is missing ${selector}`);
+  return element;
+}
+
+const scanButton = requireElement<HTMLButtonElement>('#scan');
+const clearButton = requireElement<HTMLButtonElement>('#clear');
+const status = requireElement<HTMLParagraphElement>('#status');
+const list = requireElement<HTMLOListElement>('#findings');
 
 async function activeTabId(): Promise<number> {
   const [tab] = await browser.tabs.query({ active: true, currentWindow: true });

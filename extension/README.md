@@ -19,17 +19,17 @@ click Scan on it, and never runs in the background.
 
 ## Rules
 
-| Rule | Severity | Checks |
-|---|---|---|
-| `unknown-usa-class` | warning | A `usa-` class that USWDS doesn't define (typo, removed in an older version, or a custom class squatting on the prefix). Suggests the closest real class. |
-| `alert-missing-body` | error | `.usa-alert` with no direct `.usa-alert__body` child |
-| `alert-missing-variant` | warning | `.usa-alert` with no `--info/--warning/--error/--success/--emergency` modifier |
-| `accordion-button-not-button` | error | `.usa-accordion__button` that isn't a `<button>` |
-| `accordion-missing-aria-expanded` | error | Accordion toggle with no `aria-expanded` |
-| `accordion-missing-aria-controls` | error | Accordion toggle with no `aria-controls` |
-| `accordion-aria-controls-missing-target` | error | `aria-controls` that points to an id not on the page |
-| `button-wrong-element` | error | `.usa-button` on something other than `<button>`, `<a>` or an input button |
-| `button-link-missing-href` | warning | `<a class="usa-button">` with no `href` |
+| Rule                                     | Severity | Checks                                                                                                                                                    |
+| ---------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unknown-usa-class`                      | warning  | A `usa-` class that USWDS doesn't define (typo, removed in an older version, or a custom class squatting on the prefix). Suggests the closest real class. |
+| `alert-missing-body`                     | error    | `.usa-alert` with no direct `.usa-alert__body` child                                                                                                      |
+| `alert-missing-variant`                  | warning  | `.usa-alert` with no `--info/--warning/--error/--success/--emergency` modifier                                                                            |
+| `accordion-button-not-button`            | error    | `.usa-accordion__button` that isn't a `<button>`                                                                                                          |
+| `accordion-missing-aria-expanded`        | error    | Accordion toggle with no `aria-expanded`                                                                                                                  |
+| `accordion-missing-aria-controls`        | error    | Accordion toggle with no `aria-controls`                                                                                                                  |
+| `accordion-aria-controls-missing-target` | error    | `aria-controls` that points to an id not on the page                                                                                                      |
+| `button-wrong-element`                   | error    | `.usa-button` on something other than `<button>`, `<a>` or an input button                                                                                |
+| `button-link-missing-href`               | warning  | `<a class="usa-button">` with no `href`                                                                                                                   |
 
 The list of valid classes (`src/rules/known-classes.json`) is generated from the installed
 `@uswds/uswds` package: its stylesheet, component JavaScript and component templates. After
@@ -60,6 +60,8 @@ npm run build:all      # writes .output/chrome-mv3 and .output/firefox-mv3
 npm test               # rule unit tests (Vitest + happy-dom)
 npm run test:e2e       # builds, then runs the content script in Chromium and Firefox (Playwright)
 npm run typecheck
+npm run lint           # Biome: lint + formatting check (npm run lint:fix to apply fixes)
+npm run check          # typecheck + lint + unit tests
 ```
 
 The unit tests run every rule against the official USWDS component test templates and require
