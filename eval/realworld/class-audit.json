@@ -1,0 +1,1944 @@
+{
+  "sites": [
+    {
+      "site": "10x",
+      "pages": 3,
+      "usa_classes": 97,
+      "deprecated": {
+        "usa-nav-close": 3,
+        "usa-layout-docs": 1
+      },
+      "unknown": {
+        "usa-nav__link-text": 15,
+        "usa-card__subhead": 5,
+        "usa-app": 3,
+        "usa-button__search": 3,
+        "usa-footer__primary": 3,
+        "usa-home": 1,
+        "usa-app__bg": 1,
+        "usa-current-list-item": 1
+      }
+    },
+    {
+      "site": "accessibility-for-teams",
+      "pages": 3,
+      "usa_classes": 117,
+      "deprecated": {},
+      "unknown": {
+        "usa-card__media--indent": 8,
+        "usa-card__members": 8,
+        "usa-card__member-count": 8,
+        "usa-card__members-icon": 8
+      }
+    },
+    {
+      "site": "agricultural-marketing-service-usda",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "america-s-seed-fund-national-science-foundation",
+      "pages": 3,
+      "usa_classes": 51,
+      "deprecated": {
+        "usa-footer-primary-content": 45,
+        "usa-footer-primary-link": 45,
+        "usa-grid": 39,
+        "usa-button-primary": 21,
+        "usa-accordion-button": 15,
+        "usa-nav-submenu": 15,
+        "usa-width-one-third": 15,
+        "usa-width-one-half": 13,
+        "usa-banner-inner": 9,
+        "usa-footer-nav": 6,
+        "usa-unstyled-list": 6,
+        "usa-width-one-whole": 4,
+        "usa-header-basic": 3,
+        "usa-banner-header": 3,
+        "usa-logo-text": 3,
+        "usa-nav-inner": 3,
+        "usa-nav-close": 3,
+        "usa-nav-primary": 3,
+        "usa-search-small": 3,
+        "usa-button-secondary": 3,
+        "usa-footer-medium": 3,
+        "usa-footer-secondary_section": 3,
+        "usa-footer-return-to-top": 3,
+        "usa-footer-logo": 3,
+        "usa-footer-logo-heading": 3,
+        "usa-footer-contact-heading": 3,
+        "usa-width-two-thirds": 2,
+        "usa-layout-docs-main_content": 2,
+        "usa-hero-callout-alt": 1,
+        "usa-button-big": 1,
+        "usa-accordion-content": 1
+      },
+      "unknown": {
+        "usa-navbar__btn": 3
+      }
+    },
+    {
+      "site": "atf-eregulations",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "bankruptcy-noticing-center-u-s-courts",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "centers-of-excellence-gsa",
+      "pages": 3,
+      "usa_classes": 48,
+      "deprecated": {
+        "usa-grid": 21,
+        "usa-accordion-button": 18,
+        "usa-nav-submenu": 15,
+        "usa-width-one-fourth": 12,
+        "usa-footer-primary-content": 12,
+        "usa-unstyled-list": 12,
+        "usa-width-one-third": 9,
+        "usa-width-one-half": 7,
+        "usa-banner-icon": 6,
+        "usa-media_block-img": 6,
+        "usa-media_block-body": 6,
+        "usa-banner-header": 3,
+        "usa-banner-inner": 3,
+        "usa-banner-button": 3,
+        "usa-banner-button-text": 3,
+        "usa-accordion-content": 3,
+        "usa-banner-content": 3,
+        "usa-banner-guidance-gov": 3,
+        "usa-banner-guidance-ssl": 3,
+        "usa-nav-inner": 3,
+        "usa-nav-close": 3,
+        "usa-nav-secondary": 3,
+        "usa-search-small": 3,
+        "usa-nav-primary": 3,
+        "usa-footer-primary-section": 3,
+        "usa-width-two-thirds": 3,
+        "usa-footer-nav": 3,
+        "usa-hero-callout": 1,
+        "usa-section-dark": 1,
+        "usa-button-big": 1,
+        "usa-width-one-whole": 1
+      },
+      "unknown": {
+        "usa-width-one-third--small-margin": 6
+      }
+    },
+    {
+      "site": "challenge-gov",
+      "pages": 1,
+      "usa_classes": 51,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "citizenscience-gov",
+      "pages": 3,
+      "usa_classes": 98,
+      "deprecated": {
+        "usa-layout-docs": 1,
+        "usa-layout-docs__main": 1
+      },
+      "unknown": {
+        "usa-button--primary": 1,
+        "usa-hero--tts": 1
+      }
+    },
+    {
+      "site": "clinicaltrials-gov",
+      "pages": 3,
+      "usa_classes": 104,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "cloud-gov",
+      "pages": 3,
+      "usa_classes": 67,
+      "deprecated": {},
+      "unknown": {
+        "usa-process-list__text": 16,
+        "usa-button--in-nav": 6,
+        "usa-navbar-button-group": 3
+      }
+    },
+    {
+      "site": "cloud-gov-pages",
+      "pages": 3,
+      "usa_classes": 68,
+      "deprecated": {},
+      "unknown": {
+        "usa-process-list__text": 12,
+        "usa-button--in-nav": 6,
+        "usa-navbar-button-group": 3
+      }
+    },
+    {
+      "site": "code-mil",
+      "pages": 3,
+      "usa_classes": 72,
+      "deprecated": {
+        "usa-external_link": 20,
+        "usa-grid": 18,
+        "usa-width-one-half": 14,
+        "usa-button-primary": 11,
+        "usa-media_block-img": 8,
+        "usa-media_block-body": 8,
+        "usa-banner-icon": 6,
+        "usa-banner-header": 3,
+        "usa-banner-inner": 3,
+        "usa-banner-button": 3,
+        "usa-accordion-button": 3,
+        "usa-banner-button-text": 3,
+        "usa-accordion-content": 3,
+        "usa-banner-content": 3,
+        "usa-banner-guidance-gov": 3,
+        "usa-banner-guidance-ssl": 3,
+        "usa-header-extended": 3,
+        "usa-logo-text": 3,
+        "usa-nav-inner": 3,
+        "usa-nav-close": 3,
+        "usa-nav-secondary": 3,
+        "usa-unstyled-list": 3,
+        "usa-nav-secondary-links": 3,
+        "usa-footer-medium": 3,
+        "usa-footer-return-to-top": 3,
+        "usa-footer-secondary_section": 3,
+        "usa-footer-logo": 3,
+        "usa-footer-logo-img": 3,
+        "usa-footer-logo-heading": 3,
+        "usa-footer-contact-links": 3,
+        "usa-social_link": 3,
+        "usa-footer-contact-heading": 3,
+        "usa-footer-primary-content": 3,
+        "usa-footer-contact_info": 3,
+        "usa-section-dark": 2,
+        "usa-width-one-third": 2,
+        "usa-width-two-thirds": 2,
+        "usa-media_block": 2,
+        "usa-layout-docs": 2,
+        "usa-layout-docs-sidenav": 2,
+        "usa-sidenav-list": 2,
+        "usa-layout-docs-main_content": 2,
+        "usa-font-lead": 2,
+        "usa-hero-callout": 1,
+        "usa-hero-callout-alt": 1,
+        "usa-graphic_list": 1,
+        "usa-graphic_list-row": 1,
+        "usa-alert-info": 1,
+        "usa-alert-body": 1,
+        "usa-alert-heading": 1,
+        "usa-alert-text": 1,
+        "usa-button-secondary": 1
+      },
+      "unknown": {
+        "usa-link-generic": 3,
+        "usa-link-github": 3,
+        "usa-button-small": 2,
+        "usa-sticky-sidenav": 2
+      }
+    },
+    {
+      "site": "customs-and-border-protection",
+      "pages": 3,
+      "usa_classes": 95,
+      "deprecated": {},
+      "unknown": {
+        "usa-nav__submenu-item-heading": 21,
+        "usa-green-button": 6,
+        "usa-footer-container": 3,
+        "usa-footer--medium": 3,
+        "usa-footer__identity": 3,
+        "usa-main-end__return-to-top": 3
+      }
+    },
+    {
+      "site": "defense-nuclear-facilities-safety-board",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "department-of-commerce",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "department-of-homeland-security",
+      "pages": 3,
+      "usa_classes": 99,
+      "deprecated": {},
+      "unknown": {
+        "usa-hero-callout-container": 13,
+        "usa-main-end__return-to-top": 3,
+        "usa-footer-container": 3,
+        "usa-footer--medium": 3,
+        "usa-footer__primary-section__menu": 3,
+        "usa-footer__intermediate-section": 3,
+        "usa-button--gradient": 2
+      }
+    },
+    {
+      "site": "dietary-guidelines-usda",
+      "pages": 3,
+      "usa_classes": 70,
+      "deprecated": {
+        "usa-link-twitter": 8,
+        "usa-link-facebook": 7,
+        "usa-social-links": 6,
+        "usa-link-youtube": 6,
+        "usa-width-one-sixth": 3,
+        "usa-footer-primary-content": 3,
+        "usa-link-rss": 3,
+        "usa-grid": 1
+      },
+      "unknown": {
+        "usa-link-google": 6,
+        "usa-link-instagram": 6,
+        "usa-link-flickr": 6,
+        "usa-footer--medium": 3,
+        "usa-link-govdelivery": 3,
+        "usa-text-color-blue": 1,
+        "usa-titlebar": 1
+      }
+    },
+    {
+      "site": "digital-analytics-dashboard",
+      "pages": 3,
+      "usa_classes": 74,
+      "deprecated": {},
+      "unknown": {
+        "usa-accordion__primary-heading": 2
+      }
+    },
+    {
+      "site": "digital-service-playbook-u-s-digital-service",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "epa-gov-u-s-environmental-protection-agency",
+      "pages": 3,
+      "usa_classes": 94,
+      "deprecated": {},
+      "unknown": {
+        "usa-hero--reversed": 6,
+        "usa-hero--slideshow": 6,
+        "usa-search--epa": 3,
+        "usa-search__label": 3,
+        "usa-nav--epa": 3,
+        "usa-nav__menu": 3,
+        "usa-input__label": 3
+      }
+    },
+    {
+      "site": "export-compliance-assistance-program-ecap",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "farm-credit-administration",
+      "pages": 3,
+      "usa_classes": 84,
+      "deprecated": {
+        "usa-megamenu-col": 33,
+        "usa-grid": 28,
+        "usa-accordion-button": 18,
+        "usa-nav-submenu": 15,
+        "usa-width-one-fourth": 13,
+        "usa-footer-primary-content": 12,
+        "usa-unstyled-list": 9,
+        "usa-external_link": 7,
+        "usa-width-one-third": 7,
+        "usa-width-one-half": 6,
+        "usa-banner-icon": 6,
+        "usa-media_block-img": 6,
+        "usa-media_block-body": 6,
+        "usa-width-two-thirds": 6,
+        "usa-footer-contact_info": 6,
+        "usa-banner-header": 3,
+        "usa-banner-inner": 3,
+        "usa-banner-button": 3,
+        "usa-banner-button-text": 3,
+        "usa-accordion-content": 3,
+        "usa-banner-content": 3,
+        "usa-banner-guidance-gov": 3,
+        "usa-banner-guidance-ssl": 3,
+        "usa-header-extended": 3,
+        "usa-logo-text": 3,
+        "usa-nav-inner": 3,
+        "usa-nav-close": 3,
+        "usa-nav-primary": 3,
+        "usa-nav-secondary": 3,
+        "usa-nav-secondary-links": 3,
+        "usa-search-submit-text": 3,
+        "usa-footer-big": 3,
+        "usa-footer-return-to-top": 3,
+        "usa-footer-primary-section": 3,
+        "usa-sign_up-block": 3,
+        "usa-footer-big-secondary-section": 3,
+        "usa-footer-secondary_section": 3,
+        "usa-footer-logo": 3,
+        "usa-footer-big-logo-img": 3,
+        "usa-footer-big-logo-heading": 3,
+        "usa-external_link-alt": 3,
+        "usa-footer-contact-links": 3,
+        "usa-link-facebook": 3,
+        "usa-link-twitter": 3,
+        "usa-link-youtube": 3,
+        "usa-footer-contact-heading": 3,
+        "usa-hero-callout": 1,
+        "usa-hero-callout-alt": 1,
+        "usa-button-secondary": 1,
+        "usa-layout-docs": 1,
+        "usa-layout-docs-sidenav": 1,
+        "usa-sidenav-list": 1,
+        "usa-sidenav-sub_list": 1,
+        "usa-layout-docs-main_content": 1,
+        "usa-width-three-fourths": 1
+      },
+      "unknown": {
+        "usa-iwantto": 39,
+        "usa-nav-subhead": 27,
+        "usa-megamenu-col-border": 12,
+        "usa-nav-quicklinks": 3,
+        "usa-button-small": 3,
+        "usa-link-linkedin": 3,
+        "usa-home-feature": 1,
+        "usa-priority": 1
+      }
+    },
+    {
+      "site": "farm-credit-system-insurance-corporation",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "federal-data-strategy",
+      "pages": 3,
+      "usa_classes": 67,
+      "deprecated": {
+        "usa-grid": 25,
+        "usa-accordion-button": 24,
+        "usa-accordion-content": 15,
+        "usa-width-one-half": 12,
+        "usa-width-one-whole": 12,
+        "usa-accordion-bordered": 12,
+        "usa-nav-submenu": 9,
+        "usa-footer-logo-heading": 9,
+        "usa-footer-logo-img": 9,
+        "usa-width-one-third": 9,
+        "usa-banner-icon": 6,
+        "usa-media_block-img": 6,
+        "usa-media_block-body": 6,
+        "usa-width-one-fourth": 4,
+        "usa-banner-header": 3,
+        "usa-banner-inner": 3,
+        "usa-banner-button": 3,
+        "usa-banner-button-text": 3,
+        "usa-banner-content": 3,
+        "usa-banner-guidance-gov": 3,
+        "usa-banner-guidance-ssl": 3,
+        "usa-header-extended": 3,
+        "usa-logo-text": 3,
+        "usa-nav-inner": 3,
+        "usa-nav-close": 3,
+        "usa-nav-primary": 3,
+        "usa-nav-secondary": 3,
+        "usa-footer-big": 3,
+        "usa-footer-return-to-top": 3,
+        "usa-footer-logo": 3,
+        "usa-footer-contact-links": 3,
+        "usa-section-dark": 1
+      },
+      "unknown": {
+        "usa-footer-basic": 3
+      }
+    },
+    {
+      "site": "federal-deposit-insurance-corporation-fdic",
+      "pages": 3,
+      "usa_classes": 43,
+      "deprecated": {},
+      "unknown": {
+        "usa-icon--gold-circle": 20,
+        "usa-banner__search-form": 6,
+        "usa-banner__search-form__inner": 3,
+        "usa-banner__search-form__language": 3,
+        "usa-banner__search-form__form": 3,
+        "usa-footer--medium": 3,
+        "usa-button--primary": 2
+      }
+    },
+    {
+      "site": "federal-election-commission",
+      "pages": 3,
+      "usa_classes": 16,
+      "deprecated": {
+        "usa-width-one-half": 7,
+        "usa-banner-icon": 6,
+        "usa-media_block-img": 6,
+        "usa-media_block-body": 6,
+        "usa-banner-header": 3,
+        "usa-banner-button": 3,
+        "usa-accordion-content": 3,
+        "usa-grid": 3,
+        "usa-banner-content": 3,
+        "usa-banner-guidance-gov": 3,
+        "usa-banner-guidance-ssl": 3,
+        "usa-width-two-thirds": 1,
+        "usa-width-one-third": 1
+      },
+      "unknown": {}
+    },
+    {
+      "site": "federal-election-commission-legal-documents",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "federal-financing-bank",
+      "pages": 3,
+      "usa_classes": 25,
+      "deprecated": {
+        "usa-grid": 14,
+        "usa-width-one-third": 6,
+        "usa-width-one-half": 6,
+        "usa-unstyled-list": 3,
+        "usa-end-row": 3,
+        "usa-footer-medium": 3,
+        "usa-sans": 3,
+        "usa-footer-secondary_section": 3,
+        "usa-footer-logo": 3,
+        "usa-footer-logo-img": 3,
+        "usa-footer-contact-links": 3,
+        "usa-width-one-whole": 2,
+        "usa-width-one-fourth": 1,
+        "usa-sidenav-list": 1,
+        "usa-width-three-fourths": 1
+      },
+      "unknown": {
+        "usa-menu-item": 12,
+        "usa-site-header": 3,
+        "usa-disclaimer": 3,
+        "usa-disclaimer-official": 3,
+        "usa-site-navbar": 3,
+        "usa-nav-list": 3,
+        "usa-width-whole": 1
+      }
+    },
+    {
+      "site": "federal-public-key-infrastructure-guides",
+      "pages": 3,
+      "usa_classes": 99,
+      "deprecated": {
+        "usa-layout-docs": 2,
+        "usa-layout-docs__main": 2
+      },
+      "unknown": {
+        "usa-sidenav-edit": 3,
+        "usa-sticky-sidenav": 2,
+        "usa-card--media-left": 1,
+        "usa-accordionusa-accordion": 1
+      }
+    },
+    {
+      "site": "fedramp",
+      "pages": 3,
+      "usa_classes": 103,
+      "deprecated": {},
+      "unknown": {
+        "usa-card--light": 12,
+        "usa-accordion--nested": 8,
+        "usa-logo__img": 6,
+        "usa-skipnav-list": 3,
+        "usa-search__wrapper": 3,
+        "usa-header__nav-container": 3,
+        "usa-pagination--light": 1
+      }
+    },
+    {
+      "site": "fedramp-marketplace",
+      "pages": 3,
+      "usa_classes": 99,
+      "deprecated": {},
+      "unknown": {
+        "usa-card--light": 12,
+        "usa-accordion--nested": 8,
+        "usa-logo__img": 6,
+        "usa-skipnav-list": 3,
+        "usa-search__wrapper": 3,
+        "usa-header__nav-container": 3,
+        "usa-button--primary": 1,
+        "usa-pagination--light": 1
+      }
+    },
+    {
+      "site": "foia",
+      "pages": 3,
+      "usa_classes": 57,
+      "deprecated": {
+        "usa-unstyled-list": 30,
+        "usa-accordion-button": 21,
+        "usa-grid": 19,
+        "usa-width-one-half": 18,
+        "usa-nav-submenu": 15,
+        "usa-accordion-content": 6,
+        "usa-banner-icon": 6,
+        "usa-media_block-img": 6,
+        "usa-media_block-body": 6,
+        "usa-button-primary-alt": 6,
+        "usa-header-extended": 3,
+        "usa-banner-header": 3,
+        "usa-banner-inner": 3,
+        "usa-banner-button": 3,
+        "usa-banner-button-text": 3,
+        "usa-banner-content": 3,
+        "usa-banner-guidance-gov": 3,
+        "usa-banner-guidance-ssl": 3,
+        "usa-logo-text": 3,
+        "usa-nav-inner": 3,
+        "usa-nav-close": 3,
+        "usa-nav-primary": 3,
+        "usa-nav-secondary": 3,
+        "usa-nav-secondary-links": 3,
+        "usa-width-one-third": 3,
+        "usa-accordion-bordered": 3,
+        "usa-width-one-whole": 3,
+        "usa-alert-info": 2,
+        "usa-alert-body": 2,
+        "usa-alert-heading": 2,
+        "usa-alert-text": 2,
+        "usa-hero-callout": 1,
+        "usa-section-dark": 1,
+        "usa-hero-callout-alt": 1
+      },
+      "unknown": {
+        "usa-header-title": 3,
+        "usa-hero-callout-nav__button-card": 3,
+        "usa-hero-callout-nav": 1,
+        "usa-hero-callout-nav__heading": 1,
+        "usa-hero-callout-nav__cards": 1
+      }
+    },
+    {
+      "site": "general-services-administration",
+      "pages": 3,
+      "usa_classes": 116,
+      "deprecated": {
+        "usa-social-link--facebook": 3,
+        "usa-social-link--twitter": 3,
+        "usa-social-link--youtube": 3,
+        "usa-social-link--instagram": 3
+      },
+      "unknown": {
+        "usa-featured--topics": 24,
+        "usa-menu__column": 24,
+        "usa-nav__menu-item": 3,
+        "usa-nav__primary-mobile": 3,
+        "usa-footer__navigation-columns": 3,
+        "usa-social-link--linkedin": 3,
+        "usa-social-link--truth-social": 3,
+        "usa-social-link--blog": 3,
+        "usa-social-link--email": 3,
+        "usa-identifier__usa-dot-gov-link": 3,
+        "usa-fixed": 2,
+        "usa-accordion__button-inner": 1
+      }
+    },
+    {
+      "site": "get-gov",
+      "pages": 3,
+      "usa_classes": 112,
+      "deprecated": {
+        "usa-layout-docs": 1,
+        "usa-layout-docs-sidenav": 1,
+        "usa-layout-docs__main": 1
+      },
+      "unknown": {
+        "usa-link--with-icon": 19,
+        "usa-search--domain-secondary": 1,
+        "usa-search--domain__form-group": 1,
+        "usa-search--domain__submit": 1,
+        "usa-search--domain_message": 1,
+        "usa-alert--info--variant": 1
+      }
+    },
+    {
+      "site": "gi-bill-comparison-tool-vets-gov",
+      "pages": 3,
+      "usa_classes": 22,
+      "deprecated": {
+        "usa-grid": 30,
+        "usa-accordion-button": 21,
+        "usa-accordion-content": 21,
+        "usa-button-unstyled": 15,
+        "usa-banner-icon": 12,
+        "usa-media_block-img": 12,
+        "usa-media_block-body": 12,
+        "usa-width-one-half": 10,
+        "usa-banner-header": 6,
+        "usa-banner-inner": 6,
+        "usa-banner-button": 6,
+        "usa-banner-button-text": 6,
+        "usa-banner-content": 6,
+        "usa-banner-guidance-gov": 6,
+        "usa-banner-guidance-ssl": 6
+      },
+      "unknown": {
+        "usa-grid-flex-mobile": 6,
+        "usa-one-whole": 4
+      }
+    },
+    {
+      "site": "hack-the-pay-gap",
+      "pages": 3,
+      "usa_classes": 93,
+      "deprecated": {
+        "usa-social-link--twitter": 3,
+        "usa-layout-docs": 1,
+        "usa-layout-docs__main": 1
+      },
+      "unknown": {
+        "usa-hero__overlay": 3,
+        "usa-hero__overlay-content": 3,
+        "usa-social-link--linkedin": 3,
+        "usa-hero__textlink": 1,
+        "usa-hero--short": 1
+      }
+    },
+    {
+      "site": "healthcare-gov",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "healthcare-gov-tax-tool",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "home-mortgage-disclosure-act",
+      "pages": 3,
+      "usa_classes": 64,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "institute-of-museum-and-library-services",
+      "pages": 3,
+      "usa_classes": 37,
+      "deprecated": {},
+      "unknown": {
+        "usa-main-container": 32,
+        "usa-header--light": 3,
+        "usa-footer__primary-container---": 3,
+        "usa-footer-navbar": 3,
+        "usa-main-container-full": 1
+      }
+    },
+    {
+      "site": "interagency-working-group-on-u-s-government-sponsored-intern",
+      "pages": 3,
+      "usa_classes": 19,
+      "deprecated": {
+        "usa-width-one-fourth": 11,
+        "usa-grid": 9,
+        "usa-width-three-fourths": 3,
+        "usa-search-small": 3,
+        "usa-footer-slim": 3,
+        "usa-sans": 3,
+        "usa-footer-return-to-top": 3,
+        "usa-footer-primary-section": 3,
+        "usa-footer-nav": 3,
+        "usa-unstyled-list": 3,
+        "usa-footer-secondary_section": 3,
+        "usa-footer-logo": 3,
+        "usa-footer-slim-logo-img": 3,
+        "usa-footer-slim-logo-heading": 3,
+        "usa-text-small": 3
+      },
+      "unknown": {}
+    },
+    {
+      "site": "it-dashboard",
+      "pages": 3,
+      "usa_classes": 69,
+      "deprecated": {
+        "usa-layout-docs": 3,
+        "usa-layout-docs__main": 2
+      },
+      "unknown": {
+        "usa-header--extended-megamenu": 3
+      }
+    },
+    {
+      "site": "join-an-niehs-study-national-institute-of-environmental-heal",
+      "pages": 3,
+      "usa_classes": 18,
+      "deprecated": {
+        "usa-width-one-half": 6,
+        "usa-banner-icon": 6,
+        "usa-media_block-img": 6,
+        "usa-media_block-body": 6,
+        "usa-banner-header": 3,
+        "usa-grid": 3,
+        "usa-banner-inner": 3,
+        "usa-banner-button": 3,
+        "usa-accordion-button": 3,
+        "usa-banner-button-text": 3,
+        "usa-accordion-content": 3,
+        "usa-banner-content": 3,
+        "usa-banner-guidance-gov": 3,
+        "usa-banner-guidance-ssl": 3
+      },
+      "unknown": {
+        "usa-top-banner-block": 3,
+        "usa-closed": 3
+      }
+    },
+    {
+      "site": "legislative-branch-innovation-hub",
+      "pages": 3,
+      "usa_classes": 34,
+      "deprecated": {
+        "usa-grid": 7,
+        "usa-width-one-half": 6,
+        "usa-header-extended": 3,
+        "usa-logo-text": 3,
+        "usa-nav-inner": 3,
+        "usa-nav-close": 3,
+        "usa-nav-primary": 3,
+        "usa-footer-medium": 3,
+        "usa-footer-secondary_section": 3,
+        "usa-footer-logo": 3,
+        "usa-footer-contact-links": 3,
+        "usa-footer-primary-content": 3,
+        "usa-footer-contact_info": 3,
+        "usa-layout-docs": 2,
+        "usa-layout-docs-main_content": 2,
+        "usa-hero-callout": 1,
+        "usa-section-dark": 1,
+        "usa-width-two-thirds": 1,
+        "usa-width-one-third": 1
+      },
+      "unknown": {}
+    },
+    {
+      "site": "lincs-adult-education-and-literacy-u-s-department-of-educati",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "login-gov",
+      "pages": 3,
+      "usa_classes": 60,
+      "deprecated": {},
+      "unknown": {
+        "usa-logo__img": 3,
+        "usa-search--1": 3
+      }
+    },
+    {
+      "site": "manufacturing-usa",
+      "pages": 3,
+      "usa_classes": 67,
+      "deprecated": {
+        "usa-banner-inner": 3,
+        "usa-layout-docs": 3,
+        "usa-layout-docs__main": 3
+      },
+      "unknown": {}
+    },
+    {
+      "site": "medicaid",
+      "pages": 3,
+      "usa_classes": 117,
+      "deprecated": {
+        "usa-footer-big-logo-heading": 3,
+        "usa-breadcrumb--wrap": 2,
+        "usa-button-unstyled": 1,
+        "usa-width-one-whole": 1
+      },
+      "unknown": {
+        "usa-nav__submenu-item-view-all": 105,
+        "usa-chip": 55,
+        "usa-accordion-wrapper": 10,
+        "usa-accordion-content-wrapper": 10,
+        "usa-button-round": 1,
+        "usa-switch": 1,
+        "usa-switch-inverted": 1
+      }
+    },
+    {
+      "site": "nasa-general-coordinates-network-gcn",
+      "pages": 3,
+      "usa_classes": 79,
+      "deprecated": {},
+      "unknown": {
+        "usa-media-block_body": 9,
+        "usa-header--dark": 3
+      }
+    },
+    {
+      "site": "nasa-glenn-research-center",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "national-agricultural-statistics-service-usda",
+      "pages": 1,
+      "usa_classes": 42,
+      "deprecated": {
+        "usa-grid": 4,
+        "usa-width-one-half": 4,
+        "usa-banner-icon": 2,
+        "usa-media_block-img": 2,
+        "usa-media_block-body": 2,
+        "usa-header-extended": 1,
+        "usa-banner-header": 1,
+        "usa-banner-inner": 1,
+        "usa-banner-button": 1,
+        "usa-accordion-button": 1,
+        "usa-banner-button-text": 1,
+        "usa-accordion-content": 1,
+        "usa-banner-content": 1,
+        "usa-banner-guidance-gov": 1,
+        "usa-banner-guidance-ssl": 1,
+        "usa-logo-text": 1,
+        "usa-hero-callout": 1,
+        "usa-section-dark": 1,
+        "usa-hero-callout-alt": 1,
+        "usa-button-secondary": 1,
+        "usa-button-big": 1,
+        "usa-footer-big": 1,
+        "usa-footer-big-secondary-section": 1,
+        "usa-footer-secondary_section": 1,
+        "usa-footer-logo": 1,
+        "usa-footer-logo-img": 1,
+        "usa-footer-logo-heading": 1,
+        "usa-footer-contact-links": 1,
+        "usa-link-facebook": 1,
+        "usa-link-twitter": 1,
+        "usa-link-youtube": 1,
+        "usa-link-rss": 1,
+        "usa-footer-contact-heading": 1
+      },
+      "unknown": {}
+    },
+    {
+      "site": "national-archives-and-records-administration",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "national-archives-museum",
+      "pages": 3,
+      "usa_classes": 33,
+      "deprecated": {},
+      "unknown": {
+        "usa-current-item": 7,
+        "usa-nav-container-wrapper": 3,
+        "usa-nav-search": 3,
+        "usa-footer__tertiary-section": 3
+      }
+    },
+    {
+      "site": "national-blue-ribbon-schools",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "national-environmental-satellite-data-and-information-servic",
+      "pages": 3,
+      "usa_classes": 71,
+      "deprecated": {
+        "usa-banner-inner": 3,
+        "usa-layout-docs": 3,
+        "usa-layout-docs__main": 3
+      },
+      "unknown": {
+        "usa-header--extended-megamenu": 3,
+        "usa-nav__primary-item__last": 3,
+        "usa-input__label": 3
+      }
+    },
+    {
+      "site": "national-institutes-of-health",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "national-library-of-medicine-customer-support",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "national-science-foundation-beta",
+      "pages": 3,
+      "usa_classes": 74,
+      "deprecated": {
+        "usa-nav-inner": 2
+      },
+      "unknown": {
+        "usa-nav__no-link": 22,
+        "usa-nav__submenu-wrap": 12,
+        "usa-footer__return-to-top--inner": 3,
+        "usa-button__link": 3,
+        "usa-footer--medium": 3,
+        "usa-agency-information": 3,
+        "usa-navbar__buttons": 2,
+        "usa-navbar__buttons-search": 2,
+        "usa-navbar__buttons-menu": 2,
+        "usa-button--gold": 1,
+        "usa-footer__meta": 1
+      }
+    },
+    {
+      "site": "navy-6th-fleet",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "oak-ridge-institute-for-science-and-education-orise",
+      "pages": 3,
+      "usa_classes": 88,
+      "deprecated": {
+        "usa-breadcrumb--wrap": 2
+      },
+      "unknown": {
+        "usa-megamenu__column": 30,
+        "usa-megamenu__title": 30,
+        "usa-footer__logo--heading": 9,
+        "usa-logo__link": 3,
+        "usa-logo__img": 3,
+        "usa-nav__submenu--about": 3,
+        "usa-nav__submenu--capabilities": 3,
+        "usa-nav__submenu--news": 3,
+        "usa-nav__submenu--people": 3,
+        "usa-nav__search-button": 3,
+        "usa-footer__about-section": 3,
+        "usa-footer__logo--orise": 3,
+        "usa-footer__logo--img": 3,
+        "usa-link--facebook": 3,
+        "usa-link--instagram": 3,
+        "usa-link--linkedin": 3,
+        "usa-link--x": 3
+      }
+    },
+    {
+      "site": "office-of-evaluation-sciences",
+      "pages": 3,
+      "usa_classes": 69,
+      "deprecated": {
+        "usa-footer-logo-img": 6,
+        "usa-grid": 1
+      },
+      "unknown": {
+        "usa-logo-img": 3,
+        "usa-section--mobile-no-x": 1
+      }
+    },
+    {
+      "site": "office-of-the-historian-department-of-state",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "open-source-nsa-national-security-administration",
+      "pages": 3,
+      "usa_classes": 60,
+      "deprecated": {
+        "usa-grid": 7,
+        "usa-footer-primary-content": 5,
+        "usa-width-one-half": 4,
+        "usa-width-one-fourth": 4,
+        "usa-footer-primary-link": 4,
+        "usa-banner-icon": 2,
+        "usa-media_block-img": 2,
+        "usa-media_block-body": 2,
+        "usa-unstyled-list": 2,
+        "usa-banner-header": 1,
+        "usa-banner-inner": 1,
+        "usa-banner-button": 1,
+        "usa-accordion-button": 1,
+        "usa-banner-button-text": 1,
+        "usa-accordion-content": 1,
+        "usa-banner-content": 1,
+        "usa-banner-guidance-gov": 1,
+        "usa-banner-guidance-ssl": 1,
+        "usa-header-extended": 1,
+        "usa-logo-text": 1,
+        "usa-nav-inner": 1,
+        "usa-nav-close": 1,
+        "usa-nav-primary": 1,
+        "usa-nav-secondary": 1,
+        "usa-nav-secondary-links": 1,
+        "usa-hero-callout": 1,
+        "usa-section-dark": 1,
+        "usa-hero-callout-alt": 1,
+        "usa-hero-link": 1,
+        "usa-width-one-third": 1,
+        "usa-width-two-thirds": 1,
+        "usa-footer-medium": 1,
+        "usa-footer-return-to-top": 1,
+        "usa-footer-primary-section": 1,
+        "usa-footer-nav": 1,
+        "usa-footer-secondary_section": 1,
+        "usa-footer-logo": 1,
+        "usa-footer-logo-img": 1,
+        "usa-footer-logo-heading": 1,
+        "usa-link-facebook": 1,
+        "usa-link-twitter": 1,
+        "usa-link-youtube": 1,
+        "usa-link-rss": 1,
+        "usa-footer-contact-links": 1,
+        "usa-footer-contact-heading": 1,
+        "usa-footer-contact_info": 1
+      },
+      "unknown": {
+        "usa-logo-img": 1
+      }
+    },
+    {
+      "site": "openfda",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "opengsa-gsa-open-technology",
+      "pages": 3,
+      "usa_classes": 42,
+      "deprecated": {
+        "usa-grid": 19,
+        "usa-unstyled-list": 15,
+        "usa-width-one-fourth": 12,
+        "usa-width-one-whole": 9,
+        "usa-width-one-half": 6,
+        "usa-banner-icon": 6,
+        "usa-media_block-img": 6,
+        "usa-media_block-body": 6,
+        "usa-width-one-third": 6,
+        "usa-section-dark": 4,
+        "usa-header-extended": 3,
+        "usa-banner-header": 3,
+        "usa-banner-inner": 3,
+        "usa-banner-button": 3,
+        "usa-accordion-button": 3,
+        "usa-banner-button-text": 3,
+        "usa-accordion-content": 3,
+        "usa-banner-content": 3,
+        "usa-banner-guidance-gov": 3,
+        "usa-banner-guidance-ssl": 3,
+        "usa-end-row": 3,
+        "usa-background-dark": 3,
+        "usa-search-big": 2,
+        "usa-search-submit-text": 2,
+        "usa-button-gray": 2
+      },
+      "unknown": {
+        "usa-menu-item": 12,
+        "usa-button-block": 6,
+        "usa-button-outline": 6,
+        "usa-site-navbar": 3,
+        "usa-nav-list": 3,
+        "usa-width-full": 2,
+        "usa-card-footer": 2
+      }
+    },
+    {
+      "site": "opioids-gov",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "pandemic-oversight",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "pathogen-detection-ncbi",
+      "pages": 3,
+      "usa_classes": 32,
+      "deprecated": {
+        "usa-grid": 11,
+        "usa-unstyled-list": 8,
+        "usa-width-one-half": 6,
+        "usa-banner-icon": 6,
+        "usa-media_block-img": 6,
+        "usa-media_block-body": 6,
+        "usa-width-one-whole": 5,
+        "usa-banner-header": 3,
+        "usa-banner-inner": 3,
+        "usa-banner-button": 3,
+        "usa-banner-button-text": 3,
+        "usa-accordion-content": 3,
+        "usa-banner-content": 3,
+        "usa-banner-guidance-gov": 3,
+        "usa-banner-guidance-ssl": 3,
+        "usa-accordion-button": 2,
+        "usa-width-two-thirds": 1,
+        "usa-alert-info": 1,
+        "usa-alert-body": 1,
+        "usa-alert-text": 1,
+        "usa-width-one-third": 1
+      },
+      "unknown": {}
+    },
+    {
+      "site": "pension-benefit-guaranty-corporation",
+      "pages": 3,
+      "usa_classes": 93,
+      "deprecated": {
+        "usa-layout-docs": 3,
+        "usa-layout-docs__main": 3,
+        "usa-banner-inner": 1
+      },
+      "unknown": {
+        "usa-nav__submenu-heading": 42,
+        "usa-button--dark": 10,
+        "usa-logo__img": 6,
+        "usa-nav__primary-button": 6,
+        "usa-button--icon": 6,
+        "usa-header--extended-megamenu": 3,
+        "usa-logo__sitename": 3,
+        "usa-logo__slogan": 3,
+        "usa-button--mypba": 3,
+        "usa-nav__search_overlay": 3,
+        "usa-button--mail": 3,
+        "usa-hero--3701": 1
+      }
+    },
+    {
+      "site": "performance-gov",
+      "pages": 3,
+      "usa_classes": 52,
+      "deprecated": {
+        "usa-layout-docs": 1
+      },
+      "unknown": {
+        "usa-tiny-text": 1,
+        "usa-social-link--mail-pma": 1,
+        "usa-button--primary": 1
+      }
+    },
+    {
+      "site": "piv-usage-guidelines",
+      "pages": 3,
+      "usa_classes": 97,
+      "deprecated": {
+        "usa-layout-docs": 2,
+        "usa-layout-docs__main": 2
+      },
+      "unknown": {
+        "usa-sidenav-edit": 3,
+        "usa-sticky-sidenav": 2,
+        "usa-card--media-left": 1,
+        "usa-accordionusa-accordion": 1
+      }
+    },
+    {
+      "site": "plainlanguage-gov",
+      "pages": 3,
+      "usa_classes": 89,
+      "deprecated": {},
+      "unknown": {
+        "usa-card__media--indent": 12,
+        "usa-card__members": 8,
+        "usa-card__member-count": 8,
+        "usa-card__members-icon": 8
+      }
+    },
+    {
+      "site": "pubmed-u-s-national-library-of-medicine",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "sba-brand-guide",
+      "pages": 3,
+      "usa_classes": 47,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "sba-certify-u-s-small-business-administration",
+      "pages": 3,
+      "usa_classes": 50,
+      "deprecated": {
+        "usa-width-one-third": 8,
+        "usa-banner-icon": 6,
+        "usa-media_block-img": 6,
+        "usa-media_block-body": 6,
+        "usa-banner-guidance-ssl": 6,
+        "usa-alert-body": 4,
+        "usa-alert-warning": 3,
+        "usa-header-extended": 2,
+        "usa-banner-header": 2,
+        "usa-banner-guidance-gov": 2,
+        "usa-alert-heading": 2,
+        "usa-text-small": 2,
+        "usa-alert-info": 1
+      },
+      "unknown": {
+        "usa-social-link--disabled": 6,
+        "usa-grid-one-whole": 2,
+        "usa-disclaimer-stage": 2
+      }
+    },
+    {
+      "site": "scientific-discoveries-agricultural-research-service-usda",
+      "pages": 3,
+      "usa_classes": 81,
+      "deprecated": {
+        "usa-social-link--facebook": 6,
+        "usa-social-link--twitter": 6,
+        "usa-social-link--youtube": 6,
+        "usa-layout-docs": 3,
+        "usa-footer-logo": 3,
+        "usa-layout-docs__main": 2
+      },
+      "unknown": {
+        "usa-btn-megamenu": 15,
+        "usa-social-link--linkedin": 6,
+        "usa-header__content-wrapper": 3,
+        "usa-header__social-container": 3,
+        "usa-page": 2,
+        "usa-article-hero": 1,
+        "usa-article": 1
+      }
+    },
+    {
+      "site": "search-gov",
+      "pages": 3,
+      "usa_classes": 117,
+      "deprecated": {},
+      "unknown": {
+        "usa-card__media--indent": 8,
+        "usa-card__members": 8,
+        "usa-card__member-count": 8,
+        "usa-card__members-icon": 8
+      }
+    },
+    {
+      "site": "small-business-administration-sba",
+      "pages": 3,
+      "usa_classes": 82,
+      "deprecated": {
+        "usa-banner-inner": 3,
+        "usa-layout-docs": 3,
+        "usa-layout-docs__main": 3
+      },
+      "unknown": {
+        "usa-nav__submenu-item--level-2": 45,
+        "usa-nav__link--level-2": 45,
+        "usa-nav__submenu-item--level-1": 15,
+        "usa-nav__link--level-1": 15,
+        "usa-nav__submenu-list--level-2": 15,
+        "usa-card--disable-border": 4,
+        "usa-header--extended-megamenu": 3,
+        "usa-hero__container": 1
+      }
+    },
+    {
+      "site": "stopbullying-gov",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "supreme-court-of-the-united-states",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "techfar-hub",
+      "pages": 3,
+      "usa_classes": 97,
+      "deprecated": {},
+      "unknown": {
+        "usa-footer__social-heading": 3
+      }
+    },
+    {
+      "site": "technology-modernization-fund",
+      "pages": 3,
+      "usa_classes": 30,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "the-national-flood-insurance-program-floodsmart",
+      "pages": 3,
+      "usa_classes": 82,
+      "deprecated": {
+        "usa-breadcrumb--wrap": 1
+      },
+      "unknown": {
+        "usa-flag-icon": 3
+      }
+    },
+    {
+      "site": "the-opportunity-project",
+      "pages": 3,
+      "usa_classes": 46,
+      "deprecated": {},
+      "unknown": {
+        "usa-media-block__footer": 24,
+        "usa-media-block__background-image-portrait": 3,
+        "usa-hero__bg": 2,
+        "usa-hero__title": 2,
+        "usa-hero__subtitle": 2
+      }
+    },
+    {
+      "site": "the-privacy-and-civil-liberties-oversight-board",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "the-white-house",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "thrift-savings-plan-tsp",
+      "pages": 3,
+      "usa_classes": 59,
+      "deprecated": {
+        "usa-search-small": 3,
+        "usa-header-search-button": 3
+      },
+      "unknown": {
+        "usa-input-group__append": 3,
+        "usa-footer--medium": 3,
+        "usa-footer__contact": 3
+      }
+    },
+    {
+      "site": "touchpoints",
+      "pages": 3,
+      "usa_classes": 96,
+      "deprecated": {
+        "usa-layout-docs": 1,
+        "usa-layout-docs__main": 1
+      },
+      "unknown": {}
+    },
+    {
+      "site": "transportation-security-administration-tsa",
+      "pages": 3,
+      "usa_classes": 114,
+      "deprecated": {},
+      "unknown": {
+        "usa-footer-container": 3,
+        "usa-footer--medium": 3,
+        "usa-footer__primary-section__menu": 3,
+        "usa-footer__intermediate-section": 3,
+        "usa-social-link-group": 3,
+        "usa-section__heading": 1
+      }
+    },
+    {
+      "site": "u-s-access-board",
+      "pages": 3,
+      "usa_classes": 66,
+      "deprecated": {
+        "usa-layout-docs": 1,
+        "usa-layout-docs-sidenav": 1,
+        "usa-layout-docs__main": 1
+      },
+      "unknown": {}
+    },
+    {
+      "site": "u-s-agency-for-global-media",
+      "pages": 3,
+      "usa_classes": 18,
+      "deprecated": {
+        "usa-grid": 3,
+        "usa-search-small": 3
+      },
+      "unknown": {
+        "usa-disclaimer": 3,
+        "usa-disclaimer-official": 3,
+        "usa-disclaimer__header": 3,
+        "usa-disclaimer__flag": 3,
+        "usa-flag_icon": 3,
+        "usa-disclaimer__text": 3,
+        "usa-disclaimer__button": 3,
+        "usa-disclaimer__button--text": 3
+      }
+    },
+    {
+      "site": "u-s-agency-for-international-development-usaid",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "u-s-data-federation",
+      "pages": 3,
+      "usa_classes": 65,
+      "deprecated": {
+        "usa-layout-docs": 2
+      },
+      "unknown": {
+        "usa-layout__docs-main": 2
+      }
+    },
+    {
+      "site": "u-s-department-of-agriculture-usda",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "u-s-department-of-justice-civil-rights-division",
+      "pages": 3,
+      "usa_classes": 64,
+      "deprecated": {},
+      "unknown": {
+        "usa-map-widget__sr-control": 51,
+        "usa-map-widget__feature": 50,
+        "usa-footer__links": 12,
+        "usa-footer__heading": 6,
+        "usa-footer__separator": 6,
+        "usa-footer__section": 6,
+        "usa-footer__icon": 6,
+        "usa-footer__logo-section": 3,
+        "usa-footer__logo-subheading": 3,
+        "usa-footer__contact": 3,
+        "usa-map-widget": 1,
+        "usa-map-widget__map": 1,
+        "usa-map-widget__svg": 1,
+        "usa-map-widget__badge": 1,
+        "usa-map-widget__tooltip": 1,
+        "usa-map-widget__sr-controls": 1,
+        "usa-map-widget__panel": 1,
+        "usa-map-widget__heading": 1,
+        "usa-map-widget__heading-title": 1,
+        "usa-map-widget__pill": 1,
+        "usa-map-widget__separator": 1,
+        "usa-map-widget__note": 1
+      }
+    },
+    {
+      "site": "u-s-department-of-labor",
+      "pages": 3,
+      "usa_classes": 51,
+      "deprecated": {
+        "usa-width-one-half": 6,
+        "usa-header-extended": 3,
+        "usa-button-primary": 3,
+        "usa-grid": 2,
+        "usa-layout-docs": 2,
+        "usa-layout-docs__main": 2
+      },
+      "unknown": {}
+    },
+    {
+      "site": "u-s-department-of-the-treasury",
+      "pages": 3,
+      "usa_classes": 23,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "u-s-department-of-veterans-affairs",
+      "pages": 3,
+      "usa_classes": 22,
+      "deprecated": {
+        "usa-grid": 18,
+        "usa-accordion-button": 15,
+        "usa-accordion-content": 15,
+        "usa-banner-icon": 10,
+        "usa-media_block-img": 10,
+        "usa-media_block-body": 10,
+        "usa-button-unstyled": 10,
+        "usa-width-one-half": 6,
+        "usa-banner-header": 5,
+        "usa-banner-inner": 5,
+        "usa-banner-button": 5,
+        "usa-banner-button-text": 5,
+        "usa-banner-content": 5,
+        "usa-banner-guidance-gov": 5,
+        "usa-banner-guidance-ssl": 5
+      },
+      "unknown": {
+        "usa-grid-flex-mobile": 4,
+        "usa-one-whole": 2
+      }
+    },
+    {
+      "site": "u-s-digital-service",
+      "pages": 3,
+      "usa_classes": 31,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "u-s-federal-labor-relations-authority",
+      "pages": 3,
+      "usa_classes": 59,
+      "deprecated": {},
+      "unknown": {
+        "usa-logo__img": 6,
+        "usa-logo__slogan": 3,
+        "usa-hero__media": 3,
+        "usa-footer__tertiary-section": 3,
+        "usa-hero__list-item": 2,
+        "usa-hero__list-content": 2,
+        "usa-hero__text": 2,
+        "usa-hero__wrapper": 1,
+        "usa-hero__list": 1
+      }
+    },
+    {
+      "site": "unified-shared-services-management",
+      "pages": 3,
+      "usa_classes": 103,
+      "deprecated": {
+        "usa-graphic_list": 4,
+        "usa-logo-text": 3,
+        "usa-footer-contact-heading": 3,
+        "usa-grid": 1
+      },
+      "unknown": {
+        "usa-width-whole": 2,
+        "usa-nav-container-wide": 2,
+        "usa-current-1": 1
+      }
+    },
+    {
+      "site": "united-states-citizenship-and-immigration-services-uscis",
+      "pages": 3,
+      "usa_classes": 91,
+      "deprecated": {},
+      "unknown": {
+        "usa-hero__callout__button": 12,
+        "usa-hero__description": 8,
+        "usa-hero__button-container": 8,
+        "usa-nav__link__title": 7,
+        "usa-button--dark": 2,
+        "usa-nav-container--primary-menu": 1,
+        "usa-nav--primary": 1,
+        "usa-nav__close__img": 1,
+        "usa-footer-container": 1,
+        "usa-footer--medium": 1,
+        "usa-footer__primary-section__menu": 1,
+        "usa-footer__intermediate-section": 1
+      }
+    },
+    {
+      "site": "united-states-courts",
+      "pages": 3,
+      "usa_classes": 41,
+      "deprecated": {
+        "usa-breadcrumb--wrap": 2
+      },
+      "unknown": {
+        "usa-card__cta": 6,
+        "usa-accordion__browsealoud": 3,
+        "usa-icon-list--size-": 1
+      }
+    },
+    {
+      "site": "united-states-interagency-council-on-homelessness",
+      "pages": 3,
+      "usa_classes": 41,
+      "deprecated": {},
+      "unknown": {
+        "usa-nav-link--active": 4
+      }
+    },
+    {
+      "site": "united-states-kimberley-process-authority-uskpa",
+      "pages": 3,
+      "usa_classes": 40,
+      "deprecated": {
+        "usa-grid": 19,
+        "usa-width-one-third": 13,
+        "usa-footer-return-to-top": 5,
+        "usa-width-one-fourth": 4,
+        "usa-banner-header": 3,
+        "usa-banner-inner": 3,
+        "usa-header-extended": 3,
+        "usa-logo-text": 3,
+        "usa-nav-inner": 3,
+        "usa-nav-close": 3,
+        "usa-nav-primary": 3,
+        "usa-nav-secondary": 3,
+        "usa-unstyled-list": 3,
+        "usa-nav-secondary-links": 3,
+        "usa-media_block": 3,
+        "usa-media_block-body": 3,
+        "usa-footer-slim": 3,
+        "usa-footer-primary-section": 3,
+        "usa-offset-two-thirds": 3,
+        "usa-footer-primary-content": 3,
+        "usa-footer-contact_info": 3,
+        "usa-section-dark": 2,
+        "usa-hero-callout": 1,
+        "usa-section-light": 1,
+        "usa-width-two-thirds": 1,
+        "usa-graphic_list": 1,
+        "usa-graphic_list-row": 1
+      },
+      "unknown": {}
+    },
+    {
+      "site": "united-states-sentencing-commission-guidelines-manual",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "usa-gov",
+      "pages": 3,
+      "usa_classes": 102,
+      "deprecated": {
+        "usa-banner-inner": 3,
+        "usa-logo-text": 3,
+        "usa-layout-docs": 3,
+        "usa-layout-docs__main": 2
+      },
+      "unknown": {
+        "usa-nav___primary-item-smaller-padding": 21,
+        "usa-gov-footer__primary-link": 9,
+        "usa-banner_expand_arrow": 6,
+        "usa-banner__header-action-mobile": 3,
+        "usa-breadcrumb__currrent": 2,
+        "usa-alert__a11y-label": 1
+      }
+    },
+    {
+      "site": "usajobs",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "usajobs-data-science-careers",
+      "pages": 1,
+      "usa_classes": 8,
+      "deprecated": {
+        "usa-button-secondary": 2,
+        "usa-banner-header": 1,
+        "usa-banner-inner": 1,
+        "usa-button-outline-inverse": 1,
+        "usa-button-primary": 1
+      },
+      "unknown": {
+        "usa-banner-header__img": 1
+      }
+    },
+    {
+      "site": "usaspending-gov",
+      "pages": 3,
+      "usa_classes": 41,
+      "deprecated": {},
+      "unknown": {
+        "usa-dt-flex-grid__row": 30,
+        "usa-dt-flex-grid__gutter-lg": 8,
+        "usa-dt-flex-grid__gutter": 8,
+        "usa-dt-flex-grid__col-12": 7,
+        "usa-banner__content-icon": 6,
+        "usa-da-icon-close": 6,
+        "usa-da-icon-search": 6,
+        "usa-banner__wrapper": 3,
+        "usa-banner__header-text-wrapper": 3,
+        "usa-banner__header-sub-text": 3,
+        "usa-banner__content-lock": 3,
+        "usa-atd-animations": 3,
+        "usa-atd-wrapper": 3,
+        "usa-atd-header": 3,
+        "usa-atd-header__title": 3,
+        "usa-atd-example": 3,
+        "usa-da-glossary-animations": 3,
+        "usa-da-glossary-wrapper": 3,
+        "usa-dt-tab__wrapper": 2,
+        "usa-dt-tab": 2,
+        "usa-dt-tab__content": 2,
+        "usa-dt-tab__label": 2,
+        "usa-dt-tab__label-text": 2,
+        "usa-da-home-page": 1,
+        "usa-dt-flex-grid__col-8": 1,
+        "usa-dt-tab-list": 1,
+        "usa-dt-tab-list__border-pre-filler": 1,
+        "usa-dt-tab-list__border-post-filler": 1
+      }
+    },
+    {
+      "site": "usda-economic-research-service",
+      "pages": 3,
+      "usa_classes": 102,
+      "deprecated": {},
+      "unknown": {
+        "usa-link-accent-cool": 6
+      }
+    },
+    {
+      "site": "usda-new-farmers",
+      "pages": 3,
+      "usa_classes": 28,
+      "deprecated": {
+        "usa-button-big": 7,
+        "usa-banner-icon": 6,
+        "usa-media_block-img": 6,
+        "usa-media_block-body": 6,
+        "usa-unstyled-list": 6,
+        "usa-nav-secondary-links": 6,
+        "usa-banner-header": 3,
+        "usa-banner-inner": 3,
+        "usa-banner-button": 3,
+        "usa-accordion-button": 3,
+        "usa-banner-button-text": 3,
+        "usa-accordion-content": 3,
+        "usa-banner-content": 3,
+        "usa-banner-guidance-gov": 3,
+        "usa-banner-guidance-ssl": 3,
+        "usa-alert-warning": 3,
+        "usa-grid": 3,
+        "usa-alert-body": 3,
+        "usa-alert-text": 3
+      },
+      "unknown": {
+        "usa-banner-text": 3,
+        "usa-alert-link": 3
+      }
+    },
+    {
+      "site": "usda-school-meal-application-prototype",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "usgs-earthquake-hazards-program",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "usgs-gov-u-s-geological-survey",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "usgs-publications-warehouse",
+      "pages": 3,
+      "usa_classes": 54,
+      "deprecated": {},
+      "unknown": {
+        "usa-text": 1
+      }
+    },
+    {
+      "site": "va-developer-portal",
+      "pages": 3,
+      "usa_classes": 3,
+      "deprecated": {
+        "usa-sidenav-list": 1
+      },
+      "unknown": {}
+    },
+    {
+      "site": "vote-gov",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "water-data-for-the-nation-usgs",
+      "pages": 1,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    },
+    {
+      "site": "wic-works-resource-system-usda",
+      "pages": 3,
+      "usa_classes": 48,
+      "deprecated": {},
+      "unknown": {
+        "usa-logo-wrapper": 3,
+        "usa-logo-left": 3,
+        "usa-logo-right": 3,
+        "usa-footer--medium": 3,
+        "usa-input--required": 3
+      }
+    },
+    {
+      "site": "worker-gov",
+      "pages": 3,
+      "usa_classes": 0,
+      "deprecated": {},
+      "unknown": {}
+    }
+  ]
+}

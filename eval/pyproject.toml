@@ -16,6 +16,7 @@ dependencies = [
 feasibility = "uswds_eval.feasibility:main"
 survey = "uswds_eval.survey:main"
 guidance = "uswds_eval.guidance:main"
+class-audit = "uswds_eval.class_audit:main"
 
 [tool.ruff]
 line-length = 120

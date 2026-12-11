@@ -1,0 +1,201 @@
+{
+  "system": "axe-core",
+  "results": [
+    {
+      "case_id": "r01-misspelled-button-class",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.1413554169703275,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r02-alert-missing-body",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.13390458282083273,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r03-alert-missing-variant",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.1375383329577744,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r04-accordion-div-toggle",
+      "detected": [
+        "other"
+      ],
+      "raw": [
+        "aria-allowed-attr"
+      ],
+      "latency_s": 0.1340068329591304,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r05-accordion-missing-aria",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.13493087491951883,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r06-button-on-div",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.13745200005359948,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r07-button-link-no-href",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.13450412498787045,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r08-input-missing-label",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.13902062503620982,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r09-card-image-no-alt",
+      "detected": [
+        "image-missing-alt"
+      ],
+      "raw": [
+        "image-alt"
+      ],
+      "latency_s": 0.14049074985086918,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r10-skipped-heading",
+      "detected": [
+        "skipped-heading-level"
+      ],
+      "raw": [
+        "heading-order"
+      ],
+      "latency_s": 0.13562854193150997,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r11-card-missing-container",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.14170808298513293,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r12-hardcoded-color",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.1345749159809202,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j01-success-in-error-alert",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.13788075000047684,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j02-alert-for-static-content",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.14103095792233944,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j03-button-for-navigation",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.13657224993221462,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j04-link-for-action",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.1376449998933822,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j05-accordion-hides-requirements",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.1403483331669122,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j06-step-indicator-mismatch",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.14617783296853304,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j07-tag-as-filter",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.14565058308653533,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j08-vague-link-text",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.14354904205538332,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c01-correct-alert",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.14438275014981627,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c02-correct-accordion",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.13763558398932219,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c03-correct-form",
+      "detected": [],
+      "raw": [],
+      "latency_s": 0.13928141701035202,
+      "error": null,
+      "extra": {}
+    }
+  ]
+}

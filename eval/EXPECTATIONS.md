@@ -59,8 +59,11 @@ These systems are deterministic, so their expectations are assertions, like unit
 means a labeling error or a harness bug, and is fixed before results are reported.
 
 - **Extension rules** detect an issue if and only if the issue maps to an extension rule in
-  `taxonomy.json` (`unknown-usa-class`, the alert, accordion and button rules) and the case contains it.
-  They detect nothing on clean cases and nothing for judgment issues.
+  `taxonomy.json` and the case contains it. Since Dec 11 that is every rule-catchable issue: the
+  extension's own rules plus the axe-core rules it runs (`label`, `select-name`, `image-alt`,
+  `heading-order`), reported under the issue ids they map to. Its own label rule also catches an input
+  whose only label is a `placeholder`, which axe misses. They detect nothing on clean cases and nothing
+  for judgment issues.
 - **axe-core** detects `form-input-missing-label`, `image-missing-alt` and `skipped-heading-level`
   where present, with these known exceptions:
   - an input whose only label is its `placeholder` passes axe's `label` rule;
@@ -79,6 +82,7 @@ Feasibility results so far (dev set, 23 cases, one run each; not a basis for tar
 | System | Rule-catchable recall | Judgment recall | Precision | Clean cases flagged |
 |---|---|---|---|---|
 | axe-core | 2/12 | 0/8 | 67% | 0/3 |
-| Extension rules | 7/12 | 0/8 | 100% | 0/3 |
+| Extension rules (Dec 9) | 7/12 | 0/8 | 100% | 0/3 |
+| Extension rules (Dec 11, all 13 rule-catchable issues covered) | 12/12 | 0/8 | 100% | 0/3 |
 | Qwen3.5-4B (base) | 9/12 | 4/8 | 57% | 2/3 |
 | Claude Opus 5.5 | pending | pending | pending | pending |

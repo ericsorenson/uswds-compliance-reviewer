@@ -90,7 +90,9 @@
         "label",
         "select-name"
       ],
-      "extension": [],
+      "extension": [
+        "form-input-missing-label"
+      ],
       "guidance": [
         "checkbox/usability/1",
         "checkbox/accessibility/4",
@@ -107,7 +109,9 @@
       "axe": [
         "image-alt"
       ],
-      "extension": [],
+      "extension": [
+        "image-missing-alt"
+      ],
       "guidance": []
     },
     {
@@ -117,7 +121,9 @@
       "axe": [
         "heading-order"
       ],
-      "extension": [],
+      "extension": [
+        "skipped-heading-level"
+      ],
       "guidance": [
         "card/accessibility/2",
         "step-indicator/accessibility/1"
@@ -128,7 +134,9 @@
       "category": "rule-catchable",
       "description": "A usa-card whose content isn't wrapped in usa-card__container.",
       "axe": [],
-      "extension": [],
+      "extension": [
+        "card-missing-container"
+      ],
       "guidance": []
     },
     {
@@ -136,7 +144,9 @@
       "category": "rule-catchable",
       "description": "Inline styles or hex colors on a USWDS component instead of design tokens or utility classes.",
       "axe": [],
-      "extension": [],
+      "extension": [
+        "hardcoded-color"
+      ],
       "guidance": []
     },
     {
@@ -144,7 +154,9 @@
       "category": "rule-catchable",
       "description": "A usa- class from USWDS 1.x or 2.x that was removed or renamed in USWDS 3 (for example usa-grid). Every site is judged against USWDS 3; the fix is the v3 replacement (D13).",
       "axe": [],
-      "extension": [],
+      "extension": [
+        "deprecated-uswds-class"
+      ],
       "guidance": [
         "button/implementation/2"
       ]

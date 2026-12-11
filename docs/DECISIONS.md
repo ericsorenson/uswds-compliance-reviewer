@@ -36,6 +36,8 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D15 | Claude on Bedrock is a baseline, run through the eval harness | Decided | Reasoning | Innovation |
 | D16 | Issues are grounded in the official USWDS guidance, pinned to one commit | Decided | Measured | Evaluation, documentation |
 | D17 | 17 judgment issues: the 8 existing plus 9 new; 10 low-priority dropped | Decided | Measured (guidance citations) | Model functionality, evaluation |
+| D18 | Finish all 13 rule-catchable issues before the first judgment slice | Decided, done | Measured | Model functionality, environment |
+| D19 | First judgment slice: `alert-wrong-severity`, end to end | Decided | Reasoning | Model functionality, innovation |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | **Open** | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -275,7 +277,11 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   - Results are reported for "current markup" and "legacy markup" sites separately as well as overall.
   - Each distinct deprecated class is counted once per snippet, so one page with 40 `usa-grid` divs doesn't
     dominate.
-- **To measure:** how many findings on the snapshots come from legacy markup (deprecated vs. unknown).
+- **Measured (Dec 11, `uv run class-audit`, [`eval/realworld/class-audit.md`](../eval/realworld/class-audit.md)):**
+  of the 85 sites with `usa-` classes, **51 use at least one deprecated class** (2,680 elements; 612 distinct
+  class-per-site pairs, 564 of them removed in 2.0). That is far more than the 24 sites that looked like v1
+  sites: many "modern" sites still carry leftover 1.x classes, mostly in the banner. 67 sites use at least
+  one class USWDS never defined (e.g. `usa-footer--medium`, `usa-button--primary`).
 
 ### D14. Code checks what code can; the LLM makes judgment calls only
 *Dec 11 · Owner*
@@ -383,6 +389,53 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   `alert-missing-variant`, `image-missing-alt`, `card-missing-container`, `hardcoded-color`). They come from
   USWDS's reference markup and design tokens rather than from the guidance text.
 
+### D18. Finish all 13 rule-catchable issues before the first judgment slice
+*Dec 11 · Owner*
+
+- **Question:** Start the model work now, or first finish the rule-catchable issues?
+- **Options:**
+  1. Start the judgment slice immediately.
+  2. First cover every rule-catchable issue in the extension, capped at one day.
+- **Evidence:**
+  - Most of the work already existed: 7 of the 13 issues had rules.
+  - Rule pre-fill is the only pre-labeling we allow (D10), so better rules mean less manual labeling.
+  - `deprecated-uswds-class` is needed to measure legacy markup (D13).
+  - The rules-only extension is the fallback product if the model work slips.
+  - Risk: the model work is worth most of the grade and is the least certain part, so the cap mattered.
+- **Decision:** Option 2, capped at one day.
+- **Outcome (same day):**
+  - The extension runs four axe-core rules (`label`, `select-name`, `image-alt`, `heading-order`) and reports
+    them under our issue ids (slice 2).
+  - New rules: `deprecated-uswds-class` (178 classes from the last 1.x and 2.x releases, 142 with the
+    replacement from the official migration table), `card-missing-container`, `hardcoded-color` (inline
+    color styles only), and a USWDS label rule that, unlike axe, doesn't accept a placeholder as a label.
+  - Building the legacy list exposed bugs in the USWDS 3 class list: classes built in JavaScript and
+    templates in subfolders were missing (false "unknown" findings on real sites), and truncated fragments
+    like `usa-butto` were wrongly listed as valid. Both are fixed.
+  - Feasibility cases: the extension now finds **12/12** rule-catchable issues at 100% precision, with no
+    clean case flagged (was 7/12), in
+    [`eval/feasibility/results/2026-12-11T140724/`](../eval/feasibility/results/2026-12-11T140724/).
+  - 69 unit tests (including no unexpected findings on the official USWDS test templates) and end-to-end tests
+    in Chromium and Firefox pass.
+
+### D19. First judgment slice: `alert-wrong-severity`, end to end
+*Dec 11 · Owner (the slice approach and the issue), recommended → accepted (the issue choice)*
+
+- **Question:** How do we start the model work?
+- **Options:**
+  1. Build the eval set, training data and model for all 17 judgment issues at once.
+  2. Take one issue all the way through first (eval cases, baselines, training data, LoRA, re-evaluation,
+     optionally the extension), then widen.
+- **Evidence:** this is the same thin-slice approach that worked for the extension. One issue end to end
+  turns several open decisions (O3 markup vs. text, O4 data source, O5 training setup, O8 labeling time,
+  O10 guidance in the prompt) into measurements.
+- **Issue choice:** `alert-wrong-severity`. It is clearly defined by `alert/accessibility/2` (the five types
+  are spelled out), alerts appear on 33 surveyed sites (real cases exist), only the text reveals it (pure
+  judgment, D14), and correctly labeled training examples are easy to make. Runner-up: `wrong-form-control`
+  (most citations, fuzzier labels). `modal-misused` is too rare on real sites.
+- **Main risk:** a single-issue model learning to flag every alert. Clean and near-miss alerts must be well
+  represented, and clean-case false positives are the number to watch.
+
 ---
 
 ## Open
@@ -413,12 +466,17 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   2. EC2 GPU instances
   3. Local GPUs
 - **Considerations:** cost, setup time, and how easily the adapter moves to the serving environment.
+- **Context (Dec 11):** the local GPU is an **Apple M5 Pro with 48 GB of unified memory** (no NVIDIA GPU).
+  Local LoRA training would use Apple's MLX (`mlx-lm`) rather than the CUDA tooling; 48 GB is plenty for a
+  3–4B model.
 
 ### O6. Serving architecture
 - **Options:**
   1. SageMaker real-time endpoint (a vLLM container serving the LoRA) behind API Gateway and Lambda
   2. SageMaker called more directly
   3. vLLM on EC2
+- **Context (Dec 11):** vLLM doesn't run on Apple Silicon, so if training happens locally (O5), serving
+  means either a local server (MLX or Ollama) or converting the merged model for a SageMaker endpoint.
 - **Constraints:**
   - the rubric requires an API endpoint;
   - no AWS credentials in the extension;
