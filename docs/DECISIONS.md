@@ -25,7 +25,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D4 | WXT as the extension framework | Decided | Prototype | Environment |
 | D5 | Rules first, AI second | Decided | Reasoning, measured | Model functionality, innovation |
 | D6 | Biome for lint and formatting | Decided | Reasoning | Documentation (code quality) |
-| D7 | A fixed list of issue types (20, now 30) | Decided | Reasoning | Model functionality (evaluation) |
+| D7 | A fixed list of issue types (20, now 31) | Decided | Reasoning | Model functionality (evaluation) |
 | D8 | Base model: chosen from eval data, not yet | Decided (process) | Measured (preliminary) | Model functionality |
 | D9 | Eval design: dev set + locked test sets | Decided (draft) | Reasoning | Model functionality (evaluation) |
 | D10 | The student labels; no Claude pre-labels | Decided | Reasoning | Model functionality (evaluation) |
@@ -38,6 +38,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D17 | 17 judgment issues: the 8 existing plus 9 new; 10 low-priority dropped | Decided | Measured (guidance citations) | Model functionality, evaluation |
 | D18 | Finish all 13 rule-catchable issues before the first judgment slice | Decided, done | Measured | Model functionality, environment |
 | D19 | First judgment slice: `alert-wrong-severity`, end to end | Decided | Reasoning | Model functionality, innovation |
+| D20 | Custom `usa-` classes are a notice, not a defect; typos stay warnings | Decided | Official docs, measured | Model functionality, documentation |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | **Open** | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -154,8 +155,8 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   Models can still report `other`.
 - **Decision:** 20 issue types: 12 rule-catchable and 8 judgment, each mapped to the axe and extension rules
   that detect it ([`eval/taxonomy.json`](../eval/taxonomy.json)).
-- **Updated Dec 11:** now 30 issue types: 13 rule-catchable (adding `deprecated-uswds-class`, D13) and 17
-  judgment (D17). Each issue also lists the official guidance items it comes from (D16).
+- **Updated Dec 11:** now 31 issue types: 14 rule-catchable (adding `deprecated-uswds-class`, D13, and
+  `custom-usa-class`, D20) and 17 judgment (D17). Each issue also lists the official guidance items it comes from (D16).
 
 ### D8. The base model is chosen from eval data, not picked up front
 *Dec 9 feasibility run · Dec 11 decision · Owner*
@@ -435,6 +436,41 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   (most citations, fuzzier labels). `modal-misused` is too rare on real sites.
 - **Main risk:** a single-issue model learning to flag every alert. Clean and near-miss alerts must be well
   represented, and clean-case false positives are the number to watch.
+
+### D20. Custom `usa-` classes are a notice, not a defect; typos stay warnings
+*Dec 11 · Owner (from options and sources researched by Claude Code)*
+
+- **Question:** Many sites add their own classes with the `usa-` prefix (`usa-footer--medium`,
+  `usa-nav__primary--mobile`). Is that a problem the reviewer should report, and how strongly?
+- **What the official sources say** (USWDS website source at `af13d80`, USWDS repository at `029d6d7`):
+  - Nothing explicitly forbids custom `usa-` classes. Our earlier message calling the prefix "reserved"
+    overstated it.
+  - The prefix exists to separate USWDS from other styles. Repository README, "CSS architecture":
+    *"CSS selectors are prefixed with `usa` … this identifier helps prevent conflicts with non-USWDS styles."*
+  - Extending USWDS is encouraged. The README describes `_uswds-theme-custom-styles.scss` as *"additional
+    project CSS for customizing or adding to what USWDS provides"*. The maturity model says *"Government
+    websites include components that aren't included in USWDS yet. Use USWDS design tokens to build new
+    components"* and *"Consistency is not necessarily conformity."*
+  - The component prefix can't be configured (`$theme-namespace` covers only grid and utility classes), and
+    USWDS treats its class names as its public interface: its migration guide finds USWDS usage by searching
+    for `usa-` class names, and changing class names counts as a breaking change.
+- **Evidence (measured):** 67 of the 85 USWDS showcase sites use at least one `usa-` class USWDS never defined
+  (`eval/realworld/class-audit.md`). Reporting all of them as warnings would bury real problems.
+- **Options:**
+  1. Keep every unknown `usa-` class as a warning.
+  2. Stop reporting custom classes.
+  3. Separate the two cases: a likely typo stays a warning; a custom class is a lower-severity notice with
+     the reasons and a suggested site-specific prefix.
+- **Decision:** Option 3.
+  - New severity, **notice**: "works, but goes against a USWDS convention". It is shown in teal, after
+    errors and warnings, with its own count.
+  - `unknown-usa-class` (warning) now means a class within a small edit distance of a real USWDS class, with
+    the suggested fix. `custom-usa-class` (notice) covers the rest, citing the README.
+  - Eval labels: typos are `expected`; `custom-usa-class` is a standing `acceptable` gray area, never
+    expected (`eval/EXPECTATIONS.md`). The issue list now has 31 issues (14 rule-catchable).
+- **Risks:** the edit-distance cutoff is a heuristic. A real typo far from any USWDS class will show as a
+  notice, and a custom class that happens to be close to a real one will show as a typo. Labeling real
+  snippets will show how often that happens.
 
 ---
 

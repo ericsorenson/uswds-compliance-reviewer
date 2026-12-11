@@ -36,6 +36,8 @@ Each case lists the findings we expect:
 - **acceptable**: a gray area. Reporting it is neither rewarded nor penalized.
 - Anything else a system reports is a **false positive**.
 - A case with no `expected` findings is a **clean case**.
+- Standing gray areas, labeled `acceptable` wherever they occur: `custom-usa-class` (a site's own class
+  using the `usa-` prefix; USWDS doesn't forbid it, see D20).
 
 ## Metrics
 

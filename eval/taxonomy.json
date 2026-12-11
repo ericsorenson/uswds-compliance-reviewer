@@ -4,7 +4,7 @@
     {
       "id": "unknown-usa-class",
       "category": "rule-catchable",
-      "description": "A usa- class that USWDS has never defined: a typo, or a custom class using the reserved prefix. Classes removed in an older USWDS version are deprecated-uswds-class.",
+      "description": "A usa- class that USWDS has never defined and that closely matches a real class: most likely a typo. Classes removed in an older version are deprecated-uswds-class; a site's own classes with the prefix are custom-usa-class.",
       "axe": [],
       "extension": [
         "unknown-usa-class"
@@ -160,6 +160,16 @@
       "guidance": [
         "button/implementation/2"
       ]
+    },
+    {
+      "id": "custom-usa-class",
+      "category": "rule-catchable",
+      "description": "A site's own class using the USWDS usa- prefix (no close match to a real USWDS class). Not a defect: USWDS doesn't forbid it, but the prefix exists to keep USWDS classes apart from other styles. Reported as a notice and labeled acceptable, never expected (D20).",
+      "axe": [],
+      "extension": [
+        "custom-usa-class"
+      ],
+      "guidance": []
     },
     {
       "id": "alert-wrong-severity",
