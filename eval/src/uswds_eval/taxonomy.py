@@ -16,6 +16,7 @@ class Issue:
     description: str
     axe: tuple[str, ...]
     extension: tuple[str, ...]
+    guidance: tuple[str, ...]  # official USWDS guidance item ids (guidance/guidance.json)
 
 
 @cache
@@ -28,6 +29,7 @@ def issues() -> dict[str, Issue]:
             description=item["description"],
             axe=tuple(item["axe"]),
             extension=tuple(item["extension"]),
+            guidance=tuple(item.get("guidance", [])),
         )
         for item in data["issues"]
     }

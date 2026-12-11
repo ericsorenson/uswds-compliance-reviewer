@@ -9,6 +9,7 @@ file is a list of items that start with a bold heading. Every item gets a stable
 Usage (from eval/):
     uv run guidance extract    # check out the pinned commit, write guidance/guidance.json
     uv run guidance report     # render guidance/classification.md from guidance.json + classification.json
+    uv run guidance cite       # copy each issue's guidance citations from classification.json into taxonomy.json
 """
 
 import argparse
@@ -19,7 +20,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
-from .paths import EVAL_DIR
+from .paths import EVAL_DIR, TAXONOMY
 
 REPO_URL = "https://github.com/uswds/uswds-site.git"
 COMMIT = "af13d80f071c3d897bee422f51954d9d7d156474"  # Oct 19, 2026; built against @uswds/uswds 3.14.0
@@ -189,9 +190,30 @@ def report() -> str:
     return "\n".join(lines) + "\n"
 
 
+def cite() -> list[str]:
+    """Fills each taxonomy issue's `guidance` list from the classification (judgment issues by `issue`,
+    rule-catchable issues by `rule`). Returns problems that need a person to look at them."""
+    taxonomy = json.loads(TAXONOMY.read_text())
+    draft = json.loads(CLASSIFICATION_JSON.read_text())
+    problems = []
+    for issue in taxonomy["issues"]:
+        key = "issue" if issue["category"] == "judgment" else "rule"
+        issue["guidance"] = [e["id"] for e in draft["items"] if e.get(key) == issue["id"]]
+        if issue["category"] == "judgment" and not issue["guidance"]:
+            problems.append(f"judgment issue {issue['id']} has no guidance citation")
+    in_taxonomy = {i["id"] for i in taxonomy["issues"]}
+    for name, status in draft["issue_status"].items():
+        if not status.startswith("dropped") and name not in in_taxonomy:
+            problems.append(f"kept issue {name} is missing from taxonomy.json")
+        if status.startswith("dropped") and name in in_taxonomy:
+            problems.append(f"dropped issue {name} is still in taxonomy.json")
+    TAXONOMY.write_text(json.dumps(taxonomy, indent=2, ensure_ascii=False) + "\n")
+    return problems
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["extract", "report"])
+    parser.add_argument("command", choices=["extract", "report", "cite"])
     args = parser.parse_args()
     if args.command == "extract":
         data = extract()
@@ -199,9 +221,14 @@ def main() -> None:
         per = Counter(i["component"] for i in data["items"])
         print(f"Wrote {len(data['items'])} items from {len(per)} components to {GUIDANCE_JSON}")
         print(f"Files with content but no items ({len(data['unparsed'])}): {', '.join(data['unparsed'])}")
-    else:
+    elif args.command == "report":
         CLASSIFICATION_MD.write_text(report())
         print(f"Wrote {CLASSIFICATION_MD}")
+    else:
+        problems = cite()
+        print(f"Updated guidance citations in {TAXONOMY}")
+        if problems:
+            raise SystemExit("Problems:\n" + "\n".join(f"- {p}" for p in problems))
 
 
 if __name__ == "__main__":

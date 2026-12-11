@@ -25,7 +25,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D4 | WXT as the extension framework | Decided | Prototype | Environment |
 | D5 | Rules first, AI second | Decided | Reasoning, measured | Model functionality, innovation |
 | D6 | Biome for lint and formatting | Decided | Reasoning | Documentation (code quality) |
-| D7 | A fixed list of 20 issue types | Decided | Reasoning | Model functionality (evaluation) |
+| D7 | A fixed list of issue types (20, now 30) | Decided | Reasoning | Model functionality (evaluation) |
 | D8 | Base model: chosen from eval data, not yet | Decided (process) | Measured (preliminary) | Model functionality |
 | D9 | Eval design: dev set + locked test sets | Decided (draft) | Reasoning | Model functionality (evaluation) |
 | D10 | The student labels; no Claude pre-labels | Decided | Reasoning | Model functionality (evaluation) |
@@ -140,7 +140,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   ecosystem isn't needed here.
 - **Decision:** Biome 2 (commit `6ad5fba`). Python uses Ruff, for the same reasons.
 
-### D7. A fixed list of 20 issue types
+### D7. A fixed list of issue types
 *Dec 9 · Recommended → accepted*
 
 - **Question:** What does the reviewer report?
@@ -152,6 +152,8 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   Models can still report `other`.
 - **Decision:** 20 issue types: 12 rule-catchable and 8 judgment, each mapped to the axe and extension rules
   that detect it ([`eval/taxonomy.json`](../eval/taxonomy.json)).
+- **Updated Dec 11:** now 30 issue types: 13 rule-catchable (adding `deprecated-uswds-class`, D13) and 17
+  judgment (D17). Each issue also lists the official guidance items it comes from (D16).
 
 ### D8. The base model is chosen from eval data, not picked up front
 *Dec 9 feasibility run · Dec 11 decision · Owner*
@@ -374,8 +376,12 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   - `alert-for-static-content`: USWDS lists only status and validation messages as uses, but informational
     alerts with ordinary page content are common on real sites.
   Both will need `acceptable` labels for unclear cases.
-- **Still to do:** add the 9 new issues and `deprecated-uswds-class` (D13) to `eval/taxonomy.json`, with
-  their citations.
+- **Done:** the 9 new issues and `deprecated-uswds-class` (D13) are in `eval/taxonomy.json`. Each issue's
+  `guidance` list is filled from the classification by `uv run guidance cite`, which also fails if a kept
+  issue is missing from the taxonomy or a judgment issue has no citation.
+- **Gap:** six rule-catchable issues cite no guidance item (`unknown-usa-class`, `alert-missing-body`,
+  `alert-missing-variant`, `image-missing-alt`, `card-missing-container`, `hardcoded-color`). They come from
+  USWDS's reference markup and design tokens rather than from the guidance text.
 
 ---
 
