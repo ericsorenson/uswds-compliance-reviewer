@@ -1,0 +1,1440 @@
+{
+  "status": "Item groups, notes and proposed rules are a draft by Claude Code (Dec 11, 2026) and have not been reviewed item by item. The judgment issue list was reviewed by the student on Dec 11: the 8 existing and 9 proposed issues are kept; the 10 low-priority proposals are dropped.",
+  "components": [
+    "accordion",
+    "alert",
+    "site-alert",
+    "button",
+    "link",
+    "card",
+    "summary-box",
+    "tag",
+    "step-indicator",
+    "modal",
+    "breadcrumb",
+    "search",
+    "text-input",
+    "select",
+    "checkbox",
+    "radio-buttons"
+  ],
+  "issue_status": {
+    "alert-wrong-severity": "existing",
+    "alert-for-static-content": "existing, weakly grounded",
+    "button-for-navigation": "existing, gray area",
+    "link-for-action": "existing",
+    "accordion-hides-critical-content": "existing",
+    "step-indicator-mismatch": "existing",
+    "tag-used-as-control": "existing",
+    "vague-link-text": "existing",
+    "alert-type-not-in-text": "new (kept)",
+    "alert-message-unhelpful": "new (kept)",
+    "button-label-unclear": "new (kept)",
+    "card-misused": "new (kept)",
+    "summary-box-misused": "new (kept)",
+    "modal-misused": "new (kept)",
+    "wrong-form-control": "new (kept)",
+    "site-alert-misused": "new (kept)",
+    "accordion-too-little-content": "new (kept)",
+    "alert-for-destructive-confirmation": "dropped (low priority)",
+    "button-variant-mismatch": "dropped (low priority)",
+    "disabled-without-explanation": "dropped (low priority)",
+    "card-group-repetitive": "dropped (low priority)",
+    "step-indicator-misused": "dropped (low priority)",
+    "jump-link-unlabeled": "dropped (low priority)",
+    "breadcrumb-misused": "dropped (low priority)",
+    "split-number-input": "dropped (low priority)",
+    "checkbox-label-unclear": "dropped (low priority)",
+    "options-not-ordered": "dropped (low priority)"
+  },
+  "rule_status": {
+    "accordion-button-not-button": "existing",
+    "accordion-missing-aria": "existing",
+    "alert-hidden": "proposed",
+    "alert-role-mismatch": "proposed",
+    "breadcrumb-home-not-text": "proposed",
+    "breadcrumb-structure": "proposed",
+    "button-label-case": "proposed",
+    "button-link-missing-href": "existing",
+    "button-missing-type": "proposed",
+    "button-wrong-element": "existing",
+    "card-group-not-list": "proposed",
+    "card-media-order": "proposed",
+    "card-not-actionable": "proposed",
+    "choice-group-missing-fieldset": "proposed",
+    "contact-link-hidden": "proposed",
+    "deprecated-uswds-class": "existing",
+    "disabled-link": "proposed",
+    "duplicate-id": "existing",
+    "duplicate-link-text": "proposed",
+    "external-link-missing-noreferrer": "proposed",
+    "external-link-unmarked": "proposed",
+    "file-link-missing-type": "proposed",
+    "form-input-missing-label": "existing",
+    "mixed-tile-variants": "proposed",
+    "modal-close-not-last": "proposed",
+    "modal-complex-content": "proposed",
+    "modal-missing-label": "proposed",
+    "modal-opener-missing-attrs": "proposed",
+    "placeholder-used": "proposed",
+    "search-structure": "proposed",
+    "select-multiple": "proposed",
+    "select-option-count": "proposed",
+    "site-alert-missing-label": "proposed",
+    "site-alert-stacked": "proposed",
+    "skipped-heading-level": "existing",
+    "step-indicator-as-navigation": "proposed",
+    "step-indicator-long-labels": "proposed",
+    "step-indicator-missing-heading": "proposed",
+    "step-indicator-missing-sr-status": "proposed",
+    "step-indicator-no-current": "proposed",
+    "step-indicator-too-few-steps": "proposed",
+    "summary-box-too-long": "proposed",
+    "tag-mixed-interactive": "proposed"
+  },
+  "items": [
+    {
+      "id": "accordion/when-to-use/1",
+      "group": "judgment",
+      "issue": "accordion-hides-critical-content",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "accordion/when-to-use/2",
+      "group": "judgment",
+      "issue": "accordion-too-little-content",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "accordion/when-to-consider-something-else/1",
+      "group": "judgment",
+      "issue": "accordion-hides-critical-content",
+      "note": "Content users need to read in full (eligibility, deadlines, required steps) collapsed by default."
+    },
+    {
+      "id": "accordion/when-to-consider-something-else/2",
+      "group": "judgment",
+      "issue": "accordion-too-little-content",
+      "note": "One or two short panels that would fit as plain text."
+    },
+    {
+      "id": "accordion/usability/1",
+      "group": "code",
+      "rule": "accordion-button-not-button",
+      "note": "The USWDS button markup makes the whole header clickable; a non-button header breaks this."
+    },
+    {
+      "id": "accordion/usability/2",
+      "group": "not-checkable",
+      "note": "Spacing depends on rendered layout and device."
+    },
+    {
+      "id": "accordion/accessibility/1",
+      "group": "code",
+      "rule": "accordion-button-not-button",
+      "note": "Existing extension rule."
+    },
+    {
+      "id": "accordion/accessibility/2",
+      "group": "judgment",
+      "issue": "button-label-unclear",
+      "note": "Accordion headers are buttons; a vague label like \"Click here\" or \"More\" is the same problem as a vague button label."
+    },
+    {
+      "id": "accordion/accessibility/3",
+      "group": "code",
+      "rule": "accordion-missing-aria",
+      "note": "Existing extension rule."
+    },
+    {
+      "id": "accordion/accessibility/4",
+      "group": "code",
+      "rule": "duplicate-id",
+      "note": "axe already checks duplicate ids."
+    },
+    {
+      "id": "accordion/accessibility/5",
+      "group": "not-checkable",
+      "note": "USWDS JavaScript sets `hidden` anyway, so the rendered page can't show whether the author set it by hand."
+    },
+    {
+      "id": "accordion/accessibility/6",
+      "group": "not-checkable",
+      "note": "Says what you don't need to do; nothing to flag."
+    },
+    {
+      "id": "accordion/implementation/1",
+      "group": "not-checkable",
+      "note": "Implementation option."
+    },
+    {
+      "id": "accordion/implementation/2",
+      "group": "not-checkable",
+      "note": "Implementation option."
+    },
+    {
+      "id": "accordion/implementation/3",
+      "group": "not-checkable",
+      "note": "Implementation option."
+    },
+    {
+      "id": "accordion/implementation/4",
+      "group": "not-checkable",
+      "note": "Implementation option."
+    },
+    {
+      "id": "alert/when-to-use/1",
+      "group": "judgment",
+      "issue": "alert-for-static-content",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding. Note: USWDS lists only status and validation messages as uses. Informational alerts holding ordinary page content are common on real sites, so expect many gray areas (label `acceptable` unless clearly wrong)."
+    },
+    {
+      "id": "alert/when-to-use/2",
+      "group": "judgment",
+      "issue": "alert-for-static-content",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "alert/when-to-consider-something-else/1",
+      "group": "page",
+      "note": "Needs the whole form to see whether inline validation exists."
+    },
+    {
+      "id": "alert/when-to-consider-something-else/2",
+      "group": "judgment",
+      "issue": "alert-for-destructive-confirmation",
+      "note": "An alert asking \"Are you sure you want to delete…?\" where a confirmation modal belongs."
+    },
+    {
+      "id": "alert/usability/1",
+      "group": "judgment",
+      "issue": "alert-type-not-in-text",
+      "note": "Heading should name the alert type. Heading length (one line) is visual."
+    },
+    {
+      "id": "alert/usability/2",
+      "group": "judgment",
+      "issue": "alert-message-unhelpful",
+      "note": "Error alert that doesn't say what to do next."
+    },
+    {
+      "id": "alert/usability/3",
+      "group": "judgment",
+      "issue": "alert-message-unhelpful",
+      "note": "Error message that blames the user."
+    },
+    {
+      "id": "alert/usability/4",
+      "group": "judgment",
+      "issue": "alert-message-unhelpful",
+      "note": "Weak on its own; supporting citation."
+    },
+    {
+      "id": "alert/usability/5",
+      "group": "page",
+      "note": "Counting alerts needs the whole page."
+    },
+    {
+      "id": "alert/usability/6",
+      "group": "not-checkable",
+      "note": "USWDS is still building dismissible alerts."
+    },
+    {
+      "id": "alert/usability/7",
+      "group": "page",
+      "note": "Needs the user's goal and page context."
+    },
+    {
+      "id": "alert/accessibility/1",
+      "group": "judgment",
+      "issue": "alert-type-not-in-text",
+      "note": "First word should name the type (\"Error:\", \"Warning\", \"Announcement\"), so color isn't the only signal."
+    },
+    {
+      "id": "alert/accessibility/2",
+      "group": "judgment",
+      "issue": "alert-wrong-severity",
+      "note": "Defines all five types. Core judgment issue."
+    },
+    {
+      "id": "alert/accessibility/3",
+      "group": "code",
+      "rule": "alert-hidden",
+      "note": "Alert present but hidden (display:none, sr-only). Careful: a dismissed alert can be legitimately hidden."
+    },
+    {
+      "id": "alert/accessibility/4",
+      "group": "code",
+      "rule": "alert-role-mismatch",
+      "note": "Variant → expected role is a lookup (error/emergency → alert, success → status, info/warning → region + label). Whether the variant itself is right is alert-wrong-severity."
+    },
+    {
+      "id": "breadcrumb/when-to-use/1",
+      "group": "page",
+      "note": "Depends on site structure."
+    },
+    {
+      "id": "breadcrumb/when-to-use/2",
+      "group": "page",
+      "note": "Depends on site structure."
+    },
+    {
+      "id": "breadcrumb/when-to-consider-something-else/1",
+      "group": "page",
+      "note": "Depends on site depth."
+    },
+    {
+      "id": "breadcrumb/when-to-consider-something-else/2",
+      "group": "page",
+      "note": "Needs to know the page is a landing page."
+    },
+    {
+      "id": "breadcrumb/when-to-consider-something-else/3",
+      "group": "page",
+      "note": "Needs the rest of the page's navigation."
+    },
+    {
+      "id": "breadcrumb/when-to-consider-something-else/4",
+      "group": "judgment",
+      "issue": "breadcrumb-misused",
+      "note": "Breadcrumb listing steps of a process (\"Step 1 › Step 2\") instead of a hierarchy."
+    },
+    {
+      "id": "breadcrumb/usability/1",
+      "group": "not-checkable",
+      "note": "Visual / responsive behavior."
+    },
+    {
+      "id": "breadcrumb/usability/2",
+      "group": "page",
+      "note": "Needs the page title."
+    },
+    {
+      "id": "breadcrumb/usability/3",
+      "group": "code",
+      "rule": "breadcrumb-home-not-text",
+      "note": "First item should be the word \"Home\", not an icon."
+    },
+    {
+      "id": "breadcrumb/usability/4",
+      "group": "not-checkable",
+      "note": "Visual / responsive behavior."
+    },
+    {
+      "id": "breadcrumb/usability/5",
+      "group": "page",
+      "note": "Structured data lives elsewhere on the page."
+    },
+    {
+      "id": "breadcrumb/accessibility/1",
+      "group": "code",
+      "rule": "breadcrumb-structure",
+      "note": "nav, ol/li, aria-label, aria-current: all structural."
+    },
+    {
+      "id": "breadcrumb/accessibility/2",
+      "group": "not-checkable",
+      "note": "Color contrast of separators (CSS)."
+    },
+    {
+      "id": "breadcrumb/accessibility/3",
+      "group": "code",
+      "rule": "breadcrumb-structure"
+    },
+    {
+      "id": "breadcrumb/accessibility/4",
+      "group": "code",
+      "rule": "breadcrumb-structure"
+    },
+    {
+      "id": "breadcrumb/accessibility/5",
+      "group": "code",
+      "rule": "breadcrumb-structure",
+      "note": "Text separators (\"/\", \">\") inside the links are read aloud."
+    },
+    {
+      "id": "button/when-to-use/1",
+      "group": "judgment",
+      "issue": "button-for-navigation",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "button/when-to-consider-something-else/1",
+      "group": "judgment",
+      "issue": "button-for-navigation",
+      "note": "Gray area to settle in labeling: implementation/3 explicitly allows button styling on links, so a link styled as a button is not automatically wrong. Clear case: a <button> with JavaScript navigation."
+    },
+    {
+      "id": "button/when-to-consider-something-else/2",
+      "group": "page",
+      "note": "Needs the relative importance of the page's actions."
+    },
+    {
+      "id": "button/usability/1",
+      "group": "judgment",
+      "issue": "button-variant-mismatch",
+      "note": "Next-step action styled as outline, or vice versa."
+    },
+    {
+      "id": "button/usability/2",
+      "group": "judgment",
+      "issue": "button-variant-mismatch"
+    },
+    {
+      "id": "button/usability/3",
+      "group": "page",
+      "note": "Needs all the buttons on the page."
+    },
+    {
+      "id": "button/usability/4",
+      "group": "not-checkable",
+      "note": "Hover and active states are CSS."
+    },
+    {
+      "id": "button/usability/5",
+      "group": "page",
+      "note": "Counting needs the whole page."
+    },
+    {
+      "id": "button/usability/6",
+      "group": "code",
+      "rule": "button-label-case",
+      "note": "Title Case or ALL CAPS labels. Heuristic, so a warning."
+    },
+    {
+      "id": "button/usability/7",
+      "group": "judgment",
+      "issue": "button-label-unclear",
+      "note": "Long or vague labels (\"Submit\", \"Click here\", \"OK\")."
+    },
+    {
+      "id": "button/usability/8",
+      "group": "judgment",
+      "issue": "button-label-unclear",
+      "note": "\"Complaint filing\" vs. \"File a complaint\". Needs language understanding, so not a rule."
+    },
+    {
+      "id": "button/usability/9",
+      "group": "not-checkable",
+      "note": "Optional suggestion."
+    },
+    {
+      "id": "button/accessibility/1",
+      "group": "not-checkable",
+      "note": "Focus style is CSS."
+    },
+    {
+      "id": "button/accessibility/2",
+      "group": "code",
+      "rule": "button-wrong-element",
+      "note": "Existing extension rule."
+    },
+    {
+      "id": "button/accessibility/3",
+      "group": "judgment",
+      "issue": "link-for-action",
+      "note": "A link (href=\"#\" or javascript:) that performs an on-page action."
+    },
+    {
+      "id": "button/accessibility/4",
+      "group": "judgment",
+      "issue": "disabled-without-explanation",
+      "note": "Disabled button with no visible reason or way to enable it."
+    },
+    {
+      "id": "button/implementation/1",
+      "group": "code",
+      "rule": "button-missing-type",
+      "note": "Button outside a form with no type. Low value: the default only matters inside a form."
+    },
+    {
+      "id": "button/implementation/2",
+      "group": "code",
+      "rule": "deprecated-uswds-class",
+      "note": "v1/v2 used a `usa-button-disabled` class; v3 uses the attributes."
+    },
+    {
+      "id": "button/implementation/3",
+      "group": "code",
+      "rule": "button-link-missing-href",
+      "note": "Confirms <a class=\"usa-button\" href> is valid USWDS."
+    },
+    {
+      "id": "button/implementation/4",
+      "group": "code",
+      "rule": "disabled-link",
+      "note": "`disabled` on an <a> does nothing."
+    },
+    {
+      "id": "card/when-to-use/1",
+      "group": "judgment",
+      "issue": "card-misused",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "card/when-to-consider-something-else/1",
+      "group": "judgment",
+      "issue": "card-misused",
+      "note": "Cards used as table rows."
+    },
+    {
+      "id": "card/when-to-consider-something-else/2",
+      "group": "judgment",
+      "issue": "card-misused",
+      "note": "A card that's just a call to action; a button belongs."
+    },
+    {
+      "id": "card/when-to-consider-something-else/3",
+      "group": "judgment",
+      "issue": "card-misused",
+      "note": "A single standalone card."
+    },
+    {
+      "id": "card/when-to-consider-something-else/4",
+      "group": "judgment",
+      "issue": "card-misused",
+      "note": "Cards meant to be read in order, like paragraphs."
+    },
+    {
+      "id": "card/usability/1",
+      "group": "code",
+      "rule": "card-not-actionable",
+      "note": "Card with no link or button inside."
+    },
+    {
+      "id": "card/usability/2",
+      "group": "judgment",
+      "issue": "card-misused",
+      "note": "usa-card used just to get a border."
+    },
+    {
+      "id": "card/usability/3",
+      "group": "judgment",
+      "issue": "card-group-repetitive",
+      "note": "Same image or text repeated across the cards in a group."
+    },
+    {
+      "id": "card/usability/4",
+      "group": "not-checkable",
+      "note": "Image sizing is visual."
+    },
+    {
+      "id": "card/usability/5",
+      "group": "not-checkable",
+      "note": "Visual styling."
+    },
+    {
+      "id": "card/accessibility/1",
+      "group": "code",
+      "rule": "card-group-not-list",
+      "note": "usa-card-group should be a ul with li cards."
+    },
+    {
+      "id": "card/accessibility/2",
+      "group": "code",
+      "rule": "skipped-heading-level",
+      "note": "axe heading-order."
+    },
+    {
+      "id": "card/accessibility/3",
+      "group": "code",
+      "rule": "card-media-order",
+      "note": "Media should follow the header in source order."
+    },
+    {
+      "id": "card/implementation/1",
+      "group": "not-checkable",
+      "note": "Implementation option."
+    },
+    {
+      "id": "card/implementation/2",
+      "group": "not-checkable",
+      "note": "Implementation option."
+    },
+    {
+      "id": "card/implementation/3",
+      "group": "not-checkable",
+      "note": "Implementation option."
+    },
+    {
+      "id": "checkbox/when-to-use/1",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "checkbox/when-to-use/2",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "checkbox/when-to-consider-something-else/1",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "Checkboxes for mutually exclusive options (e.g. \"Yes\" and \"No\" as two checkboxes)."
+    },
+    {
+      "id": "checkbox/usability/1",
+      "group": "code",
+      "rule": "form-input-missing-label",
+      "note": "Label associated with the input."
+    },
+    {
+      "id": "checkbox/usability/2",
+      "group": "not-checkable",
+      "note": "Layout."
+    },
+    {
+      "id": "checkbox/usability/3",
+      "group": "judgment",
+      "issue": "checkbox-label-unclear",
+      "note": "Negative wording (\"I don't want…\")."
+    },
+    {
+      "id": "checkbox/usability/4",
+      "group": "judgment",
+      "issue": "checkbox-label-unclear",
+      "note": "Label whose unchecked state is ambiguous."
+    },
+    {
+      "id": "checkbox/usability/5",
+      "group": "not-checkable",
+      "note": "Touch target size is visual."
+    },
+    {
+      "id": "checkbox/usability/6",
+      "group": "code",
+      "rule": "mixed-tile-variants",
+      "note": "Tile and default checkboxes in one group."
+    },
+    {
+      "id": "checkbox/usability/7",
+      "group": "judgment",
+      "issue": "options-not-ordered",
+      "note": "Options in no meaningful order."
+    },
+    {
+      "id": "checkbox/accessibility/1",
+      "group": "not-checkable",
+      "note": "General reminder."
+    },
+    {
+      "id": "checkbox/accessibility/2",
+      "group": "code",
+      "rule": "choice-group-missing-fieldset",
+      "note": "Group of 2+ checkboxes not in a fieldset with legend; also a fieldset around a single checkbox."
+    },
+    {
+      "id": "checkbox/accessibility/3",
+      "group": "not-checkable",
+      "note": "Explains USWDS's implementation."
+    },
+    {
+      "id": "checkbox/accessibility/4",
+      "group": "code",
+      "rule": "form-input-missing-label"
+    },
+    {
+      "id": "link/accessibility/1",
+      "group": "not-checkable",
+      "note": "Keyboard behavior; native links already comply."
+    },
+    {
+      "id": "link/accessibility/2",
+      "group": "not-checkable",
+      "note": "Hover and focus are CSS."
+    },
+    {
+      "id": "link/research-findings/1",
+      "group": "not-checkable",
+      "note": "Research write-up."
+    },
+    {
+      "id": "link/usability-should/1",
+      "group": "code",
+      "rule": "external-link-unmarked",
+      "note": "External href with no icon or text indicator. Only meaningful if the site uses indicators (usability-should/7)."
+    },
+    {
+      "id": "link/usability-should/2",
+      "group": "page",
+      "note": "Needs a list of federal domains and a site-level policy."
+    },
+    {
+      "id": "link/usability-should/3",
+      "group": "judgment",
+      "issue": "vague-link-text",
+      "note": "Core judgment issue."
+    },
+    {
+      "id": "link/usability-should/4",
+      "group": "not-checkable",
+      "note": "Editorial readability."
+    },
+    {
+      "id": "link/usability-should/5",
+      "group": "not-checkable",
+      "note": "Needs the destination page."
+    },
+    {
+      "id": "link/usability-should/6",
+      "group": "not-checkable",
+      "note": "Needs to know which links require login."
+    },
+    {
+      "id": "link/usability-should/7",
+      "group": "page",
+      "note": "Consistency across the site."
+    },
+    {
+      "id": "link/usability-should/8",
+      "group": "code",
+      "rule": "external-link-missing-noreferrer"
+    },
+    {
+      "id": "link/usability-should/9",
+      "group": "judgment",
+      "issue": "vague-link-text",
+      "note": "Short external links without context."
+    },
+    {
+      "id": "link/usability-should/10",
+      "group": "page",
+      "note": "Site-level policy page."
+    },
+    {
+      "id": "link/usability-should/11",
+      "group": "code",
+      "rule": "file-link-missing-type",
+      "note": "Link to .pdf/.docx etc. whose text doesn't give format and size."
+    },
+    {
+      "id": "link/usability-should/12",
+      "group": "judgment",
+      "issue": "jump-link-unlabeled",
+      "note": "In-page link in body text that doesn't say it jumps (\"see below\")."
+    },
+    {
+      "id": "link/usability-should/13",
+      "group": "code",
+      "rule": "contact-link-hidden",
+      "note": "mailto:/tel: link whose text hides the address or number."
+    },
+    {
+      "id": "link/usability-should/14",
+      "group": "code",
+      "rule": "contact-link-hidden",
+      "note": "Plain-text email or phone number that isn't linked."
+    },
+    {
+      "id": "link/usability-should/15",
+      "group": "not-checkable",
+      "note": "Organizational advice."
+    },
+    {
+      "id": "link/usability-should-not/1",
+      "group": "not-checkable",
+      "note": "Underline and color are CSS."
+    },
+    {
+      "id": "link/usability-should-not/2",
+      "group": "page",
+      "note": "Behavior on click; see modal/usability/7 for the markup side."
+    },
+    {
+      "id": "link/usability-should-not/3",
+      "group": "judgment",
+      "issue": "vague-link-text",
+      "note": "\"Click here\", \"Read more\"."
+    },
+    {
+      "id": "link/usability-should-not/4",
+      "group": "code",
+      "rule": "duplicate-link-text",
+      "note": "Same text, different URLs. Needs the whole page to be complete, but works within a snippet."
+    },
+    {
+      "id": "modal/when-to-use/1",
+      "group": "judgment",
+      "issue": "modal-misused",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "modal/when-to-use/2",
+      "group": "judgment",
+      "issue": "modal-misused",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "modal/when-to-use/3",
+      "group": "judgment",
+      "issue": "modal-misused",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "modal/when-to-consider-something-else/1",
+      "group": "judgment",
+      "issue": "modal-misused",
+      "note": "Weak on its own; supporting citation."
+    },
+    {
+      "id": "modal/when-to-consider-something-else/2",
+      "group": "judgment",
+      "issue": "modal-misused",
+      "note": "A multi-step form inside a modal."
+    },
+    {
+      "id": "modal/when-to-consider-something-else/3",
+      "group": "judgment",
+      "issue": "modal-misused",
+      "note": "A success or error message shown in a modal."
+    },
+    {
+      "id": "modal/usability/1",
+      "group": "page",
+      "note": "Whether it opens automatically is behavior."
+    },
+    {
+      "id": "modal/usability/2",
+      "group": "not-checkable",
+      "note": "Size is visual."
+    },
+    {
+      "id": "modal/usability/3",
+      "group": "judgment",
+      "issue": "button-label-unclear",
+      "note": "Modal buttons like \"Yes\" / \"No\" instead of \"Delete application\" / \"Keep application\"."
+    },
+    {
+      "id": "modal/usability/4",
+      "group": "code",
+      "rule": "modal-complex-content",
+      "note": "Accordions or form fields inside usa-modal."
+    },
+    {
+      "id": "modal/usability/5",
+      "group": "not-checkable",
+      "note": "Behavior on dismiss."
+    },
+    {
+      "id": "modal/usability/6",
+      "group": "not-checkable",
+      "note": "Length is visual."
+    },
+    {
+      "id": "modal/usability/7",
+      "group": "judgment",
+      "issue": "modal-misused",
+      "note": "\"You are leaving this site\" exit modal before external links. Common on .gov sites."
+    },
+    {
+      "id": "modal/accessibility/1",
+      "group": "code",
+      "rule": "modal-missing-label",
+      "note": "aria-labelledby pointing to the modal heading."
+    },
+    {
+      "id": "modal/accessibility/2",
+      "group": "not-checkable",
+      "note": "Optional."
+    },
+    {
+      "id": "modal/accessibility/3",
+      "group": "code",
+      "rule": "modal-close-not-last",
+      "note": "Close button should be last in source order."
+    },
+    {
+      "id": "modal/accessibility/4",
+      "group": "not-checkable",
+      "note": "Focus trapping is behavior."
+    },
+    {
+      "id": "modal/implementation/1",
+      "group": "code",
+      "rule": "duplicate-id",
+      "note": "axe already checks duplicate ids."
+    },
+    {
+      "id": "modal/implementation/2",
+      "group": "code",
+      "rule": "modal-opener-missing-attrs",
+      "note": "Openers need data-open-modal and aria-controls."
+    },
+    {
+      "id": "modal/implementation/3",
+      "group": "code",
+      "rule": "modal-opener-missing-attrs",
+      "note": "Closers should be buttons with data-close-modal."
+    },
+    {
+      "id": "modal/implementation/4",
+      "group": "not-checkable",
+      "note": "Whether a choice is required depends on the application."
+    },
+    {
+      "id": "radio-buttons/when-to-use/1",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "radio-buttons/when-to-consider-something-else/1",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "Radios where several answers apply. (A single lone radio is also code-checkable.)"
+    },
+    {
+      "id": "radio-buttons/when-to-consider-something-else/2",
+      "group": "not-checkable",
+      "note": "Depends on available space."
+    },
+    {
+      "id": "radio-buttons/when-to-consider-something-else/3",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "No way to answer \"none\". Weak."
+    },
+    {
+      "id": "radio-buttons/usability/1",
+      "group": "code",
+      "rule": "form-input-missing-label"
+    },
+    {
+      "id": "radio-buttons/usability/2",
+      "group": "not-checkable",
+      "note": "Layout."
+    },
+    {
+      "id": "radio-buttons/usability/3",
+      "group": "not-checkable",
+      "note": "Spacing is visual."
+    },
+    {
+      "id": "radio-buttons/usability/4",
+      "group": "not-checkable",
+      "note": "Whether a default is justified needs data the page doesn't have."
+    },
+    {
+      "id": "radio-buttons/usability/5",
+      "group": "code",
+      "rule": "mixed-tile-variants"
+    },
+    {
+      "id": "radio-buttons/usability/6",
+      "group": "judgment",
+      "issue": "options-not-ordered"
+    },
+    {
+      "id": "radio-buttons/accessibility/1",
+      "group": "not-checkable",
+      "note": "General reminder."
+    },
+    {
+      "id": "radio-buttons/accessibility/2",
+      "group": "code",
+      "rule": "choice-group-missing-fieldset"
+    },
+    {
+      "id": "radio-buttons/accessibility/3",
+      "group": "code",
+      "rule": "form-input-missing-label"
+    },
+    {
+      "id": "search/when-to-use/1",
+      "group": "page",
+      "note": "Site-level."
+    },
+    {
+      "id": "search/when-to-consider-something-else/1",
+      "group": "page",
+      "note": "Site-level."
+    },
+    {
+      "id": "search/usability/1",
+      "group": "not-checkable",
+      "note": "Width is CSS."
+    },
+    {
+      "id": "search/usability/2",
+      "group": "not-checkable",
+      "note": "Icon choice."
+    },
+    {
+      "id": "search/usability/3",
+      "group": "not-checkable",
+      "note": "Behavior on the results page."
+    },
+    {
+      "id": "search/usability/4",
+      "group": "page",
+      "note": "Needs to know it's the home page."
+    },
+    {
+      "id": "search/usability/5",
+      "group": "page",
+      "note": "Site-level."
+    },
+    {
+      "id": "search/usability/6",
+      "group": "code",
+      "rule": "form-input-missing-label"
+    },
+    {
+      "id": "search/usability/7",
+      "group": "code",
+      "rule": "search-structure",
+      "note": "Search button should be type=\"submit\"."
+    },
+    {
+      "id": "search/accessibility/1",
+      "group": "not-checkable",
+      "note": "General reminder."
+    },
+    {
+      "id": "search/accessibility/2",
+      "group": "code",
+      "rule": "search-structure",
+      "note": "Button must contain the word \"Search\" (visible or sr-only)."
+    },
+    {
+      "id": "select/when-to-use/1",
+      "group": "code",
+      "rule": "select-option-count",
+      "note": "Fewer than ~7 options → radios; more than ~15 → combo box. Countable, so a rule warning."
+    },
+    {
+      "id": "select/when-to-consider-something-else/1",
+      "group": "code",
+      "rule": "select-option-count"
+    },
+    {
+      "id": "select/when-to-consider-something-else/2",
+      "group": "code",
+      "rule": "select-option-count"
+    },
+    {
+      "id": "select/when-to-consider-something-else/3",
+      "group": "code",
+      "rule": "select-multiple",
+      "note": "select[multiple]."
+    },
+    {
+      "id": "select/when-to-consider-something-else/4",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "A select used as site navigation (jump menu)."
+    },
+    {
+      "id": "select/usability/1",
+      "group": "not-checkable",
+      "note": "Process advice."
+    },
+    {
+      "id": "select/usability/2",
+      "group": "not-checkable",
+      "note": "Behavior."
+    },
+    {
+      "id": "select/usability/3",
+      "group": "not-checkable",
+      "note": "Needs data about users."
+    },
+    {
+      "id": "select/usability/4",
+      "group": "not-checkable",
+      "note": "JavaScript behavior."
+    },
+    {
+      "id": "select/accessibility/1",
+      "group": "not-checkable",
+      "note": "General reminder."
+    },
+    {
+      "id": "select/accessibility/2",
+      "group": "code",
+      "rule": "form-input-missing-label",
+      "note": "Including \"default option as the only label\"."
+    },
+    {
+      "id": "select/accessibility/3",
+      "group": "not-checkable",
+      "note": "JavaScript behavior."
+    },
+    {
+      "id": "site-alert/when-to-use/1",
+      "group": "judgment",
+      "issue": "site-alert-misused",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "site-alert/when-to-use/2",
+      "group": "page",
+      "note": "Needs several pages."
+    },
+    {
+      "id": "site-alert/when-to-consider-something-else/1",
+      "group": "judgment",
+      "issue": "site-alert-misused",
+      "note": "A site alert used for a form error or success message."
+    },
+    {
+      "id": "site-alert/when-to-consider-something-else/2",
+      "group": "judgment",
+      "issue": "site-alert-misused"
+    },
+    {
+      "id": "site-alert/usability/1",
+      "group": "page",
+      "note": "Position on the page."
+    },
+    {
+      "id": "site-alert/usability/2",
+      "group": "code",
+      "rule": "site-alert-stacked",
+      "note": "More than one usa-site-alert."
+    },
+    {
+      "id": "site-alert/usability/3",
+      "group": "not-checkable",
+      "note": "Color choice."
+    },
+    {
+      "id": "site-alert/accessibility/1",
+      "group": "code",
+      "rule": "alert-hidden"
+    },
+    {
+      "id": "site-alert/accessibility/2",
+      "group": "code",
+      "rule": "site-alert-missing-label",
+      "note": "aria-label or aria-labelledby on .usa-site-alert."
+    },
+    {
+      "id": "site-alert/accessibility/3",
+      "group": "not-checkable",
+      "note": "Needs to know whether content updates mid-session."
+    },
+    {
+      "id": "step-indicator/when-to-use/1",
+      "group": "judgment",
+      "issue": "step-indicator-misused",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "step-indicator/when-to-use/2",
+      "group": "code",
+      "rule": "step-indicator-as-navigation",
+      "note": "Links inside the step indicator."
+    },
+    {
+      "id": "step-indicator/when-to-consider-something-else/1",
+      "group": "not-checkable",
+      "note": "Needs the form's logic."
+    },
+    {
+      "id": "step-indicator/when-to-consider-something-else/2",
+      "group": "judgment",
+      "issue": "step-indicator-misused",
+      "note": "Steps that can be done in any order."
+    },
+    {
+      "id": "step-indicator/when-to-consider-something-else/3",
+      "group": "code",
+      "rule": "step-indicator-too-few-steps",
+      "note": "Fewer than three segments."
+    },
+    {
+      "id": "step-indicator/usability/1",
+      "group": "code",
+      "rule": "step-indicator-no-current",
+      "note": "No current segment."
+    },
+    {
+      "id": "step-indicator/usability/2",
+      "group": "code",
+      "rule": "step-indicator-long-labels",
+      "note": "Word count. Low value."
+    },
+    {
+      "id": "step-indicator/usability/3",
+      "group": "page",
+      "note": "Back/next navigation is elsewhere on the page."
+    },
+    {
+      "id": "step-indicator/usability/4",
+      "group": "code",
+      "rule": "step-indicator-missing-heading",
+      "note": "usa-step-indicator__header missing."
+    },
+    {
+      "id": "step-indicator/usability/5",
+      "group": "judgment",
+      "issue": "step-indicator-mismatch",
+      "note": "Heading (\"Step 2 of 4: Income\") disagrees with the segments (current step, total, label)."
+    },
+    {
+      "id": "step-indicator/accessibility/1",
+      "group": "code",
+      "rule": "skipped-heading-level"
+    },
+    {
+      "id": "step-indicator/accessibility/2",
+      "group": "code",
+      "rule": "step-indicator-missing-sr-status",
+      "note": "Hidden \"completed\"/\"not completed\" text on labels."
+    },
+    {
+      "id": "step-indicator/accessibility/3",
+      "group": "code",
+      "rule": "step-indicator-no-current",
+      "note": "aria-current on the current step."
+    },
+    {
+      "id": "step-indicator/accessibility/4",
+      "group": "code",
+      "rule": "step-indicator-missing-sr-status",
+      "note": "aria-hidden on unlabeled segments. Low value."
+    },
+    {
+      "id": "step-indicator/implementation/1",
+      "group": "not-checkable",
+      "note": "Design option."
+    },
+    {
+      "id": "step-indicator/implementation/2",
+      "group": "not-checkable",
+      "note": "Design option."
+    },
+    {
+      "id": "step-indicator/implementation/3",
+      "group": "not-checkable",
+      "note": "Depends on page alignment."
+    },
+    {
+      "id": "step-indicator/implementation/4",
+      "group": "not-checkable",
+      "note": "Design option."
+    },
+    {
+      "id": "step-indicator/implementation/5",
+      "group": "not-checkable",
+      "note": "Visual tuning."
+    },
+    {
+      "id": "step-indicator/implementation/6",
+      "group": "not-checkable",
+      "note": "Color."
+    },
+    {
+      "id": "step-indicator/implementation/7",
+      "group": "not-checkable",
+      "note": "Color."
+    },
+    {
+      "id": "step-indicator/implementation/8",
+      "group": "not-checkable",
+      "note": "Color."
+    },
+    {
+      "id": "step-indicator/implementation/9",
+      "group": "not-checkable",
+      "note": "Visual tuning."
+    },
+    {
+      "id": "step-indicator/implementation/10",
+      "group": "not-checkable",
+      "note": "Visual tuning."
+    },
+    {
+      "id": "summary-box/when-to-use/1",
+      "group": "judgment",
+      "issue": "summary-box-misused",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "summary-box/when-to-use/2",
+      "group": "judgment",
+      "issue": "summary-box-misused",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "summary-box/when-to-consider-something-else/1",
+      "group": "judgment",
+      "issue": "summary-box-misused",
+      "note": "Summary box used as a table of contents."
+    },
+    {
+      "id": "summary-box/when-to-consider-something-else/2",
+      "group": "page",
+      "note": "Needs the page length."
+    },
+    {
+      "id": "summary-box/when-to-consider-something-else/3",
+      "group": "code",
+      "rule": "summary-box-too-long",
+      "note": "More than five bullets or bullets over 20 words."
+    },
+    {
+      "id": "summary-box/when-to-consider-something-else/4",
+      "group": "judgment",
+      "issue": "summary-box-misused",
+      "note": "Announcing something new (alert territory) instead of summarizing the page."
+    },
+    {
+      "id": "summary-box/usability/1",
+      "group": "not-checkable",
+      "note": "Editorial."
+    },
+    {
+      "id": "summary-box/usability/2",
+      "group": "page",
+      "note": "Needs the rest of the page."
+    },
+    {
+      "id": "summary-box/usability/3",
+      "group": "not-checkable",
+      "note": "Behavior."
+    },
+    {
+      "id": "summary-box/usability/4",
+      "group": "page",
+      "note": "Needs the rest of the page."
+    },
+    {
+      "id": "summary-box/accessibility/1",
+      "group": "not-checkable",
+      "note": "Reading level; possible later as a readability score, out of scope now."
+    },
+    {
+      "id": "tag/when-to-use/1",
+      "group": "judgment",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "tag/when-to-use/2",
+      "group": "judgment",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "tag/when-to-use/3",
+      "group": "judgment",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "tag/when-to-consider-something-else/1",
+      "group": "judgment",
+      "issue": "tag-used-as-control",
+      "note": "Tags next to buttons, or tags that look clickable."
+    },
+    {
+      "id": "tag/when-to-consider-something-else/2",
+      "group": "not-checkable",
+      "note": "Alternative design suggestion."
+    },
+    {
+      "id": "tag/when-to-consider-something-else/3",
+      "group": "page",
+      "note": "Depends on the site."
+    },
+    {
+      "id": "tag/usability/1",
+      "group": "not-checkable",
+      "note": "Process advice."
+    },
+    {
+      "id": "tag/usability/2",
+      "group": "not-checkable",
+      "note": "Hover styles are CSS."
+    },
+    {
+      "id": "tag/usability/3",
+      "group": "code",
+      "rule": "tag-mixed-interactive",
+      "note": "Some usa-tag elements in links or buttons and others not."
+    },
+    {
+      "id": "tag/usability/4",
+      "group": "page",
+      "note": "Counting needs the whole page."
+    },
+    {
+      "id": "tag/accessibility/1",
+      "group": "not-checkable",
+      "note": "Needs to know whether content loads dynamically."
+    },
+    {
+      "id": "text-input/when-to-use/1",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "text-input/when-to-use/2",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "text-input/when-to-use/3",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "Positive case: describes correct use. Source for clean examples, not a finding."
+    },
+    {
+      "id": "text-input/when-to-consider-something-else/1",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "Free text where a fixed set of answers exists (state, yes/no)."
+    },
+    {
+      "id": "text-input/usability/1",
+      "group": "judgment",
+      "issue": "wrong-form-control",
+      "note": "Single-line input for a long answer (textarea belongs), or a width class that doesn't fit the expected answer."
+    },
+    {
+      "id": "text-input/usability/2",
+      "group": "not-checkable",
+      "note": "Mobile context."
+    },
+    {
+      "id": "text-input/usability/3",
+      "group": "not-checkable",
+      "note": "Validation timing is behavior."
+    },
+    {
+      "id": "text-input/usability/4",
+      "group": "code",
+      "rule": "placeholder-used",
+      "note": "Placeholder text on an input."
+    },
+    {
+      "id": "text-input/accessibility/1",
+      "group": "not-checkable",
+      "note": "General reminder."
+    },
+    {
+      "id": "text-input/accessibility/2",
+      "group": "code",
+      "rule": "placeholder-used"
+    },
+    {
+      "id": "text-input/accessibility/3",
+      "group": "judgment",
+      "issue": "split-number-input",
+      "note": "Phone or SSN split into several inputs. Needs to understand that the parts form one number."
+    },
+    {
+      "id": "text-input/accessibility/4",
+      "group": "not-checkable",
+      "note": "Depends on intent."
+    },
+    {
+      "id": "text-input/accessibility/5",
+      "group": "not-checkable",
+      "note": "Depends on application behavior."
+    }
+  ]
+}

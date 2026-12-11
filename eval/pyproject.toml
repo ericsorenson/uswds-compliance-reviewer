@@ -15,6 +15,7 @@ dependencies = [
 [project.scripts]
 feasibility = "uswds_eval.feasibility:main"
 survey = "uswds_eval.survey:main"
+guidance = "uswds_eval.guidance:main"
 
 [tool.ruff]
 line-length = 120

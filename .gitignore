@@ -179,3 +179,5 @@ __pycache__/
 # Raw page snapshots from the real-world survey (large; re-creatable)
 eval/realworld/raw/
 
+# Pinned checkout of the USWDS website source (re-creatable with `uv run guidance extract`)
+eval/guidance/.uswds-site/
