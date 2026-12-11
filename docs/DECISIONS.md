@@ -1,0 +1,452 @@
+# Decision log
+
+Why the project looks the way it does. One entry per decision: the question, the options we considered,
+the evidence, what we chose and who chose it, and what would change our mind. New decisions are added as
+they are made, and reversed decisions stay in the log (marked as reversed) rather than being deleted.
+
+**Who decided:**
+- **Owner:** the student's call.
+- **Recommended → accepted:** proposed by Claude Code and approved by the student.
+- **Joint:** worked out together.
+
+**Kinds of evidence:**
+- **Measured:** an experiment or survey with results in the repo.
+- **Prototype:** we built it, tried it, and kept or reversed it.
+- **Constraint:** the deadline, the rubric, cost, or tooling limits.
+- **Reasoning:** argued from the design. Weakest, so we use it only when nothing better is available.
+
+## Summary
+
+| # | Decision | Status | Evidence | Rubric criterion it supports |
+|---|---|---|---|---|
+| D1 | Build a USWDS compliance reviewer | Decided | Reasoning, constraint | Innovation |
+| D2 | Deliver it as a browser extension | Decided | Reasoning | Demo, innovation |
+| D3 | Chrome and Firefox only | Decided (reversed Safari) | Prototype | Environment |
+| D4 | WXT as the extension framework | Decided | Prototype | Environment |
+| D5 | Rules first, AI second | Decided | Reasoning, measured | Model functionality, innovation |
+| D6 | Biome for lint and formatting | Decided | Reasoning | Documentation (code quality) |
+| D7 | A fixed list of 20 issue types | Decided | Reasoning | Model functionality (evaluation) |
+| D8 | Base model: chosen from eval data, not yet | Decided (process) | Measured (preliminary) | Model functionality |
+| D9 | Eval design: dev set + locked test sets | Decided (draft) | Reasoning | Model functionality (evaluation) |
+| D10 | The student labels; no Claude pre-labels | Decided | Reasoning | Model functionality (evaluation) |
+| D11 | Real-world cases from the USWDS showcase | Decided | Measured | Model functionality (evaluation) |
+| D12 | Survey crawl: homepage + 2 linked pages | Decided | Constraint | Model functionality (evaluation) |
+| D13 | Judge every site against USWDS 3; outdated classes are their own issue | Decided | Measured | Evaluation, product |
+| D14 | Code checks what code can; the LLM makes judgment calls only | Decided | Measured, reasoning | Innovation, model functionality |
+| D15 | Claude on Bedrock is a baseline, run through the eval harness | Decided | Reasoning | Innovation |
+| D16 | Issues are grounded in the official USWDS guidance, pinned to one commit | Decided | Measured | Evaluation, documentation |
+| D17 | 17 judgment issues: the 8 existing plus 9 new; 10 low-priority dropped | Decided | Measured (guidance citations) | Model functionality, evaluation |
+| O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
+| O4 | Training data source | **Open** | — | Model functionality |
+| O5 | Where training runs | **Open** | — | Model functionality |
+| O6 | Serving architecture | **Open** | — | Environment, inference pipeline |
+| O7 | Sampling methods to compare | **Open** | — | Inference pipeline, documentation |
+| O8 | Eval size vs. labeling time | **Open** | — | Evaluation |
+| O9 | In-browser model (stretch) | **Open** | — | Innovation |
+| O10 | Guidance in the prompt vs. learned by fine-tuning | **Open** | — | Innovation, inference pipeline |
+
+---
+
+## Decided
+
+### D1. Build a USWDS compliance reviewer
+*Dec 7 (planning session) · Owner*
+
+- **Question:** What should the final project be?
+- **Options:**
+  - USWDS compliance reviewer
+  - Music library metadata normalization
+  - Ambient music / audio upsampling
+  - Coffee roasting or goal management tools
+  - A PR-review bot
+- **Evidence:** Existing tools (axe-core, WAVE, Lighthouse) check general accessibility, but not whether USWDS
+  components are used correctly. USWDS tests its components in isolation and tells teams to test them in
+  the context of their own site. The task can be evaluated: issues are either present or not, and they can
+  be labeled. Audio upsampling would be hard to evaluate. Coffee roasting and goal management would have
+  vague success criteria.
+- **Decision:** USWDS compliance reviewer. Music metadata normalization is the fallback.
+- **Would change our mind:** if the feasibility test had shown that small models can't do the task at all.
+  It didn't (see D8).
+
+### D2. Deliver it as a browser extension
+*Dec 7 · Joint*
+
+- **Question:** Where does the reviewer run?
+- **Options:**
+  - A browser extension
+  - A PR-review bot
+  - A standalone web app
+- **Evidence:** The extension inspects the **rendered** page: what JavaScript produced, inside the site's real
+  context. That is exactly where USWDS says testing is needed. It also makes a clear side-by-side demo with
+  axe. A PR bot would see source templates instead of rendered markup, and building both would split two
+  weeks of effort.
+- **Decision:** Browser extension. No PR bot.
+
+### D3. Chrome and Firefox only
+*Dec 9 · Owner · Reversed an earlier decision*
+
+- **Question:** Which browsers do we support?
+- **Options:**
+  - Chrome only
+  - Chrome and Firefox
+  - Chrome, Firefox and Safari
+- **Evidence (prototype):** We first targeted all three. Chrome and Firefox worked from the same WXT build.
+  Safari needed:
+  - an Xcode wrapper app generated by `safari-web-extension-converter`;
+  - a bundle-identifier fix ("Embedded binary's bundle identifier is not prefixed…");
+  - and even then, no automatic development launch.
+
+  That is a lot of ongoing cost for a browser few federal developers test in first.
+- **Decision:** Chrome and Firefox. Safari support was removed (commit `871ebe1`).
+- **Would change our mind:** a grader or user requirement for Safari.
+
+### D4. WXT as the extension framework
+*Dec 9 · Recommended → accepted*
+
+- **Question:** How do we build the extension?
+- **Options:**
+  - WXT
+  - Plasmo
+  - Hand-written Manifest V3
+- **Evidence:** WXT builds Chrome and Firefox from one codebase, handles the manifest differences between
+  them, and opens both browsers for development (with `web-ext`). It proved out in slice 1: the same code
+  passed manual checks in both browsers and end-to-end tests in both engines.
+- **Decision:** WXT 0.21, TypeScript, Manifest V3, with only the `activeTab` and `scripting` permissions.
+
+### D5. Rules first, AI second
+*Dec 9 · Owner*
+
+- **Question:** Start with the model, or with deterministic rules?
+- **Options:**
+  - Model first
+  - Rules first, in small vertical slices
+- **Evidence:**
+  - Rules give us a working product right away, which is also the fallback if the model slips.
+  - They give a baseline to beat.
+  - They split the issues into two kinds: rule-catchable, and judgment issues that only a model can catch.
+
+  The feasibility run confirmed this. The extension rules found 7/12 rule-catchable issues at 100%
+  precision and 0/8 judgment issues (see D8).
+- **Decision:** Slice 1 is rules only (commit `be6ad1a`). A model is added on top later and doesn't replace
+  the rules.
+
+### D6. Biome for lint and formatting
+*Dec 9 · Recommended → accepted*
+
+- **Options:**
+  - Biome
+  - ESLint + Prettier
+- **Evidence:** One tool, fast, and little configuration for a small TypeScript project. The ESLint plugin
+  ecosystem isn't needed here.
+- **Decision:** Biome 2 (commit `6ad5fba`). Python uses Ruff, for the same reasons.
+
+### D7. A fixed list of 20 issue types
+*Dec 9 · Recommended → accepted*
+
+- **Question:** What does the reviewer report?
+- **Options:**
+  - Free-form findings
+  - A fixed list of issue types
+- **Evidence:** A fixed list makes scoring possible: precision and recall per issue type. It also lets us
+  report rule-catchable and judgment issues separately, which shows where an LLM adds value beyond a linter.
+  Models can still report `other`.
+- **Decision:** 20 issue types: 12 rule-catchable and 8 judgment, each mapped to the axe and extension rules
+  that detect it ([`eval/taxonomy.json`](../eval/taxonomy.json)).
+
+### D8. The base model is chosen from eval data, not picked up front
+*Dec 9 feasibility run · Dec 11 decision · Owner*
+
+- **Question:** Which small model do we fine-tune, and how do we choose?
+- **Options:** Local ~3B models run through Ollama:
+  - qwen3.5:4b
+  - llama3.2:3b
+  - qwen2.5-coder:3b
+  - ministral-3:3b
+- **Evidence (measured):** Feasibility test on 23 hand-written cases, results in
+  [`eval/feasibility/results/2026-12-09T123700/`](../eval/feasibility/results/2026-12-09T123700/):
+
+  | System | Rule-catchable | Judgment | Precision | Clean cases flagged |
+  |---|---|---|---|---|
+  | axe-core | 2/12 | 0/8 | 67% | 0/3 |
+  | Extension rules | 7/12 | 0/8 | 100% | 0/3 |
+  | qwen3.5:4b | 9/12 | 4/8 | 57% | 2/3 |
+  | llama3.2:3b | 8/12 | 4/8 | 28% | 3/3 |
+  | qwen2.5-coder:3b | 1/12 | 1/8 | — | — |
+  | ministral-3:3b | failed to load in Ollama 0.40 | | | |
+
+  In this run, Qwen found the most issues with the fewest false positives. Llama found about as many but
+  flagged every clean case. The coder model barely found anything. Across the models, the weak spots are
+  **precision** and **judgment recall**, not finding rule-catchable issues.
+- **Why this isn't enough to pick a model:**
+  - 23 hand-written cases, one run each, is a small sample.
+  - None of the cases come from real sites.
+  - Fine-tuning can change the ranking: the best base model isn't necessarily the best after LoRA training.
+- **Decision:** no model is picked yet. Candidates are compared on the full dev set, and the
+  choice is made from that data. What this run did settle: the coder model is out (it barely found
+  anything), and ministral-3:3b needs a newer Ollama before it can be tested.
+- **Selection criteria** (to be confirmed before the comparison is run): judgment recall, precision
+  and clean-case false positives, valid-output rate, latency, and practical fit (license, training and
+  serving support, WebLLM support if O9 is pursued).
+
+### D9. Eval design: dev set + locked test sets
+*Dec 9 · Recommended → accepted (draft)*
+
+- **Question:** How do we evaluate without fooling ourselves?
+- **Options:**
+  - One mixed set
+  - A dev set plus locked test sets
+- **Evidence:** Tuning prompts and data against the same cases you report would overstate the results. The
+  design:
+  - Separate locked sets for synthetic cases, held-out issue types (to test generalization) and real-world
+    snippets.
+  - Real-world cases split **by site**, so near-duplicate markup can't leak from training into test.
+  - Labels distinguish `expected` findings from `acceptable` gray areas, so a reasonable judgment call isn't
+    scored as a false positive.
+- **Decision:** See [`eval/EXPECTATIONS.md`](../eval/EXPECTATIONS.md). It includes exact expectations for
+  the rule baselines, written before scoring.
+
+### D10. The student labels; no Claude pre-labels
+*Dec 9 · Recommended → accepted*
+
+- **Options:**
+  - Claude pre-labels and the student reviews
+  - The student labels, with only axe and extension-rule pre-fill
+- **Evidence:** Claude is one of the baselines. If Claude's output were the starting point for the labels,
+  the scores would be biased toward agreeing with Claude. Pre-fill from deterministic rules doesn't have
+  that problem, because those rules are scored against exact expectations (D9).
+- **Decision:** The student labels, pre-filled only from rules.
+
+### D11. Real-world cases from the USWDS showcase
+*Dec 9 · Owner*
+
+- **Options:**
+  - A random sample of .gov sites
+  - The official USWDS showcase list
+- **Evidence (measured):** Survey of the showcase sites ([`eval/realworld/survey.md`](../eval/realworld/survey.md)):
+  - 146 sites surveyed, 122 reachable;
+  - **87 use USWDS** (5 or more `usa-` elements on a page);
+  - common components are well represented (accordion 79 sites, button 73, alert 33, card 28, forms 28);
+  - step indicators, modals and summary boxes are rare, so synthetic cases have to cover them.
+
+  A random .gov sample would have a much lower USWDS hit rate.
+- **Decision:** The showcase list (151 entries, 5 skipped: GitHub repositories and a duplicate).
+
+### D12. Survey crawl: homepage + 2 linked pages, politely
+*Dec 9 · Owner (scope), recommended → accepted (method)*
+
+- **Options:**
+  - Homepages only
+  - Homepage + 2 linked pages
+  - A deeper crawl
+- **Evidence:** Homepages over-represent hero sections and boilerplate. Two linked pages (from the main nav
+  first) add content pages with forms, alerts and cards. A deeper crawl adds load on government sites and
+  near-duplicate pages. The crawl:
+  - respects robots.txt;
+  - identifies itself honestly in the user agent;
+  - loads one page at a time with a pause between pages;
+  - skips images, media and fonts.
+- **Decision:** Homepage + 2 linked pages. 84 USWDS sites have all 3 pages captured. The snapshots are
+  gitignored.
+
+### D13. Judge every site against USWDS 3; outdated classes are their own issue
+*Dec 11 · Joint (the student proposed the v3 standard; the separate issue type was recommended → accepted)*
+
+- **Question:** 24 of the 87 USWDS showcase sites use 1.x markup (for example `usa-grid`, removed in 2.0).
+  How do we treat them?
+- **Options:**
+  1. Exclude the v1 sites, and report them separately as a "legacy" slice.
+  2. Include them, and label outdated classes as `unknown-usa-class`.
+  3. Include them, and mark outdated classes as `acceptable`.
+  4. Judge every site against USWDS 3, and give outdated classes their own issue type.
+- **Evidence:**
+  - Option 4 is what the product should do: a team on v1 gets a concrete list of what to change to reach v3.
+  - It also removes a dependency on version detection, which worked for only 19 of 87 sites (v3: 11, v1: 6,
+    v2: 2).
+  - Option 2 would lump an outdated class together with a typo. Those have different fixes (a migration
+    mapping vs. the closest real class name).
+  - Options 1 and 3 hide a real problem.
+- **Decision:** Option 4.
+  - Every site is judged against USWDS 3.
+  - A new issue type, `deprecated-uswds-class`, covers classes removed in v2 or v3, with a v1/v2 → v3
+    mapping as the suggested fix.
+  - `unknown-usa-class` keeps covering typos and invented classes.
+  - Results are reported for "current markup" and "legacy markup" sites separately as well as overall.
+  - Each distinct deprecated class is counted once per snippet, so one page with 40 `usa-grid` divs doesn't
+    dominate.
+- **To measure:** how many findings on the snapshots come from legacy markup (deprecated vs. unknown).
+
+### D14. Code checks what code can; the LLM makes judgment calls only
+*Dec 11 · Owner*
+
+- **Question:** What is the LLM for?
+- **Options:**
+  1. The LLM reports every kind of issue, including those rules can catch.
+  2. Deterministic code (the extension rules and axe-core) handles everything checkable; the LLM handles
+     only whether USWDS patterns are used **as the USWDS documentation intends**.
+- **Evidence:**
+  - On rule-catchable issues the extension rules were 100% precise. Every model added false positives
+    (feasibility run, D8). Code is also free, instant, explainable and runs offline.
+  - No rule found any of the 8 judgment issues; the better models found about half.
+  - The USWDS documentation for each component gives usage guidance (when to use it, when to use something
+    else, and usability and accessibility guidance). Rules can't check that guidance. A model can.
+- **Decision:** Option 2.
+- **Consequences:**
+  - The issue list's split into rule-catchable and judgment issues becomes the split of work: rules own the
+    first, the model owns the second.
+  - The model is trained and scored on judgment issues. The full system (rules + model) is also scored end
+    to end.
+  - The judgment issues need to grow from 8. Each one should cite the USWDS guidance it comes from, so
+    every label can be traced to documentation.
+  - This affects O4: breaking markup programmatically creates rule-catchable errors. Judgment errors are
+    about content and context, so they need a different data source.
+  - It also affects O3: judgment calls usually depend on the text.
+
+### D15. Claude on Bedrock is a baseline, run through the eval harness
+*Dec 11 · Owner (keep it), recommended → accepted (how it runs)*
+
+- **Question:** Do we measure a frontier model, and how?
+- **Options:**
+  1. Drop it, and compare only the rules, base models and fine-tuned model.
+  2. Keep it, and use the Claude Code session that helps build the project to judge the cases.
+  3. Keep it, and run Claude Opus 5.5 on Bedrock through the same harness, prompt and output schema as the
+     other models.
+- **Evidence:**
+  - A frontier result is the most direct evidence for "where the field currently sits" (the innovation
+    criterion).
+  - It also tells us whether Claude can be trusted to help generate training data (O4).
+  - The development session is not a fair baseline. It wrote the dev cases and their expected answers and
+    helped design the labels, so it has already seen the answers. It also doesn't use the fixed prompt and
+    schema the other models get, can't be re-run identically, and doesn't produce latency or cost numbers.
+- **Decision:** Option 3. The development session can still be used to prototype prompts and draft the
+  judgment issue list (with the student reviewing), but its output is never scored as the baseline.
+
+### D16. Issues are grounded in the official USWDS guidance, pinned to one commit
+*Dec 11 · Joint (the student proposed using a USWDS source; using the website repository rather than an MCP server was recommended → accepted)*
+
+- **Question:** Where do the judgment issues and their labels get their authority?
+- **Options:**
+  1. Our own judgment about USWDS best practice.
+  2. A community USWDS MCP server (unofficial; content may be paraphrased or out of date).
+  3. The official USWDS website source ([uswds/uswds-site](https://github.com/uswds/uswds-site)), pinned to
+     one commit.
+- **Evidence:**
+  - The website source keeps each component's guidance in separate files (when to use, when to consider
+    something else, usability, accessibility, implementation), one bold-headed item per guideline.
+  - It is public domain (CC0), so it can be quoted in labels, training data and the presentation.
+  - Commit `af13d80` (Oct 19, 2026) is built against `@uswds/uswds` 3.14.0, the same version as the
+    extension's class list, so rules, guidance and labels all target one USWDS version.
+- **Decision:** Option 3.
+  - `uv run guidance extract` writes every item to [`eval/guidance/guidance.json`](../eval/guidance/guidance.json)
+    with a stable id (e.g. `alert/accessibility/2`) and a link to the exact source line: 561 items from 39
+    components.
+  - Each item is classified as judgment (the model's job), code (the rules' job), page-level (out of scope for
+    snippet review) or not checkable from markup.
+  - Every judgment issue, and every label, cites the item(s) it comes from.
+- **Status:** the 16 most common components (245 items) are classified in
+  [`eval/guidance/classification.md`](../eval/guidance/classification.md). The issue list was reviewed (D17);
+  the per-item groups and the proposed rules are still Claude Code's draft and get reviewed as they are used.
+- **Known gap:** the form component's guidance files are empty in this commit. Form guidance lives in the
+  USWDS *patterns* section, which isn't extracted yet.
+
+### D17. 17 judgment issues: the 8 existing plus 9 new
+*Dec 11 · Owner (from a draft recommended by Claude Code)*
+
+- **Question:** Which judgment issues does the model cover?
+- **Options:** the guidance classification (D16) supported 27 judgment issues: the 8 we already had, 9 new
+  proposals, and 10 low-priority proposals (each backed by only one or two guidance items, or rare on real sites).
+- **Evidence:** every issue cites the guidance items it comes from. The most-cited new issues are
+  `wrong-form-control` (12 items), `modal-misused` (7) and `card-misused` (6). With a two-week schedule and a
+  small locked test set (O8), 27 issues would leave too few examples per issue to measure anything.
+- **Decision:** keep 17.
+  - Existing (8): `alert-wrong-severity`, `alert-for-static-content`, `button-for-navigation`,
+    `link-for-action`, `accordion-hides-critical-content`, `step-indicator-mismatch`, `tag-used-as-control`,
+    `vague-link-text`.
+  - New (9): `alert-type-not-in-text`, `alert-message-unhelpful`, `button-label-unclear`, `card-misused`,
+    `summary-box-misused`, `modal-misused`, `wrong-form-control`, `site-alert-misused`,
+    `accordion-too-little-content`.
+  - Dropped (10, kept in the classification as a record): `alert-for-destructive-confirmation`,
+    `button-variant-mismatch`, `disabled-without-explanation`, `card-group-repetitive`,
+    `step-indicator-misused`, `jump-link-unlabeled`, `breadcrumb-misused`, `split-number-input`,
+    `checkbox-label-unclear`, `options-not-ordered`.
+- **Known gray areas (found through the citations):**
+  - `button-for-navigation`: USWDS says to use links for navigation but also allows button styling on links,
+    so a button-styled link is not automatically wrong.
+  - `alert-for-static-content`: USWDS lists only status and validation messages as uses, but informational
+    alerts with ordinary page content are common on real sites.
+  Both will need `acceptable` labels for unclear cases.
+- **Still to do:** add the 9 new issues and `deprecated-uswds-class` (D13) to `eval/taxonomy.json`, with
+  their citations.
+
+---
+
+## Open
+
+### O3. What the model sees: markup only vs. markup with text
+- **Context:** Several judgment issues depend on the text, such as `alert-wrong-severity`,
+  `vague-link-text` and `alert-for-static-content`. Sending page text to a server is a privacy concern for
+  government users.
+- **Options:**
+  1. Markup only (text stripped)
+  2. Markup with text
+  3. Text included only when the model runs locally (ties to O9)
+  4. A user setting
+- **Trade-off:** privacy against judgment recall. We can **measure** that trade-off on the eval set by
+  running with and without text.
+
+### O4. Training data source
+- **Options:**
+  1. Programmatically break the official USWDS examples. The labels come free, but the variety is limited.
+  2. LLM-generated examples. More variety, but the labels need checking, and the generator must not be
+     used to make test cases.
+  3. A mix.
+- **Constraint:** no training data from test-split sites (D9).
+
+### O5. Where training runs
+- **Options:**
+  1. SageMaker training jobs
+  2. EC2 GPU instances
+  3. Local GPUs
+- **Considerations:** cost, setup time, and how easily the adapter moves to the serving environment.
+
+### O6. Serving architecture
+- **Options:**
+  1. SageMaker real-time endpoint (a vLLM container serving the LoRA) behind API Gateway and Lambda
+  2. SageMaker called more directly
+  3. vLLM on EC2
+- **Constraints:**
+  - the rubric requires an API endpoint;
+  - no AWS credentials in the extension;
+  - GPU endpoints cost money while running.
+
+### O7. Sampling methods to compare
+- **Options:**
+  - greedy decoding
+  - temperature / top-p sampling
+  - JSON-schema-constrained decoding
+  - self-consistency voting (sample about 5 times, keep findings that appear in 3 or more)
+- **Context:** sampling is named twice in the rubric. In the feasibility run, Qwen produced invalid JSON
+  once even with a schema, and once produced runaway output, so the valid-output rate is worth measuring.
+
+### O8. Eval size vs. labeling time
+- **Options:**
+  1. About 150 synthetic and 50 real-world cases
+  2. About 100 cases in total
+- **Trade-off:** smaller sets mean wider error bars on per-issue-type numbers. Larger sets cost the
+  student's labeling time.
+
+### O9. In-browser model (stretch)
+- **Options:**
+  1. Spend one day on WebLLM (merge the adapter, quantize, convert with MLC, run in the extension)
+  2. Skip it
+- **Trade-off:** a strong privacy story (no page content leaves the browser, which also resolves O3)
+  against the time risk. It depends on D8: is the base model supported by WebLLM?
+
+### O10. Guidance in the prompt vs. learned by fine-tuning
+- **Context:** with the guidance extracted (D16), the relevant items for a component could be put in the
+  model's prompt at inference time, instead of (or as well as) being learned through fine-tuning.
+- **Options:**
+  1. Fine-tuning only (short prompt)
+  2. Guidance in the prompt only (no fine-tuning; a retrieval-style baseline)
+  3. Both
+- **Trade-off:** longer prompts cost latency and context; fine-tuning alone may not generalize to held-out
+  issue types. All three can be measured on the same eval set, which makes it a good comparison to present.
