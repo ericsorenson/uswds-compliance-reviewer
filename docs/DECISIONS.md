@@ -39,8 +39,9 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D18 | Finish all 13 rule-catchable issues before the first judgment slice | Decided, done | Measured | Model functionality, environment |
 | D19 | First judgment slice: `alert-wrong-severity`, end to end | Decided | Reasoning | Model functionality, innovation |
 | D20 | Custom `usa-` classes are a notice, not a defect; typos stay warnings | Decided | Official docs, measured | Model functionality, documentation |
+| D21 | LoRA fine-tuning with Claude as teacher, tested against three cheaper approaches | Decided | Reasoning, rubric | Model functionality, innovation |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
-| O4 | Training data source | **Open** | — | Model functionality |
+| O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
 | O6 | Serving architecture | **Open** | — | Environment, inference pipeline |
 | O7 | Sampling methods to compare | **Open** | — | Inference pipeline, documentation |
@@ -472,6 +473,41 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   notice, and a custom class that happens to be close to a real one will show as a typo. Labeling real
   snippets will show how often that happens.
 
+### D21. LoRA fine-tuning with Claude as teacher, tested against three cheaper approaches
+*Dec 11 · Owner (from options laid out by Claude Code)*
+
+- **Question:** Is fine-tuning the best way to make the judgment calls, or does another approach fit better?
+- **Options:**
+  1. Prompt a small base model, with the relevant USWDS guidance in the prompt.
+  2. Call a frontier model (Claude) through an API.
+  3. LoRA fine-tune a small model.
+  4. Fine-tune with a frontier model as teacher: Claude generates or labels the training data.
+  5. A small non-LLM classifier for narrow judgments (for `alert-wrong-severity`: predict the alert type from
+     its text, and compare it with the alert's class).
+- **Evidence:**
+  - The rubric's top band for model functionality expects a trained model ("Includes a LoRA if trained"),
+    and innovation is judged on comparisons.
+  - Option 2 sends page content off the browser, costs money per scan and needs a backend for credentials.
+  - Option 3 is cheap at runtime, can run on our own infrastructure (or in the browser, O9), covers all 17
+    issues with one model and explains its findings. Its hard part is training data: judgment errors are
+    about content, which breaking markup can't produce. Option 4 solves that.
+  - Option 5 may match an LLM on `alert-wrong-severity`, the most classifier-friendly issue, but it can't
+    handle open-ended issues like `modal-misused`. That makes it the most informative baseline, not the plan.
+- **Decision:** options 3 and 4 together, measured against options 1, 2 and 5.
+  - Train a LoRA adapter on data made with Claude as teacher: generated alert text for each type
+    (including borderline cases), mixed with real alerts from training-split sites, some given the wrong
+    type programmatically.
+  - Compare against the prompted base model (which also answers O10), Claude, and a small alert-type
+    classifier.
+- **Guardrails:**
+  1. Run Claude on the dev set before trusting it as a teacher.
+  2. Claude never writes or pre-labels test cases (D10).
+  3. The student reviews a sample of about 50 generated examples; the errors found become a reported
+     teacher error rate.
+  4. Most training examples are correct alerts, so the model doesn't learn that every alert is wrong.
+- **Would change our mind:** if the prompted base model or the classifier matches the fine-tuned model on
+  alerts *and* on the next, more open-ended issue, training isn't earning its place.
+
 ---
 
 ## Open
@@ -489,6 +525,9 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   running with and without text.
 
 ### O4. Training data source
+*Decided for the alert slice in D21 (Claude as teacher, mixed with real training-split alerts). Revisit when
+widening to other issues.*
+
 - **Options:**
   1. Programmatically break the official USWDS examples. The labels come free, but the variety is limited.
   2. LLM-generated examples. More variety, but the labels need checking, and the generator must not be
