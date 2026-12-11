@@ -1,0 +1,738 @@
+{
+  "sources": {
+    "v1": "uswds@1.6.14 dist/css/uswds.css",
+    "v2": "uswds@2.14.0 dist/css/uswds.css",
+    "migration": "https://raw.githubusercontent.com/uswds/uswds-site/af13d80f071c3d897bee422f51954d9d7d156474/_data/migration.yml (https://designsystem.digital.gov/documentation/migration/)"
+  },
+  "classes": {
+    "usa-accordion-bordered": {
+      "removedIn": "2.0",
+      "replacement": ".usa-accordion--bordered"
+    },
+    "usa-accordion-button": {
+      "removedIn": "2.0",
+      "replacement": ".usa-accordion__button"
+    },
+    "usa-accordion-content": {
+      "removedIn": "2.0",
+      "replacement": ".usa-accordion__content"
+    },
+    "usa-additional_text": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-alert-body": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert__body"
+    },
+    "usa-alert-error": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert--error"
+    },
+    "usa-alert-heading": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert__heading"
+    },
+    "usa-alert-icon": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert__icon",
+      "replacementNotInV3": [
+        "usa-alert__icon"
+      ]
+    },
+    "usa-alert-info": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert--info"
+    },
+    "usa-alert-no_icon": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert--no-icon"
+    },
+    "usa-alert-paragraph": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert__paragraph",
+      "replacementNotInV3": [
+        "usa-alert__paragraph"
+      ]
+    },
+    "usa-alert-slim": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert--slim"
+    },
+    "usa-alert-success": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert--success"
+    },
+    "usa-alert-text": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert__text"
+    },
+    "usa-alert-warning": {
+      "removedIn": "2.0",
+      "replacement": ".usa-alert--warning"
+    },
+    "usa-background-dark": {
+      "removedIn": "2.0",
+      "replacement": ".usa-dark-background"
+    },
+    "usa-banner-button": {
+      "removedIn": "2.0",
+      "replacement": ".usa-banner__button"
+    },
+    "usa-banner-button-text": {
+      "removedIn": "2.0",
+      "replacement": ".usa-banner__button-text"
+    },
+    "usa-banner-content": {
+      "removedIn": "2.0",
+      "replacement": ".usa-banner__content"
+    },
+    "usa-banner-guidance-gov": {
+      "removedIn": "2.0",
+      "replacement": ".usa-banner__guidance"
+    },
+    "usa-banner-guidance-ssl": {
+      "removedIn": "2.0",
+      "replacement": ".usa-banner__guidance"
+    },
+    "usa-banner-header": {
+      "removedIn": "2.0",
+      "replacement": ".usa-banner__header"
+    },
+    "usa-banner-header-expanded": {
+      "removedIn": "2.0",
+      "replacement": ".usa-banner__header--expanded"
+    },
+    "usa-banner-icon": {
+      "removedIn": "2.0",
+      "replacement": ".usa-banner__icon"
+    },
+    "usa-banner-inner": {
+      "removedIn": "2.0",
+      "replacement": ".usa-banner__inner"
+    },
+    "usa-breadcrumb--wrap": {
+      "removedIn": "3.0"
+    },
+    "usa-button--outline-disabled": {
+      "removedIn": "3.0"
+    },
+    "usa-button--outline-inverse-disabled": {
+      "removedIn": "3.0"
+    },
+    "usa-button-active": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--active"
+    },
+    "usa-button-big": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--big"
+    },
+    "usa-button-disabled": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--disabled"
+    },
+    "usa-button-gray": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--base"
+    },
+    "usa-button-hover": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--hover"
+    },
+    "usa-button-outline-inverse": {
+      "removedIn": "2.0"
+    },
+    "usa-button-primary": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button"
+    },
+    "usa-button-primary-alt": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--accent-cool"
+    },
+    "usa-button-red": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--secondary"
+    },
+    "usa-button-secondary": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--outline"
+    },
+    "usa-button-secondary-disabled": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--outline.usa-button--disabled"
+    },
+    "usa-button-secondary-inverse": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--outline.usa-button--inverse"
+    },
+    "usa-button-secondary-inverse-disabled": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--outline.usa-button--inverse.usa-button--disabled"
+    },
+    "usa-button-unstyled": {
+      "removedIn": "2.0",
+      "replacement": ".usa-button--unstyled"
+    },
+    "usa-card__media--fix-aspect": {
+      "removedIn": "3.0"
+    },
+    "usa-character-count__message--invalid": {
+      "removedIn": "3.0"
+    },
+    "usa-checklist-checked": {
+      "removedIn": "2.0",
+      "replacement": ".usa-checklist__item--checked"
+    },
+    "usa-content-list": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-date-of-birth": {
+      "removedIn": "2.0",
+      "replacement": ".usa-memorable-date"
+    },
+    "usa-drop_text": {
+      "removedIn": "2.0"
+    },
+    "usa-end-row": {
+      "removedIn": "2.0"
+    },
+    "usa-external_link": {
+      "removedIn": "2.0",
+      "replacement": ".usa-external-link",
+      "replacementNotInV3": [
+        "usa-external-link"
+      ]
+    },
+    "usa-external_link-alt": {
+      "removedIn": "2.0",
+      "replacement": ".usa-external-link-alt",
+      "replacementNotInV3": [
+        "usa-external-link-alt"
+      ]
+    },
+    "usa-fieldset-inputs": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-font-lead": {
+      "removedIn": "2.0",
+      "replacement": ".usa-intro"
+    },
+    "usa-footer-big": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer--big"
+    },
+    "usa-footer-big-logo-heading": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__logo-heading"
+    },
+    "usa-footer-big-logo-img": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__logo-img"
+    },
+    "usa-footer-big-secondary-section": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__secondary-section"
+    },
+    "usa-footer-contact-heading": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__contact-heading"
+    },
+    "usa-footer-contact-links": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__contact-links"
+    },
+    "usa-footer-contact_info": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__contact-info"
+    },
+    "usa-footer-logo": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__logo"
+    },
+    "usa-footer-logo-heading": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__logo-heading"
+    },
+    "usa-footer-logo-img": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__logo-img"
+    },
+    "usa-footer-medium": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer"
+    },
+    "usa-footer-nav": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__nav"
+    },
+    "usa-footer-primary-content": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__primary-content"
+    },
+    "usa-footer-primary-link": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__primary-link"
+    },
+    "usa-footer-primary-section": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__primary-section"
+    },
+    "usa-footer-return-to-top": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__return-to-top"
+    },
+    "usa-footer-secondary-link": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__secondary-link"
+    },
+    "usa-footer-secondary_section": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__secondary-section"
+    },
+    "usa-footer-slim": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer--slim"
+    },
+    "usa-footer-slim-logo-heading": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__logo-heading"
+    },
+    "usa-footer-slim-logo-img": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__logo-img"
+    },
+    "usa-footer-topic": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-form-group-day": {
+      "removedIn": "2.0",
+      "replacement": ".usa-form-group--day"
+    },
+    "usa-form-group-month": {
+      "removedIn": "2.0",
+      "replacement": ".usa-form-group--month"
+    },
+    "usa-form-group-year": {
+      "removedIn": "2.0",
+      "replacement": ".usa-form-group--year"
+    },
+    "usa-form-hint": {
+      "removedIn": "2.0",
+      "replacement": ".usa-hint"
+    },
+    "usa-form-large": {
+      "removedIn": "2.0",
+      "replacement": ".usa-form--large"
+    },
+    "usa-form-note": {
+      "removedIn": "2.0",
+      "replacement": ".usa-form__note"
+    },
+    "usa-graphic_list": {
+      "removedIn": "2.0",
+      "replacement": ".usa-graphic-list"
+    },
+    "usa-graphic_list-row": {
+      "removedIn": "2.0",
+      "replacement": ".usa-graphic-list__row"
+    },
+    "usa-grid": {
+      "removedIn": "2.0",
+      "replacement": ".grid-container"
+    },
+    "usa-header-basic": {
+      "removedIn": "2.0",
+      "replacement": ".usa-header--basic"
+    },
+    "usa-header-basic-megamenu": {
+      "removedIn": "2.0",
+      "replacement": ".usa-header--megamenu"
+    },
+    "usa-header-extended": {
+      "removedIn": "2.0",
+      "replacement": ".usa-header--extended"
+    },
+    "usa-header-search-button": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-heading": {
+      "removedIn": "2.0"
+    },
+    "usa-hero-callout": {
+      "removedIn": "2.0",
+      "replacement": ".usa-hero__callout"
+    },
+    "usa-hero-callout-alt": {
+      "removedIn": "2.0",
+      "replacement": ".usa-hero__callout-alt",
+      "replacementNotInV3": [
+        "usa-hero__callout-alt"
+      ]
+    },
+    "usa-hero-link": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-input-error": {
+      "removedIn": "2.0",
+      "replacement": ".usa-input--error"
+    },
+    "usa-input-error-label": {
+      "removedIn": "2.0",
+      "replacement": ".usa-label--error"
+    },
+    "usa-input-error-message": {
+      "removedIn": "2.0",
+      "replacement": ".usa-error-message"
+    },
+    "usa-input-grid": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-input-grid-large": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-input-grid-medium": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-input-grid-small": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-input-inline": {
+      "removedIn": "2.0",
+      "replacement": ".usa-input--inline",
+      "replacementNotInV3": [
+        "usa-input--inline"
+      ]
+    },
+    "usa-input-inline-error": {
+      "removedIn": "2.0",
+      "replacement": ".usa-input--error"
+    },
+    "usa-input-label-helper": {
+      "removedIn": "2.0",
+      "replacement": ".usa-hint"
+    },
+    "usa-input-label-required": {
+      "removedIn": "2.0",
+      "replacement": ".usa-label--required"
+    },
+    "usa-input-medium": {
+      "removedIn": "2.0",
+      "replacement": ".usa-input--medium"
+    },
+    "usa-input-optional": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-input-required": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-input-success": {
+      "removedIn": "2.0",
+      "replacement": ".usa-input--success"
+    },
+    "usa-input-tiny": {
+      "removedIn": "2.0",
+      "replacement": ".usa-input--small"
+    },
+    "usa-label-big": {
+      "removedIn": "2.0",
+      "replacement": ".usa-tag--big"
+    },
+    "usa-layout-docs": {
+      "removedIn": "3.0",
+      "replacement": null
+    },
+    "usa-layout-docs-main_content": {
+      "removedIn": "2.0",
+      "replacement": ".usa-layout-docs__main",
+      "replacementNotInV3": [
+        "usa-layout-docs__main"
+      ]
+    },
+    "usa-layout-docs-sidenav": {
+      "removedIn": "2.0",
+      "replacement": ".usa-layout-docs__sidenav"
+    },
+    "usa-layout-docs__main": {
+      "removedIn": "3.0"
+    },
+    "usa-link-facebook": {
+      "removedIn": "2.0",
+      "replacement": ".usa-social-link--facebook",
+      "replacementNotInV3": [
+        "usa-social-link--facebook"
+      ]
+    },
+    "usa-link-rss": {
+      "removedIn": "2.0",
+      "replacement": ".usa-social-link--rss",
+      "replacementNotInV3": [
+        "usa-social-link--rss"
+      ]
+    },
+    "usa-link-twitter": {
+      "removedIn": "2.0",
+      "replacement": ".usa-social-link--twitter",
+      "replacementNotInV3": [
+        "usa-social-link--twitter"
+      ]
+    },
+    "usa-link-youtube": {
+      "removedIn": "2.0",
+      "replacement": ".usa-social-link--youtube",
+      "replacementNotInV3": [
+        "usa-social-link--youtube"
+      ]
+    },
+    "usa-logo-text": {
+      "removedIn": "2.0",
+      "replacement": ".usa-logo__text"
+    },
+    "usa-media_block": {
+      "removedIn": "2.0",
+      "replacement": ".usa-media-block"
+    },
+    "usa-media_block-body": {
+      "removedIn": "2.0",
+      "replacement": ".usa-media-block__body"
+    },
+    "usa-media_block-img": {
+      "removedIn": "2.0",
+      "replacement": ".usa-media-block__img"
+    },
+    "usa-megamenu-col": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-mobile_nav-active": {
+      "removedIn": "2.0",
+      "replacement": ".usa-mobile-nav--active",
+      "replacementNotInV3": [
+        "usa-mobile-nav--active"
+      ]
+    },
+    "usa-nav-close": {
+      "removedIn": "2.0",
+      "replacement": ".usa-nav__close"
+    },
+    "usa-nav-inner": {
+      "removedIn": "2.0",
+      "replacement": ".usa-nav__inner"
+    },
+    "usa-nav-primary": {
+      "removedIn": "2.0",
+      "replacement": ".usa-nav__primary"
+    },
+    "usa-nav-secondary": {
+      "removedIn": "2.0",
+      "replacement": ".usa-nav__secondary"
+    },
+    "usa-nav-secondary-links": {
+      "removedIn": "2.0",
+      "replacement": ".usa-nav__secondary-links"
+    },
+    "usa-nav-submenu": {
+      "removedIn": "2.0",
+      "replacement": ".usa-nav__submenu"
+    },
+    "usa-offset-eleven-twelfths": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-11"
+    },
+    "usa-offset-five-sixths": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-10"
+    },
+    "usa-offset-five-twelfths": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-5"
+    },
+    "usa-offset-one-fourth": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-3"
+    },
+    "usa-offset-one-half": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-6"
+    },
+    "usa-offset-one-sixth": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-2"
+    },
+    "usa-offset-one-third": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-4"
+    },
+    "usa-offset-one-twelfth": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-1"
+    },
+    "usa-offset-seven-twelfths": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-7"
+    },
+    "usa-offset-three-fourths": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-9"
+    },
+    "usa-offset-two-thirds": {
+      "removedIn": "2.0",
+      "replacement": ".grid-offset-8"
+    },
+    "usa-sans": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-search-big": {
+      "removedIn": "2.0",
+      "replacement": ".usa-search--big"
+    },
+    "usa-search-input": {
+      "removedIn": "2.0",
+      "replacement": ".usa-search__input"
+    },
+    "usa-search-small": {
+      "removedIn": "2.0",
+      "replacement": ".usa-search--small"
+    },
+    "usa-search-submit": {
+      "removedIn": "2.0",
+      "replacement": ".usa-search__submit"
+    },
+    "usa-search-submit-text": {
+      "removedIn": "2.0",
+      "replacement": ".usa-search__submit-text"
+    },
+    "usa-section-dark": {
+      "removedIn": "2.0",
+      "replacement": ".usa-section--dark"
+    },
+    "usa-section-light": {
+      "removedIn": "2.0",
+      "replacement": ".usa-section--light"
+    },
+    "usa-serif": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-show-multipassword": {
+      "removedIn": "3.0"
+    },
+    "usa-show_multipassword": {
+      "removedIn": "2.0"
+    },
+    "usa-show_password": {
+      "removedIn": "2.0"
+    },
+    "usa-sidenav-list": {
+      "removedIn": "2.0",
+      "replacement": ".usa-sidenav"
+    },
+    "usa-sidenav-sub_list": {
+      "removedIn": "2.0",
+      "replacement": ".usa-sidenav__sublist"
+    },
+    "usa-sign_up-block": {
+      "removedIn": "2.0",
+      "replacement": ".usa-sign-up"
+    },
+    "usa-sign_up-header": {
+      "removedIn": "2.0",
+      "replacement": ".usa-sign-up__heading"
+    },
+    "usa-social-link--facebook": {
+      "removedIn": "3.0"
+    },
+    "usa-social-link--instagram": {
+      "removedIn": "3.0"
+    },
+    "usa-social-link--rss": {
+      "removedIn": "3.0"
+    },
+    "usa-social-link--twitter": {
+      "removedIn": "3.0"
+    },
+    "usa-social-link--youtube": {
+      "removedIn": "3.0"
+    },
+    "usa-social-links": {
+      "removedIn": "2.0",
+      "replacement": ".usa-footer__social-links"
+    },
+    "usa-social_link": {
+      "removedIn": "2.0",
+      "replacement": ".usa-social-link"
+    },
+    "usa-table-borderless": {
+      "removedIn": "2.0",
+      "replacement": ".usa-table--borderless"
+    },
+    "usa-text-small": {
+      "removedIn": "2.0",
+      "replacement": null
+    },
+    "usa-unstyled-list": {
+      "removedIn": "2.0",
+      "replacement": ".usa-list--unstyled"
+    },
+    "usa-width-": {
+      "removedIn": "2.0"
+    },
+    "usa-width-five-sixths": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-10"
+    },
+    "usa-width-five-twelfths": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-5"
+    },
+    "usa-width-one-fourth": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-3"
+    },
+    "usa-width-one-half": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-6"
+    },
+    "usa-width-one-sixth": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-2"
+    },
+    "usa-width-one-third": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-4"
+    },
+    "usa-width-one-twelfth": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-1"
+    },
+    "usa-width-one-whole": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-12"
+    },
+    "usa-width-seven-twelfths": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-7"
+    },
+    "usa-width-three-fourths": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-9"
+    },
+    "usa-width-two-thirds": {
+      "removedIn": "2.0",
+      "replacement": ".grid-col-8"
+    }
+  }
+}

@@ -12,7 +12,7 @@
     "build:all": "wxt build && wxt build -b firefox",
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
-    "generate:classes": "node scripts/generate-known-classes.mjs",
+    "generate:classes": "node scripts/generate-known-classes.mjs && node scripts/generate-deprecated-classes.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "postinstall": "wxt prepare",
@@ -29,9 +29,12 @@
     "@uswds/uswds": "^3.14.0",
     "happy-dom": "^21.0.4",
     "typescript": "^7.0.2",
+    "uswds-v1": "npm:uswds@^1.6.14",
+    "uswds-v2": "npm:uswds@^2.14.0",
     "vitest": "^5.1.2",
     "web-ext": "^10.8.0",
-    "wxt": "^0.21.5"
+    "wxt": "^0.21.5",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "axe-core": "4.14.1"

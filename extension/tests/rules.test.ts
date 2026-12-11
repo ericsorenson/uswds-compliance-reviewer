@@ -24,11 +24,18 @@ const EXPECTED_IN_TEMPLATES: Record<string, string[]> = {
   'usa-accordion/src/test/template.html': ['accordion-missing-aria-expanded'],
   // `usa-input-masking` only appears in these old fixtures; the real class is `usa-input-mask`.
   'usa-input-mask/src/test/input-mask.template.html': ['unknown-usa-class'],
-  'usa-input-mask/src/test/input-mask-alphanumeric.template.html': ['unknown-usa-class'],
+  // Also: its label says for="zip" but the input's id is "alphanumeric", so the input has no label.
+  'usa-input-mask/src/test/input-mask-alphanumeric.template.html': ['unknown-usa-class', 'form-input-missing-label'],
   'usa-input-mask/src/test/input-mask-phone.template.html': ['unknown-usa-class'],
   'usa-input-mask/src/test/input-mask-zip-code.template.html': ['unknown-usa-class'],
+  // Minimal JavaScript test fixtures with no <label>. The documented examples (usa-range.twig,
+  // usa-validation.twig) do have one.
+  'usa-range/src/test/template.html': ['form-input-missing-label'],
+  'usa-range/src/test/sr-callout.spec.html': ['form-input-missing-label'],
+  'usa-range/src/test/sr-callout-with-preposition.spec.html': ['form-input-missing-label'],
+  'usa-validation/src/test/template.html': ['form-input-missing-label'],
   // `usa-grid` is a USWDS 1.x class that was removed in 2.0.
-  'usa-skipnav/src/test/template.html': ['unknown-usa-class'],
+  'usa-skipnav/src/test/template.html': ['deprecated-uswds-class'],
 };
 
 describe('official USWDS markup (false-positive check)', () => {
@@ -69,6 +76,93 @@ describe('unknown-usa-class', () => {
 
   it('does not suggest anything for unrelated custom classes', () => {
     expect(closestKnownClass('usa-my-totally-custom-widget')).toBeUndefined();
+  });
+});
+
+describe('deprecated-uswds-class', () => {
+  it('flags a USWDS 1.x class and gives the documented replacement', () => {
+    const [finding] = scan('<div class="usa-grid"><p>Old layout</p></div>');
+    expect(finding?.rule).toBe('deprecated-uswds-class');
+    expect(finding?.explanation).toContain('removed in USWDS 2.0');
+    expect(finding?.suggestedFix).toContain('"grid-container"');
+  });
+
+  it('handles replacements made of several classes', () => {
+    const [finding] = scan('<button class="usa-button usa-button-secondary-inverse">Go</button>');
+    expect(finding?.suggestedFix).toContain('"usa-button--outline usa-button--inverse"');
+  });
+
+  it('flags a USWDS 2.x class removed in 3.0', () => {
+    const [finding] = scan('<nav class="usa-breadcrumb usa-breadcrumb--wrap"></nav>');
+    expect(finding?.rule).toBe('deprecated-uswds-class');
+    expect(finding?.explanation).toContain('removed in USWDS 3.0');
+  });
+
+  it('still reports typos as unknown classes', () => {
+    expect(ruleIds('<div class="usa-alrt"></div>')).toEqual(['unknown-usa-class']);
+  });
+});
+
+describe('card', () => {
+  it('flags a card without a container', () => {
+    expect(
+      ruleIds('<ul class="usa-card-group"><li class="usa-card"><div class="usa-card__body">Hi</div></li></ul>'),
+    ).toEqual(['card-missing-container']);
+  });
+
+  it('accepts a correct card', () => {
+    expect(
+      ruleIds(
+        '<ul class="usa-card-group"><li class="usa-card"><div class="usa-card__container"><div class="usa-card__body">Hi</div></div></li></ul>',
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe('hardcoded-color', () => {
+  it('flags inline colors on a USWDS component', () => {
+    expect(ruleIds('<button class="usa-button" style="background-color: #ff0000">Go</button>')).toEqual([
+      'hardcoded-color',
+    ]);
+    expect(
+      ruleIds(
+        '<div class="usa-alert usa-alert--info" style="border-left: 8px solid rgb(0, 0, 255)"><div class="usa-alert__body"></div></div>',
+      ),
+    ).toEqual(['hardcoded-color']);
+  });
+
+  it('ignores non-color styles, CSS variables, neutral values and non-USWDS elements', () => {
+    expect(
+      ruleIds(
+        [
+          '<button class="usa-button" style="margin-top: 1rem; border: 0">A</button>',
+          '<button class="usa-button" style="color: var(--brand)">B</button>',
+          '<button class="usa-button" style="background-color: transparent">C</button>',
+          '<div class="my-widget" style="color: red">D</div>',
+        ].join(''),
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe('form-input-missing-label', () => {
+  it('flags a USWDS input labeled only by a placeholder', () => {
+    const [finding] = scan('<input class="usa-input" id="email" placeholder="Email address">');
+    expect(finding?.rule).toBe('form-input-missing-label');
+    expect(finding?.explanation).toContain('only a placeholder');
+  });
+
+  it('accepts a label by for/id or by wrapping, and skips buttons and hidden inputs', () => {
+    expect(
+      ruleIds(
+        [
+          '<label class="usa-label" for="a">A</label><input class="usa-input" id="a">',
+          '<label>B <select class="usa-select"><option>x</option></select></label>',
+          '<input class="usa-input" type="hidden">',
+          '<input class="usa-input" type="submit" value="Go">',
+        ].join(''),
+      ),
+    ).toEqual([]);
   });
 });
 

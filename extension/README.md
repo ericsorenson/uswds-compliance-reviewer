@@ -4,13 +4,13 @@ Scans the current page for incorrect use of [USWDS](https://designsystem.digital
 highlights the problem elements, and lists each finding with a suggested fix. Runs in Chrome
 and Firefox from one codebase using [WXT](https://wxt.dev/).
 
-This slice is rules only; nothing leaves the browser.
+Rules only so far (the USWDS rules plus selected axe-core checks); nothing leaves the browser.
 
 ## How it works
 
 1. You click **Scan this page** in the toolbar popup.
 2. The popup injects the scanner content script into the current tab (`scripting.executeScript`).
-3. The scanner runs the rules in `src/rules/` against the live DOM, outlines flagged elements
+3. The scanner runs the rules in `src/rules/` and the mapped axe-core rules against the live DOM, outlines flagged elements
    (solid red = error, dashed amber = warning), and returns the findings.
 4. Clicking a finding in the popup scrolls to and flashes the element.
 
@@ -19,21 +19,39 @@ click Scan on it, and never runs in the background.
 
 ## Rules
 
-| Rule                                     | Severity | Checks                                                                                                                                                    |
-| ---------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `unknown-usa-class`                      | warning  | A `usa-` class that USWDS doesn't define (typo, removed in an older version, or a custom class squatting on the prefix). Suggests the closest real class. |
-| `alert-missing-body`                     | error    | `.usa-alert` with no direct `.usa-alert__body` child                                                                                                      |
-| `alert-missing-variant`                  | warning  | `.usa-alert` with no `--info/--warning/--error/--success/--emergency` modifier                                                                            |
-| `accordion-button-not-button`            | error    | `.usa-accordion__button` that isn't a `<button>`                                                                                                          |
-| `accordion-missing-aria-expanded`        | error    | Accordion toggle with no `aria-expanded`                                                                                                                  |
-| `accordion-missing-aria-controls`        | error    | Accordion toggle with no `aria-controls`                                                                                                                  |
-| `accordion-aria-controls-missing-target` | error    | `aria-controls` that points to an id not on the page                                                                                                      |
-| `button-wrong-element`                   | error    | `.usa-button` on something other than `<button>`, `<a>` or an input button                                                                                |
-| `button-link-missing-href`               | warning  | `<a class="usa-button">` with no `href`                                                                                                                   |
+| Rule                                     | Severity | Checks                                                                                                                                                                                            |
+| ---------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unknown-usa-class`                      | warning  | A `usa-` class USWDS has never defined (a typo, or a custom class using the reserved prefix). Suggests the closest real class.                                                                    |
+| `deprecated-uswds-class`                 | warning  | A `usa-` class from USWDS 1.x or 2.x that isn't in USWDS 3, with the replacement from the official migration guide where there is one.                                                            |
+| `alert-missing-body`                     | error    | `.usa-alert` with no direct `.usa-alert__body` child                                                                                                                                              |
+| `alert-missing-variant`                  | warning  | `.usa-alert` with no `--info/--warning/--error/--success/--emergency` modifier                                                                                                                    |
+| `accordion-button-not-button`            | error    | `.usa-accordion__button` that isn't a `<button>`                                                                                                                                                  |
+| `accordion-missing-aria-expanded`        | error    | Accordion toggle with no `aria-expanded`                                                                                                                                                          |
+| `accordion-missing-aria-controls`        | error    | Accordion toggle with no `aria-controls`                                                                                                                                                          |
+| `accordion-aria-controls-missing-target` | error    | `aria-controls` that points to an id not on the page                                                                                                                                              |
+| `button-wrong-element`                   | error    | `.usa-button` on something other than `<button>`, `<a>` or an input button                                                                                                                        |
+| `button-link-missing-href`               | warning  | `<a class="usa-button">` with no `href`                                                                                                                                                           |
+| `card-missing-container`                 | error    | `.usa-card` with no direct `.usa-card__container` child                                                                                                                                           |
+| `hardcoded-color`                        | warning  | An inline `style` that sets a color on an element with a `usa-` class, instead of USWDS color utilities or theme settings                                                                         |
+| `form-input-missing-label`               | error    | A USWDS form control (`.usa-input`, `.usa-select`, `.usa-textarea`, checkbox, radio, range) with no `<label>`. Stricter than axe-core, which also accepts a placeholder, `title` or `aria-label`. |
+
+**axe-core checks.** The scanner also runs four [axe-core](https://github.com/dequelabs/axe-core) rules and
+reports them under the issue they map to in the eval's issue list (`eval/taxonomy.json`):
+
+| axe-core rule          | Reported as                | Severity |
+| ---------------------- | -------------------------- | -------- |
+| `label`, `select-name` | `form-input-missing-label` | error    |
+| `image-alt`            | `image-missing-alt`        | error    |
+| `heading-order`        | `skipped-heading-level`    | warning  |
+
+When axe-core and a USWDS rule report the same issue on the same element, it's listed once. Other axe-core rules don't run: general accessibility auditing is what axe's own extension is for.
 
 The list of valid classes (`src/rules/known-classes.json`) is generated from the installed
-`@uswds/uswds` package: its stylesheet, component JavaScript and component templates. After
-upgrading USWDS, run `npm run generate:classes`.
+`@uswds/uswds` package: its stylesheet, component JavaScript and component templates. The list of
+deprecated classes (`src/rules/deprecated-classes.json`) is every `usa-` class in the last USWDS 1.x and
+2.x stylesheets (dev dependencies `uswds-v1` and `uswds-v2`) that isn't a USWDS 3 class, with
+replacements from the official migration table in the USWDS website source. After upgrading USWDS,
+run `npm run generate:classes`, which regenerates both.
 
 ## Development
 

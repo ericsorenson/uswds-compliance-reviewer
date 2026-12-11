@@ -53,7 +53,14 @@ test('scans the test page and highlights findings', async ({ page }) => {
   expect(count('accordion-aria-controls-missing-target')).toBe(1);
   expect(count('button-wrong-element')).toBe(1);
   expect(count('button-link-missing-href')).toBe(1);
-  expect(result.findings).toHaveLength(11);
+  expect(count('deprecated-uswds-class')).toBe(1);
+  expect(count('card-missing-container')).toBe(1);
+  expect(count('hardcoded-color')).toBe(1);
+  // From axe-core, reported under the issue ids they map to.
+  expect(count('form-input-missing-label')).toBe(1);
+  expect(count('image-missing-alt')).toBe(1);
+  expect(count('skipped-heading-level')).toBe(1);
+  expect(result.findings).toHaveLength(17);
 
   // Every selector resolves to exactly one element.
   for (const finding of result.findings) {
@@ -62,8 +69,8 @@ test('scans the test page and highlights findings', async ({ page }) => {
 
   // Highlights are applied with the right style. One element can have several findings
   // (the broken accordion toggle has three), and errors win over warnings.
-  await expect(page.locator('[data-uswds-reviewer="error"]')).toHaveCount(5);
-  await expect(page.locator('[data-uswds-reviewer="warning"]')).toHaveCount(3);
+  await expect(page.locator('[data-uswds-reviewer="error"]')).toHaveCount(8);
+  await expect(page.locator('[data-uswds-reviewer="warning"]')).toHaveCount(6);
   const outline = await page
     .locator('[data-uswds-reviewer="error"]')
     .first()

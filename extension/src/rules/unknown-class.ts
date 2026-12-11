@@ -1,7 +1,27 @@
+import deprecatedClasses from './deprecated-classes.json';
 import knownClasses from './known-classes.json';
 import type { ElementFinding, Rule } from './types';
 
 const KNOWN = new Set(knownClasses.classes);
+
+interface DeprecatedClass {
+  removedIn: string;
+  /** The documented replacement as a selector (".grid-container"), null if USWDS lists none. */
+  replacement?: string | null;
+  /** Classes in the replacement that are themselves gone in USWDS 3. */
+  replacementNotInV3?: string[];
+}
+const DEPRECATED = new Map<string, DeprecatedClass>(Object.entries(deprecatedClasses.classes));
+const MIGRATION_GUIDE = 'https://designsystem.digital.gov/documentation/migration/';
+
+function deprecatedFix(entry: DeprecatedClass): string {
+  if (!entry.replacement) return `USWDS doesn't document a direct replacement. See ${MIGRATION_GUIDE}`;
+  const classes = entry.replacement.split('.').filter(Boolean).join(' ');
+  const caveat = entry.replacementNotInV3?.length
+    ? ` (${entry.replacementNotInV3.join(', ')} was later removed too; check the USWDS 3 docs)`
+    : '';
+  return `Replace it with "${classes}"${caveat}. See ${MIGRATION_GUIDE}`;
+}
 
 /** Levenshtein distance, capped: returns `max + 1` as soon as the distance exceeds `max`. */
 function editDistance(a: string, b: string, max: number): number {
@@ -37,16 +57,28 @@ export function closestKnownClass(name: string, maxDistance = 3): string | undef
   return best;
 }
 
+/** Flags `usa-` classes that aren't USWDS 3 classes: removed in an older version, or never defined. */
 export const unknownClassRule: Rule = {
-  id: 'unknown-usa-class',
+  id: 'usa-classes',
   check(root) {
     const findings: ElementFinding[] = [];
     for (const element of root.querySelectorAll('[class*="usa-"]')) {
       for (const name of element.classList) {
         if (!name.startsWith('usa-') || KNOWN.has(name)) continue;
+        const deprecated = DEPRECATED.get(name);
+        if (deprecated) {
+          findings.push({
+            rule: 'deprecated-uswds-class',
+            severity: 'warning',
+            element,
+            explanation: `"${name}" was removed in USWDS ${deprecated.removedIn}. It only works while the site still loads older USWDS styles.`,
+            suggestedFix: deprecatedFix(deprecated),
+          });
+          continue;
+        }
         const suggestion = closestKnownClass(name);
         findings.push({
-          rule: this.id,
+          rule: 'unknown-usa-class',
           severity: 'warning',
           element,
           explanation: `"${name}" is not a USWDS ${knownClasses.uswdsVersion} class, so no USWDS styles or behavior apply to it.`,

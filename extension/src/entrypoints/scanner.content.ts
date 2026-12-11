@@ -2,7 +2,7 @@ import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import type { PopupMessage, ScanResult } from '../lib/messages';
 import { cssSelector } from '../lib/selector';
-import { runRules } from '../rules';
+import { scanPage } from '../rules';
 import type { ElementFinding } from '../rules/types';
 
 const ATTR = 'data-uswds-reviewer';
@@ -53,9 +53,9 @@ export default defineContentScript({
       }
     }
 
-    function scan(): ScanResult {
+    async function scan(): Promise<ScanResult> {
       clearHighlights();
-      current = runRules(document);
+      current = await scanPage(document);
       highlight(current);
       return {
         findings: current.map(({ element, ...rest }) => ({ ...rest, selector: cssSelector(element) })),
@@ -73,13 +73,17 @@ export default defineContentScript({
       element.setAttribute(FOCUS_ATTR, '');
     }
 
-    // Respond synchronously via sendResponse: returning a Promise from the listener
-    // is not supported in every browser.
+    // Respond via sendResponse: returning a Promise from the listener is not supported in every
+    // browser. For the asynchronous scan (axe-core is async), returning true keeps the channel open
+    // until sendResponse is called.
     browser.runtime.onMessage.addListener((message: PopupMessage, _sender, sendResponse) => {
       switch (message.type) {
         case 'scan':
-          sendResponse(scan());
-          break;
+          scan().then(sendResponse, (error: unknown) => {
+            console.error(error);
+            sendResponse(null);
+          });
+          return true;
         case 'focus':
           focus(message.index);
           sendResponse(null);

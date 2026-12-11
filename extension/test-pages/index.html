@@ -80,6 +80,28 @@
 
       <p class="label bad">Custom class using the usa- prefix: 1 warning, no suggestion</p>
       <div class="usa-my-custom-widget">Team-specific widget</div>
+
+      <p class="label bad">USWDS 1.x layout class: 1 warning (suggests grid-container)</p>
+      <div class="usa-grid">Old layout wrapper</div>
+
+      <p class="label bad">Card without a container: 1 error</p>
+      <ul class="usa-card-group">
+        <li class="usa-card">
+          <div class="usa-card__body"><p>This card's content is not inside usa-card__container.</p></div>
+        </li>
+      </ul>
+
+      <p class="label bad">Inline color on a component: 1 warning</p>
+      <button type="button" class="usa-button" style="background-color: #ff0000">Red button</button>
+
+      <p class="label bad">Input with no label (axe-core): 1 error</p>
+      <input class="usa-input" type="text" name="unlabeled" />
+
+      <p class="label bad">Image with no alt text (axe-core): 1 error</p>
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40" />
+
+      <p class="label bad">Heading that skips a level, h3 to h5 (axe-core): 1 warning</p>
+      <h5>Skipped heading level</h5>
     </main>
     <!-- uswds.js is left out on purpose: on load it adds aria-expanded to the broken
          accordion toggle and then throws on the missing panel, which would change the

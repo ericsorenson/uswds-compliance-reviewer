@@ -76,7 +76,9 @@ scanButton.addEventListener('click', async () => {
       target: { tabId },
       files: ['/content-scripts/scanner.js'],
     });
-    render(await send<ScanResult>({ type: 'scan' }));
+    const result = await send<ScanResult | null>({ type: 'scan' });
+    if (!result) throw new Error('The scan failed in the page');
+    render(result);
   } catch (error) {
     console.error(error);
     status.textContent =
