@@ -4,8 +4,9 @@ The split is by site (D9), made once for the whole project and before anyone loo
 each USWDS site is assigned by a seeded hash, stratified on whether the site has any alerts, so all three
 splits get alert-bearing sites. Re-running gives the same split.
 
-Alerts (`.usa-alert`, `.usa-site-alert`) are read from the rendered snapshots with JavaScript and network
-access off. Identical alerts repeated across a site's pages are kept once, listing every page.
+Alerts (`.usa-alert`, `.usa-site-alert`) are read from the rendered snapshots (the survey's, plus the deeper
+crawl's when `uv run crawl` has run) with JavaScript and network access off. Identical alerts repeated
+across a site's pages are kept once, listing every page.
 
 Usage (from eval/):
     uv run alerts      # writes realworld/site-split.json, realworld/alerts.json, realworld/alerts.md
@@ -18,6 +19,7 @@ from collections import Counter
 
 from playwright.sync_api import sync_playwright
 
+from .crawl import CRAWL_JSON
 from .survey import REALWORLD_DIR, SITES_JSON, _slug
 
 SPLIT_SEED = "uswds-eval-2026-12-11"
@@ -81,7 +83,13 @@ def alert_type(classes: list[str]) -> str | None:
 
 
 def extract(results: list[dict], split: dict[str, str]) -> list[dict]:
-    pages_by_site = {r["name"]: [p for p in r["pages"] if "snapshot" in p] for r in results if r["name"] in split}
+    # Survey pages, plus the deeper crawl of alert-bearing sites (`uv run crawl`) when it has run.
+    crawled = json.loads(CRAWL_JSON.read_text())["sites"] if CRAWL_JSON.exists() else {}
+    pages_by_site = {
+        r["name"]: [p for p in [*r["pages"], *crawled.get(r["name"], {}).get("pages", [])] if "snapshot" in p]
+        for r in results
+        if r["name"] in split
+    }
     alerts: dict[str, dict] = {}
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()

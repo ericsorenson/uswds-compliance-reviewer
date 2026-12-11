@@ -18,6 +18,7 @@ survey = "uswds_eval.survey:main"
 guidance = "uswds_eval.guidance:main"
 class-audit = "uswds_eval.class_audit:main"
 alerts = "uswds_eval.alerts:main"
+crawl = "uswds_eval.crawl:main"
 
 [tool.ruff]
 line-length = 120
