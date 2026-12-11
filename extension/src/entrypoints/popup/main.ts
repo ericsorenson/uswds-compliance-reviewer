@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 import type { PopupMessage, ScanResult } from '../../lib/messages';
-import type { Finding } from '../../rules/types';
+import { linkLabel, ruleTitle, splitReference } from '../../lib/rule-info';
+import type { Finding, Severity } from '../../rules/types';
 
 function requireElement<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -9,9 +10,40 @@ function requireElement<T extends Element>(selector: string): T {
 }
 
 const scanButton = requireElement<HTMLButtonElement>('#scan');
+const scanLabel = requireElement<HTMLSpanElement>('#scan-label');
 const clearButton = requireElement<HTMLButtonElement>('#clear');
-const status = requireElement<HTMLParagraphElement>('#status');
-const list = requireElement<HTMLOListElement>('#findings');
+const summary = requireElement<HTMLElement>('#summary');
+const status = requireElement<HTMLDivElement>('#status');
+const groupsContainer = requireElement<HTMLElement>('#groups');
+
+// Static, trusted SVG markup (never page content).
+const ICONS = {
+  error:
+    '<svg class="severity" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.3" r="1.3" fill="#fff"/></svg>',
+  warning:
+    '<svg class="severity" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.3 2.6a2 2 0 0 1 3.4 0l7.1 12.4A2 2 0 0 1 17.1 18H2.9a2 2 0 0 1-1.7-3L8.3 2.6Z" fill="currentColor"/><path d="M10 7v4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.25" fill="#fff"/></svg>',
+  notice:
+    '<svg class="severity" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 9v5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.3" fill="#fff"/></svg>',
+  chevron: '<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',
+  locate:
+    '<svg class="locate" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M8 1v2.5M8 12.5V15M1 8h2.5M12.5 8H15"/></svg>',
+  success:
+    '<svg class="status-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10.2 2.7 2.7L14 7.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info: '<svg class="status-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.2" fill="currentColor"/></svg>',
+  problem:
+    '<svg class="status-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.3" r="1.3" fill="#fff"/></svg>',
+} as const;
+
+function element<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className?: string,
+  text?: string,
+): HTMLElementTagNameMap[K] {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
 
 async function activeTabId(): Promise<number> {
   const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
@@ -23,53 +55,129 @@ async function send<T>(message: PopupMessage): Promise<T> {
   return browser.tabs.sendMessage(await activeTabId(), message) as Promise<T>;
 }
 
+function showStatus(kind: 'success' | 'info' | 'problem', message: string) {
+  status.className = `status ${kind}`;
+  status.innerHTML = ICONS[kind];
+  status.append(element('span', undefined, message));
+  status.hidden = false;
+}
+
+function resetResults() {
+  summary.hidden = true;
+  status.hidden = true;
+  groupsContainer.replaceChildren();
+  clearButton.hidden = true;
+}
+
 function renderFinding(finding: Finding, index: number): HTMLLIElement {
-  const item = document.createElement('li');
-  item.className = `finding ${finding.severity}`;
+  const item = element('li', 'finding');
 
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.title = 'Show on page';
-  button.addEventListener('click', () => void send({ type: 'focus', index }));
+  const main = element('button', 'finding-main');
+  main.type = 'button';
+  main.title = 'Show on page';
+  main.addEventListener('click', () => void send({ type: 'focus', index }));
+  main.append(element('span', 'explanation', finding.explanation));
+  const selector = element('span', 'selector');
+  selector.innerHTML = ICONS.locate;
+  const code = element('code', undefined, finding.selector);
+  code.title = finding.selector;
+  selector.append(code);
+  main.append(selector);
+  item.append(main);
 
-  const heading = document.createElement('span');
-  heading.className = 'rule';
-  heading.textContent = `${finding.severity === 'error' ? 'Error' : 'Warning'}: ${finding.rule}`;
-
-  const explanation = document.createElement('span');
-  explanation.className = 'explanation';
-  explanation.textContent = finding.explanation;
-
-  const fix = document.createElement('span');
-  fix.className = 'fix';
-  fix.textContent = finding.suggestedFix;
-
-  const selector = document.createElement('code');
-  selector.textContent = finding.selector;
-
-  button.append(heading, explanation, fix, selector);
-  item.append(button);
+  const { text, url } = splitReference(finding.suggestedFix);
+  if (text || url) {
+    const fix = element('p', 'fix', text);
+    if (url) {
+      const link = element('a', undefined, `${linkLabel(url)} ↗`);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      fix.append(text ? ' ' : '', link);
+    }
+    item.append(fix);
+  }
   return item;
 }
 
+interface Group {
+  rule: string;
+  severity: Severity;
+  items: { finding: Finding; index: number }[];
+}
+
+function groupFindings(findings: Finding[]): Group[] {
+  const groups = new Map<string, Group>();
+  findings.forEach((finding, index) => {
+    const group = groups.get(finding.rule) ?? { rule: finding.rule, severity: finding.severity, items: [] };
+    group.items.push({ finding, index });
+    groups.set(finding.rule, group);
+  });
+  const rank: Record<Severity, number> = { error: 0, warning: 1, notice: 2 };
+  return [...groups.values()].sort(
+    (a, b) =>
+      rank[a.severity] - rank[b.severity] ||
+      b.items.length - a.items.length ||
+      ruleTitle(a.rule).localeCompare(ruleTitle(b.rule)),
+  );
+}
+
+function renderGroup(group: Group, open: boolean): HTMLDetailsElement {
+  const details = element('details', `group ${group.severity}`);
+  details.open = open;
+  const head = element('summary');
+  head.insertAdjacentHTML('beforeend', ICONS[group.severity]);
+  head.append(element('span', 'group-title', ruleTitle(group.rule)));
+  const count = element('span', 'count', String(group.items.length));
+  count.setAttribute('aria-label', `${group.items.length} ${group.severity}${group.items.length === 1 ? '' : 's'}`);
+  head.append(count);
+  head.insertAdjacentHTML('beforeend', ICONS.chevron);
+  const list = element('ol', 'findings');
+  list.append(...group.items.map(({ finding, index }) => renderFinding(finding, index)));
+  details.append(head, list);
+  return details;
+}
+
+function setCount(id: string, value: number) {
+  const valueEl = requireElement<HTMLElement>(`#${id}`);
+  valueEl.textContent = value.toLocaleString();
+  valueEl.parentElement?.classList.toggle('has-items', value > 0);
+}
+
 function render(result: ScanResult) {
-  const errors = result.findings.filter((f) => f.severity === 'error').length;
-  const warnings = result.findings.length - errors;
-  if (result.uswdsElementCount === 0) {
-    status.textContent = 'No USWDS components found on this page.';
-  } else if (result.findings.length === 0) {
-    status.textContent = `No problems found in ${result.uswdsElementCount} USWDS elements.`;
-  } else {
-    status.textContent = `${errors} error${errors === 1 ? '' : 's'}, ${warnings} warning${warnings === 1 ? '' : 's'} in ${result.uswdsElementCount} USWDS elements.`;
+  resetResults();
+  if (result.uswdsElementCount === 0 && result.findings.length === 0) {
+    showStatus('info', 'No USWDS components found on this page.');
+    return;
   }
-  list.replaceChildren(...result.findings.map(renderFinding));
-  clearButton.hidden = result.findings.length === 0;
+  const count = (severity: Severity) => result.findings.filter((f) => f.severity === severity).length;
+  setCount('error-count', count('error'));
+  setCount('warning-count', count('warning'));
+  setCount('notice-count', count('notice'));
+  setCount('element-count', result.uswdsElementCount);
+  summary.hidden = false;
+
+  if (result.findings.length === 0) {
+    showStatus('success', `No problems found in ${result.uswdsElementCount.toLocaleString()} USWDS elements.`);
+    return;
+  }
+  const groups = groupFindings(result.findings);
+  // Errors start open; with only a couple of groups, everything does.
+  groupsContainer.replaceChildren(
+    ...groups.map((group) => renderGroup(group, group.severity === 'error' || groups.length <= 2)),
+  );
+  clearButton.hidden = false;
+}
+
+function setScanning(scanning: boolean) {
+  scanButton.disabled = scanning;
+  scanButton.classList.toggle('scanning', scanning);
+  scanLabel.textContent = scanning ? 'Scanning…' : 'Scan this page';
 }
 
 scanButton.addEventListener('click', async () => {
-  scanButton.disabled = true;
-  status.textContent = 'Scanning…';
-  list.replaceChildren();
+  setScanning(true);
+  resetResults();
   try {
     const tabId = await activeTabId();
     await browser.scripting.executeScript({
@@ -81,17 +189,16 @@ scanButton.addEventListener('click', async () => {
     render(result);
   } catch (error) {
     console.error(error);
-    status.textContent =
-      'This page can’t be scanned. Browsers block extensions on internal pages (settings, new tab, extension stores).';
-    clearButton.hidden = true;
+    showStatus(
+      'problem',
+      'This page can’t be scanned. Browsers block extensions on internal pages (settings, new tab, extension stores).',
+    );
   } finally {
-    scanButton.disabled = false;
+    setScanning(false);
   }
 });
 
 clearButton.addEventListener('click', async () => {
   await send({ type: 'clear' });
-  list.replaceChildren();
-  status.textContent = '';
-  clearButton.hidden = true;
+  resetResults();
 });

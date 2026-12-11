@@ -57,7 +57,14 @@ export function closestKnownClass(name: string, maxDistance = 3): string | undef
   return best;
 }
 
-/** Flags `usa-` classes that aren't USWDS 3 classes: removed in an older version, or never defined. */
+const CSS_ARCHITECTURE = 'https://github.com/uswds/uswds#css-architecture';
+
+/**
+ * Flags `usa-` classes that aren't USWDS 3 classes: removed in an older version (warning), a likely
+ * typo of a real class (warning), or a site's own class using the USWDS prefix (notice). USWDS doesn't
+ * forbid custom `usa-` classes, but it uses the prefix to keep its classes apart from other styles
+ * (README, "CSS architecture"); see docs/DECISIONS.md D20.
+ */
 export const unknownClassRule: Rule = {
   id: 'usa-classes',
   check(root) {
@@ -77,15 +84,23 @@ export const unknownClassRule: Rule = {
           continue;
         }
         const suggestion = closestKnownClass(name);
-        findings.push({
-          rule: 'unknown-usa-class',
-          severity: 'warning',
-          element,
-          explanation: `"${name}" is not a USWDS ${knownClasses.uswdsVersion} class, so no USWDS styles or behavior apply to it.`,
-          suggestedFix: suggestion
-            ? `Did you mean "${suggestion}"?`
-            : 'Use a real USWDS class, or rename this custom class so it does not use the reserved "usa-" prefix.',
-        });
+        if (suggestion) {
+          findings.push({
+            rule: 'unknown-usa-class',
+            severity: 'warning',
+            element,
+            explanation: `"${name}" is not a USWDS ${knownClasses.uswdsVersion} class, so no USWDS styles or behavior apply to it. It looks like a typo.`,
+            suggestedFix: `Did you mean "${suggestion}"?`,
+          });
+        } else {
+          findings.push({
+            rule: 'custom-usa-class',
+            severity: 'notice',
+            element,
+            explanation: `"${name}" isn't a USWDS class; it looks like this site's own class. USWDS uses the "usa-" prefix to keep its classes apart from other styles, so a custom class with it can't be told apart from official ones and could collide with a future USWDS class.`,
+            suggestedFix: `Consider a site-specific prefix for custom classes. See ${CSS_ARCHITECTURE}`,
+          });
+        }
       }
     }
     return findings;

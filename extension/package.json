@@ -12,6 +12,7 @@
     "build:all": "wxt build && wxt build -b firefox",
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
+    "generate:icons": "node scripts/render-icons.mjs",
     "generate:classes": "node scripts/generate-known-classes.mjs && node scripts/generate-deprecated-classes.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

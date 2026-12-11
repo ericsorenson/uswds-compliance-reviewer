@@ -19,21 +19,26 @@ click Scan on it, and never runs in the background.
 
 ## Rules
 
-| Rule                                     | Severity | Checks                                                                                                                                                                                            |
-| ---------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `unknown-usa-class`                      | warning  | A `usa-` class USWDS has never defined (a typo, or a custom class using the reserved prefix). Suggests the closest real class.                                                                    |
-| `deprecated-uswds-class`                 | warning  | A `usa-` class from USWDS 1.x or 2.x that isn't in USWDS 3, with the replacement from the official migration guide where there is one.                                                            |
-| `alert-missing-body`                     | error    | `.usa-alert` with no direct `.usa-alert__body` child                                                                                                                                              |
-| `alert-missing-variant`                  | warning  | `.usa-alert` with no `--info/--warning/--error/--success/--emergency` modifier                                                                                                                    |
-| `accordion-button-not-button`            | error    | `.usa-accordion__button` that isn't a `<button>`                                                                                                                                                  |
-| `accordion-missing-aria-expanded`        | error    | Accordion toggle with no `aria-expanded`                                                                                                                                                          |
-| `accordion-missing-aria-controls`        | error    | Accordion toggle with no `aria-controls`                                                                                                                                                          |
-| `accordion-aria-controls-missing-target` | error    | `aria-controls` that points to an id not on the page                                                                                                                                              |
-| `button-wrong-element`                   | error    | `.usa-button` on something other than `<button>`, `<a>` or an input button                                                                                                                        |
-| `button-link-missing-href`               | warning  | `<a class="usa-button">` with no `href`                                                                                                                                                           |
-| `card-missing-container`                 | error    | `.usa-card` with no direct `.usa-card__container` child                                                                                                                                           |
-| `hardcoded-color`                        | warning  | An inline `style` that sets a color on an element with a `usa-` class, instead of USWDS color utilities or theme settings                                                                         |
-| `form-input-missing-label`               | error    | A USWDS form control (`.usa-input`, `.usa-select`, `.usa-textarea`, checkbox, radio, range) with no `<label>`. Stricter than axe-core, which also accepts a placeholder, `title` or `aria-label`. |
+Severities: **error** (breaks the component or its accessibility), **warning** (likely a mistake, or
+outdated), **notice** (works, but goes against a USWDS convention). Outlines on the page: solid red,
+dashed amber, dotted teal.
+
+| Rule                                     | Severity | Checks                                                                                                                                                                                                                          |
+| ---------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unknown-usa-class`                      | warning  | A `usa-` class USWDS never defined that closely matches a real one (a likely typo). Suggests the real class.                                                                                                                    |
+| `custom-usa-class`                       | notice   | A `usa-` class USWDS never defined with no close match: the site's own class using the USWDS prefix. Not a defect, but the prefix exists to keep USWDS classes apart from other styles, so a site-specific prefix is suggested. |
+| `deprecated-uswds-class`                 | warning  | A `usa-` class from USWDS 1.x or 2.x that isn't in USWDS 3, with the replacement from the official migration guide where there is one.                                                                                          |
+| `alert-missing-body`                     | error    | `.usa-alert` with no direct `.usa-alert__body` child                                                                                                                                                                            |
+| `alert-missing-variant`                  | warning  | `.usa-alert` with no `--info/--warning/--error/--success/--emergency` modifier                                                                                                                                                  |
+| `accordion-button-not-button`            | error    | `.usa-accordion__button` that isn't a `<button>`                                                                                                                                                                                |
+| `accordion-missing-aria-expanded`        | error    | Accordion toggle with no `aria-expanded`                                                                                                                                                                                        |
+| `accordion-missing-aria-controls`        | error    | Accordion toggle with no `aria-controls`                                                                                                                                                                                        |
+| `accordion-aria-controls-missing-target` | error    | `aria-controls` that points to an id not on the page                                                                                                                                                                            |
+| `button-wrong-element`                   | error    | `.usa-button` on something other than `<button>`, `<a>` or an input button                                                                                                                                                      |
+| `button-link-missing-href`               | warning  | `<a class="usa-button">` with no `href`                                                                                                                                                                                         |
+| `card-missing-container`                 | error    | `.usa-card` with no direct `.usa-card__container` child                                                                                                                                                                         |
+| `hardcoded-color`                        | warning  | An inline `style` that sets a color on an element with a `usa-` class, instead of USWDS color utilities or theme settings                                                                                                       |
+| `form-input-missing-label`               | error    | A USWDS form control (`.usa-input`, `.usa-select`, `.usa-textarea`, checkbox, radio, range) with no `<label>`. Stricter than axe-core, which also accepts a placeholder, `title` or `aria-label`.                               |
 
 **axe-core checks.** The scanner also runs four [axe-core](https://github.com/dequelabs/axe-core) rules and
 reports them under the issue they map to in the eval's issue list (`eval/taxonomy.json`):
@@ -52,6 +57,12 @@ deprecated classes (`src/rules/deprecated-classes.json`) is every `usa-` class i
 2.x stylesheets (dev dependencies `uswds-v1` and `uswds-v2`) that isn't a USWDS 3 class, with
 replacements from the official migration table in the USWDS website source. After upgrading USWDS,
 run `npm run generate:classes`, which regenerates both.
+
+## Icon
+
+The icon is drawn in `assets/icon.svg` (48 and 128 px) and `assets/icon-small.svg` (a simplified
+version for 16 and 32 px). `npm run generate:icons` renders them to `public/icon/<size>.png`, which WXT
+uses as the extension and toolbar icons.
 
 ## Development
 

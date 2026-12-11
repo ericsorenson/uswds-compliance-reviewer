@@ -103,6 +103,15 @@ describe('deprecated-uswds-class', () => {
   });
 });
 
+describe('custom-usa-class', () => {
+  it('reports a usa- class with no close match as a notice, not a typo', () => {
+    const [finding] = scan('<ul class="usa-nav__primary usa-nav__primary--mobile"></ul>');
+    expect(finding?.rule).toBe('custom-usa-class');
+    expect(finding?.severity).toBe('notice');
+    expect(finding?.suggestedFix).toContain('github.com/uswds/uswds#css-architecture');
+  });
+});
+
 describe('card', () => {
   it('flags a card without a container', () => {
     expect(
@@ -218,8 +227,26 @@ describe('button', () => {
 });
 
 describe('ordering', () => {
-  it('lists errors before warnings', () => {
-    const findings = scan('<a class="usa-button">Go</a><div class="usa-button">Submit</div>');
-    expect(findings.map((f) => f.severity)).toEqual(['error', 'warning']);
+  it('lists errors, then warnings, then notices', () => {
+    const findings = scan(
+      '<div class="usa-my-widget"></div><a class="usa-button">Go</a><div class="usa-button">Submit</div>',
+    );
+    expect(findings.map((f) => f.severity)).toEqual(['error', 'warning', 'notice']);
+  });
+});
+
+describe('popup text helpers', () => {
+  it('splits a trailing reference URL off the fix text', async () => {
+    const { splitReference, linkLabel } = await import('../src/lib/rule-info');
+    expect(splitReference('Replace it. See https://designsystem.digital.gov/documentation/migration/')).toEqual({
+      text: 'Replace it.',
+      url: 'https://designsystem.digital.gov/documentation/migration/',
+    });
+    expect(splitReference('See https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI')).toEqual({
+      text: '',
+      url: 'https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI',
+    });
+    expect(splitReference('No link here.')).toEqual({ text: 'No link here.' });
+    expect(linkLabel('https://designsystem.digital.gov/documentation/migration/')).toBe('Migration guide');
   });
 });

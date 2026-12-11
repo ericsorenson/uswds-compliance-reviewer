@@ -18,7 +18,7 @@ export const rules: Rule[] = [
   formLabelRule,
 ];
 
-const SEVERITY_ORDER = { error: 0, warning: 1 } as const;
+const SEVERITY_ORDER = { error: 0, warning: 1, notice: 2 } as const;
 
 function byPriority(a: ElementFinding, b: ElementFinding): number {
   const bySeverity = SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity];

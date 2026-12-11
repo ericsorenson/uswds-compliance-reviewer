@@ -7,7 +7,15 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!.output", "!.wxt", "!test-results", "!playwright-report", "!test-pages"]
+    "includes": [
+      "**",
+      "!.output",
+      "!.wxt",
+      "!test-results",
+      "!playwright-report",
+      "!test-pages",
+      "!src/rules/*-classes.json"
+    ]
   },
   "formatter": {
     "enabled": true,

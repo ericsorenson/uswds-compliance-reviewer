@@ -1,4 +1,8 @@
-export type Severity = 'error' | 'warning';
+/**
+ * error: breaks the component or its accessibility. warning: likely a mistake, or outdated.
+ * notice: works, but goes against a USWDS convention (e.g. a custom class using the `usa-` prefix).
+ */
+export type Severity = 'error' | 'warning' | 'notice';
 
 /** One problem found on the page. This is the same shape the model will produce later. */
 export interface Finding {

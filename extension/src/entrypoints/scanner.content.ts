@@ -12,6 +12,7 @@ const STYLE_ID = 'uswds-reviewer-style';
 const STYLES = `
 [${ATTR}="error"] { outline: 3px solid #d83933 !important; outline-offset: 2px !important; }
 [${ATTR}="warning"] { outline: 3px dashed #e5a000 !important; outline-offset: 2px !important; }
+[${ATTR}="notice"] { outline: 2px dotted #00bde3 !important; outline-offset: 2px !important; }
 [${FOCUS_ATTR}] { animation: uswds-reviewer-flash 0.4s ease-in-out 3 !important; }
 @keyframes uswds-reviewer-flash { 50% { outline-color: #005ea2; outline-offset: 6px; } }
 `;
@@ -45,9 +46,11 @@ export default defineContentScript({
         style.textContent = STYLES;
         document.head.append(style);
       }
+      const rank = { error: 0, warning: 1, notice: 2 } as const;
       for (const finding of findings) {
-        // Errors win over warnings when an element has both.
-        if (finding.element.getAttribute(ATTR) !== 'error') {
+        // An element with several findings is outlined for the most severe one.
+        const existing = finding.element.getAttribute(ATTR) as keyof typeof rank | null;
+        if (!existing || rank[finding.severity] < rank[existing]) {
           finding.element.setAttribute(ATTR, finding.severity);
         }
       }

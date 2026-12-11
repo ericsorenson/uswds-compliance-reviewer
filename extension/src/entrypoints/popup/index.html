@@ -7,15 +7,47 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <header>
-      <h1>USWDS Compliance Reviewer</h1>
-      <div class="actions">
-        <button id="scan" type="button" class="primary">Scan this page</button>
-        <button id="clear" type="button" hidden>Clear</button>
+    <header class="masthead">
+      <img class="logo" src="/icon/48.png" alt="" width="36" height="36" />
+      <div>
+        <h1>USWDS Compliance Reviewer</h1>
+        <p class="tagline">Checks this page against USWDS 3</p>
       </div>
     </header>
-    <p id="status" role="status" aria-live="polite"></p>
-    <ol id="findings"></ol>
+
+    <div class="toolbar">
+      <button id="scan" type="button" class="primary">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="icon">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m15.5 15.5 5 5" />
+        </svg>
+        <span id="scan-label">Scan this page</span>
+      </button>
+      <button id="clear" type="button" class="secondary" hidden>Clear highlights</button>
+    </div>
+
+    <section id="summary" class="summary" aria-label="Scan summary" hidden>
+      <div class="stat stat-error">
+        <span class="stat-value" id="error-count">0</span>
+        <span class="stat-label">Errors</span>
+      </div>
+      <div class="stat stat-warning">
+        <span class="stat-value" id="warning-count">0</span>
+        <span class="stat-label">Warnings</span>
+      </div>
+      <div class="stat stat-notice">
+        <span class="stat-value" id="notice-count">0</span>
+        <span class="stat-label">Notices</span>
+      </div>
+      <p class="scanned">Scanned <strong id="element-count">0</strong> USWDS elements</p>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <main id="groups" class="groups"></main>
+
+    <footer class="footer">Independent student project · not affiliated with GSA or USWDS</footer>
+
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

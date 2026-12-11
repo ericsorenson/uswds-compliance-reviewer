@@ -46,7 +46,8 @@ test('scans the test page and highlights findings', async ({ page }) => {
   const count = (rule: string) => result.findings.filter((f) => f.rule === rule).length;
   expect(count('alert-missing-body')).toBe(2);
   expect(count('alert-missing-variant')).toBe(1);
-  expect(count('unknown-usa-class')).toBe(2);
+  expect(count('unknown-usa-class')).toBe(1);
+  expect(count('custom-usa-class')).toBe(1);
   expect(count('accordion-button-not-button')).toBe(1);
   expect(count('accordion-missing-aria-expanded')).toBe(1);
   expect(count('accordion-missing-aria-controls')).toBe(1);
@@ -70,7 +71,8 @@ test('scans the test page and highlights findings', async ({ page }) => {
   // Highlights are applied with the right style. One element can have several findings
   // (the broken accordion toggle has three), and errors win over warnings.
   await expect(page.locator('[data-uswds-reviewer="error"]')).toHaveCount(8);
-  await expect(page.locator('[data-uswds-reviewer="warning"]')).toHaveCount(6);
+  await expect(page.locator('[data-uswds-reviewer="warning"]')).toHaveCount(5);
+  await expect(page.locator('[data-uswds-reviewer="notice"]')).toHaveCount(1);
   const outline = await page
     .locator('[data-uswds-reviewer="error"]')
     .first()
