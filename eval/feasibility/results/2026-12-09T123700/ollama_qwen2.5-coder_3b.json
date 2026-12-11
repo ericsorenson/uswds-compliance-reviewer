@@ -1,0 +1,283 @@
+{
+  "system": "ollama:qwen2.5-coder:3b",
+  "results": [
+    {
+      "case_id": "r01-misspelled-button-class",
+      "detected": [
+        "button-wrong-element"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-wrong-element",
+            "element": "button",
+            "explanation": "usa-button applied to a non-interactive element such as a div or span."
+          }
+        ]
+      },
+      "latency_s": 5.622329624835402,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r02-alert-missing-body",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.18037616601213813,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r03-alert-missing-variant",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.12478320812806487,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r04-accordion-div-toggle",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.1267394160386175,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r05-accordion-missing-aria",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.12566741602495313,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r06-button-on-div",
+      "detected": [
+        "button-for-navigation"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-for-navigation",
+            "element": "<div class=\"usa-button\" onclick=\"this.closest('form').submit()\">Find offices</div>",
+            "explanation": "The button is used to navigate to another page; navigation should be a link."
+          }
+        ]
+      },
+      "latency_s": 0.7718018749728799,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r07-button-link-no-href",
+      "detected": [
+        "button-for-navigation"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-for-navigation",
+            "element": "<a class=\"usa-button usa-button--big\">Start application</a>",
+            "explanation": "The button is used to navigate to another page; navigation should be a link."
+          }
+        ]
+      },
+      "latency_s": 0.6744317498523742,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r08-input-missing-label",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.12528266687877476,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r09-card-image-no-alt",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.15705612511374056,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r10-skipped-heading",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.12365558301098645,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r11-card-missing-container",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.13014150015078485,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r12-hardcoded-color",
+      "detected": [
+        "hardcoded-color"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "hardcoded-color",
+            "element": "button",
+            "explanation": "The button has inline styles for background-color and color, which should be replaced with design tokens or utility classes."
+          }
+        ]
+      },
+      "latency_s": 0.6146143330261111,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j01-success-in-error-alert",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.1279402079526335,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j02-alert-for-static-content",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.12654441688209772,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j03-button-for-navigation",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.16025670804083347,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j04-link-for-action",
+      "detected": [
+        "button-for-navigation"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-for-navigation",
+            "element": "a[href='#']",
+            "explanation": "The link is used to delete a draft, which should be a button."
+          }
+        ]
+      },
+      "latency_s": 0.591022958047688,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j05-accordion-hides-requirements",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.15307445893995464,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j06-step-indicator-mismatch",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.20384491700679064,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j07-tag-as-filter",
+      "detected": [
+        "tag-used-as-control"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "tag-used-as-control",
+            "element": "span.usa-tag",
+            "explanation": "A usa-tag is used as an interactive control (filter). Tags are static labels."
+          }
+        ]
+      },
+      "latency_s": 0.6088407088536769,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j08-vague-link-text",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.12002695887349546,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c01-correct-alert",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.125225167023018,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c02-correct-accordion",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.15368620911613107,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c03-correct-form",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.15416462486609817,
+      "error": null,
+      "extra": {}
+    }
+  ]
+}

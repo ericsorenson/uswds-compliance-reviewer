@@ -1,0 +1,417 @@
+{
+  "system": "ollama:qwen3.5:4b",
+  "results": [
+    {
+      "case_id": "r01-misspelled-button-class",
+      "detected": [
+        "unknown-usa-class"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "unknown-usa-class",
+            "element": "<button>",
+            "explanation": "The class 'usa-buton' is misspelled. The correct USWDS class is 'usa-button'. This typo will prevent the component from styling correctly."
+          }
+        ]
+      },
+      "latency_s": 2.051436500158161,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r02-alert-missing-body",
+      "detected": [
+        "alert-missing-body"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-body",
+            "element": "<div class=\"usa-alert usa-alert--warning\">...</div>",
+            "explanation": "The alert content is not wrapped in a <div class='usa-alert__body'>. The heading and text are direct children of the alert, which violates USWDS structure requirements."
+          }
+        ]
+      },
+      "latency_s": 1.551126291975379,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r03-alert-missing-variant",
+      "detected": [
+        "alert-missing-variant"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-variant",
+            "element": "<div class=\"usa-alert\">",
+            "explanation": "The usa-alert component is missing a type modifier (e.g., --info, --warning, --error, --success, --emergency). Without this, the alert's severity and styling are undefined."
+          }
+        ]
+      },
+      "latency_s": 1.3210470001213253,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r04-accordion-div-toggle",
+      "detected": [
+        "accordion-button-not-button"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "accordion-button-not-button",
+            "element": "<div class=\"usa-accordion__button\" ...>",
+            "explanation": "The element with class `usa-accordion__button` is a `<div>`, but the USWDS specification requires this toggle to be a `<button>` element for proper accessibility and keyboard interaction."
+          }
+        ]
+      },
+      "latency_s": 1.3646350409835577,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r05-accordion-missing-aria",
+      "detected": [
+        "accordion-missing-aria"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "accordion-missing-aria",
+            "element": "<button type=\"button\" class=\"usa-accordion__button\">Can I apply online?</button>",
+            "explanation": "The accordion toggle button is missing the required `aria-expanded` and `aria-controls` attributes. Additionally, the `aria-controls` attribute should point to the content panel's ID (`faq-2`), which is currently absent."
+          }
+        ]
+      },
+      "latency_s": 1.590903582982719,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r06-button-on-div",
+      "detected": [
+        "alert-for-static-content",
+        "button-wrong-element"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-wrong-element",
+            "element": "<div class=\"usa-button\" ...>",
+            "explanation": "The element with class `usa-button` is a `<div>`, not a `<button>` or `<a>` element. USWDS requires buttons to be actual interactive elements."
+          },
+          {
+            "issue": "alert-for-static-content",
+            "element": "<form class=\"usa-form\"> ... <div class=\"usa-button\" ...>",
+            "explanation": "The form contains a static instruction ('Find offices') rather than urgent or critical information. This content is better suited for plain text or a summary box, not an alert component."
+          }
+        ]
+      },
+      "latency_s": 2.3750266248825938,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r07-button-link-no-href",
+      "detected": [
+        "button-wrong-element"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-wrong-element",
+            "element": "<a>",
+            "explanation": "The element with class 'usa-button' is an anchor tag (<a>) instead of a button. While links can be styled as buttons, the semantic purpose here (starting an application) suggests a form action or navigation that should use <button> for better accessibility and interaction behavior."
+          }
+        ]
+      },
+      "latency_s": 1.428853458026424,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r08-input-missing-label",
+      "detected": [
+        "form-input-missing-label"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "form-input-missing-label",
+            "element": "<input class=\"usa-input\" id=\"email\" ...>",
+            "explanation": "The input element with id 'email' lacks an associated label. While the placeholder provides context, USWDS best practices recommend using a visible <label> element for accessibility and clarity."
+          }
+        ]
+      },
+      "latency_s": 1.3383274590596557,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r09-card-image-no-alt",
+      "detected": [
+        "unknown-usa-class"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "unknown-usa-class",
+            "element": "<li class=\"usa-card tablet:grid-col-6\">",
+            "explanation": "The class `tablet:grid-col-6` is not a valid USWDS class. Grid classes in USWDS use the format `grid-col-X` (e.g., `grid-col-6`) without prefixes like `tablet:`. The prefix `tablet:` belongs to utility classes for media queries, which are not part of the core component structure."
+          }
+        ]
+      },
+      "latency_s": 1.8829643749631941,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r10-skipped-heading",
+      "detected": [
+        "skipped-heading-level"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "skipped-heading-level",
+            "element": "<h2>Benefits you may qualify for</h2>",
+            "explanation": "The heading level jumps from h2 to h4. Headings should follow a sequential order (e.g., h2 followed by h3). Using h4 here skips the required h3 level."
+          }
+        ]
+      },
+      "latency_s": 1.3620234169065952,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r11-card-missing-container",
+      "detected": [
+        "button-wrong-element"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-wrong-element",
+            "element": "<a href=\"/passports\" class=\"usa-button\">Renew a passport</a>",
+            "explanation": "The element is an `<a>` tag styled with `usa-button`. While links can be buttons, this specific action (renewing a passport) requires user confirmation and interaction. Per USWDS guidelines, actions should use the `usa-button` component rather than a link."
+          }
+        ]
+      },
+      "latency_s": 1.70858820900321,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r12-hardcoded-color",
+      "detected": [
+        "hardcoded-color"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "hardcoded-color",
+            "element": "<button type=\"button\" class=\"usa-button\">",
+            "explanation": "The button uses inline styles for background-color and color with hex values (#1a4480, #ffffff) instead of USWDS design tokens or utility classes."
+          }
+        ]
+      },
+      "latency_s": 1.2728907919954509,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j01-success-in-error-alert",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.20760137494653463,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j02-alert-for-static-content",
+      "detected": [
+        "alert-missing-variant"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-variant",
+            "element": "<div class=\"usa-alert usa-alert--info\">",
+            "explanation": "The alert has a variant modifier (`usa-alert--info`), but the content is static informational text about a program rather than urgent or actionable information. While not strictly broken, using an alert for this type of persistent background content violates USWDS best practices; a summary box or plain text section would be more appropriate."
+          }
+        ]
+      },
+      "latency_s": 1.7071682908572257,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j03-button-for-navigation",
+      "detected": [
+        "button-for-navigation",
+        "button-wrong-element"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-wrong-element",
+            "element": "<button type=\"button\" class=\"usa-button\" onclick=\"window.location.href='/forms/checklist'\">View the forms checklist</button>",
+            "explanation": "The element is a `<button>` with `type=\"button\"`, which is correct for an interactive action. However, the content 'View the forms checklist' describes a navigation destination rather than an action. While buttons can be used for actions, this specific text suggests navigation ('view'), which is better served by a link. If the intent is truly to navigate to a page, a `<a>` tag should be used instead of a `<button>`. This falls under 'button-for-navigation' if the primary purpose is navigation."
+          },
+          {
+            "issue": "button-for-navigation",
+            "element": "<button type=\"button\" class=\"usa-button\" onclick=\"window.location.href='/forms/checklist'\">View the forms checklist</button>",
+            "explanation": "The button's text 'View the forms checklist' implies navigation to a page or section. Navigation actions should use `<a>` tags, not `<button>` elements. Using a button for navigation is semantically incorrect."
+          }
+        ]
+      },
+      "latency_s": 3.87872308306396,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j04-link-for-action",
+      "detected": [
+        "button-for-navigation",
+        "link-for-action"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-for-navigation",
+            "element": "<a href=\"#\" ...>",
+            "explanation": "The link is used to perform an action (delete the draft) via JavaScript. Actions should be buttons, not links."
+          },
+          {
+            "issue": "link-for-action",
+            "element": "<a href=\"#\" class=\"usa-link\" onclick=\"deleteDraft(); return false;\">Delete this draft</a>",
+            "explanation": "The link text 'Delete this draft' performs an action. Link text should describe a destination, not an action."
+          }
+        ]
+      },
+      "latency_s": 2.0812065000645816,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j05-accordion-hides-requirements",
+      "detected": [],
+      "raw": "{\n  \"findings\": [\n    {\n      \"issue\": \"accordion-missing-aria\",\n      \"element\": \"<button type=\\\"button\\\" class=\\\"usa-accordion__button\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"req\\\">More details</button>\",\n      \"explanation\": \"The accordion button has `aria-controls` pointing to `#req`, but the content panel is wrapped in a `<div>` with `id=\"",
+      "latency_s": 28.92092191707343,
+      "error": "invalid output: Expecting ',' delimiter: line 6 column 140 (char 348)",
+      "extra": {}
+    },
+    {
+      "case_id": "j06-step-indicator-mismatch",
+      "detected": [],
+      "raw": "{\n  \"findings\": [\n    {\n      \"issue\": \"unknown-usa-class\",\n      \"element\": \"<div class=\\\"usa-step-indicator\\\" ...>\",\n      \"explanation\": \"The class `usa-step-indicator` is not a standard USWDS component. The official USWDS provides a `usa-step-progress` component, but this custom implementation lacks the required `usa-step-progress__container` wrapper and does not follow the standard structure of that component.\"\n    },\n    {\n      \"issue\": \"alert-missing-body\",\n      \"element\": \"<div class=\\\"usa-alert\\\" ...>\",\n      \"explanation\": \"The alert is missing the required `usa-alert__body` element to wrap its content, as per USWDS guidelines.\"\n    },\n    {\n      \"issue\": \"alert-missing-variant\",\n      \"element\": \"<div class=\\\"usa-alert\\\" ...>\",\n      \"explanation\": \"The alert lacks a type modifier (e.g., `--info`, `--warning`, `--error`, `--success`, `--emergency`).\"\n    },\n    {\n      \"issue\": \"alert-wrong-severity\",\n      \"element\": \"<div class=\\\"usa-alert usa-alert--error\\\" ...>\",\n      \"explanation\": \"The alert uses the `--error` variant, but the content is a success message (user completed personal information), which should use the `--success` variant.\"\n    },\n    {\n      \"issue\": \"alert-for-static-content\",\n      \"element\": \"<div class=\\\"usa-alert\\\" ...>\",\n      \"explanation\": \"The alert contains static, non-urgent background content about application progress. Alerts are intended for urgent or critical messages; a summary box or plain text would be more appropriate.\"\n    },\n    {\n      \"issue\": \"button-wrong-element\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The element with the `usa-button` class is a `<div>`, not a `<button>` or `<a>` element, violating accessibility requirements for interactive elements.\"\n    },\n    {\n      \"issue\": \"button-link-missing-href\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button-like element is a `<div>` without an `href` attribute, making it non-functional as a navigation or action link.\"\n    },\n    {\n      \"issue\": \"button-for-navigation\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button is used for navigation purposes (linking to another page), which should be implemented using a `<a>` tag instead of a button.\"\n    },\n    {\n      \"issue\": \"button-wrong-element\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The element with the `usa-button` class is a `<div>`, not a `<button>` or `<a>` element, violating accessibility requirements for interactive elements.\"\n    },\n    {\n      \"issue\": \"button-link-missing-href\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button-like element is a `<div>` without an `href` attribute, making it non-functional as a navigation or action link.\"\n    },\n    {\n      \"issue\": \"button-for-navigation\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button is used for navigation purposes (linking to another page), which should be implemented using a `<a>` tag instead of a button.\"\n    },\n    {\n      \"issue\": \"button-wrong-element\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The element with the `usa-button` class is a `<div>`, not a `<button>` or `<a>` element, violating accessibility requirements for interactive elements.\"\n    },\n    {\n      \"issue\": \"button-link-missing-href\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button-like element is a `<div>` without an `href` attribute, making it non-functional as a navigation or action link.\"\n    },\n    {\n      \"issue\": \"button-for-navigation\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button is used for navigation purposes (linking to another page), which should be implemented using a `<a>` tag instead of a button.\"\n    },\n    {\n      \"issue\": \"button-wrong-element\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The element with the `usa-button` class is a `<div>`, not a `<button>` or `<a>` element, violating accessibility requirements for interactive elements.\"\n    },\n    {\n      \"issue\": \"button-link-missing-href\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button-like element is a `<div>` without an `href` attribute, making it non-functional as a navigation or action link.\"\n    },\n    {\n      \"issue\": \"button-for-navigation\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button is used for navigation purposes (linking to another page), which should be implemented using a `<a>` tag instead of a button.\"\n    },\n    {\n      \"issue\": \"button-wrong-element\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The element with the `usa-button` class is a `<div>`, not a `<button>` or `<a>` element, violating accessibility requirements for interactive elements.\"\n    },\n    {\n      \"issue\": \"button-link-missing-href\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button-like element is a `<div>` without an `href` attribute, making it non-functional as a navigation or action link.\"\n    },\n    {\n      \"issue\": \"button-for-navigation\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button is used for navigation purposes (linking to another page), which should be implemented using a `<a>` tag instead of a button.\"\n    },\n    {\n      \"issue\": \"button-wrong-element\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The element with the `usa-button` class is a `<div>`, not a `<button>` or `<a>` element, violating accessibility requirements for interactive elements.\"\n    },\n    {\n      \"issue\": \"button-link-missing-href\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button-like element is a `<div>` without an `href` attribute, making it non-functional as a navigation or action link.\"\n    },\n    {\n      \"issue\": \"button-for-navigation\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button is used for navigation purposes (linking to another page), which should be implemented using a `<a>` tag instead of a button.\"\n    },\n    {\n      \"issue\": \"button-wrong-element\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The element with the `usa-button` class is a `<div>`, not a `<button>` or `<a>` element, violating accessibility requirements for interactive elements.\"\n    },\n    {\n      \"issue\": \"button-link-missing-href\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button-like element is a `<div>` without an `href` attribute, making it non-functional as a navigation or action link.\"\n    },\n    {\n      \"issue\": \"button-for-navigation\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button is used for navigation purposes (linking to another page), which should be implemented using a `<a>` tag instead of a button.\"\n    },\n    {\n      \"issue\": \"button-wrong-element\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The element with the `usa-button` class is a `<div>`, not a `<button>` or `<a>` element, violating accessibility requirements for interactive elements.\"\n    },\n    {\n      \"issue\": \"button-link-missing-href\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button-like element is a `<div>` without an `href` attribute, making it non-functional as a navigation or action link.\"\n    },\n    {\n      \"issue\": \"button-for-navigation\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",\n      \"explanation\": \"The button is used for navigation purposes (linking to another page), which should be implemented using a `<a>` tag instead of a button.\"\n    },\n    {\n      \"issue\": \"button-wrong-element\",\n      \"element\": \"<div class=\\\"usa-button\\\" ...>\",",
+      "latency_s": 28.999655541963875,
+      "error": "invalid output: Expecting property name enclosed in double quotes: line 150 column 51 (char 7959)",
+      "extra": {}
+    },
+    {
+      "case_id": "j07-tag-as-filter",
+      "detected": [
+        "tag-used-as-control"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "tag-used-as-control",
+            "element": "<span class=\"usa-tag\" onclick=\"...\">Housing</span>",
+            "explanation": "The `usa-tag` component is a static label and should not be used as an interactive control. The `onclick` attribute makes it functional, but tags are designed for display-only purposes. Use a `button` or `link` instead."
+          },
+          {
+            "issue": "tag-used-as-control",
+            "element": "<span class=\"usa-tag\" onclick=\"...\">Health</span>",
+            "explanation": "The `usa-tag` component is a static label and should not be used as an interactive control. The `onclick` attribute makes it functional, but tags are designed for display-only purposes. Use a `button` or `link` instead."
+          },
+          {
+            "issue": "tag-used-as-control",
+            "element": "<span class=\"usa-tag\" onclick=\"...\">Education</span>",
+            "explanation": "The `usa-tag` component is a static label and should not be used as an interactive control. The `onclick` attribute makes it functional, but tags are designed for display-only purposes. Use a `button` or `link` instead."
+          }
+        ]
+      },
+      "latency_s": 4.146580749889836,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j08-vague-link-text",
+      "detected": [
+        "vague-link-text"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "vague-link-text",
+            "element": "<a class=\"usa-link\" href=\"/guidelines-2026.pdf\">click here</a>",
+            "explanation": "The link text 'click here' is vague and does not describe the destination or purpose of the link. It should be replaced with descriptive text like 'read the 2026 income limits'."
+          }
+        ]
+      },
+      "latency_s": 1.5323348750825971,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c01-correct-alert",
+      "detected": [
+        "alert-missing-variant"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-variant",
+            "element": "<div class=\"usa-alert usa-alert--success\">",
+            "explanation": "The alert has a variant modifier (`usa-alert--success`), but the content is wrapped in `usa-alert__body`. While this is valid structure, the issue here is that the alert type matches the message (success for payment received). However, upon closer inspection of the rules, there are no actual problems with this snippet. The alert has a variant, it has a body, and the content fits the severity."
+          }
+        ]
+      },
+      "latency_s": 2.007443458074704,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c02-correct-accordion",
+      "detected": [
+        "alert-missing-body",
+        "alert-missing-variant"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-body",
+            "element": "<div class=\"usa-alert\" ...>",
+            "explanation": "The alert component is missing the required usa-alert__body wrapper around its content."
+          },
+          {
+            "issue": "alert-missing-variant",
+            "element": "<div class=\"usa-alert\" ...>",
+            "explanation": "The alert component is missing a type modifier (e.g., --info, --warning, --error)."
+          }
+        ]
+      },
+      "latency_s": 1.8569935001432896,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c03-correct-form",
+      "detected": [],
+      "raw": {
+        "findings": []
+      },
+      "latency_s": 0.23325695912353694,
+      "error": null,
+      "extra": {}
+    }
+  ]
+}

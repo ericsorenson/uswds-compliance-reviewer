@@ -1,0 +1,25 @@
+{
+  "description": "Issue types the reviewer is evaluated on. `category` is rule-catchable (a linter could check it mechanically) or judgment (needs understanding of content or intent). `axe` and `extension` list the rule ids from each tool that count as detecting the issue; an empty list means that tool can't detect it.",
+  "issues": [
+    {"id": "unknown-usa-class", "category": "rule-catchable", "description": "A usa- class that USWDS doesn't define (typo, removed in an older version, or a custom class using the reserved prefix).", "axe": [], "extension": ["unknown-usa-class"]},
+    {"id": "alert-missing-body", "category": "rule-catchable", "description": "A usa-alert whose content isn't wrapped in usa-alert__body.", "axe": [], "extension": ["alert-missing-body"]},
+    {"id": "alert-missing-variant", "category": "rule-catchable", "description": "A usa-alert with no type modifier (--info, --warning, --error, --success, --emergency).", "axe": [], "extension": ["alert-missing-variant"]},
+    {"id": "accordion-button-not-button", "category": "rule-catchable", "description": "An accordion toggle (usa-accordion__button) that isn't a <button> element.", "axe": [], "extension": ["accordion-button-not-button"]},
+    {"id": "accordion-missing-aria", "category": "rule-catchable", "description": "An accordion toggle missing aria-expanded or aria-controls, or whose aria-controls points to a missing panel.", "axe": [], "extension": ["accordion-missing-aria-expanded", "accordion-missing-aria-controls", "accordion-aria-controls-missing-target"]},
+    {"id": "button-wrong-element", "category": "rule-catchable", "description": "usa-button applied to a non-interactive element such as a div or span.", "axe": [], "extension": ["button-wrong-element"]},
+    {"id": "button-link-missing-href", "category": "rule-catchable", "description": "A link styled with usa-button that has no href.", "axe": [], "extension": ["button-link-missing-href"]},
+    {"id": "form-input-missing-label", "category": "rule-catchable", "description": "A form control (usa-input, usa-select, usa-textarea) with no associated label.", "axe": ["label", "select-name"], "extension": []},
+    {"id": "image-missing-alt", "category": "rule-catchable", "description": "An image (for example in usa-card__img) with no alt attribute.", "axe": ["image-alt"], "extension": []},
+    {"id": "skipped-heading-level", "category": "rule-catchable", "description": "Headings skip a level (for example an h2 followed by an h4).", "axe": ["heading-order"], "extension": []},
+    {"id": "card-missing-container", "category": "rule-catchable", "description": "A usa-card whose content isn't wrapped in usa-card__container.", "axe": [], "extension": []},
+    {"id": "hardcoded-color", "category": "rule-catchable", "description": "Inline styles or hex colors on a USWDS component instead of design tokens or utility classes.", "axe": [], "extension": []},
+    {"id": "alert-wrong-severity", "category": "judgment", "description": "The alert type doesn't match the message, such as a success message in an error alert.", "axe": [], "extension": []},
+    {"id": "alert-for-static-content", "category": "judgment", "description": "An alert used for persistent, non-urgent background content; a summary box or plain text fits better.", "axe": [], "extension": []},
+    {"id": "button-for-navigation", "category": "judgment", "description": "A button used to navigate to another page; navigation should be a link.", "axe": [], "extension": []},
+    {"id": "link-for-action", "category": "judgment", "description": "A link used to perform an action (submit, delete, toggle); actions should be buttons.", "axe": [], "extension": []},
+    {"id": "accordion-hides-critical-content", "category": "judgment", "description": "Information most users must read (requirements, deadlines) is hidden in a collapsed accordion.", "axe": [], "extension": []},
+    {"id": "step-indicator-mismatch", "category": "judgment", "description": "The step indicator contradicts itself, for example the highlighted step differs from the step named in the heading.", "axe": [], "extension": []},
+    {"id": "tag-used-as-control", "category": "judgment", "description": "A usa-tag used as an interactive control (button, filter or link); tags are static labels.", "axe": [], "extension": []},
+    {"id": "vague-link-text", "category": "judgment", "description": "Link text that doesn't describe its destination out of context, such as \"click here\".", "axe": [], "extension": []}
+  ]
+}

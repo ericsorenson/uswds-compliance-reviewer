@@ -170,3 +170,12 @@ playwright-report
 
 # Local screenshots
 screenshots/
+
+# Python
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# Raw page snapshots from the real-world survey (large; re-creatable)
+eval/realworld/raw/
+

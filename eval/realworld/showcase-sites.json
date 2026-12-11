@@ -1,0 +1,615 @@
+{
+  "source": "https://designsystem.digital.gov/documentation/showcase/",
+  "fetched": "2026-12-09",
+  "sites": [
+    {
+      "name": "10x",
+      "url": "https://10x.gsa.gov/"
+    },
+    {
+      "name": "Accessibility for Teams",
+      "url": "https://digital.gov/guides/accessibility-for-teams/"
+    },
+    {
+      "name": "Advanced Distributed Learning (ADL) Initiative",
+      "url": "https://adlnet.gov"
+    },
+    {
+      "name": "Agricultural Marketing Service - USDA",
+      "url": "https://www.ams.usda.gov/"
+    },
+    {
+      "name": "Scientific Discoveries - Agricultural Research Service - USDA",
+      "url": "https://scientificdiscoveries.ars.usda.gov/"
+    },
+    {
+      "name": "America's Seed Fund - National Science Foundation",
+      "url": "https://seedfund.nsf.gov/"
+    },
+    {
+      "name": "Army Medical Department Civilian Corps",
+      "url": "https://ameddciviliancorps.amedd.army.mil"
+    },
+    {
+      "name": "Army Publishing Directorate",
+      "url": "https://armypubs.army.mil/"
+    },
+    {
+      "name": "ATF eRegulations",
+      "url": "https://regulations.atf.gov/"
+    },
+    {
+      "name": "Bankruptcy Noticing Center - U.S. Courts",
+      "url": "https://bankruptcynotices.uscourts.gov/"
+    },
+    {
+      "name": "Be Tobacco Free - HHS",
+      "url": "https://betobaccofree.hhs.gov/"
+    },
+    {
+      "name": "The Centers for Medicare and Medicaid Services (CMS) Blue Button API Docs",
+      "url": "https://bluebutton.cms.gov/developers/"
+    },
+    {
+      "name": "Centers of Excellence (GSA)",
+      "url": "https://coe.gsa.gov/"
+    },
+    {
+      "name": "Challenge.gov",
+      "url": "https://www.challenge.gov/"
+    },
+    {
+      "name": "CitizenScience.gov",
+      "url": "https://www.citizenscience.gov/"
+    },
+    {
+      "name": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/"
+    },
+    {
+      "name": "Cloud.gov",
+      "url": "https://cloud.gov/"
+    },
+    {
+      "name": "Cloud.gov Pages",
+      "url": "https://cloud.gov/pages/"
+    },
+    {
+      "name": "CMS Design System",
+      "url": "https://design.cms.gov/"
+    },
+    {
+      "name": "Code.mil",
+      "url": "https://www.code.mil/"
+    },
+    {
+      "name": "Customs and Border Protection",
+      "url": "https://www.cbp.gov/"
+    },
+    {
+      "name": "Cybersecurity Directives",
+      "url": "https://cyber.dhs.gov/directives/"
+    },
+    {
+      "name": "Defense Digital Service",
+      "url": "https://www.dds.mil/"
+    },
+    {
+      "name": "Defense Nuclear Facilities Safety Board",
+      "url": "https://www.dnfsb.gov/"
+    },
+    {
+      "name": "Department of Commerce",
+      "url": "https://commerce.gov/"
+    },
+    {
+      "name": "Department of Homeland Security",
+      "url": "https://www.dhs.gov/"
+    },
+    {
+      "name": "Dietary Guidelines - USDA",
+      "url": "https://www.dietaryguidelines.gov/"
+    },
+    {
+      "name": "Digital Analytics Dashboard",
+      "url": "https://analytics.usa.gov"
+    },
+    {
+      "name": "Digital Service Playbook \u2014 U.S. Digital Service",
+      "url": "https://playbook.cio.gov"
+    },
+    {
+      "name": "Discovery Market Research Tool (GSA)",
+      "url": "https://discovery.gsa.gov/"
+    },
+    {
+      "name": "EPA.gov - U.S. Environmental Protection Agency",
+      "url": "https://www.epa.gov/"
+    },
+    {
+      "name": "EPA Clean Water Jurisdictional Determinations",
+      "url": "https://watersgeo.epa.gov/cwa/CWA-JDs/"
+    },
+    {
+      "name": "Export Compliance Assistance Program (ECAP)",
+      "url": "https://nnsa.nsis.anl.gov/ecap/"
+    },
+    {
+      "name": "Farm Credit Administration",
+      "url": "https://www.fca.gov/"
+    },
+    {
+      "name": "Farm Credit System Insurance Corporation",
+      "url": "https://www.fcsic.gov/"
+    },
+    {
+      "name": "Federal Data Strategy",
+      "url": "https://strategy.data.gov/"
+    },
+    {
+      "name": "Federal Deposit Insurance Corporation (FDIC)",
+      "url": "https://fdic.gov/"
+    },
+    {
+      "name": "Federal Election Commission",
+      "url": "https://www.fec.gov/"
+    },
+    {
+      "name": "Federal Election Commission Legal Documents",
+      "url": "https://www.fec.gov/regulations/"
+    },
+    {
+      "name": "Federal Financing Bank",
+      "url": "https://www.ffb.gov/"
+    },
+    {
+      "name": "Federal Front Door",
+      "url": "https://labs.usa.gov/"
+    },
+    {
+      "name": "Federal Privacy Council",
+      "url": "https://www.fpc.gov/"
+    },
+    {
+      "name": "Federal Public Key Infrastructure Guides",
+      "url": "https://www.idmanagement.gov/fpki/"
+    },
+    {
+      "name": "FedRAMP",
+      "url": "https://www.fedramp.gov/"
+    },
+    {
+      "name": "FedRAMP Marketplace",
+      "url": "https://marketplace.fedramp.gov/"
+    },
+    {
+      "name": "FedRAMP Tailored",
+      "url": "https://tailored.fedramp.gov/"
+    },
+    {
+      "name": "FOIA",
+      "url": "https://www.foia.gov/"
+    },
+    {
+      "name": "Foster Youth Experience Map",
+      "url": "https://github.com/presidential-innovation-fellows/fyem-jekyll",
+      "skip": "GitHub repository, not a website"
+    },
+    {
+      "name": "General Services Administration",
+      "url": "https://gsa.gov"
+    },
+    {
+      "name": "General Services Administration - Tech at GSA",
+      "url": "https://tech.gsa.gov/"
+    },
+    {
+      "name": "get.gov",
+      "url": "https://get.gov/"
+    },
+    {
+      "name": "GI Bill Comparison Tool (Vets.gov)",
+      "url": "https://www.vets.gov/gi-bill-comparison-tool"
+    },
+    {
+      "name": "openGSA - GSA Open Technology",
+      "url": "https://open.gsa.gov/"
+    },
+    {
+      "name": "HealthCare.gov",
+      "url": "https://www.healthcare.gov/"
+    },
+    {
+      "name": "Hack the Pay Gap",
+      "url": "https://paygap.pif.gov/"
+    },
+    {
+      "name": "Healthcare.gov Tax Tool",
+      "url": "https://www.healthcare.gov/tax-tool/"
+    },
+    {
+      "name": "Home Mortgage Disclosure Act",
+      "url": "https://ffiec.cfpb.gov/"
+    },
+    {
+      "name": "The HTTPS-Only Standard",
+      "url": "https://https.cio.gov/"
+    },
+    {
+      "name": "Institute of Museum and Library Services",
+      "url": "https://imls.gov/"
+    },
+    {
+      "name": "Interagency Working Group on U.S. Government-Sponsored International Exchanges and Training (IAWG)",
+      "url": "https://iawg.gov/"
+    },
+    {
+      "name": "IT Dashboard",
+      "url": "https://itdashboard.gov/"
+    },
+    {
+      "name": "Join an NIEHS Study - National Institute of Environmental Health Sciences",
+      "url": "https://joinastudy.niehs.nih.gov/"
+    },
+    {
+      "name": "LINCS - Adult Education and Literacy - U.S. Department of Education",
+      "url": "https://lincs.ed.gov/"
+    },
+    {
+      "name": "Legislative Branch Innovation Hub",
+      "url": "https://usgpo.github.io/innovation/"
+    },
+    {
+      "name": "Login.gov",
+      "url": "https://www.login.gov/"
+    },
+    {
+      "name": "Manufacturing USA",
+      "url": "https://www.manufacturing.gov/"
+    },
+    {
+      "name": "Medicaid",
+      "url": "https://www.medicaid.gov/"
+    },
+    {
+      "name": "MyMedicare",
+      "url": "https://www.mymedicare.gov/"
+    },
+    {
+      "name": "NASA General Coordinates Network (GCN)",
+      "url": "https://gcn.nasa.gov"
+    },
+    {
+      "name": "NASA Glenn Research Center",
+      "url": "https://www1.grc.nasa.gov"
+    },
+    {
+      "name": "NASA Human Computer Interaction Group",
+      "url": "https://hci.arc.nasa.gov"
+    },
+    {
+      "name": "National Agricultural Statistics Service - USDA",
+      "url": "https://release.nass.usda.gov/"
+    },
+    {
+      "name": "National Archives and Records Administration",
+      "url": "https://archives.gov"
+    },
+    {
+      "name": "National Archives Museum",
+      "url": "https://museum.archives.gov/"
+    },
+    {
+      "name": "National Blue Ribbon Schools",
+      "url": "https://nationalblueribbonschools.ed.gov"
+    },
+    {
+      "name": "National Environmental Satellite Data and Information Service (NOAA)",
+      "url": "https://www.nesdis.noaa.gov/"
+    },
+    {
+      "name": "National Initiative for Cybersecurity Careers & Studies (NICCS)",
+      "url": "https://niccs.us-cert.gov/"
+    },
+    {
+      "name": "National Institutes of Health",
+      "url": "https://www.nih.gov/"
+    },
+    {
+      "name": "The National Flood Insurance Program (FloodSmart)",
+      "url": "https://www.floodsmart.gov/"
+    },
+    {
+      "name": "National Library of Medicine Customer Support",
+      "url": "https://support.nlm.nih.gov"
+    },
+    {
+      "name": "National Science Foundation (Beta)",
+      "url": "https://beta.nsf.gov/"
+    },
+    {
+      "name": "Navy 6th Fleet",
+      "url": "https://www.c6f.navy.mil/"
+    },
+    {
+      "name": "Oak Ridge Institute for Science and Education (ORISE)",
+      "url": "https://orise.orau.gov/"
+    },
+    {
+      "name": "Office of Evaluation Sciences",
+      "url": "https://oes.gsa.gov/"
+    },
+    {
+      "name": "Office of the Historian - Department of State",
+      "url": "https://history.state.gov/"
+    },
+    {
+      "name": "OpenFDA",
+      "url": "https://open.fda.gov/"
+    },
+    {
+      "name": "Open Opportunities",
+      "url": "https://openopps.usajobs.gov/"
+    },
+    {
+      "name": "Open Source @ NSA (National Security Administration)",
+      "url": "https://code.nsa.gov/"
+    },
+    {
+      "name": "Opioids.gov",
+      "url": "https://www.opioids.gov/"
+    },
+    {
+      "name": "The Opportunity Project",
+      "url": "http://opportunity.census.gov/"
+    },
+    {
+      "name": "Pandemic Oversight",
+      "url": "https://www.pandemicoversight.gov/"
+    },
+    {
+      "name": "Pathogen Detection - NCBI",
+      "url": "https://www.ncbi.nlm.nih.gov/pathogens/"
+    },
+    {
+      "name": "Pension Benefit Guaranty Corporation",
+      "url": "https://www.pbgc.gov/"
+    },
+    {
+      "name": "Performance.gov",
+      "url": "https://www.performance.gov/"
+    },
+    {
+      "name": "PIV Usage Guidelines",
+      "url": "https://www.idmanagement.gov/university/piv/"
+    },
+    {
+      "name": "Plainlanguage.gov",
+      "url": "https://plainlanguage.gov/"
+    },
+    {
+      "name": "The Privacy and Civil Liberties Oversight Board",
+      "url": "https://www.pclob.gov/"
+    },
+    {
+      "name": "PubMed - U.S. National Library of Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      "name": "SAM Web Design Standards",
+      "url": "https://github.com/GSA/sam-design-system-site",
+      "skip": "GitHub repository, not a website"
+    },
+    {
+      "name": "SBA Brand Guide",
+      "url": "https://www.sba.gov"
+    },
+    {
+      "name": "SBA Certify - U.S. Small Business Administration",
+      "url": "https://certify.sba.gov/"
+    },
+    {
+      "name": "Search.gov",
+      "url": "https://search.gov/"
+    },
+    {
+      "name": "Small Business Administration (SBA)",
+      "url": "https://www.sba.gov/brand/"
+    },
+    {
+      "name": "Social and Behavioral Sciences",
+      "url": "https://sbst.gov/"
+    },
+    {
+      "name": "StopBullying.gov",
+      "url": "https://www.stopbullying.gov/"
+    },
+    {
+      "name": "Supreme Court of the United States",
+      "url": "https://www.supremecourt.gov/"
+    },
+    {
+      "name": "TechFAR Hub",
+      "url": "https://techfarhub.cio.gov/"
+    },
+    {
+      "name": "Technology Modernization Fund",
+      "url": "https://tmf.cio.gov/"
+    },
+    {
+      "name": "Thrift Savings Plan (TSP)",
+      "url": "https://www.tsp.gov/"
+    },
+    {
+      "name": "Touchpoints",
+      "url": "https://touchpoints.digital.gov/"
+    },
+    {
+      "name": "Transportation Security Administration (TSA)",
+      "url": "https://www.tsa.gov/"
+    },
+    {
+      "name": "U.S. Access Board",
+      "url": "https://www.access-board.gov"
+    },
+    {
+      "name": "U.S. Agency for Global Media",
+      "url": "https://www.usagm.gov/"
+    },
+    {
+      "name": "U.S. Agency for International Development (USAID)",
+      "url": "https://www.usaid.gov/"
+    },
+    {
+      "name": "U.S. Army Medical Center of Excellence (MEDCoE)",
+      "url": "https://medcoe.army.mil"
+    },
+    {
+      "name": "U.S. Data Federation",
+      "url": "http://federation.data.gov/"
+    },
+    {
+      "name": "U.S. Department of Agriculture (USDA)",
+      "url": "https://www.usda.gov/"
+    },
+    {
+      "name": "U.S. Department of Justice - Civil Rights Division",
+      "url": "https://civilrights.justice.gov/"
+    },
+    {
+      "name": "U.S. Department of Labor",
+      "url": "https://www.dol.gov/"
+    },
+    {
+      "name": "U.S. Department of the Treasury",
+      "url": "https://home.treasury.gov/"
+    },
+    {
+      "name": "U.S. Department of Veterans Affairs",
+      "url": "https://va.gov"
+    },
+    {
+      "name": "U.S. Digital Service",
+      "url": "https://www.usds.gov/"
+    },
+    {
+      "name": "U.S. Federal Labor Relations Authority",
+      "url": "https://www.flra.gov/"
+    },
+    {
+      "name": "U.S. Indicators For The Sustainable Development Goals",
+      "url": "https://sdg.data.gov/"
+    },
+    {
+      "name": "Unified Shared Services Management",
+      "url": "https://www.ussm.gov/"
+    },
+    {
+      "name": "United States Citizenship and Immigration Services (USCIS)",
+      "url": "https://www.uscis.gov/"
+    },
+    {
+      "name": "United States Courts",
+      "url": "http://www.uscourts.gov/"
+    },
+    {
+      "name": "United States Interagency Council on Homelessness",
+      "url": "https://www.usich.gov/"
+    },
+    {
+      "name": "United States Sentencing Commission Guidelines Manual",
+      "url": "https://guidelines.ussc.gov/"
+    },
+    {
+      "name": "Unlocking Federal Talent",
+      "url": "https://unlocktalent.gov/"
+    },
+    {
+      "name": "United States Kimberley Process Authority (USKPA)",
+      "url": "https://www.uskpa.org/"
+    },
+    {
+      "name": "USA.gov",
+      "url": "https://usa.gov"
+    },
+    {
+      "name": "USAID",
+      "url": "https://www.usaid.gov/",
+      "skip": "duplicate URL"
+    },
+    {
+      "name": "USAJOBS",
+      "url": "https://www.usajobs.gov/"
+    },
+    {
+      "name": "USAJOBS Data Science Careers",
+      "url": "https://data-science.usajobs.gov/"
+    },
+    {
+      "name": "USAspending.gov",
+      "url": "https://www.usaspending.gov/"
+    },
+    {
+      "name": "USDA Economic Research Service",
+      "url": "http://www.ers.usda.gov/"
+    },
+    {
+      "name": "USDA New Farmers",
+      "url": "https://newfarmers.usda.gov/"
+    },
+    {
+      "name": "USDA Farm Service Agency Design System",
+      "url": "https://github.com/USDA-FSA/fsa-design-system",
+      "skip": "GitHub repository, not a website"
+    },
+    {
+      "name": "USDA School Meal Application Prototype",
+      "url": "https://www.fns.usda.gov/apps/school-meals/web-based-prototype/docs/index.html#"
+    },
+    {
+      "name": "USDS documentation website template",
+      "url": "https://github.com/usds/uswds-docs-template",
+      "skip": "GitHub repository, not a website"
+    },
+    {
+      "name": "USGS Earthquake Hazards Program",
+      "url": "http://earthquake.usgs.gov/theme/"
+    },
+    {
+      "name": "USGS.gov - U.S. Geological Survey",
+      "url": "https://www.usgs.gov/"
+    },
+    {
+      "name": "USGS Publications Warehouse",
+      "url": "https://pubs.usgs.gov/"
+    },
+    {
+      "name": "VA Developer Portal",
+      "url": "https://developer.va.gov/"
+    },
+    {
+      "name": "vote.gov",
+      "url": "https://vote.gov/"
+    },
+    {
+      "name": "Water Data for the Nation (USGS)",
+      "url": "https://waterdata.usgs.gov/blog/"
+    },
+    {
+      "name": "We the People (Petition the White House)",
+      "url": "https://petitions.whitehouse.gov/"
+    },
+    {
+      "name": "The White House",
+      "url": "https://www.whitehouse.gov/"
+    },
+    {
+      "name": "WIC Works Resource System - USDA",
+      "url": "https://wicworks.fns.usda.gov/"
+    },
+    {
+      "name": "Worker.gov",
+      "url": "https://www.worker.gov/"
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "system": "ollama:llama3.2:3b",
+  "results": [
+    {
+      "case_id": "r01-misspelled-button-class",
+      "detected": [
+        "unknown-usa-class"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "unknown-usa-class",
+            "element": "button",
+            "explanation": "The class 'usa-buton' is not a valid USWDS class. The correct class name is 'usa-button'."
+          }
+        ]
+      },
+      "latency_s": 1.9255799578968436,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r02-alert-missing-body",
+      "detected": [
+        "alert-missing-variant"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-variant",
+            "element": "div usa-alert usa-alert--warning",
+            "explanation": "The usa-alert component is missing a type modifier (--warning)."
+          }
+        ]
+      },
+      "latency_s": 0.6314515420235693,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r03-alert-missing-variant",
+      "detected": [
+        "alert-missing-variant"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-variant",
+            "element": "usa-alert",
+            "explanation": "The alert type is not specified. It should be one of: --info, --warning, --error, --success, --emergency."
+          }
+        ]
+      },
+      "latency_s": 0.6884380411356688,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r04-accordion-div-toggle",
+      "detected": [
+        "accordion-missing-aria"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "accordion-missing-aria",
+            "element": "div.usa-accordion__button",
+            "explanation": "The aria-expanded attribute is present, but the aria-controls attribute is missing or points to a missing panel."
+          }
+        ]
+      },
+      "latency_s": 0.6751671249512583,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r05-accordion-missing-aria",
+      "detected": [
+        "accordion-missing-aria"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "accordion-missing-aria",
+            "element": "div#faq-2",
+            "explanation": "The accordion toggle is missing aria-expanded or aria-controls, or whose aria-controls points to a missing panel."
+          }
+        ]
+      },
+      "latency_s": 0.6470962921157479,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r06-button-on-div",
+      "detected": [
+        "alert-missing-body",
+        "button-link-missing-href",
+        "button-wrong-element"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-wrong-element",
+            "element": "div.usa-button",
+            "explanation": "usa-button applied to a non-interactive element"
+          },
+          {
+            "issue": "alert-missing-body",
+            "element": "div.usa-button",
+            "explanation": "usa-alert whose content isn't wrapped in usa-alert__body"
+          },
+          {
+            "issue": "button-link-missing-href",
+            "element": "div.usa-button",
+            "explanation": "A link styled with usa-button that has no href"
+          }
+        ]
+      },
+      "latency_s": 1.2993049579672515,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r07-button-link-no-href",
+      "detected": [
+        "button-wrong-element"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-wrong-element",
+            "element": "a",
+            "explanation": "usa-button applied to a non-interactive element"
+          }
+        ]
+      },
+      "latency_s": 0.539924583164975,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r08-input-missing-label",
+      "detected": [
+        "button-wrong-element",
+        "form-input-missing-label"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "form-input-missing-label",
+            "element": "input",
+            "explanation": "The input field is missing a label. A label should be provided for the input field to make it accessible."
+          },
+          {
+            "issue": "button-wrong-element",
+            "element": "button",
+            "explanation": "The button is applied to a non-interactive element (the form). The button class should be applied to a button element."
+          }
+        ]
+      },
+      "latency_s": 1.0848118329886347,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r09-card-image-no-alt",
+      "detected": [
+        "alert-missing-variant",
+        "alert-wrong-severity",
+        "card-missing-container",
+        "image-missing-alt",
+        "vague-link-text"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "card-missing-container",
+            "element": "ul.usa-card-group",
+            "explanation": "The usa-card group should contain a usa-card element."
+          },
+          {
+            "issue": "alert-wrong-severity",
+            "element": "div.usa-card__body",
+            "explanation": "The alert type doesn't match the message. The message is informative, but the alert type is not specified."
+          },
+          {
+            "issue": "alert-missing-variant",
+            "element": "div.usa-card__body",
+            "explanation": "The usa-alert element is missing a type modifier (--info, --warning, --error, --success, --emergency)."
+          },
+          {
+            "issue": "image-missing-alt",
+            "element": "div.usa-card__img",
+            "explanation": "The image element is missing an alt attribute."
+          },
+          {
+            "issue": "vague-link-text",
+            "element": "a.usa-button",
+            "explanation": "The link text 'Explore loans' doesn't describe its destination out of context."
+          }
+        ]
+      },
+      "latency_s": 2.419120915932581,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r10-skipped-heading",
+      "detected": [
+        "alert-missing-body",
+        "alert-missing-variant",
+        "card-missing-container",
+        "skipped-heading-level"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-body",
+            "element": "section",
+            "explanation": "The section element is missing a usa-alert component to wrap its content."
+          },
+          {
+            "issue": "alert-missing-variant",
+            "element": "section",
+            "explanation": "The section element is missing a type modifier (--info, --warning, --error, --success, --emergency) to indicate its alert level."
+          },
+          {
+            "issue": "card-missing-container",
+            "element": "section",
+            "explanation": "The section element is missing a usa-card component to wrap its content."
+          },
+          {
+            "issue": "skipped-heading-level",
+            "element": "h2",
+            "explanation": "The h2 element is followed by an h4 element, which skips a heading level."
+          }
+        ]
+      },
+      "latency_s": 1.8394807921722531,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r11-card-missing-container",
+      "detected": [
+        "alert-wrong-severity",
+        "button-for-navigation",
+        "card-missing-container",
+        "link-for-action"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "card-missing-container",
+            "element": "ul.usa-card-group",
+            "explanation": "The usa-card group should be wrapped in usa-card__container."
+          },
+          {
+            "issue": "alert-wrong-severity",
+            "element": "a.usa-button",
+            "explanation": "The alert type doesn't match the message. The button is styled as a success button, but the message is about renewing a passport, which is a process that can be error-prone and potentially frustrating."
+          },
+          {
+            "issue": "button-for-navigation",
+            "element": "a.usa-button",
+            "explanation": "The button is used to navigate to another page, which is not the typical use case for a button."
+          },
+          {
+            "issue": "link-for-action",
+            "element": "a.usa-button",
+            "explanation": "The link is used to perform an action (submitting a form), which is not the typical use case for a button."
+          }
+        ]
+      },
+      "latency_s": 2.177749958122149,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "r12-hardcoded-color",
+      "detected": [
+        "button-wrong-element"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-wrong-element",
+            "element": "button",
+            "explanation": "usa-button applied to a non-interactive element"
+          }
+        ]
+      },
+      "latency_s": 0.5088772499002516,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j01-success-in-error-alert",
+      "detected": [
+        "alert-missing-variant"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-variant",
+            "element": "div.usa-alert usa-alert--error",
+            "explanation": "The alert type is set to --error, but the message does not indicate an error. The message could be improved to better match the severity of the alert."
+          }
+        ]
+      },
+      "latency_s": 0.7835326669737697,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j02-alert-for-static-content",
+      "detected": [
+        "alert-missing-variant"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-variant",
+            "element": "div.usa-alert.usa-alert--info",
+            "explanation": "The alert type is --info, but the variant is missing. The variant should be one of --info, --warning, --error, --success, --emergency."
+          }
+        ]
+      },
+      "latency_s": 0.8086205420549959,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j03-button-for-navigation",
+      "detected": [
+        "button-for-navigation"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-for-navigation",
+            "element": "button",
+            "explanation": "Navigation should be a link, not a button."
+          }
+        ]
+      },
+      "latency_s": 0.5352834579534829,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j04-link-for-action",
+      "detected": [
+        "button-for-navigation"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "button-for-navigation",
+            "element": "a",
+            "explanation": "A button should be used to navigate to another page, not an anchor tag."
+          }
+        ]
+      },
+      "latency_s": 0.558200916973874,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j05-accordion-hides-requirements",
+      "detected": [
+        "accordion-missing-aria",
+        "alert-missing-body",
+        "alert-missing-variant",
+        "button-link-missing-href",
+        "button-wrong-element",
+        "card-missing-container"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "card-missing-container",
+            "element": "div",
+            "explanation": "The usa-card component is missing the usa-card__container class, which is required for the component to function correctly."
+          },
+          {
+            "issue": "alert-missing-body",
+            "element": "div",
+            "explanation": "The usa-alert component is missing the usa-alert__body class, which is required for the component to function correctly."
+          },
+          {
+            "issue": "alert-missing-variant",
+            "element": "div",
+            "explanation": "The usa-alert component is missing the type modifier (--info, --warning, --error, --success, --emergency), which is required to indicate the severity of the alert."
+          },
+          {
+            "issue": "accordion-missing-aria",
+            "element": "button",
+            "explanation": "The usa-accordion__button element is missing aria-expanded and aria-controls attributes, which are required for the component to function correctly."
+          },
+          {
+            "issue": "button-wrong-element",
+            "element": "a",
+            "explanation": "The usa-button class is applied to a non-interactive element (a), which is not a suitable use case for the component."
+          },
+          {
+            "issue": "button-link-missing-href",
+            "element": "a",
+            "explanation": "The usa-button class is applied to a link element (a) that is missing the href attribute, which is required for the link to function correctly."
+          }
+        ]
+      },
+      "latency_s": 3.2054074588231742,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j06-step-indicator-mismatch",
+      "detected": [
+        "accordion-hides-critical-content",
+        "step-indicator-mismatch"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "accordion-hides-critical-content",
+            "element": "li.usa-step-indicator__segment",
+            "explanation": "The 'Supporting documents' segment is not highlighted, which may hide critical information from users."
+          },
+          {
+            "issue": "step-indicator-mismatch",
+            "element": "li.usa-step-indicator__segment",
+            "explanation": "The 'Supporting documents' segment is not highlighted, which contradicts the step name 'Supporting documents'."
+          }
+        ]
+      },
+      "latency_s": 1.278906166087836,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j07-tag-as-filter",
+      "detected": [
+        "tag-used-as-control"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "tag-used-as-control",
+            "element": "span",
+            "explanation": "The usa-tag element is being used as an interactive control (button) with the onclick attribute. Tags are typically used as static labels."
+          }
+        ]
+      },
+      "latency_s": 0.6697123751509935,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "j08-vague-link-text",
+      "detected": [
+        "vague-link-text"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "vague-link-text",
+            "element": "a",
+            "explanation": "The link text 'click here' does not describe its destination out of context."
+          }
+        ]
+      },
+      "latency_s": 0.5654962919652462,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c01-correct-alert",
+      "detected": [
+        "alert-missing-variant"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "alert-missing-variant",
+            "element": "usa-alert",
+            "explanation": "The usa-alert does not have a type modifier (--info, --warning, --error, --success, --emergency)."
+          }
+        ]
+      },
+      "latency_s": 0.6624111249111593,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c02-correct-accordion",
+      "detected": [
+        "accordion-missing-aria"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "accordion-missing-aria",
+            "element": "div#faq-ok",
+            "explanation": "The accordion toggle's aria-controls attribute points to the panel, but the panel itself is missing aria-expanded and aria-controls attributes."
+          }
+        ]
+      },
+      "latency_s": 0.7098090001381934,
+      "error": null,
+      "extra": {}
+    },
+    {
+      "case_id": "c03-correct-form",
+      "detected": [
+        "button-wrong-element",
+        "form-input-missing-label"
+      ],
+      "raw": {
+        "findings": [
+          {
+            "issue": "form-input-missing-label",
+            "element": "input",
+            "explanation": "The input field is missing a label. A label should be provided for every form control."
+          },
+          {
+            "issue": "button-wrong-element",
+            "element": "button",
+            "explanation": "The button is not a direct child of the form. It should be a direct child of the form element."
+          }
+        ]
+      },
+      "latency_s": 1.0602460419759154,
+      "error": null,
+      "extra": {}
+    }
+  ]
+}

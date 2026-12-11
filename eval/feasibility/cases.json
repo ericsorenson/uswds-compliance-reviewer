@@ -1,0 +1,160 @@
+{
+  "description": "Feasibility test cases: hand-written USWDS snippets, each isolating one issue (r = rule-catchable, j = judgment, c = correct markup with no issues). `expected` lists taxonomy ids from ../taxonomy.json.",
+  "cases": [
+    {
+      "id": "r01-misspelled-button-class",
+      "file": "cases/r01-misspelled-button-class.html",
+      "expected": [
+        "unknown-usa-class"
+      ]
+    },
+    {
+      "id": "r02-alert-missing-body",
+      "file": "cases/r02-alert-missing-body.html",
+      "expected": [
+        "alert-missing-body"
+      ]
+    },
+    {
+      "id": "r03-alert-missing-variant",
+      "file": "cases/r03-alert-missing-variant.html",
+      "expected": [
+        "alert-missing-variant"
+      ]
+    },
+    {
+      "id": "r04-accordion-div-toggle",
+      "file": "cases/r04-accordion-div-toggle.html",
+      "expected": [
+        "accordion-button-not-button"
+      ]
+    },
+    {
+      "id": "r05-accordion-missing-aria",
+      "file": "cases/r05-accordion-missing-aria.html",
+      "expected": [
+        "accordion-missing-aria"
+      ]
+    },
+    {
+      "id": "r06-button-on-div",
+      "file": "cases/r06-button-on-div.html",
+      "expected": [
+        "button-wrong-element"
+      ]
+    },
+    {
+      "id": "r07-button-link-no-href",
+      "file": "cases/r07-button-link-no-href.html",
+      "expected": [
+        "button-link-missing-href"
+      ]
+    },
+    {
+      "id": "r08-input-missing-label",
+      "file": "cases/r08-input-missing-label.html",
+      "expected": [
+        "form-input-missing-label"
+      ]
+    },
+    {
+      "id": "r09-card-image-no-alt",
+      "file": "cases/r09-card-image-no-alt.html",
+      "expected": [
+        "image-missing-alt"
+      ]
+    },
+    {
+      "id": "r10-skipped-heading",
+      "file": "cases/r10-skipped-heading.html",
+      "expected": [
+        "skipped-heading-level"
+      ]
+    },
+    {
+      "id": "r11-card-missing-container",
+      "file": "cases/r11-card-missing-container.html",
+      "expected": [
+        "card-missing-container"
+      ]
+    },
+    {
+      "id": "r12-hardcoded-color",
+      "file": "cases/r12-hardcoded-color.html",
+      "expected": [
+        "hardcoded-color"
+      ]
+    },
+    {
+      "id": "j01-success-in-error-alert",
+      "file": "cases/j01-success-in-error-alert.html",
+      "expected": [
+        "alert-wrong-severity"
+      ]
+    },
+    {
+      "id": "j02-alert-for-static-content",
+      "file": "cases/j02-alert-for-static-content.html",
+      "expected": [
+        "alert-for-static-content"
+      ]
+    },
+    {
+      "id": "j03-button-for-navigation",
+      "file": "cases/j03-button-for-navigation.html",
+      "expected": [
+        "button-for-navigation"
+      ]
+    },
+    {
+      "id": "j04-link-for-action",
+      "file": "cases/j04-link-for-action.html",
+      "expected": [
+        "link-for-action"
+      ]
+    },
+    {
+      "id": "j05-accordion-hides-requirements",
+      "file": "cases/j05-accordion-hides-requirements.html",
+      "expected": [
+        "accordion-hides-critical-content"
+      ]
+    },
+    {
+      "id": "j06-step-indicator-mismatch",
+      "file": "cases/j06-step-indicator-mismatch.html",
+      "expected": [
+        "step-indicator-mismatch"
+      ]
+    },
+    {
+      "id": "j07-tag-as-filter",
+      "file": "cases/j07-tag-as-filter.html",
+      "expected": [
+        "tag-used-as-control"
+      ]
+    },
+    {
+      "id": "j08-vague-link-text",
+      "file": "cases/j08-vague-link-text.html",
+      "expected": [
+        "vague-link-text"
+      ]
+    },
+    {
+      "id": "c01-correct-alert",
+      "file": "cases/c01-correct-alert.html",
+      "expected": []
+    },
+    {
+      "id": "c02-correct-accordion",
+      "file": "cases/c02-correct-accordion.html",
+      "expected": []
+    },
+    {
+      "id": "c03-correct-form",
+      "file": "cases/c03-correct-form.html",
+      "expected": []
+    }
+  ]
+}
