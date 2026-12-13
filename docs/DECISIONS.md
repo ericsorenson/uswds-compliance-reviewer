@@ -222,6 +222,18 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   the scores would be biased toward agreeing with Claude. Pre-fill from deterministic rules doesn't have
   that problem, because those rules are scored against exact expectations (D9).
 - **Decision:** The student labels, pre-filled only from rules.
+- **Revisited Dec 13: "Can't an LLM make these judgments?"** It can, and that's the product. It still
+  doesn't label the dev or test data:
+  - Those labels are what every system is scored against, Claude included. If Claude wrote them, the eval
+    would measure agreement with Claude, not correctness.
+  - The fine-tuned model learns from Claude's labels (D21). Claude-written test labels would also reward
+    it for copying Claude, mistakes and all.
+  - Having Claude pre-label for the student to check brings back the anchoring D22 avoids.
+  - The cost of doing it by hand is small: 52 dev and test alerts, about 25–30 minutes.
+  - Claude does label where the volume is: the training data, with the student reviewing a sample. After
+    the student's dev labels are saved, Claude is run on the same alerts, and its agreement with the
+    student is the check on whether it's a good enough teacher. A second human labeling dev, if time
+    allows, would give a human-to-human agreement figure to compare Claude against.
 
 ### D11. Real-world cases from the USWDS showcase
 *Dec 9 · Owner*
