@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alert Labeling</title>
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --surface: #fff;
+        --surface-2: #f8f9fa;
+        --text: #1b1b1b;
+        --muted: #5c6670;
+        --border: #dfe1e2;
+        --accent: #005ea2;
+        --accent-ink: #fff;
+        --accent-soft: #e7f2fb;
+        --focus: #2491ff;
+        --ok: #00a91c;
+        --ok-bg: #ecf3ec;
+        --gray: #936f38;
+        --gray-bg: #faf3d1;
+        --bad: #b50909;
+        --bad-bg: #f4e3db;
+        --neutral-bg: #eceff1;
+        --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 16px rgb(0 0 0 / 6%);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15181c;
+          --surface: #1e2227;
+          --surface-2: #252a30;
+          --text: #eef0f2;
+          --muted: #a3acb5;
+          --border: #353c44;
+          --accent: #58b4ff;
+          --accent-ink: #0b1a2a;
+          --accent-soft: #1c3247;
+          --ok: #70e17b;
+          --ok-bg: #1c3320;
+          --gray: #ffbe2e;
+          --gray-bg: #3a3118;
+          --bad: #ff8d7b;
+          --bad-bg: #42221d;
+          --neutral-bg: #2b3138;
+          --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.5 "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      button, input, textarea { font: inherit; color: inherit; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+      kbd {
+        display: inline-block;
+        min-width: 1.5em;
+        padding: 0 0.35em;
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        background: var(--surface-2);
+        font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 12px 24px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar h1 { margin: 0; font-size: 17px; white-space: nowrap; }
+      .split-badge {
+        margin-left: 8px;
+        padding: 2px 8px;
+        border-radius: 99px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        vertical-align: 2px;
+      }
+      .progress { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .bar { flex: 1; height: 8px; border-radius: 99px; background: var(--neutral-bg); overflow: hidden; }
+      .bar > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+      .progress-text, .timer { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+        gap: 24px;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      @media (max-width: 900px) {
+        .layout { grid-template-columns: 1fr; padding: 16px; }
+        .topbar { flex-wrap: wrap; padding: 12px 16px; }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+      .card + .card { margin-top: 16px; }
+      #reveal { margin-top: 0; }
+      .card-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 20px 0;
+      }
+      .eyebrow {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .card-body { padding: 12px 20px 20px; }
+      .alert-id { color: var(--muted); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+      iframe.message {
+        display: block;
+        width: 100%;
+        height: 120px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .flag {
+        padding: 1px 8px;
+        border-radius: 99px;
+        background: var(--neutral-bg);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      dl.context { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+      dl.context dt { color: var(--muted); }
+      dl.context dd { margin: 0; overflow-wrap: anywhere; }
+      .empty { color: var(--muted); font-style: italic; }
+
+      fieldset { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
+      legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+      .hint { margin: -4px 0 10px; color: var(--muted); font-size: 13px; }
+      .types { display: grid; gap: 8px; }
+      .type-option {
+        position: relative;
+        display: grid;
+        grid-template-columns: 14px 1fr auto;
+        gap: 2px 12px;
+        align-items: start;
+        padding: 10px 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .type-option:hover { border-color: var(--muted); }
+      .type-option input { position: absolute; opacity: 0; pointer-events: none; }
+      .type-option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+      .type-option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+      .swatch { width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid var(--muted); }
+      .type-option:has(input:checked) .swatch { border: 4px solid var(--accent); background: var(--surface); }
+      .type-name { font-weight: 700; }
+      .type-desc { grid-column: 2 / 4; color: var(--muted); font-size: 13px; }
+      .type-option kbd { justify-self: end; }
+      .also { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 99px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .chip input { margin: 0; accent-color: var(--accent); }
+      .chip:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+      .chip:has(input:disabled) { opacity: 0.4; cursor: not-allowed; }
+      .exclude { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+      .exclude input { accent-color: var(--accent); }
+      textarea {
+        width: 100%;
+        min-height: 64px;
+        padding: 8px 10px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        resize: vertical;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 18px;
+        border: 1.5px solid var(--accent);
+        border-radius: 8px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn.secondary { background: transparent; color: var(--accent); }
+      .btn kbd { border-color: currentColor; background: transparent; color: inherit; opacity: 0.8; }
+      .spacer { flex: 1; }
+      .link-btn { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
+
+      .verdict {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 14px 16px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+      }
+      .verdict strong { display: block; font-size: 16px; }
+      .verdict p { margin: 2px 0 0; }
+      .verdict.correct { background: var(--ok-bg); }
+      .verdict.correct strong { color: var(--ok); }
+      .verdict.acceptable { background: var(--gray-bg); }
+      .verdict.acceptable strong { color: var(--gray); }
+      .verdict.wrong { background: var(--bad-bg); }
+      .verdict.wrong strong { color: var(--bad); }
+      .verdict.excluded, .verdict.untyped { background: var(--neutral-bg); }
+      .revised { color: var(--muted); font-size: 13px; }
+      .pages { margin: 8px 0 0; padding-left: 18px; }
+      .pages a { color: var(--accent); overflow-wrap: anywhere; }
+
+      details.guidance summary { cursor: pointer; font-weight: 700; padding: 14px 20px; }
+      details.guidance .card-body { padding-top: 0; }
+      details.guidance h3 { margin: 12px 0 4px; font-size: 15px; }
+      details.guidance p { margin: 0 0 6px; white-space: pre-line; color: var(--muted); }
+      details.guidance a { color: var(--accent); font-size: 13px; }
+
+      .done { max-width: 640px; margin: 64px auto; padding: 32px; text-align: center; }
+      .done h2 { margin: 0 0 8px; }
+      .done table { margin: 20px auto 0; border-collapse: collapse; text-align: left; }
+      .done td { padding: 4px 16px; border-bottom: 1px solid var(--border); }
+      .done td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+      .error { margin: 16px 24px; padding: 12px 16px; border-radius: 8px; background: var(--bad-bg); color: var(--bad); }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Alert labeling <span class="split-badge" id="split"></span></h1>
+      <div class="progress">
+        <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+        <span class="progress-text" id="progress"></span>
+      </div>
+      <span class="timer" id="timer" title="Time on this alert (paused while the tab is hidden)">0:00</span>
+    </header>
+
+    <div class="error" id="error" role="alert" hidden></div>
+
+    <main class="layout" id="workspace" hidden>
+      <section aria-labelledby="message-title">
+        <div class="card">
+          <div class="card-head">
+            <p class="eyebrow" id="message-title">Message, unstyled</p>
+            <span class="alert-id" id="alert-id"></span>
+          </div>
+          <div class="card-body">
+            <iframe class="message" id="blind" title="The alert's content without its styling" sandbox="allow-same-origin"></iframe>
+            <div class="flags" id="flags"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><p class="eyebrow">Where it appears</p></div>
+          <div class="card-body">
+            <dl class="context">
+              <dt>Site</dt><dd id="ctx-site"></dd>
+              <dt>Page title</dt><dd id="ctx-title"></dd>
+              <dt>Heading above</dt><dd id="ctx-heading"></dd>
+            </dl>
+          </div>
+        </div>
+        <details class="card guidance" id="guidance">
+          <summary>USWDS guidance</summary>
+          <div class="card-body" id="guidance-body"></div>
+        </details>
+      </section>
+
+      <section aria-label="Label">
+        <form class="card" id="form">
+          <div class="card-head"><p class="eyebrow">Your label</p></div>
+          <div class="card-body">
+            <fieldset id="best-set">
+              <legend>Which type should this message be?</legend>
+              <p class="hint">Judge the words and the context, as if you were writing it.</p>
+              <div class="types" id="best"></div>
+            </fieldset>
+            <fieldset id="also-set">
+              <legend>Would another type also be reasonable?</legend>
+              <p class="hint">Optional. Use this for real gray areas, not to hedge. <kbd>⇧</kbd>+number toggles.</p>
+              <div class="also" id="also"></div>
+            </fieldset>
+            <fieldset>
+              <label class="exclude"><input type="checkbox" id="exclude" /> Can’t judge this one (not a real message, empty template, …) <kbd>X</kbd></label>
+            </fieldset>
+            <fieldset>
+              <legend><label for="note">Note</label></legend>
+              <textarea id="note" placeholder="Optional: why, or anything odd about this alert"></textarea>
+            </fieldset>
+            <div class="actions">
+              <button class="btn" type="submit" id="save" disabled>Save and reveal <kbd>↵</kbd></button>
+              <span class="spacer"></span>
+              <button class="link-btn" type="button" id="prev-from-form">Previous</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="card" id="reveal" hidden>
+          <div class="card-head"><p class="eyebrow">As the site styled it</p></div>
+          <div class="card-body">
+            <div class="verdict" id="verdict"><div><strong id="verdict-title"></strong><p id="verdict-text"></p></div></div>
+            <iframe class="message" id="styled" title="The alert as the site styled it" sandbox="allow-same-origin"></iframe>
+            <p class="revised" id="revised" hidden>Changed after the reveal, so this label is no longer blind.</p>
+            <p class="eyebrow" style="margin-top: 16px">Seen on</p>
+            <ul class="pages" id="pages"></ul>
+            <div class="actions" style="margin-top: 16px">
+              <button class="btn" type="button" id="next">Next <kbd>↵</kbd></button>
+              <button class="btn secondary" type="button" id="relabel">Change label</button>
+              <span class="spacer"></span>
+              <button class="link-btn" type="button" id="prev">Previous <kbd>←</kbd></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="card done" id="done" hidden>
+      <h2>All labeled</h2>
+      <p id="done-text"></p>
+      <table id="done-table"></table>
+      <p><button class="link-btn" type="button" id="review">Review from the start</button></p>
+    </section>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const TYPE_NAMES = { info: 'Informative', warning: 'Warning', success: 'Success', error: 'Error', emergency: 'Emergency' };
+      const state = { alerts: [], labels: {}, types: [], index: 0, seconds: 0, timing: false, lastTick: 0 };
+
+      // ---- Rendering an alert into a sandboxed frame (no scripts, no network beyond this server) ----
+      function frameDoc(body, styles) {
+        const origin = location.origin;
+        return `<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${origin} 'unsafe-inline'; img-src ${origin} data:; font-src ${origin}">
+${styles}</head><body>${body}</body></html>`;
+      }
+      function fit(frame) {
+        const resize = () => {
+          const doc = frame.contentDocument;
+          if (doc?.documentElement) frame.style.height = `${Math.min(doc.documentElement.scrollHeight + 2, 640)}px`;
+        };
+        frame.onload = () => {
+          resize();
+          setTimeout(resize, 150); // after web fonts settle
+        };
+      }
+      // Blind view: keep the words and structure, drop anything that could reveal the styled type.
+      function blindHtml(html) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        doc.querySelectorAll('script, style, link, noscript, iframe, object, embed, svg, img, picture, button.usa-alert__close').forEach((el) => el.remove());
+        for (const el of doc.body.querySelectorAll('*')) {
+          for (const attr of [...el.attributes]) el.removeAttribute(attr.name);
+        }
+        return doc.body.innerHTML.trim() || '<p class="none">(no text)</p>';
+      }
+      function styledHtml(html) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        doc.querySelectorAll('script, noscript, iframe, object, embed').forEach((el) => el.remove());
+        for (const el of doc.body.querySelectorAll('*')) {
+          el.removeAttribute('hidden'); // show hidden templates so they can be judged
+          el.removeAttribute('aria-hidden');
+          if (el.style?.display === 'none') el.style.display = '';
+          for (const attr of [...el.attributes]) if (attr.name.startsWith('on')) el.removeAttribute(attr.name);
+        }
+        return doc.body.innerHTML;
+      }
+      const BLIND_CSS = `<style>
+        body{margin:0;padding:16px 18px;font:16px/1.5 Georgia,'Times New Roman',serif;color:#1b1b1b;background:#fff}
+        h1,h2,h3,h4,h5,h6{font:700 17px/1.3 -apple-system,'Segoe UI',sans-serif;margin:0 0 6px}
+        p{margin:0 0 8px} ul,ol{margin:0 0 8px;padding-left:22px} a{color:#1b1b1b;text-decoration:underline}
+        body>*:last-child{margin-bottom:0} .none{color:#71767a;font-style:italic}
+      </style>`;
+      function renderBlind(alert) {
+        const frame = $('blind');
+        fit(frame);
+        frame.srcdoc = frameDoc(blindHtml(alert.html), BLIND_CSS);
+      }
+      function renderStyled(alert) {
+        const frame = $('styled');
+        fit(frame);
+        const version = alert.legacy_markup ? 'v1' : 'v3';
+        const css = `<link rel="stylesheet" href="/uswds/${version}/css/uswds.min.css"><style>body{margin:0;padding:12px;background:#fff}</style>`;
+        frame.srcdoc = frameDoc(`<div class="usa-prose">${styledHtml(alert.html)}</div>`, css);
+      }
+
+      // ---- Labeling form ----
+      function buildForm() {
+        const descriptions = {};
+        for (const line of state.guidance[0].text.split('\n')) {
+          const match = line.match(/^\s*-\s*(\w+):\s*(.+)$/);
+          if (match) {
+            const type = Object.keys(TYPE_NAMES).find((t) => TYPE_NAMES[t] === match[1]);
+            if (type) descriptions[type] = match[2].trim();
+          }
+        }
+        state.types.forEach((type, i) => {
+          const label = document.createElement('label');
+          label.className = 'type-option';
+          label.innerHTML = `<input type="radio" name="best" value="${type}"><span class="swatch"></span><span class="type-name">${TYPE_NAMES[type]}</span><kbd>${i + 1}</kbd><span class="type-desc"></span>`;
+          label.querySelector('.type-desc').textContent = descriptions[type] || '';
+          $('best').append(label);
+
+          const chip = document.createElement('label');
+          chip.className = 'chip';
+          chip.innerHTML = `<input type="checkbox" name="also" value="${type}"> ${TYPE_NAMES[type]}`;
+          $('also').append(chip);
+        });
+        $('form').addEventListener('change', syncForm);
+        for (const item of state.guidance) {
+          const h = document.createElement('h3');
+          h.textContent = item.title;
+          const p = document.createElement('p');
+          p.textContent = item.text;
+          const a = document.createElement('a');
+          a.href = item.source;
+          a.target = '_blank';
+          a.rel = 'noreferrer';
+          a.textContent = `Source: ${item.id}`;
+          $('guidance-body').append(h, p, a);
+        }
+      }
+      function syncForm() {
+        const excluded = $('exclude').checked;
+        const best = document.querySelector('input[name=best]:checked')?.value;
+        for (const input of document.querySelectorAll('input[name=best], input[name=also]')) input.disabled = excluded;
+        for (const input of document.querySelectorAll('input[name=also]')) {
+          if (input.value === best) input.checked = false;
+          input.disabled = excluded || input.value === best;
+        }
+        $('save').disabled = !(excluded || best);
+      }
+      function resetForm(label) {
+        $('form').reset();
+        if (label) {
+          $('exclude').checked = label.excluded;
+          if (label.best_type) document.querySelector(`input[name=best][value=${label.best_type}]`).checked = true;
+          for (const t of label.also_fits) document.querySelector(`input[name=also][value=${t}]`).checked = true;
+          $('note').value = label.note;
+        }
+        syncForm();
+      }
+
+      // ---- Timer: active time on the current alert, paused while the tab is hidden ----
+      function tick() {
+        const now = performance.now();
+        if (state.timing && document.visibilityState === 'visible') state.seconds += (now - state.lastTick) / 1000;
+        state.lastTick = now;
+        const s = Math.floor(state.seconds);
+        $('timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      }
+      setInterval(tick, 250);
+      function startTimer() {
+        state.seconds = 0;
+        state.lastTick = performance.now();
+        state.timing = true;
+      }
+
+      // ---- Screens ----
+      function updateProgress() {
+        const done = state.alerts.filter((a) => state.labels[a.id]).length;
+        $('progress').textContent = `${done} of ${state.alerts.length} labeled`;
+        $('bar').style.width = `${(100 * done) / Math.max(state.alerts.length, 1)}%`;
+      }
+      function showAlert(index) {
+        state.index = index;
+        const alert = state.alerts[index];
+        $('done').hidden = true;
+        $('workspace').hidden = false;
+        $('alert-id').textContent = `${index + 1} / ${state.alerts.length} · ${alert.id}`;
+        renderBlind(alert);
+        const flags = [];
+        if (alert.kind === 'site-alert') flags.push('Site alert (USWDS offers info and emergency only)');
+        if (alert.hidden) flags.push('Hidden on the page (probably shown later, e.g. after a form submit)');
+        if (alert.html_truncated) flags.push('Long alert, truncated');
+        $('flags').replaceChildren(...flags.map((f) => Object.assign(document.createElement('span'), { className: 'flag', textContent: f })));
+        $('ctx-site').textContent = alert.site;
+        setContext('ctx-title', alert.page_title);
+        setContext('ctx-heading', alert.preceding_heading);
+        const label = state.labels[alert.id];
+        if (label) {
+          showReveal(alert, label);
+        } else {
+          $('form').hidden = false;
+          $('reveal').hidden = true;
+          resetForm(null);
+          startTimer();
+          document.activeElement?.blur();
+        }
+        window.scrollTo({ top: 0 });
+      }
+      function setContext(id, value) {
+        $(id).textContent = value || 'none';
+        $(id).classList.toggle('empty', !value);
+      }
+      const VERDICTS = {
+        correct: ['Type fits', (s) => `Styled as ${s}, which is your best fit. No finding expected.`],
+        acceptable: ['Gray area', (s) => `Styled as ${s}, which you said is also reasonable. A finding is neither rewarded nor penalized.`],
+        wrong: ['Wrong type', (s, b) => `Styled as ${s}, but you judged it ${b}. Expected finding: alert-wrong-severity.`],
+        excluded: ['Excluded', (s) => `Styled as ${s}. Not used for scoring.`],
+        untyped: ['No type class', () => 'The alert has no type modifier, so this issue doesn’t apply. Not used for scoring.'],
+      };
+      function showReveal(alert, label) {
+        state.timing = false;
+        $('form').hidden = true;
+        $('reveal').hidden = false;
+        const name = (t) => (t ? TYPE_NAMES[t] || t : 'none');
+        const [title, text] = VERDICTS[label.outcome];
+        $('verdict').className = `verdict ${label.outcome}`;
+        $('verdict-title').textContent = title;
+        $('verdict-text').textContent = text(name(alert.type), name(label.best_type));
+        $('revised').hidden = !label.revised_after_reveal;
+        renderStyled(alert);
+        $('pages').replaceChildren(
+          ...alert.pages.map((url) => {
+            const li = document.createElement('li');
+            li.append(Object.assign(document.createElement('a'), { href: url, textContent: url, target: '_blank', rel: 'noreferrer' }));
+            return li;
+          }),
+        );
+        $('next').focus({ preventScroll: true });
+      }
+      function showDone() {
+        state.timing = false;
+        $('workspace').hidden = true;
+        $('done').hidden = false;
+        const labels = state.alerts.map((a) => state.labels[a.id]);
+        const seconds = labels.map((l) => l.seconds).sort((a, b) => a - b);
+        const median = seconds[Math.floor(seconds.length / 2)] ?? 0;
+        const total = seconds.reduce((a, b) => a + b, 0);
+        $('done-text').textContent = `${labels.length} alerts in the ${state.split} split · median ${Math.round(median)} s per alert · ${(total / 60).toFixed(1)} min in all`;
+        const counts = {};
+        for (const l of labels) counts[l.outcome] = (counts[l.outcome] || 0) + 1;
+        $('done-table').replaceChildren(
+          ...Object.keys(VERDICTS)
+            .filter((o) => counts[o])
+            .map((o) => {
+              const tr = document.createElement('tr');
+              tr.append(Object.assign(document.createElement('td'), { textContent: VERDICTS[o][0] }), Object.assign(document.createElement('td'), { textContent: counts[o] }));
+              return tr;
+            }),
+        );
+      }
+      function nextUnlabeled(from) {
+        for (let i = 0; i < state.alerts.length; i++) {
+          const j = (from + i) % state.alerts.length;
+          if (!state.labels[state.alerts[j].id]) return j;
+        }
+        return -1;
+      }
+      function goNext() {
+        const next = nextUnlabeled(state.index + 1);
+        if (next === -1) showDone();
+        else showAlert(next);
+      }
+      function goPrev() {
+        if (state.index > 0) showAlert(state.index - 1);
+      }
+
+      async function save(event) {
+        event?.preventDefault();
+        if ($('save').disabled) return;
+        tick();
+        const alert = state.alerts[state.index];
+        $('save').disabled = true;
+        try {
+          const response = await fetch('/api/label', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              alert_id: alert.id,
+              best_type: document.querySelector('input[name=best]:checked')?.value ?? null,
+              also_fits: [...document.querySelectorAll('input[name=also]:checked')].map((i) => i.value),
+              excluded: $('exclude').checked,
+              note: $('note').value,
+              seconds: state.seconds,
+            }),
+          });
+          const body = await response.json();
+          if (!response.ok) throw new Error(body.error || response.statusText);
+          state.labels[alert.id] = body;
+          updateProgress();
+          showReveal(alert, body);
+        } catch (error) {
+          showError(`Couldn’t save: ${error.message}. Is uv run label still running?`);
+          $('save').disabled = false;
+        }
+      }
+      function relabel() {
+        const alert = state.alerts[state.index];
+        $('form').hidden = false;
+        $('reveal').hidden = true;
+        resetForm(state.labels[alert.id]);
+        startTimer();
+      }
+      function showError(message) {
+        $('error').textContent = message;
+        $('error').hidden = false;
+      }
+
+      // ---- Keyboard ----
+      document.addEventListener('keydown', (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey) {
+          if (event.key === 'Enter' && !$('form').hidden) save(event);
+          return;
+        }
+        if (event.target.tagName === 'TEXTAREA') return;
+        const formOpen = !$('workspace').hidden && !$('form').hidden;
+        const digit = /^Digit([1-9])$/.exec(event.code);
+        if (formOpen && digit && Number(digit[1]) <= state.types.length) {
+          const type = state.types[Number(digit[1]) - 1];
+          if (event.shiftKey) {
+            const box = document.querySelector(`input[name=also][value=${type}]`);
+            if (!box.disabled) box.checked = !box.checked;
+          } else if (!$('exclude').checked) {
+            document.querySelector(`input[name=best][value=${type}]`).checked = true;
+          }
+          syncForm();
+          event.preventDefault();
+        } else if (formOpen && event.key.toLowerCase() === 'x') {
+          $('exclude').checked = !$('exclude').checked;
+          syncForm();
+        } else if (event.key === 'Enter' && formOpen) {
+          save(event);
+        } else if (event.key === 'Enter' && !$('reveal').hidden && event.target.tagName !== 'A' && event.target.id !== 'relabel' && event.target.id !== 'prev') {
+          event.preventDefault();
+          goNext();
+        } else if (event.key === 'ArrowLeft' && !$('reveal').hidden) {
+          goPrev();
+        } else if (event.key === 'ArrowRight' && !$('reveal').hidden) {
+          goNext();
+        }
+      });
+      $('form').addEventListener('submit', save);
+      $('next').addEventListener('click', goNext);
+      $('prev').addEventListener('click', goPrev);
+      $('prev-from-form').addEventListener('click', goPrev);
+      $('relabel').addEventListener('click', relabel);
+      $('review').addEventListener('click', () => showAlert(0));
+
+      (async () => {
+        try {
+          const session = await (await fetch('/api/session')).json();
+          Object.assign(state, session);
+          $('split').textContent = session.split;
+          buildForm();
+          updateProgress();
+          if (!state.alerts.length) return showError(`No usable alerts in the ${session.split} split.`);
+          const first = nextUnlabeled(0);
+          if (first === -1) showDone();
+          else showAlert(first);
+        } catch (error) {
+          showError(`Couldn’t load the alerts: ${error.message}`);
+        }
+      })();
+    </script>
+  </body>
+</html>

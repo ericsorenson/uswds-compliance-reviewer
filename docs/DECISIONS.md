@@ -40,6 +40,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D19 | First judgment slice: `alert-wrong-severity`, end to end | Decided | Reasoning | Model functionality, innovation |
 | D20 | Custom `usa-` classes are a notice, not a defect; typos stay warnings | Decided | Official docs, measured | Model functionality, documentation |
 | D21 | LoRA fine-tuning with Claude as teacher, tested against three cheaper approaches | Decided | Reasoning, rubric | Model functionality, innovation |
+| D22 | Alert labels are blind to the styled type; the outcome is derived | Proposed | Reasoning (anchoring) | Evaluation design |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -508,6 +509,28 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 - **Would change our mind:** if the prompted base model or the classifier matches the fine-tuned model on
   alerts *and* on the next, more open-ended issue, training isn't earning its place.
 
+### D22. Alert labels are blind to the styled type; the outcome is derived
+*Dec 11 · Proposed by Claude Code, pending the owner's agreement*
+
+- **Question:** How should a human label whether a real alert uses the wrong type?
+- **Options:**
+  1. Show the alert as styled and ask "is the type right?" (yes / no / gray area).
+  2. Blind: show the message unstyled, ask which type it *should* be (plus any other reasonable types),
+     then reveal the styled type and derive the outcome.
+- **Evidence:**
+  - With option 1 the labeler sees the color and icon first. Anchoring makes "yes, that's fine" the easy
+    answer, which would undercount wrong types: the very findings we want to measure.
+  - Option 2 makes the gray area explicit (the "also reasonable" types) instead of a vague third button, and
+    the same labels can later score a classifier that predicts the type (D21, option 5).
+- **Decision:** option 2, in `uv run label`. The unstyled view drops classes, inline styles, images and
+  icons, keeping words, structure and page context (title, nearest heading). The outcome is derived:
+  styled type = best fit → correct; in "also reasonable" → acceptable; otherwise → wrong (an expected
+  `alert-wrong-severity` finding). Alerts with no type class are out of scope; "can't judge" excludes one.
+  Changing a label after the reveal is allowed but recorded (`revised_after_reveal`), and time per alert is
+  recorded for O8.
+- **Would change our mind:** if labeling takes too long to finish both splits, or many labels are revised
+  after the reveal (meaning the unstyled view hides something needed to judge).
+
 ---
 
 ## Open
@@ -575,10 +598,47 @@ widening to other issues.*
 
 ### O9. In-browser model (stretch)
 - **Options:**
-  1. Spend one day on WebLLM (merge the adapter, quantize, convert with MLC, run in the extension)
-  2. Skip it
-- **Trade-off:** a strong privacy story (no page content leaves the browser, which also resolves O3)
-  against the time risk. It depends on D8: is the base model supported by WebLLM?
+  1. Run our own fine-tuned model with WebGPU. Merge the adapter, quantize to 4-bit, then compile it with
+     MLC for WebLLM, or export it to ONNX for Transformers.js. About a day of work.
+  2. Use the browser's built-in model: Gemini Nano through Chrome's Prompt API, or Firefox's `trial.ml`.
+  3. Skip it, and serve the model off the browser (O6).
+- **Evidence** (checked Dec 13, 2026; mostly third-party write-ups, so check the official docs before
+  relying on any single figure):
+  - **Size ceiling.** WebLLM's largest prebuilt models are 8B, at about 6 GB of GPU memory at 4-bit;
+    Qwen3-4B at 4-bit is about 3.4 GB. WebGPU only guarantees small buffers unless more is requested; on
+    M-series Macs the reported maximum buffer is 2–4 GB, so weights are sharded. Larger models (14B, or
+    30B at about 15 GB) have no WebGPU builds and hit a 16 GB JavaScript/Wasm memory cap.
+    [WebLLM models](https://webllm.mlc.ai/models/),
+    [three walls of in-browser inference](https://daneel.injen.io/research/three-walls-browser-llm-inference-2026.html),
+    [missing 14B build](https://dev.to/jangwook_kim_e31e7291ad98/webllm-in-production-cold-starts-service-worker-blocking-and-the-missing-14b-webgpu-build-4kf)
+  - **Who can run it.** A 4B model is a 2–3 GB first download, and it needs a GPU with a few GB free. The
+    owner's M5 Pro (48 GB) can go far past 8B; a typical government laptop (8–16 GB, integrated
+    graphics) realistically can't run more than 1–4B. **So 1–4B is the target range,** and "runs at 4-bit
+    in the browser" becomes a selection criterion for D8 if we pursue option 1.
+  - **Where it runs in an extension.** WebGPU works in Chrome's extension service worker since Chrome
+    124, but the worker is suspended when idle and drops the loaded model. Most extensions host the model
+    in an offscreen document (one per extension), with the service worker passing messages between it
+    and the content script. Runtime files must be bundled with the extension, not loaded from a CDN.
+    [WebLLM service-worker example](https://github.com/mlc-ai/web-llm/blob/HEAD/examples/chrome-extension-webgpu-service-worker/),
+    [Transformers.js in an extension](https://huggingface.co/blog/transformersjs-chrome-extension),
+    [moving to an offscreen document](https://dev.to/sathiyasenpai/why-i-moved-my-transformersjs-pipeline-out-of-the-chrome-mv3-service-worker-and-into-an-offscreen-1kk4)
+  - **Firefox.** WebGPU has shipped on Windows since Firefox 141, and on Apple silicon Macs since Firefox
+    145 (macOS Tahoe) and 147 (all supported macOS versions). Intel Macs and Linux don't have it by default.
+    So option 1 works in both browsers on Windows and Apple silicon, and only in Chrome elsewhere.
+    [WebGPU browser support](https://en.wikipedia.org/wiki/WebGPU),
+    [support table, Nov 2026](https://threejsresources.com/webgpu/browser-support)
+  - **Built-in models (option 2).** Neither can load our adapter.
+    - Gemini Nano (Chrome only) needs 22 GB of free disk and either a GPU with 4 GB of memory or 16 GB of
+      RAM with 4+ cores; it downloads in the background on first use. It is free to call, so it is a
+      cheap extra *baseline*, not a way to ship our model.
+      [Prompt API guide](https://dev.to/max_quimby/chromes-gemini-nano-prompt-api-a-step-by-step-guide-26n3)
+    - Firefox's `trial.ml` API is experimental: behind `about:config` flags outside Nightly, "virtually
+      guaranteed to change", and limited to models from Mozilla's hub or approved Hugging Face
+      organizations. Not viable for our model.
+      [WebExtensions AI API](https://firefox-source-docs.mozilla.org/toolkit/components/ml/extensions.html)
+- **Trade-off:** a strong privacy story (no page content leaves the browser, which also resolves O3) and no
+  serving cost, against a day of conversion work, a large first download, hardware users may not have,
+  and partial Firefox coverage.
 
 ### O10. Guidance in the prompt vs. learned by fine-tuning
 - **Context:** with the guidance extracted (D16), the relevant items for a component could be put in the
