@@ -40,7 +40,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D19 | First judgment slice: `alert-wrong-severity`, end to end | Decided | Reasoning | Model functionality, innovation |
 | D20 | Custom `usa-` classes are a notice, not a defect; typos stay warnings | Decided | Official docs, measured | Model functionality, documentation |
 | D21 | LoRA fine-tuning with Claude as teacher, tested against three cheaper approaches | Decided | Reasoning, rubric | Model functionality, innovation |
-| D22 | Alert labels are blind to the styled type; the outcome is derived | Proposed | Reasoning (anchoring) | Evaluation design |
+| D22 | Alert labels are blind to the styled type; the outcome is derived | Decided | Reasoning (anchoring), measured | Evaluation design |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -522,7 +522,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   alerts *and* on the next, more open-ended issue, training isn't earning its place.
 
 ### D22. Alert labels are blind to the styled type; the outcome is derived
-*Dec 11 · Proposed by Claude Code, pending the owner's agreement*
+*Dec 11 proposed by Claude Code · Dec 14 owner decided, after labeling the test split*
 
 - **Question:** How should a human label whether a real alert uses the wrong type?
 - **Options:**
@@ -542,6 +542,14 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   recorded for O8.
 - **Would change our mind:** if labeling takes too long to finish both splits, or many labels are revised
   after the reveal (meaning the unstyled view hides something needed to judge).
+- **Outcome (Dec 14, test split, 36 alerts):**
+  - **0 labels revised after the reveal**, so the unstyled view didn't hide anything needed to judge.
+  - **7 s median per alert** (90th percentile 60 s). Active time was 12.5 minutes, and 22 minutes from
+    the first label to the last. Labeling time isn't the limit for real alerts; the number of alerts is
+    (evidence for O8).
+  - One alert's time is excluded. A timer bug counted about 25 hours while the page sat open (laptop
+    asleep or tab frozen). The label is unaffected, and the raw value is kept with a note. Fixed the same
+    day: gaps over 2 s and stretches of 2+ minutes with no input aren't counted.
 
 ---
 

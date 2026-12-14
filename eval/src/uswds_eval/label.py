@@ -215,11 +215,16 @@ def stats(labels_path: Path) -> None:
         if not mine:
             print(f"{split}: 0/{total} labeled")
             continue
-        seconds = [lab["seconds"] for lab in mine]
+        # Times recorded before the Dec 14 timer fix can include a sleeping laptop; those are flagged, not used.
+        seconds = sorted(lab["seconds"] for lab in mine if "seconds_excluded" not in lab)
         revised = sum(lab["revised_after_reveal"] for lab in mine)
+        stamps = sorted(datetime.fromisoformat(lab["labeled_at"]) for lab in mine)
+        wall = (stamps[-1] - stamps[0]).total_seconds() / 60
+        p90 = seconds[min(len(seconds) - 1, round(0.9 * (len(seconds) - 1)))]
         print(
-            f"{split}: {len(mine)}/{total} labeled, median {statistics.median(seconds):.0f}s, "
-            f"total {sum(seconds) / 60:.1f} min, revised after reveal: {revised}"
+            f"{split}: {len(mine)}/{total} labeled, median {statistics.median(seconds):.0f}s, p90 {p90:.0f}s, "
+            f"active total {sum(seconds) / 60:.1f} min ({len(seconds)} timed), "
+            f"first to last label {wall:.0f} min, revised after reveal: {revised}"
         )
 
 

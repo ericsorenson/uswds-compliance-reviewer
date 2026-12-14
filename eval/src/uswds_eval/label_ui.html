@@ -476,10 +476,24 @@ ${styles}</head><body>${body}</body></html>`;
         syncForm();
       }
 
-      // ---- Timer: active time on the current alert, paused while the tab is hidden ----
+      // ---- Timer: active time on the current alert ----
+      // Counts only while the tab is visible and someone is at the keyboard or mouse. A long gap between ticks
+      // (laptop asleep, tab frozen in the background) is never counted, even if the tab is visible on return.
+      const MAX_TICK_MS = 2000;
+      const IDLE_MS = 120000;
+      let lastActivity = performance.now();
+      for (const type of ['keydown', 'pointerdown', 'pointermove', 'wheel', 'scroll']) {
+        addEventListener(type, () => (lastActivity = performance.now()), { passive: true, capture: true });
+      }
+      document.addEventListener('visibilitychange', () => {
+        state.lastTick = performance.now();
+        lastActivity = state.lastTick;
+      });
       function tick() {
         const now = performance.now();
-        if (state.timing && document.visibilityState === 'visible') state.seconds += (now - state.lastTick) / 1000;
+        const delta = now - state.lastTick;
+        const active = document.visibilityState === 'visible' && now - lastActivity < IDLE_MS;
+        if (state.timing && active && delta < MAX_TICK_MS) state.seconds += delta / 1000;
         state.lastTick = now;
         const s = Math.floor(state.seconds);
         $('timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
