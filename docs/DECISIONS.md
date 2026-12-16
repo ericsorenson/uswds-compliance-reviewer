@@ -528,8 +528,13 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 - **Guardrails:**
   1. Run Claude on the dev set before trusting it as a teacher.
   2. Claude never writes or pre-labels test cases (D10).
-  3. The student reviews a sample of about 50 generated examples; the errors found become a reported
-     teacher error rate.
+  3. The student reviews generated examples, and the errors found become a reported teacher error rate.
+     *Revised Dec 16:* a focused review instead of about 50 examples. Each example's intended type is given
+     to the teacher ("write an error alert about X"), a second, independent model judges each example's
+     type, and the student reviews every case where the two disagree plus a random sample of about 15–20
+     where they agree. Models checking each other is allowed on training data (D10 covers only dev and
+     test); the human review of disagreements and of the random sample is what makes the error rate
+     credible.
   4. Most training examples are correct alerts, so the model doesn't learn that every alert is wrong.
 - **Would change our mind:** if the prompted base model or the classifier matches the fine-tuned model on
   alerts *and* on the next, more open-ended issue, training isn't earning its place.
@@ -619,8 +624,14 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
      content belongs in an alert at all (`alert/when-to-use/1`, `/2`), and so on. Personal judgments with
      no guidance behind them ("poorly written") are not findings unless an issue grounded in the guidance
      covers them (for example `alert-message-unhelpful`).
-  2. Real alerts no longer check teacher models. The teacher check is the owner's review of about 50
-     generated examples (D21, guardrail 3).
+  2. Real alerts no longer check teacher models. The teacher check is the owner's focused review of
+     generated examples (D21, guardrail 3, as revised Dec 16).
+- **In the labeling tool:** a guidance-cited option, "Not a status or validation message"
+  (`alert/when-to-use/1`, `/2`). An alert marked this way is an expected `alert-for-static-content` finding,
+  and its type isn't scored for `alert-wrong-severity`. Labels made before the option existed get the
+  question in a separate pass (`uv run label --split test --pass static`), stored apart from the type label,
+  so answering it doesn't count as revising that label. The owner has already seen how those alerts were
+  styled, which is noted as a limitation of the pass.
 - **Would change our mind:** if the generated-example review can't produce a clear teacher error rate.
 
 ---

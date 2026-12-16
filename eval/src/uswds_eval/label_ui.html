@@ -119,7 +119,7 @@
         box-shadow: var(--shadow);
       }
       .card + .card { margin-top: 16px; }
-      #reveal { margin-top: 0; }
+      #reveal, #static-card { margin-top: 0; }
       .card-head {
         display: flex;
         align-items: baseline;
@@ -245,6 +245,11 @@
       .verdict.wrong { background: var(--bad-bg); }
       .verdict.wrong strong { color: var(--bad); }
       .verdict.excluded, .verdict.untyped { background: var(--neutral-bg); }
+      .verdict.static-content { background: var(--gray-bg); }
+      .verdict.static-content strong { color: var(--gray); }
+      .static-choices { display: grid; gap: 10px; margin: 14px 0; }
+      .static-choices .btn { justify-content: space-between; text-align: left; }
+      .cite { color: var(--muted); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
       .revised { color: var(--muted); font-size: 13px; }
       .pages { margin: 8px 0 0; padding-left: 18px; }
       .pages a { color: var(--accent); overflow-wrap: anywhere; }
@@ -318,6 +323,8 @@
               <div class="also" id="also"></div>
             </fieldset>
             <fieldset>
+              <label class="exclude"><input type="checkbox" id="static" /> Not a status or validation message: static content that shouldn’t be an alert <kbd>S</kbd></label>
+              <p class="hint cite" style="margin: 2px 0 10px 26px">alert/when-to-use/1, alert/when-to-use/2</p>
               <label class="exclude"><input type="checkbox" id="exclude" /> Can’t judge this one (not a real message, empty template, …) <kbd>X</kbd></label>
             </fieldset>
             <fieldset>
@@ -346,6 +353,19 @@
               <span class="spacer"></span>
               <button class="link-btn" type="button" id="prev">Previous <kbd>←</kbd></button>
             </div>
+          </div>
+        </div>
+        <div class="card" id="static-card" hidden>
+          <div class="card-head"><p class="eyebrow">One question</p></div>
+          <div class="card-body">
+            <p><strong>Is this a status or validation message?</strong></p>
+            <p class="hint" id="static-guidance"></p>
+            <div class="static-choices">
+              <button class="btn secondary" type="button" id="static-no">Yes, a status or validation message <kbd>Y</kbd></button>
+              <button class="btn secondary" type="button" id="static-yes">No, static content that shouldn’t be an alert <kbd>N</kbd></button>
+            </div>
+            <p class="cite">alert/when-to-use/1, alert/when-to-use/2 · your type label is kept either way</p>
+            <div class="actions"><span class="spacer"></span><button class="link-btn" type="button" id="prev-static">Previous <kbd>←</kbd></button></div>
           </div>
         </div>
       </section>
@@ -456,19 +476,23 @@ ${styles}</head><body>${body}</body></html>`;
         }
       }
       function syncForm() {
-        const excluded = $('exclude').checked;
+        const isStatic = $('static').checked;
+        $('exclude').disabled = isStatic;
+        const excluded = $('exclude').checked && !isStatic;
+        const skipType = excluded || isStatic; // a callout box has no right alert type
         const best = document.querySelector('input[name=best]:checked')?.value;
-        for (const input of document.querySelectorAll('input[name=best], input[name=also]')) input.disabled = excluded;
+        for (const input of document.querySelectorAll('input[name=best], input[name=also]')) input.disabled = skipType;
         for (const input of document.querySelectorAll('input[name=also]')) {
           if (input.value === best) input.checked = false;
-          input.disabled = excluded || input.value === best;
+          input.disabled = skipType || input.value === best;
         }
-        $('save').disabled = !(excluded || best);
+        $('save').disabled = !(skipType || best);
       }
       function resetForm(label) {
         $('form').reset();
         if (label) {
           $('exclude').checked = label.excluded;
+          $('static').checked = !!label.static_content;
           if (label.best_type) document.querySelector(`input[name=best][value=${label.best_type}]`).checked = true;
           for (const t of label.also_fits) document.querySelector(`input[name=also][value=${t}]`).checked = true;
           $('note').value = label.note;
@@ -506,8 +530,13 @@ ${styles}</head><body>${body}</body></html>`;
       }
 
       // ---- Screens ----
+      // In the static pass, an alert is done once the static-content question is answered.
+      const isDone = (alert) => {
+        const label = state.labels[alert.id];
+        return state.mode === 'static' ? label?.static_content != null && !!label.static_pass : !!label;
+      };
       function updateProgress() {
-        const done = state.alerts.filter((a) => state.labels[a.id]).length;
+        const done = state.alerts.filter(isDone).length;
         $('progress').textContent = `${done} of ${state.alerts.length} labeled`;
         $('bar').style.width = `${(100 * done) / Math.max(state.alerts.length, 1)}%`;
       }
@@ -527,7 +556,15 @@ ${styles}</head><body>${body}</body></html>`;
         setContext('ctx-title', alert.page_title);
         setContext('ctx-heading', alert.preceding_heading);
         const label = state.labels[alert.id];
-        if (label) {
+        if (state.mode === 'static') {
+          $('form').hidden = true;
+          $('reveal').hidden = true;
+          $('static-card').hidden = false;
+          for (const id of ['static-yes', 'static-no']) $(id).classList.add('secondary');
+          if (label.static_pass) $(label.static_content ? 'static-yes' : 'static-no').classList.remove('secondary');
+          startTimer();
+          document.activeElement?.blur();
+        } else if (label) {
           showReveal(alert, label);
         } else {
           $('form').hidden = false;
@@ -548,6 +585,7 @@ ${styles}</head><body>${body}</body></html>`;
         wrong: ['Wrong type', (s, b) => `Styled as ${s}, but you judged it ${b}. Expected finding: alert-wrong-severity.`],
         excluded: ['Excluded', (s) => `Styled as ${s}. Not used for scoring.`],
         untyped: ['No type class', () => 'The alert has no type modifier, so this issue doesn’t apply. Not used for scoring.'],
+        'static-content': ['Not an alert', (s) => `Styled as ${s}, but static content shouldn’t be an alert. Expected finding: alert-for-static-content. The type isn’t scored.`],
       };
       function showReveal(alert, label) {
         state.timing = false;
@@ -578,6 +616,17 @@ ${styles}</head><body>${body}</body></html>`;
         const median = seconds[Math.floor(seconds.length / 2)] ?? 0;
         const total = seconds.reduce((a, b) => a + b, 0);
         $('done-text').textContent = `${labels.length} alerts in the ${state.split} split · median ${Math.round(median)} s per alert · ${(total / 60).toFixed(1)} min in all`;
+        if (state.mode === 'static') {
+          const yes = labels.filter((l) => l.static_content).length;
+          $('done-text').textContent = `Static-content question answered for ${labels.length} alerts in the ${state.split} split`;
+          const row = (a, b) => {
+            const tr = document.createElement('tr');
+            tr.append(Object.assign(document.createElement('td'), { textContent: a }), Object.assign(document.createElement('td'), { textContent: b }));
+            return tr;
+          };
+          $('done-table').replaceChildren(row('Status or validation message', labels.length - yes), row('Static content', yes));
+          return;
+        }
         const counts = {};
         for (const l of labels) counts[l.outcome] = (counts[l.outcome] || 0) + 1;
         $('done-table').replaceChildren(
@@ -593,7 +642,7 @@ ${styles}</head><body>${body}</body></html>`;
       function nextUnlabeled(from) {
         for (let i = 0; i < state.alerts.length; i++) {
           const j = (from + i) % state.alerts.length;
-          if (!state.labels[state.alerts[j].id]) return j;
+          if (!isDone(state.alerts[j])) return j;
         }
         return -1;
       }
@@ -621,6 +670,7 @@ ${styles}</head><body>${body}</body></html>`;
               best_type: document.querySelector('input[name=best]:checked')?.value ?? null,
               also_fits: [...document.querySelectorAll('input[name=also]:checked')].map((i) => i.value),
               excluded: $('exclude').checked,
+              static_content: $('static').checked,
               note: $('note').value,
               seconds: state.seconds,
             }),
@@ -642,6 +692,24 @@ ${styles}</head><body>${body}</body></html>`;
         resetForm(state.labels[alert.id]);
         startTimer();
       }
+      async function saveStatic(isStatic) {
+        tick();
+        const alert = state.alerts[state.index];
+        try {
+          const response = await fetch('/api/static', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ alert_id: alert.id, static_content: isStatic, seconds: state.seconds }),
+          });
+          const body = await response.json();
+          if (!response.ok) throw new Error(body.error || response.statusText);
+          state.labels[alert.id] = body;
+          updateProgress();
+          goNext();
+        } catch (error) {
+          showError(`Couldn’t save: ${error.message}. Is uv run label still running?`);
+        }
+      }
       function showError(message) {
         $('error').textContent = message;
         $('error').hidden = false;
@@ -654,6 +722,13 @@ ${styles}</head><body>${body}</body></html>`;
           return;
         }
         if (event.target.tagName === 'TEXTAREA') return;
+        if (state.mode === 'static' && !$('workspace').hidden) {
+          const key = event.key.toLowerCase();
+          if (key === 'y') saveStatic(false);
+          else if (key === 'n') saveStatic(true);
+          else if (event.key === 'ArrowLeft') goPrev();
+          return;
+        }
         const formOpen = !$('workspace').hidden && !$('form').hidden;
         const digit = /^Digit([1-9])$/.exec(event.code);
         if (formOpen && digit && Number(digit[1]) <= state.types.length) {
@@ -666,6 +741,9 @@ ${styles}</head><body>${body}</body></html>`;
           }
           syncForm();
           event.preventDefault();
+        } else if (formOpen && event.key.toLowerCase() === 's') {
+          $('static').checked = !$('static').checked;
+          syncForm();
         } else if (formOpen && event.key.toLowerCase() === 'x') {
           $('exclude').checked = !$('exclude').checked;
           syncForm();
@@ -686,12 +764,16 @@ ${styles}</head><body>${body}</body></html>`;
       $('prev-from-form').addEventListener('click', goPrev);
       $('relabel').addEventListener('click', relabel);
       $('review').addEventListener('click', () => showAlert(0));
+      $('static-yes').addEventListener('click', () => saveStatic(true));
+      $('static-no').addEventListener('click', () => saveStatic(false));
+      $('prev-static').addEventListener('click', goPrev);
 
       (async () => {
         try {
           const session = await (await fetch('/api/session')).json();
           Object.assign(state, session);
-          $('split').textContent = session.split;
+          $('split').textContent = session.mode === 'static' ? `${session.split} · static-content pass` : session.split;
+          $('static-guidance').textContent = session.static_guidance.map((g) => `${g.title}: ${g.text}`).join(' ');
           buildForm();
           updateProgress();
           if (!state.alerts.length) return showError(`No usable alerts in the ${session.split} split.`);

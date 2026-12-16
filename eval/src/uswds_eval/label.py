@@ -10,6 +10,13 @@ outcome is derived, not chosen, so the labeler is never anchored by the color or
     styled type elsewhere            -> wrong       (expected finding: alert-wrong-severity)
     labeler marks "can't judge"      -> excluded    (e.g. an empty template, not a real message)
     alert has no type class          -> untyped     (out of scope for this issue)
+    labeler marks "static content"   -> static-content (expected finding: alert-for-static-content; the type
+                                        isn't scored, since a callout box has no right alert type)
+
+Every judgment rests on the USWDS guidance (D23): the type on `alert/accessibility/2`, static content on
+`alert/when-to-use/1` and `/2` (alerts are for system status and validation messages). Labels saved before
+the static-content question existed are asked it in a separate pass (`--pass static`), recorded apart from
+the type label, so answering it doesn't count as revising that label.
 
 Time spent on each alert (while the tab is visible) is recorded, to size the labeling budget (O8).
 
@@ -17,6 +24,7 @@ Usage (from eval/):
     uv run label                  # label the test split at http://127.0.0.1:8765
     uv run label --split dev
     uv run label --split train --sample 40   # type-balanced sample, for checking teacher models
+    uv run label --split test --pass static  # ask only the static-content question on labeled alerts
     uv run label --stats          # progress and timing only (never prints alert content or outcomes)
 Labels are saved after every alert to labels/alert-type.json, so it's safe to stop and resume.
 """
@@ -47,10 +55,13 @@ USWDS_DIST = {
     "v3": EXTENSION_DIR / "node_modules/@uswds/uswds/dist",
     "v1": EXTENSION_DIR / "node_modules/uswds-v1/dist",
 }
-OUTCOMES = ("correct", "acceptable", "wrong", "excluded", "untyped")
+OUTCOMES = ("correct", "acceptable", "wrong", "excluded", "untyped", "static-content")
+STATIC_GUIDANCE_IDS = ("alert/when-to-use/1", "alert/when-to-use/2")
 
 
-def outcome(styled: str | None, best: str | None, also: list[str], excluded: bool) -> str:
+def outcome(styled: str | None, best: str | None, also: list[str], excluded: bool, static: bool = False) -> str:
+    if static:
+        return "static-content"
     if excluded:
         return "excluded"
     if styled not in TYPES:
@@ -113,15 +124,18 @@ def save_labels(path: Path, data: dict) -> None:
     os.replace(tmp.name, path)
 
 
-def _guidance() -> list[dict]:
+def _guidance(ids: tuple[str, ...] = GUIDANCE_IDS) -> list[dict]:
     items = {i["id"]: i for i in json.loads(GUIDANCE_JSON.read_text())["items"]}
-    return [{k: items[g][k] for k in ("id", "title", "text", "source")} for g in GUIDANCE_IDS]
+    return [{k: items[g][k] for k in ("id", "title", "text", "source")} for g in ids]
 
 
-def make_handler(split: str, labels_path: Path, labeler: str, sample: int | None = None):
+def make_handler(split: str, labels_path: Path, labeler: str, sample: int | None = None, mode: str = "label"):
     alerts = load_alerts(split)
     if sample:
         alerts = balanced_sample(alerts, sample)
+    if mode == "static":  # only alerts that already have a type label
+        labeled = load_labels(labels_path)["labels"]
+        alerts = [a for a in alerts if a["id"] in labeled]
     by_id = {a["id"]: a for a in alerts}
     fields = (
         "id",
@@ -163,9 +177,11 @@ def make_handler(split: str, labels_path: Path, labeler: str, sample: int | None
                     HTTPStatus.OK,
                     {
                         "split": split,
+                        "mode": mode,
                         "labeler": labeler,
                         "types": TYPES,
                         "guidance": _guidance(),
+                        "static_guidance": _guidance(STATIC_GUIDANCE_IDS),
                         "alerts": [{k: a[k] for k in fields} for a in alerts],
                         "labels": {k: v for k, v in labels.items() if k in by_id},
                     },
@@ -186,6 +202,9 @@ def make_handler(split: str, labels_path: Path, labeler: str, sample: int | None
             self._send(HTTPStatus.OK, target.read_bytes(), content_type)
 
         def do_POST(self) -> None:
+            if self.path == "/api/static":
+                self._static_pass()
+                return
             if self.path != "/api/label":
                 self._send(HTTPStatus.NOT_FOUND, b"Not found", "text/plain")
                 return
@@ -204,12 +223,35 @@ def make_handler(split: str, labels_path: Path, labeler: str, sample: int | None
             save_labels(labels_path, data)
             self._json(HTTPStatus.OK, label)
 
+        def _static_pass(self) -> None:
+            """Records only the static-content answer on an existing label (labels made before the question)."""
+            try:
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+                alert_id = by_id[body["alert_id"]]["id"]
+                static = bool(body["static_content"])
+                seconds = round(float(body["seconds"]), 1)
+            except (ValueError, KeyError, TypeError) as error:
+                self._json(HTTPStatus.BAD_REQUEST, {"error": str(error)})
+                return
+            data = load_labels(labels_path)
+            label = data["labels"].get(alert_id)
+            if not label:
+                self._json(HTTPStatus.BAD_REQUEST, {"error": "label the alert's type first"})
+                return
+            label.setdefault("type_outcome", label["outcome"])
+            label["static_content"] = static
+            label["outcome"] = "static-content" if static else label["type_outcome"]
+            label["static_pass"] = {"seconds": seconds, "labeled_at": datetime.now(UTC).isoformat(timespec="seconds")}
+            save_labels(labels_path, data)
+            self._json(HTTPStatus.OK, label)
+
         def _validate(self, body: dict) -> dict:
             alert = by_id[body["alert_id"]]
-            excluded = bool(body.get("excluded"))
-            best = None if excluded else body["best_type"]
-            also = [] if excluded else sorted(set(body.get("also_fits") or []) - {best})
-            if not excluded and best not in TYPES:
+            static = bool(body.get("static_content"))
+            excluded = bool(body.get("excluded")) and not static
+            best = None if excluded or static else body["best_type"]
+            also = [] if excluded or static else sorted(set(body.get("also_fits") or []) - {best})
+            if not excluded and not static and best not in TYPES:
                 raise ValueError(f"best_type must be one of {TYPES}")
             if any(t not in TYPES for t in also):
                 raise ValueError(f"also_fits must be drawn from {TYPES}")
@@ -220,7 +262,9 @@ def make_handler(split: str, labels_path: Path, labeler: str, sample: int | None
                 "best_type": best,
                 "also_fits": also,
                 "excluded": excluded,
-                "outcome": outcome(alert["type"], best, also, excluded),
+                "static_content": static,
+                "type_outcome": None if static else outcome(alert["type"], best, also, excluded),
+                "outcome": outcome(alert["type"], best, also, excluded, static),
                 "note": str(body.get("note") or "").strip(),
                 "seconds": round(float(body["seconds"]), 1),
                 "labeler": labeler,
@@ -256,6 +300,13 @@ def stats(labels_path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=("test", "dev", "train"), default="test")
+    parser.add_argument(
+        "--pass",
+        dest="mode",
+        choices=("label", "static"),
+        default="label",
+        help="static: ask only whether each already-labeled alert is static content",
+    )
     parser.add_argument("--sample", type=int, help="Label a fixed, type-balanced sample of this size (train only)")
     parser.add_argument("--labels", type=Path, default=LABELS_JSON, help="Labels file (default: %(default)s)")
     parser.add_argument("--labeler", default="primary", help="Who is labeling (a name or role, not an email)")
@@ -269,12 +320,14 @@ def main() -> None:
         return
     if args.sample and args.split != "train":
         parser.error("--sample is only for the train split: test and dev are labeled in full")
-    handler = make_handler(args.split, args.labels, args.labeler, args.sample)
+    handler = make_handler(args.split, args.labels, args.labeler, args.sample, args.mode)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
     url = f"http://127.0.0.1:{args.port}/"
     scope = (
         f"a balanced sample of {args.sample} from the {args.split} split" if args.sample else f"the {args.split} split"
     )
+    if args.mode == "static":
+        scope = f"the static-content question on {scope}"
     print(f"Labeling {scope} at {url} (Ctrl+C to stop). Labels: {args.labels}", flush=True)
     if not args.no_open:
         webbrowser.open(url)
