@@ -16,6 +16,7 @@ Time spent on each alert (while the tab is visible) is recorded, to size the lab
 Usage (from eval/):
     uv run label                  # label the test split at http://127.0.0.1:8765
     uv run label --split dev
+    uv run label --split train --sample 40   # type-balanced sample, for checking teacher models
     uv run label --stats          # progress and timing only (never prints alert content or outcomes)
 Labels are saved after every alert to labels/alert-type.json, so it's safe to stop and resume.
 """
@@ -33,7 +34,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .alerts import ALERTS_JSON, TYPES
+from .alerts import ALERTS_JSON, TYPES, _normalize
 from .paths import EVAL_DIR, EXTENSION_DIR
 
 LABELS_JSON = EVAL_DIR / "labels" / "alert-type.json"
@@ -69,6 +70,28 @@ def load_alerts(split: str) -> list[dict]:
     return sorted((a for a in alerts if a["split"] == split and a["usable"]), key=lambda a: _order(a["id"]))
 
 
+def balanced_sample(alerts: list[dict], size: int) -> list[dict]:
+    """A fixed, type-balanced sample: equal numbers of each styled type where available, duplicate text kept once.
+
+    Used on the training split to check teacher models on the types real sites rarely show (error, success),
+    which the info-heavy dev split can't test. The labeler still labels blind, so the balance reveals nothing
+    about any one alert.
+    """
+    seen: set[str] = set()
+    by_type: dict[str, list[dict]] = {t: [] for t in TYPES}
+    for alert in alerts:  # already in the fixed shuffled order
+        key = _normalize(alert["text"])
+        if alert["type"] in by_type and key not in seen:
+            seen.add(key)
+            by_type[alert["type"]].append(alert)
+    picked: list[dict] = []
+    while len(picked) < size and any(by_type.values()):
+        for pool in by_type.values():  # round robin, so a scarce type is used up before others dominate
+            if pool and len(picked) < size:
+                picked.append(pool.pop(0))
+    return sorted(picked, key=lambda a: _order(a["id"]))
+
+
 def load_labels(path: Path) -> dict:
     if path.exists():
         return json.loads(path.read_text())
@@ -95,8 +118,10 @@ def _guidance() -> list[dict]:
     return [{k: items[g][k] for k in ("id", "title", "text", "source")} for g in GUIDANCE_IDS]
 
 
-def make_handler(split: str, labels_path: Path, labeler: str):
+def make_handler(split: str, labels_path: Path, labeler: str, sample: int | None = None):
     alerts = load_alerts(split)
+    if sample:
+        alerts = balanced_sample(alerts, sample)
     by_id = {a["id"]: a for a in alerts}
     fields = (
         "id",
@@ -231,6 +256,7 @@ def stats(labels_path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=("test", "dev", "train"), default="test")
+    parser.add_argument("--sample", type=int, help="Label a fixed, type-balanced sample of this size (train only)")
     parser.add_argument("--labels", type=Path, default=LABELS_JSON, help="Labels file (default: %(default)s)")
     parser.add_argument("--labeler", default="primary", help="Who is labeling (a name or role, not an email)")
     parser.add_argument("--port", type=int, default=8765)
@@ -241,9 +267,15 @@ def main() -> None:
     if args.stats:
         stats(args.labels)
         return
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(args.split, args.labels, args.labeler))
+    if args.sample and args.split != "train":
+        parser.error("--sample is only for the train split: test and dev are labeled in full")
+    handler = make_handler(args.split, args.labels, args.labeler, args.sample)
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
     url = f"http://127.0.0.1:{args.port}/"
-    print(f"Labeling the {args.split} split at {url} (Ctrl+C to stop). Labels: {args.labels}", flush=True)
+    scope = (
+        f"a balanced sample of {args.sample} from the {args.split} split" if args.sample else f"the {args.split} split"
+    )
+    print(f"Labeling {scope} at {url} (Ctrl+C to stop). Labels: {args.labels}", flush=True)
     if not args.no_open:
         webbrowser.open(url)
     try:
