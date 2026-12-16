@@ -22,6 +22,7 @@ alerts = "uswds_eval.alerts:main"
 crawl = "uswds_eval.crawl:main"
 label = "uswds_eval.label:main"
 alert-classifier = "uswds_eval.alert_classifier:main"
+alert-prompted = "uswds_eval.alert_prompted:main"
 
 [tool.ruff]
 line-length = 120

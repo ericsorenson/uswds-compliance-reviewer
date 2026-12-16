@@ -194,6 +194,18 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 - **Selection criteria** (to be confirmed before the comparison is run): judgment recall, precision
   and clean-case false positives, valid-output rate, latency, and practical fit (license, training and
   serving support, WebLLM support if O9 is pursued).
+- **First data from real alerts (Dec 16, dev split, 16 alerts, `uv run alert-prompted`):**
+
+  | Model | Type matches student | Wrong-type caught | Correct alerts flagged | Median latency |
+  |---|---|---|---|---|
+  | Qwen3.5 4B | 14/16 | 2/2 | 2/14 | 0.8 s |
+  | Llama 3.2 3B | 11/16 | 2/2 | 3/14 | 0.5 s |
+  | Ministral 3 3B | 1/16 | 0/2 | 1/14 | 0.6 s |
+  | Qwen2.5-Coder 3B | 3/16 | 2/2 | 12/14 | 0.5 s |
+
+  Qwen3.5 4B leads again. Ministral hedges (it lists the site's type as "also reasonable" on 14 of 16), and
+  the coder model over-flags. All four fit the in-browser size range (O9). Still one issue on a small
+  sample, so not yet a decision.
 
 ### D9. Eval design: dev set + locked test sets
 *Dec 9 · Recommended → accepted (draft)*
@@ -533,6 +545,19 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   - Caveats: dev has only 2 wrong-type alerts. The classifier should be re-run once the Claude-generated
     training data exists, which is the fair comparison.
   - So far this supports the decision: the cheapest approach doesn't work on real data alone.
+- **Second result (Dec 16): the prompted base model (option 1).**
+  - Untrained small models via Ollama (`uv run alert-prompted`), given the alert's visible text, page title,
+    nearest heading and the USWDS guidance on alert types, name the best-fitting type and any other
+    reasonable ones. The outcome is derived exactly as for the student's labels.
+  - On the 16 dev alerts, Qwen3.5 4B matched the student's best type on 14, caught both wrong-type alerts
+    (with the same corrected type the student chose) and flagged 2 of 14 correct alerts. Both false
+    positives were the same mistake: an info alert carrying good news (program results, a stipend
+    increase) called success, though in USWDS success means the user's action succeeded.
+  - So option 1 is the baseline to beat, not the classifier. Fine-tuning must fix the success-vs-good-news
+    boundary without adding false positives. 16 alerts with 2 wrong ones can't show whether the "would
+    change our mind" condition is met; that needs the test split at a milestone and the next issue.
+  - The prompt was deliberately not tuned on these results: with 16 alerts that would be fitting the
+    answer key. The fair comparison is this prompt, unchanged, against the fine-tuned model on test.
 
 ### D22. Alert labels are blind to the styled type; the outcome is derived
 *Dec 11 proposed by Claude Code · Dec 14 owner decided, after labeling the test split*
@@ -682,3 +707,6 @@ widening to other issues.*
   3. Both
 - **Trade-off:** longer prompts cost latency and context; fine-tuning alone may not generalize to held-out
   issue types. All three can be measured on the same eval set, which makes it a good comparison to present.
+- **First data (Dec 16):** option 2 alone already does most of the work on `alert-wrong-severity`. With the
+  guidance on alert types in the prompt, Qwen3.5 4B matched the student on 14 of 16 dev alerts at 0.8 s
+  median (D21, second result). Options 1 and 3 can only be measured once a fine-tuned model exists.

@@ -1,0 +1,250 @@
+{
+  "model": "ministral-3:3b",
+  "summary": {
+    "alerts": 16,
+    "valid_output": "16/16",
+    "best_type_matches_student": "1/16",
+    "wrong_caught": "0/2",
+    "correct_flagged": "1/14",
+    "median_latency_s": 0.62
+  },
+  "rows": [
+    {
+      "alert_id": "al-0d11448d37",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 7.42,
+      "error": null,
+      "model_best": "success",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The alert describes a positive, forward-looking initiative (innovative solutions, outcomes-based requirements) that signals successful implementation or adoption of a new approach."
+    },
+    {
+      "alert_id": "al-1b75247ef0",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.61,
+      "error": null,
+      "model_best": "success",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The alert promotes positive outcomes (streamlined processes, increased participation) and aligns with the USWDS guidance for success alerts when describing successful initiatives."
+    },
+    {
+      "alert_id": "al-1c74c5278a",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.62,
+      "error": null,
+      "model_best": "success",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The message announces a positive change (increase in stipend and exit bonus) that benefits users, fitting a **success** alert type."
+    },
+    {
+      "alert_id": "al-1d65778850",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.56,
+      "error": null,
+      "model_best": "success",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The alert promotes a helpful resource (a guide) for users, indicating a successful or informative step in the process."
+    },
+    {
+      "alert_id": "al-1e8d8b5561",
+      "styled_type": "info",
+      "human_best": "warning",
+      "human_also": [],
+      "human_outcome": "wrong",
+      "latency_s": 0.78,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The message is a non-critical announcement about the retirement of a website and its relocation, which fits the **Informative** alert type."
+    },
+    {
+      "alert_id": "al-46d26b2f36",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.6,
+      "error": null,
+      "model_best": "success",
+      "model_also": [],
+      "model_outcome": "wrong",
+      "reason": "The alert provides non-critical, informative guidance about hosting videos on YouTube, which aligns with a 'success' type for clarity and user awareness."
+    },
+    {
+      "alert_id": "al-64d377fa91",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.68,
+      "error": null,
+      "model_best": "success",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The message promotes a positive outcome (better digital service outcomes) and provides foundational guidance, fitting both 'success' and 'informed' contexts."
+    },
+    {
+      "alert_id": "al-6e88c81296",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.51,
+      "error": null,
+      "model_best": "success",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The message promotes best practices for agile vendors, implying positive guidance and value-added information."
+    },
+    {
+      "alert_id": "al-6e8a6fb29a",
+      "styled_type": "warning",
+      "human_best": "warning",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.62,
+      "error": null,
+      "model_best": "warning",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "correct",
+      "reason": "The message indicates a temporary disruption that could impact users' ability to access a critical service, warranting a warning to alert users of the downtime."
+    },
+    {
+      "alert_id": "al-7bc68b876f",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.58,
+      "error": null,
+      "model_best": "warning",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The alert advises caution about limitations in existing contract vehicles, which could impact Agile adoption, warranting a warning tone."
+    },
+    {
+      "alert_id": "al-89200cb020",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.6,
+      "error": null,
+      "model_best": "success",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The alert provides informative guidance on valid contract types for Agile development, which aligns with a 'success' type for clarity and positive framing."
+    },
+    {
+      "alert_id": "al-a38caecc25",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.56,
+      "error": null,
+      "model_best": "success",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The message announces a positive, standardized naming change for future USGS publications, signaling a successful policy implementation."
+    },
+    {
+      "alert_id": "al-a93f585b3e",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.75,
+      "error": null,
+      "model_best": "success",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The alert provides informative, non-critical guidance on best practices for Agile contract management, which aligns with a **success** type (or **informed** if emphasizing clarity)."
+    },
+    {
+      "alert_id": "al-aca15dcbce",
+      "styled_type": "warning",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "wrong",
+      "latency_s": 0.62,
+      "error": null,
+      "model_best": "warning",
+      "model_also": [
+        "emergency"
+      ],
+      "model_outcome": "correct",
+      "reason": "The message involves a significant policy change with financial incentives that could impact individuals' decisions, warranting a warning to alert users to potential consequences or actions."
+    },
+    {
+      "alert_id": "al-c6849bf065",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.66,
+      "error": null,
+      "model_best": "warning",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The alert highlights critical procurement considerations that may require user attention or action, though it leans more toward a warning due to the emphasis on legal consultation and procurement success."
+    },
+    {
+      "alert_id": "al-e474e0bc3c",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 0.65,
+      "error": null,
+      "model_best": "success",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The alert promotes a positive, informative update about a new and effective approach (Agile) that the government is adopting, aligning with a 'success' type."
+    }
+  ],
+  "system_prompt": "You are reviewing alert messages on a U.S. government website built with the U.S. Web Design System.\nFor the alert you are given, decide which USWDS alert type suits its message.\n\nUSWDS guidance on alert types:\nUse the appropriate alert type\n- Informative: Non-critical information, such as status. For informative alert types, consider using “Announcement” or a more precise term as the first word.\n - Warning: Potentially critical information that might impact the experience or require action. \n - Success: Information that indicates an action was successful. \n - Error: Information that indicates an action failed.\n - Emergency: Critical, high-priority information that will impact the experience and might require immediate action.\n\nStart the alert’s text with a word describing the alert type\nSpecify the type of alert in the first word of its text. Depending on the type of alert component (informative, warning, etc.), that text may be set as heading or body copy. Users should be able to understand the purpose of the alert without relying solely on its color or the shape of its icon. If leading with the alert type makes the alert itself unclear, consider including it in the body text.\n\nReply in JSON with:\n- best_type: the one type that suits the message best.\n- also_fits: any other types that would also be reasonable for this message (often none).\n- reason: one short sentence."
+}
