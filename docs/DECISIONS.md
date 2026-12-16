@@ -558,6 +558,17 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
     change our mind" condition is met; that needs the test split at a milestone and the next issue.
   - The prompt was deliberately not tuned on these results: with 16 alerts that would be fitting the
     answer key. The fair comparison is this prompt, unchanged, against the fine-tuned model on test.
+- **Third result (Dec 16): local teacher candidates instead of Claude.** Gemma 4 31B (a different model
+  family from the Qwen student) and Qwen3.8 27B ran through LM Studio with the same prompt.
+  - Gemma 4 31B: 12/16 types matched, 1 of 2 wrong-type alerts caught, 1 of 14 correct alerts flagged.
+    It overstates severity: routine procurement advice became a warning, and a new benefit an emergency.
+  - Qwen3.8 27B: 14/16 matched, 1 of 2 caught, 0 flagged, but it answered "info" for all 16 alerts. With
+    14 of the student's 16 best fits being info, that score is what a model that can't tell types apart
+    would get.
+  - Neither is clearly better than the untrained 4B student, and the real lesson is about the check: dev is
+    almost all info (what real sites show a crawler), so it can't test the cases a teacher is for (error,
+    success, emergency). Next: the student labels a type-balanced sample of about 40 train-split alerts
+    (allowed by D10, since train isn't scored) to compare teacher candidates, Claude included.
 
 ### D22. Alert labels are blind to the styled type; the outcome is derived
 *Dec 11 proposed by Claude Code · Dec 14 owner decided, after labeling the test split*

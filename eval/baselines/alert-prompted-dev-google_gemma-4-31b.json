@@ -1,0 +1,234 @@
+{
+  "model": "lmstudio:google/gemma-4-31b",
+  "summary": {
+    "alerts": 16,
+    "valid_output": "16/16",
+    "best_type_matches_student": "12/16",
+    "wrong_caught": "1/2",
+    "correct_flagged": "1/14",
+    "median_latency_s": 4.32
+  },
+  "rows": [
+    {
+      "alert_id": "al-0d11448d37",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 22.35,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The text provides general background information and summary details about requirements development without indicating a success, error, warning, or emergency."
+    },
+    {
+      "alert_id": "al-1b75247ef0",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 3.84,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The text provides a general summary of program goals and is non-critical status information."
+    },
+    {
+      "alert_id": "al-1c74c5278a",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 4.55,
+      "error": null,
+      "model_best": "warning",
+      "model_also": [
+        "emergency"
+      ],
+      "model_outcome": "wrong",
+      "reason": "The message contains critical financial incentives for self-deportation, which is a high-impact action requiring immediate attention."
+    },
+    {
+      "alert_id": "al-1d65778850",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 3.94,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The message provides non-critical supplemental information and a reference guide, which fits the informative alert type."
+    },
+    {
+      "alert_id": "al-1e8d8b5561",
+      "styled_type": "info",
+      "human_best": "warning",
+      "human_also": [],
+      "human_outcome": "wrong",
+      "latency_s": 4.29,
+      "error": null,
+      "model_best": "warning",
+      "model_also": [
+        "emergency"
+      ],
+      "model_outcome": "wrong",
+      "reason": "The website is being retired and users are redirected to a new location, which significantly impacts the user experience."
+    },
+    {
+      "alert_id": "al-46d26b2f36",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 3.73,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The message provides non-critical status information about where videos are hosted and links to policies."
+    },
+    {
+      "alert_id": "al-64d377fa91",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 4.53,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The text provides general background information and a summary of Agile software development without indicating any critical action, error, or success."
+    },
+    {
+      "alert_id": "al-6e88c81296",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 3.93,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The text provides general guidance and summary information without indicating a failure, success, or urgent risk."
+    },
+    {
+      "alert_id": "al-6e8a6fb29a",
+      "styled_type": "warning",
+      "human_best": "warning",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 4.97,
+      "error": null,
+      "model_best": "warning",
+      "model_also": [
+        "emergency"
+      ],
+      "model_outcome": "correct",
+      "reason": "The tool being down for maintenance impacts the user's ability to complete a primary action (purchasing insurance), making it a warning or emergency."
+    },
+    {
+      "alert_id": "al-7bc68b876f",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 5.45,
+      "error": null,
+      "model_best": "warning",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The message advises the CO on potential limitations of existing vehicles and suggests an alternative action, which fits the warning criteria for potentially critical information that might impact experience or require action."
+    },
+    {
+      "alert_id": "al-89200cb020",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 4.23,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The message provides general guidance and status information about contract types without indicating a failure, success, or urgent risk."
+    },
+    {
+      "alert_id": "al-a38caecc25",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 3.5,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The message provides non-critical status information regarding naming conventions for publications."
+    },
+    {
+      "alert_id": "al-a93f585b3e",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 4.43,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The text provides general background information and a summary of the process without indicating any failure, success, or urgent risk."
+    },
+    {
+      "alert_id": "al-aca15dcbce",
+      "styled_type": "warning",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "wrong",
+      "latency_s": 4.32,
+      "error": null,
+      "model_best": "emergency",
+      "model_also": [
+        "warning"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "This is critical, high-priority information regarding a financial incentive for immediate action (self-deportation)."
+    },
+    {
+      "alert_id": "al-c6849bf065",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 4.37,
+      "error": null,
+      "model_best": "warning",
+      "model_also": [
+        "info"
+      ],
+      "model_outcome": "acceptable",
+      "reason": "The message advises the user to consult legal counsel to avoid procurement failure, suggesting a potential risk that requires action."
+    },
+    {
+      "alert_id": "al-e474e0bc3c",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "latency_s": 4.3,
+      "error": null,
+      "model_best": "info",
+      "model_also": [],
+      "model_outcome": "correct",
+      "reason": "The text provides general background information and context about Agile development without indicating a success, error, warning, or emergency."
+    }
+  ],
+  "system_prompt": "You are reviewing alert messages on a U.S. government website built with the U.S. Web Design System.\nFor the alert you are given, decide which USWDS alert type suits its message.\n\nUSWDS guidance on alert types:\nUse the appropriate alert type\n- Informative: Non-critical information, such as status. For informative alert types, consider using “Announcement” or a more precise term as the first word.\n - Warning: Potentially critical information that might impact the experience or require action. \n - Success: Information that indicates an action was successful. \n - Error: Information that indicates an action failed.\n - Emergency: Critical, high-priority information that will impact the experience and might require immediate action.\n\nStart the alert’s text with a word describing the alert type\nSpecify the type of alert in the first word of its text. Depending on the type of alert component (informative, warning, etc.), that text may be set as heading or body copy. Users should be able to understand the purpose of the alert without relying solely on its color or the shape of its icon. If leading with the alert type makes the alert itself unclear, consider including it in the body text.\n\nReply in JSON with:\n- best_type: the one type that suits the message best.\n- also_fits: any other types that would also be reasonable for this message (often none).\n- reason: one short sentence."
+}

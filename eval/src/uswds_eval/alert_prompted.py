@@ -8,9 +8,13 @@ site's type is neither its best fit nor one of its reasonable alternatives.
 Scored against the student's dev labels: a flag on an alert labeled "wrong" is a hit, a flag on one labeled
 "correct" is a false positive, and "acceptable" alerts count either way (EXPECTATIONS.md).
 
-Usage (from eval/; needs `ollama serve`):
+Models are served by Ollama (plain names) or LM Studio (prefix `lmstudio:`); both get the same prompt, JSON
+schema, temperature 0 and seed 0.
+
+Usage (from eval/; needs `ollama serve` and/or LM Studio's server):
     uv run alert-prompted                                   # all default models on the dev split
     uv run alert-prompted --models qwen3.5:4b
+    uv run alert-prompted --models lmstudio:google/gemma-4-31b
 Writes baselines/alert-prompted-dev-<model>.json and prints a summary table.
 """
 
@@ -26,6 +30,7 @@ from .alerts import ALERTS_JSON, TYPES
 from .label import LABELS_JSON, _guidance, load_labels, outcome
 
 DEFAULT_MODELS = ("qwen3.5:4b", "llama3.2:3b", "ministral-3:3b", "qwen2.5-coder:3b")
+LMSTUDIO_PREFIX = "lmstudio:"
 
 SYSTEM = """You are reviewing alert messages on a U.S. government website built with the U.S. Web Design System.
 For the alert you are given, decide which USWDS alert type suits its message.
@@ -64,30 +69,48 @@ def schema() -> dict:
     }
 
 
-def ask(client: httpx.Client, model: str, alert: dict) -> tuple[dict | None, float, str | None]:
+def _request(model: str, alert: dict) -> tuple[str, dict]:
+    """(path, body) for the model's server. Same prompt, schema and decoding settings on both."""
+    messages = [{"role": "system", "content": system_prompt()}, {"role": "user", "content": user_prompt(alert)}]
+    if model.startswith(LMSTUDIO_PREFIX):
+        return "/v1/chat/completions", {
+            "model": model.removeprefix(LMSTUDIO_PREFIX),
+            "messages": messages,
+            "response_format": {"type": "json_schema", "json_schema": {"name": "alert_type", "schema": schema()}},
+            "temperature": 0,
+            "seed": 0,
+            "max_tokens": 4096,  # room for models that reason before answering
+            "stream": False,
+        }
+    return "/api/chat", {
+        "model": model,
+        "messages": messages,
+        "format": schema(),
+        "stream": False,
+        "think": False,  # as in the feasibility run: thinking made Qwen3.5 run for minutes
+        "options": {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": 512},
+    }
+
+
+def _content(model: str, body: dict) -> str:
+    if model.startswith(LMSTUDIO_PREFIX):
+        return body["choices"][0]["message"]["content"]
+    return body["message"]["content"]
+
+
+def ask(clients: dict[str, httpx.Client], model: str, alert: dict) -> tuple[dict | None, float, str | None]:
+    client = clients["lmstudio" if model.startswith(LMSTUDIO_PREFIX) else "ollama"]
+    path, body = _request(model, alert)
     start = time.perf_counter()
     try:
-        response = client.post(
-            "/api/chat",
-            json={
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": system_prompt()},
-                    {"role": "user", "content": user_prompt(alert)},
-                ],
-                "format": schema(),
-                "stream": False,
-                "think": False,  # as in the feasibility run: thinking made Qwen3.5 run for minutes
-                "options": {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": 512},
-            },
-        )
+        response = client.post(path, json=body)
     except httpx.TimeoutException:
         return None, time.perf_counter() - start, "timeout"
     latency = time.perf_counter() - start
     if response.status_code != 200:
         return None, latency, f"HTTP {response.status_code}"
     try:
-        answer = json.loads(response.json()["message"]["content"])
+        answer = json.loads(_content(model, response.json()))
         if answer["best_type"] not in TYPES or any(t not in TYPES for t in answer["also_fits"]):
             raise ValueError("type outside the enum")
     except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
@@ -95,11 +118,11 @@ def ask(client: httpx.Client, model: str, alert: dict) -> tuple[dict | None, flo
     return answer, latency, None
 
 
-def run(client: httpx.Client, model: str, alerts: dict[str, dict], labels: dict[str, dict]) -> dict:
+def run(clients: dict[str, httpx.Client], model: str, alerts: dict[str, dict], labels: dict[str, dict]) -> dict:
     rows = []
     for alert_id, label in sorted(labels.items()):
         alert = alerts[alert_id]
-        answer, latency, error = ask(client, model, alert)
+        answer, latency, error = ask(clients, model, alert)
         row = {
             "alert_id": alert_id,
             "styled_type": alert["type"],
@@ -142,7 +165,8 @@ def run(client: httpx.Client, model: str, alerts: dict[str, dict], labels: dict[
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", default=",".join(DEFAULT_MODELS))
-    parser.add_argument("--host", default="http://localhost:11434")
+    parser.add_argument("--ollama", default="http://localhost:11434")
+    parser.add_argument("--lmstudio", default="http://localhost:1234")
     args = parser.parse_args()
 
     alerts = {a["id"]: a for a in json.loads(ALERTS_JSON.read_text())["alerts"]}
@@ -151,18 +175,24 @@ def main() -> None:
     OUT_DIR.mkdir(exist_ok=True)
     print("| Model | Valid output | Best type = student's | Wrong caught | Correct flagged | Median latency |")
     print("|---|---|---|---|---|---|")
-    with httpx.Client(base_url=args.host, timeout=180) as client:
-        for model in args.models.split(","):
-            result = run(client, model, alerts, labels) | {"system_prompt": system_prompt()}
-            (OUT_DIR / f"alert-prompted-dev-{model.replace(':', '_')}.json").write_text(
-                json.dumps(result, indent=2, ensure_ascii=False) + "\n"
-            )
-            s = result["summary"]
-            print(
-                f"| {model} | {s['valid_output']} | {s['best_type_matches_student']} | {s['wrong_caught']} "
-                f"| {s['correct_flagged']} | {s['median_latency_s']} s |",
-                flush=True,
-            )
+    clients = {  # long timeout: the first call loads the model
+        "ollama": httpx.Client(base_url=args.ollama, timeout=600),
+        "lmstudio": httpx.Client(base_url=args.lmstudio, timeout=600),
+    }
+    for model in args.models.split(","):
+        result = run(clients, model, alerts, labels) | {"system_prompt": system_prompt()}
+        name = model.removeprefix(LMSTUDIO_PREFIX).replace(":", "_").replace("/", "_")
+        (OUT_DIR / f"alert-prompted-dev-{name}.json").write_text(
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+        )
+        s = result["summary"]
+        print(
+            f"| {model} | {s['valid_output']} | {s['best_type_matches_student']} | {s['wrong_caught']} "
+            f"| {s['correct_flagged']} | {s['median_latency_s']} s |",
+            flush=True,
+        )
+    for client in clients.values():
+        client.close()
 
 
 if __name__ == "__main__":
