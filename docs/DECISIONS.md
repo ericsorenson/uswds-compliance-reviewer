@@ -41,6 +41,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D20 | Custom `usa-` classes are a notice, not a defect; typos stay warnings | Decided | Official docs, measured | Model functionality, documentation |
 | D21 | LoRA fine-tuning with Claude as teacher, tested against three cheaper approaches | Decided | Reasoning, rubric | Model functionality, innovation |
 | D22 | Alert labels are blind to the styled type; the outcome is derived | Decided | Reasoning (anchoring), measured | Evaluation design |
+| D23 | Alerts judged only against the USWDS guidance; real alerts don't check teachers | Decided | Measured (train sample) | Evaluation design, model functionality |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -599,6 +600,28 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   - One alert's time is excluded. A timer bug counted about 25 hours while the page sat open (laptop
     asleep or tab frozen). The label is unaffected, and the raw value is kept with a note. Fixed the same
     day: gaps over 2 s and stretches of 2+ minutes with no input aren't counted.
+
+### D23. Alerts are judged only against the USWDS guidance; real alerts don't check teachers
+*Dec 16 · Owner decided, after labeling a type-balanced sample of 40 train-split alerts*
+
+- **Question:** After labeling the balanced train sample, the owner found many alerts poorly written, and
+  many that shouldn't be alerts at all. What standard do labels use, and can real alerts check a teacher?
+- **Evidence:**
+  - 31 of the 40 sampled alerts came from two sister idmanagement.gov playbooks (Federal PKI Guides, PIV
+    Usage Guidelines), including 16 of the 20 error and success alerts. They use colored alerts as callout
+    boxes ("Helpful Hint" in green, a migration notice in red), and supplied 21 of the 22 "wrong type" labels.
+  - Real sites have almost no genuine error or success messages a crawler can reach (failed submissions,
+    confirmations), because those appear only after a user acts.
+  - Forcing a best-fit type on a documentation tip answers the wrong question; its problem is
+    `alert-for-static-content`, which the issue list already has.
+- **Decision:**
+  1. A label rests only on the USWDS guidance: which type fits (`alert/accessibility/2`), whether the
+     content belongs in an alert at all (`alert/when-to-use/1`, `/2`), and so on. Personal judgments with
+     no guidance behind them ("poorly written") are not findings unless an issue grounded in the guidance
+     covers them (for example `alert-message-unhelpful`).
+  2. Real alerts no longer check teacher models. The teacher check is the owner's review of about 50
+     generated examples (D21, guardrail 3).
+- **Would change our mind:** if the generated-example review can't produce a clear teacher error rate.
 
 ---
 
