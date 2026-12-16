@@ -10,6 +10,7 @@ dependencies = [
     "anthropic[bedrock]>=2.18.0",
     "httpx>=0.29",
     "playwright>=1.65,<1.66",
+    "scikit-learn>=1.7",
 ]
 
 [project.scripts]
@@ -20,6 +21,7 @@ class-audit = "uswds_eval.class_audit:main"
 alerts = "uswds_eval.alerts:main"
 crawl = "uswds_eval.crawl:main"
 label = "uswds_eval.label:main"
+alert-classifier = "uswds_eval.alert_classifier:main"
 
 [tool.ruff]
 line-length = 120

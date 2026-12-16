@@ -520,6 +520,19 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   4. Most training examples are correct alerts, so the model doesn't learn that every alert is wrong.
 - **Would change our mind:** if the prompted base model or the classifier matches the fine-tuned model on
   alerts *and* on the next, more open-ended issue, training isn't earning its place.
+- **First result (Dec 16): the classifier baseline (option 5), trained on real alerts only.**
+  - TF-IDF and logistic regression (`uv run alert-classifier`), trained on the 102 distinct train-split
+    alerts, with each site's own type class as the label.
+  - On train, holding out each site in turn, it matched the site's type 47% of the time; always guessing
+    "info" gets 44%. On the 16 dev alerts it gave the styled type a probability of 0.29–0.36 every time,
+    so no threshold separated the 2 wrong-type alerts from the 14 correct ones.
+  - Why: not the quality of the sites (14 of 16 dev alerts have the right type), but too little and too
+    narrow data for a word-matching model that starts from nothing. 102 alerts, 80% info or warning, 21
+    error or success, no emergency. Sites word the same idea differently, and the classifier can't tell that
+    "Your form has been received" and "Submission complete" mean the same thing.
+  - Caveats: dev has only 2 wrong-type alerts. The classifier should be re-run once the Claude-generated
+    training data exists, which is the fair comparison.
+  - So far this supports the decision: the cheapest approach doesn't work on real data alone.
 
 ### D22. Alert labels are blind to the styled type; the outcome is derived
 *Dec 11 proposed by Claude Code · Dec 14 owner decided, after labeling the test split*

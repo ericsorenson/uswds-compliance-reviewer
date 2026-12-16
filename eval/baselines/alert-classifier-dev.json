@@ -1,0 +1,290 @@
+{
+  "system": "TF-IDF (1-2 grams) + logistic regression, trained on train-split alerts' styled types",
+  "training_alerts": 102,
+  "training_types": {
+    "info": 45,
+    "warning": 36,
+    "error": 11,
+    "success": 10
+  },
+  "train_cv_agreement": 0.471,
+  "dev_threshold_sweep": [
+    {
+      "threshold": 0.1,
+      "wrong_caught": 0,
+      "wrong": 2,
+      "false_positives": 0,
+      "correct": 14
+    },
+    {
+      "threshold": 0.2,
+      "wrong_caught": 0,
+      "wrong": 2,
+      "false_positives": 0,
+      "correct": 14
+    },
+    {
+      "threshold": 0.3,
+      "wrong_caught": 0,
+      "wrong": 2,
+      "false_positives": 3,
+      "correct": 14
+    },
+    {
+      "threshold": 0.4,
+      "wrong_caught": 2,
+      "wrong": 2,
+      "false_positives": 14,
+      "correct": 14
+    },
+    {
+      "threshold": 0.5,
+      "wrong_caught": 2,
+      "wrong": 2,
+      "false_positives": 14,
+      "correct": 14
+    }
+  ],
+  "dev_rows": [
+    {
+      "alert_id": "al-0d11448d37",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "warning",
+      "p_styled": 0.291,
+      "probs": {
+        "error": 0.212,
+        "info": 0.291,
+        "success": 0.205,
+        "warning": 0.292
+      }
+    },
+    {
+      "alert_id": "al-1b75247ef0",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.311,
+      "probs": {
+        "error": 0.203,
+        "info": 0.311,
+        "success": 0.197,
+        "warning": 0.289
+      }
+    },
+    {
+      "alert_id": "al-1c74c5278a",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.333,
+      "probs": {
+        "error": 0.18,
+        "info": 0.333,
+        "success": 0.196,
+        "warning": 0.291
+      }
+    },
+    {
+      "alert_id": "al-1d65778850",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.305,
+      "probs": {
+        "error": 0.198,
+        "info": 0.305,
+        "success": 0.2,
+        "warning": 0.296
+      }
+    },
+    {
+      "alert_id": "al-1e8d8b5561",
+      "styled_type": "info",
+      "human_best": "warning",
+      "human_also": [],
+      "human_outcome": "wrong",
+      "predicted": "info",
+      "p_styled": 0.333,
+      "probs": {
+        "error": 0.19,
+        "info": 0.333,
+        "success": 0.201,
+        "warning": 0.276
+      }
+    },
+    {
+      "alert_id": "al-46d26b2f36",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.314,
+      "probs": {
+        "error": 0.193,
+        "info": 0.314,
+        "success": 0.208,
+        "warning": 0.285
+      }
+    },
+    {
+      "alert_id": "al-64d377fa91",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.314,
+      "probs": {
+        "error": 0.21,
+        "info": 0.314,
+        "success": 0.189,
+        "warning": 0.288
+      }
+    },
+    {
+      "alert_id": "al-6e88c81296",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.363,
+      "probs": {
+        "error": 0.196,
+        "info": 0.363,
+        "success": 0.164,
+        "warning": 0.277
+      }
+    },
+    {
+      "alert_id": "al-6e8a6fb29a",
+      "styled_type": "warning",
+      "human_best": "warning",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.294,
+      "probs": {
+        "error": 0.173,
+        "info": 0.313,
+        "success": 0.221,
+        "warning": 0.294
+      }
+    },
+    {
+      "alert_id": "al-7bc68b876f",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "warning",
+      "p_styled": 0.318,
+      "probs": {
+        "error": 0.194,
+        "info": 0.318,
+        "success": 0.151,
+        "warning": 0.337
+      }
+    },
+    {
+      "alert_id": "al-89200cb020",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.34,
+      "probs": {
+        "error": 0.215,
+        "info": 0.34,
+        "success": 0.168,
+        "warning": 0.277
+      }
+    },
+    {
+      "alert_id": "al-a38caecc25",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.315,
+      "probs": {
+        "error": 0.184,
+        "info": 0.315,
+        "success": 0.205,
+        "warning": 0.296
+      }
+    },
+    {
+      "alert_id": "al-a93f585b3e",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.318,
+      "probs": {
+        "error": 0.199,
+        "info": 0.318,
+        "success": 0.186,
+        "warning": 0.296
+      }
+    },
+    {
+      "alert_id": "al-aca15dcbce",
+      "styled_type": "warning",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "wrong",
+      "predicted": "info",
+      "p_styled": 0.308,
+      "probs": {
+        "error": 0.181,
+        "info": 0.332,
+        "success": 0.18,
+        "warning": 0.308
+      }
+    },
+    {
+      "alert_id": "al-c6849bf065",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "warning",
+      "p_styled": 0.288,
+      "probs": {
+        "error": 0.196,
+        "info": 0.288,
+        "success": 0.166,
+        "warning": 0.35
+      }
+    },
+    {
+      "alert_id": "al-e474e0bc3c",
+      "styled_type": "info",
+      "human_best": "info",
+      "human_also": [],
+      "human_outcome": "correct",
+      "predicted": "info",
+      "p_styled": 0.302,
+      "probs": {
+        "error": 0.206,
+        "info": 0.302,
+        "success": 0.209,
+        "warning": 0.284
+      }
+    }
+  ]
+}
