@@ -50,13 +50,16 @@ Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
 - [ ] Owner tries **Check components** on `extension/test-pages/ai-components.html`
 - [x] Checks for six components from the taxonomy's judgment issues (`eval/guidance/checks.json`)
 - [x] Generator: one planted problem or none, judge-confirmed (`uv run component-generate`)
-- [ ] Generate dev and test sets
+- [x] Generate dev and test sets
   - Dec 16: all written (dev 31, test 88, none failed); judging paused at 2 of 119. Rerunning
     `uv run component-generate --split dev && uv run component-generate --split test` resumes the judging only.
 - [x] Blind spot-check page (`uv run spot-check`)
 - [ ] Owner spot-checks about 10 test examples per component; judge agreement with the owner
 - [x] Eval harness drives real Chrome (Prompt API on a local page) and scores Gemini Nano per check (`uv run rag-eval`)
-- [ ] Score Gemini Nano and Qwen3.5 4B on dev, then test
+- [x] Score Gemini Nano and Qwen3.5 4B on dev, then test
+  - Dec 17: per-check prompt adopted after dev trials. Test: Qwen 39/46 found, 23/32 clean left alone;
+    Nano 42/46, 6/32 (flags nearly everything). Details in D24.
+- [ ] Owner decides how to handle Nano's false alarms (options at the end of D24)
 - [x] Extension: six-component check in place of the alert-only prototype
 - [ ] Commit the RAG track work (generator, spot-check, rag-eval, extension check, D24); `eval/generated/` undecided
 - [ ] LoRA comparison on the same eval, fixed slot about Dec 19–20 (train split from the same generator)

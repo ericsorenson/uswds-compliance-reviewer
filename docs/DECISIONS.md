@@ -679,6 +679,35 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   planted problem and nothing in the clean example; teacher about 18 s and judge 30–225 s per example.
 - **Would change our mind:** if the spot-check shows the judge disagreeing with the owner on more than about
   1 in 5 examples, or if Gemini Nano can't run the checks at usable speed.
+- **Eval sets (Dec 17):** the judge confirmed 24 of 30 dev and 78 of 88 test examples. Weakest: accordion
+  (dev 2/5, test 10/14) and card (test 7/10); the others were 13/14 or better on test. Judge agreement with the
+  owner is still to come (spot-check).
+- **Prompt trials on dev (Dec 17, 24 examples: 11 planted, 13 clean):** asking for the list of problems first
+  made both small models flag almost every clean example (2 of 13 left alone). Asking for the reason first
+  helped a little (6 of 13). Going through the checks one at a time (evidence, then applies true/false; the
+  "per-check" prompt) fixed it for Qwen3.5 4B (9/11 found, 11/13 clean left alone) but not for Gemini Nano
+  (9–11/11, 2–4/13 over four runs). Nano's notes often contradict its answer ("somewhat descriptive but could
+  be improved", answered true). Per-check became the reviewer's prompt in the eval and the extension.
+- **Nano's sampling can't be fixed in the eval:** Chrome accepts `topK` and `temperature` only from
+  extensions; on the eval page they're silently ignored, so Nano runs with its default sampling and scores vary
+  run to run. Asking 3 times and keeping majority problems (self-consistency) didn't help on dev: Nano's false
+  alarms are a steady bias, not noise.
+- **Test results (Dec 17, per-check prompt, 78 judge-confirmed examples: 46 planted, 32 clean):**
+
+  | System | Planted found | Clean left alone | Planted with extra findings | Median per component |
+  |---|---|---|---|---|
+  | Qwen3.5 4B (Ollama, temperature 0) | 39/46 (85%) | 23/32 (72%) | 21 | 2.4 s |
+  | Gemini Nano (default sampling) | 42/46 (91%) | 6/32 (19%) | 36 | 2.2 s |
+  | Gemini Nano, 3 votes | 44/46 (96%) | 1/32 (3%) | 40 | 6.5 s |
+
+  Qwen's weak spots: `accordion-hides-critical-content` 0/3, clean alerts 1/5 and modals 3/6. Nano flags
+  nearly everything, so its high recall says little; as it stands it would show a warning on almost every
+  component. Not yet weighed against the owner's spot-check of the judge.
+- **Open after the test results:** Nano is fast enough but not accurate enough to ship as is, which is the
+  "can't run the checks" condition above in substance. Options for the owner: show only a smaller set of
+  checks Nano does reliably, retrieve worked examples (a clean and a flawed one per component, from the train
+  split) into its prompt and re-test on dev, or treat a stronger local model as the reviewer and Nano as the
+  baseline. The LoRA comparison is unchanged.
 
 ---
 
@@ -826,3 +855,6 @@ widening to other issues.*
   them as an early signal.)
 - **Option 2 in the browser (Dec 16):** the same approach could run on Chrome's built-in Gemini Nano, with the
   element's component guidance looked up from a bundled copy of the guidance. Added as a baseline under O9.
+- **Option 2 across six components (Dec 17, D24 test set):** with the guidance in a per-check prompt, Qwen3.5
+  4B found 39 of 46 planted problems and left 23 of 32 clean examples alone; Gemini Nano flagged nearly every
+  clean example (6 of 32 left alone). How the answer is asked for mattered as much as the guidance itself.

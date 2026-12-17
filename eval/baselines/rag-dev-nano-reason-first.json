@@ -1,0 +1,214 @@
+{
+  "system": "nano",
+  "split": "dev",
+  "prompt": "reason-first",
+  "summary": {
+    "recall": "6/11",
+    "clean_accuracy": "6/13",
+    "planted_with_extra_findings": 6,
+    "errors": 0,
+    "median_seconds": 1.36,
+    "recall_by_check": {
+      "accordion/accordion-hides-critical-content": "0/1",
+      "accordion/accordion-too-little-content": "0/1",
+      "alert/alert-type-not-in-text": "1/1",
+      "alert/alert-wrong-severity": "1/1",
+      "button/button-for-navigation": "0/1",
+      "button/button-label-unclear": "0/1",
+      "card/card-misused": "1/1",
+      "link/link-for-action": "1/1",
+      "link/vague-link-text": "1/1",
+      "modal/button-label-unclear": "1/1",
+      "modal/modal-misused": "0/1"
+    },
+    "clean_by_component": {
+      "alert": "1/3",
+      "button": "0/2",
+      "card": "1/3",
+      "link": "2/3",
+      "modal": "2/2"
+    }
+  },
+  "results": [
+    {
+      "id": "cmp-e84c9bf6cb",
+      "problems": [
+        "button-label-unclear"
+      ],
+      "error": null,
+      "seconds": 8.63
+    },
+    {
+      "id": "cmp-ae9e4e65a8",
+      "problems": [
+        "button-for-navigation"
+      ],
+      "error": null,
+      "seconds": 0.77
+    },
+    {
+      "id": "cmp-0c53a4d5f1",
+      "problems": [
+        "button-for-navigation"
+      ],
+      "error": null,
+      "seconds": 0.75
+    },
+    {
+      "id": "cmp-0689b5951b",
+      "problems": [
+        "button-for-navigation"
+      ],
+      "error": null,
+      "seconds": 0.73
+    },
+    {
+      "id": "cmp-920d381cba",
+      "problems": [
+        "vague-link-text"
+      ],
+      "error": null,
+      "seconds": 1.75
+    },
+    {
+      "id": "cmp-f70637e403",
+      "problems": [
+        "link-for-action",
+        "vague-link-text"
+      ],
+      "error": null,
+      "seconds": 1.42
+    },
+    {
+      "id": "cmp-b7b1271fb1",
+      "problems": [],
+      "error": null,
+      "seconds": 0.72
+    },
+    {
+      "id": "cmp-d736192f43",
+      "problems": [
+        "vague-link-text"
+      ],
+      "error": null,
+      "seconds": 1.04
+    },
+    {
+      "id": "cmp-bbc6dd4c02",
+      "problems": [],
+      "error": null,
+      "seconds": 1.16
+    },
+    {
+      "id": "cmp-e23ba494cb",
+      "problems": [
+        "alert-wrong-severity"
+      ],
+      "error": null,
+      "seconds": 1.62
+    },
+    {
+      "id": "cmp-5a572d1409",
+      "problems": [
+        "alert-type-not-in-text"
+      ],
+      "error": null,
+      "seconds": 1.1
+    },
+    {
+      "id": "cmp-37bf8b7643",
+      "problems": [],
+      "error": null,
+      "seconds": 1.27
+    },
+    {
+      "id": "cmp-e783efc7f1",
+      "problems": [
+        "alert-type-not-in-text"
+      ],
+      "error": null,
+      "seconds": 1.21
+    },
+    {
+      "id": "cmp-53f4cbdcb3",
+      "problems": [
+        "alert-type-not-in-text"
+      ],
+      "error": null,
+      "seconds": 1.36
+    },
+    {
+      "id": "cmp-7c280083b0",
+      "problems": [
+        "card-misused"
+      ],
+      "error": null,
+      "seconds": 2.1
+    },
+    {
+      "id": "cmp-0ac64b1185",
+      "problems": [
+        "card-misused"
+      ],
+      "error": null,
+      "seconds": 1.84
+    },
+    {
+      "id": "cmp-1dad36d9e3",
+      "problems": [
+        "card-misused"
+      ],
+      "error": null,
+      "seconds": 1.72
+    },
+    {
+      "id": "cmp-990f05e1d6",
+      "problems": [],
+      "error": null,
+      "seconds": 1.12
+    },
+    {
+      "id": "cmp-3c3b6eab52",
+      "problems": [
+        "accordion-too-little-content"
+      ],
+      "error": null,
+      "seconds": 1.73
+    },
+    {
+      "id": "cmp-d90647b235",
+      "problems": [
+        "accordion-hides-critical-content"
+      ],
+      "error": null,
+      "seconds": 1.02
+    },
+    {
+      "id": "cmp-182feb8b31",
+      "problems": [],
+      "error": null,
+      "seconds": 1.78
+    },
+    {
+      "id": "cmp-77a98a4f15",
+      "problems": [
+        "button-label-unclear",
+        "modal-misused"
+      ],
+      "error": null,
+      "seconds": 1.23
+    },
+    {
+      "id": "cmp-4c11fd9e1d",
+      "problems": [],
+      "error": null,
+      "seconds": 1.42
+    },
+    {
+      "id": "cmp-24d80d99f9",
+      "problems": [],
+      "error": null,
+      "seconds": 1.5
+    }
+  ]
+}
