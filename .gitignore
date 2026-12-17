@@ -181,3 +181,6 @@ eval/realworld/raw/
 
 # Pinned checkout of the USWDS website source (re-creatable with `uv run guidance extract`)
 eval/guidance/.uswds-site/
+
+# Chrome profile for the Gemini Nano eval (holds the downloaded model)
+eval/.chrome-nano/

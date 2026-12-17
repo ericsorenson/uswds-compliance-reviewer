@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>RAG eval</title></head><body>
+<button id="start" onclick="window.startModel()">Start model</button><pre id="log"></pre>
+<script>
+const LANGS = { expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }] };
+const bases = new Map();
+window.progress = null;
+window.availability = async () => (typeof LanguageModel === 'undefined' ? 'unsupported' : LanguageModel.availability(LANGS));
+window.startModel = async () => {
+  window.progress = 0;
+  const s = await LanguageModel.create({ ...LANGS, monitor(m) { m.addEventListener('downloadprogress', (e) => { window.progress = e.loaded; }); } });
+  window.progress = 1;
+  s.destroy();
+};
+window.review = async (system, user, schema) => {
+  if (!bases.has(system)) bases.set(system, await LanguageModel.create({ ...LANGS, initialPrompts: [{ role: 'system', content: system }] }));
+  const session = await bases.get(system).clone();
+  try {
+    return await session.prompt(user, { responseConstraint: schema });
+  } finally {
+    session.destroy();
+  }
+};
+</script></body></html>

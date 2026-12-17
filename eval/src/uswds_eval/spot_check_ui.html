@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spot-check</title>
+    <style>
+      :root {
+        --bg: #f4f5f7; --surface: #fff; --text: #1b1b1b; --muted: #5c6670; --border: #dfe1e2;
+        --accent: #005ea2; --accent-soft: #e7f2fb; --focus: #2491ff; --ok: #00a91c; color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); }
+      header { display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--border); }
+      header h1 { margin: 0; font-size: 17px; }
+      .progress { color: var(--muted); font-size: 14px; }
+      .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+      .bar > div { height: 100%; background: var(--ok); }
+      main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+      .card h2 { margin: 0 0 8px; font-size: 15px; }
+      .context { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+      .context strong { color: var(--text); font-weight: 600; }
+      iframe { width: 100%; border: 1px solid var(--border); border-radius: 6px; background: #fff; min-height: 120px; }
+      pre { margin: 12px 0 0; padding: 12px; border-radius: 6px; background: #f0f2f4; font: 12.5px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow: auto; }
+      .check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
+      .check:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+      .check input { margin-top: 4px; width: 18px; height: 18px; }
+      .check .id { font: 600 13px ui-monospace, Menlo, monospace; }
+      .check .problem { display: block; }
+      .check details { margin-top: 4px; font-size: 13px; color: var(--muted); }
+      .key { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid var(--border); border-radius: 4px; font: 12px ui-monospace, monospace; text-align: center; color: var(--muted); }
+      textarea { width: 100%; min-height: 54px; margin-top: 6px; font: inherit; padding: 8px; border: 1px solid var(--border); border-radius: 6px; }
+      .actions { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+      button { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+      button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+      .done { text-align: center; padding: 48px; grid-column: 1 / -1; }
+      .saved { color: var(--ok); font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Spot-check: generated examples</h1>
+      <span class="progress" id="progress"></span>
+      <div class="bar"><div id="bar" style="width: 0"></div></div>
+      <button type="button" id="prev">← Previous</button>
+      <button type="button" id="next">Next →</button>
+    </header>
+    <main id="main"></main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      let state = null;
+      let index = 0;
+      let started = performance.now();
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+      }
+      function rendered(html) {
+        // Show everything a reviewer needs to judge: hidden accordion panels and modals become visible, and
+        // nothing runs.
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        doc.querySelectorAll('script, iframe, object, embed').forEach((el) => el.remove());
+        for (const el of doc.body.querySelectorAll('*')) {
+          el.removeAttribute('hidden');
+          for (const attr of [...el.attributes]) if (attr.name.startsWith('on')) el.removeAttribute(attr.name);
+          if (el.matches('a[href^="javascript:"]')) el.setAttribute('href', '#');
+        }
+        doc.querySelectorAll('.usa-modal').forEach((m) => { m.style.position = 'static'; m.style.margin = '0 auto'; });
+        return doc.body.innerHTML;
+      }
+      function firstOpen() {
+        const i = state.items.findIndex((item) => !state.labels[item.id]);
+        return i === -1 ? state.items.length : i;
+      }
+      function render() {
+        const done = Object.keys(state.labels).length;
+        $('progress').textContent = `${done} of ${state.items.length} done`;
+        $('bar').style.width = `${(100 * done) / state.items.length}%`;
+        $('prev').disabled = index === 0;
+        $('next').disabled = index >= state.items.length;
+        if (index >= state.items.length) {
+          $('main').innerHTML = `<div class="card done"><h2>All ${state.items.length} done.</h2><p>Score it with <code>uv run spot-check --split ${esc(state.split)} --score</code>.</p></div>`;
+          return;
+        }
+        const item = state.items[index];
+        const label = state.labels[item.id];
+        const checks = state.checks[item.component];
+        $('main').innerHTML = `
+          <section class="card">
+            <h2>${esc(item.component)} · example ${index + 1} of ${state.items.length}</h2>
+            <p class="context">Page title: <strong>${esc(item.page_title)}</strong><br />Nearest heading above: <strong>${esc(item.preceding_heading)}</strong></p>
+            <iframe id="frame" title="The component, rendered with USWDS styles" sandbox="allow-same-origin"></iframe>
+            <pre>${esc(item.html)}</pre>
+          </section>
+          <section class="card">
+            <h2>Which of these problems does it have?</h2>
+            <p class="context">Judge only against the USWDS guidance. Tick nothing if it has none of them.</p>
+            ${checks.map((c, i) => `
+              <label class="check">
+                <input type="checkbox" value="${esc(c.id)}" ${label?.problems.includes(c.id) ? 'checked' : ''} />
+                <span><span class="key">${i + 1}</span> <span class="id">${esc(c.id)}</span>
+                  <span class="problem">${esc(c.problem)}</span>
+                  <details><summary>USWDS guidance</summary>${c.guidance.map((g) => `<p><strong>${esc(g.title)}</strong> ${esc(g.text)} <a href="${esc(g.source)}" target="_blank" rel="noreferrer">${esc(g.id)}</a></p>`).join('')}</details>
+                </span>
+              </label>`).join('')}
+            <label class="context">Note (optional)<textarea id="note">${esc(label?.note ?? '')}</textarea></label>
+            <div class="actions">
+              <button type="button" class="primary" id="save">${label ? 'Update' : 'Save'} and next <span class="key">Enter</span></button>
+              <span class="saved" id="saved">${label ? `Saved: ${label.problems.length ? label.problems.join(', ') : 'none of these'}` : ''}</span>
+            </div>
+          </section>`;
+        const frame = $('frame');
+        frame.srcdoc = `<!doctype html><html><head><link rel="stylesheet" href="/uswds/v3/css/uswds.min.css"><style>body{margin:0;padding:16px;background:#fff}</style></head><body><div class="usa-prose">${rendered(item.html)}</div></body></html>`;
+        frame.onload = () => {
+          const fit = () => { frame.style.height = `${Math.min(frame.contentDocument.documentElement.scrollHeight + 4, 700)}px`; };
+          fit();
+          setTimeout(fit, 200);
+        };
+        $('save').addEventListener('click', save);
+        started = performance.now();
+      }
+      async function save() {
+        const item = state.items[index];
+        const problems = [...document.querySelectorAll('.check input:checked')].map((el) => el.value);
+        const response = await fetch('/api/label', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: item.id, problems, note: $('note').value, seconds: (performance.now() - started) / 1000 }),
+        });
+        if (!response.ok) {
+          $('saved').textContent = `Not saved: ${(await response.json()).error}`;
+          return;
+        }
+        state.labels[item.id] = await response.json();
+        index += 1;
+        render();
+      }
+      document.addEventListener('keydown', (event) => {
+        if (event.target.tagName === 'TEXTAREA') return;
+        const n = Number(event.key);
+        const boxes = document.querySelectorAll('.check input');
+        if (n >= 1 && n <= boxes.length) boxes[n - 1].checked = !boxes[n - 1].checked;
+        else if (event.key === 'Enter' && $('save')) { event.preventDefault(); save(); }
+      });
+      $('prev').addEventListener('click', () => { index = Math.max(0, index - 1); render(); });
+      $('next').addEventListener('click', () => { index = Math.min(state.items.length, index + 1); render(); });
+      (async () => {
+        state = await (await fetch('/api/session')).json();
+        index = firstOpen();
+        render();
+      })();
+    </script>
+  </body>
+</html>

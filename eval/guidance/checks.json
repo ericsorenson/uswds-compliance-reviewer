@@ -1,0 +1,113 @@
+{
+  "description": "What the RAG reviewer checks for each component (D24). Each check is a judgment issue from taxonomy.json (D17); its description and guidance citations come from there. 'plants' are the generator's ways of building an example with the problem, used in turn. Problems a rule can catch (sentence case, file type and size on file links, duplicate link text) are left to the extension's rules.",
+  "components": {
+    "button": [
+      {
+        "issue": "button-for-navigation",
+        "plants": [
+          "an a.usa-button whose only purpose is plain navigation to another informational page of the same site, such as \"About our office\" or \"Program history\"",
+          "a button.usa-button with an onclick that only changes window.location to another informational page, such as the office's contact page"
+        ]
+      },
+      {
+        "issue": "button-label-unclear",
+        "plants": [
+          "a button whose label is a noun phrase with no leading verb, like \"Complaint filing\" or \"Permit renewal\"",
+          "a button whose label is vague about what will happen, like \"Click here\", \"Go\" or \"Continue\" with nothing nearby saying where it leads",
+          "a button whose label is a long sentence of ten words or more"
+        ]
+      }
+    ],
+    "link": [
+      {
+        "issue": "vague-link-text",
+        "plants": [
+          "a usa-link whose text is \"click here\", with the destination only explained by the surrounding sentence",
+          "a usa-link whose text is \"read more\" or \"learn more\" after a short paragraph",
+          "a usa-link whose text is a bare URL or the word \"here\""
+        ]
+      },
+      {
+        "issue": "link-for-action",
+        "plants": [
+          "an a.usa-link with href=\"#\" and an onclick that deletes or cancels something, such as \"Delete this draft\"",
+          "an a.usa-link with href=\"javascript:void(0)\" that submits a form or toggles a section open"
+        ]
+      }
+    ],
+    "alert": [
+      {
+        "issue": "alert-wrong-severity",
+        "plants": [
+          "a usa-alert--error on a message saying an action succeeded",
+          "a usa-alert--success on a message saying something failed or needs fixing",
+          "a usa-alert--info on a message warning that a deadline is about to pass and the user will lose benefits"
+        ]
+      },
+      {
+        "issue": "alert-for-static-content",
+        "plants": [
+          "a usa-alert containing a general tip that would normally be body text",
+          "a usa-alert containing a description of what a program offers",
+          "a usa-alert containing an answer to a frequently asked question"
+        ]
+      },
+      {
+        "issue": "alert-type-not-in-text",
+        "plants": [
+          "a usa-alert whose heading and text start with a topic word, not a word naming its type (for example a warning starting \"Your permit\" rather than \"Warning\")"
+        ]
+      },
+      {
+        "issue": "alert-message-unhelpful",
+        "plants": [
+          "a usa-alert--error that blames the user, like \"You entered your information incorrectly\"",
+          "a usa-alert--error that gives an error code or jargon and doesn't say what to do next, like \"Error 0x4F2: transaction rejected\""
+        ]
+      }
+    ],
+    "card": [
+      {
+        "issue": "card-misused",
+        "plants": [
+          "a usa-card-group where each card is one record of tabular data with the same labeled fields (ID, date, amount, status), like rows of a table",
+          "a single usa-card whose whole content is one short call to action and a button, like \"Sign up for email updates\"",
+          "a usa-card-group whose cards hold consecutive paragraphs of one article meant to be read in order"
+        ]
+      }
+    ],
+    "accordion": [
+      {
+        "issue": "accordion-hides-critical-content",
+        "plants": [
+          "a usa-accordion whose collapsed sections hold the eligibility rules every applicant must meet",
+          "a usa-accordion whose collapsed sections hold the application deadline and the documents everyone must submit"
+        ]
+      },
+      {
+        "issue": "accordion-too-little-content",
+        "plants": [
+          "a usa-accordion with only one section holding one short sentence",
+          "a usa-accordion with two sections whose panels each hold a few words"
+        ]
+      }
+    ],
+    "modal": [
+      {
+        "issue": "modal-misused",
+        "plants": [
+          "a usa-modal whose only content is a form-submitted success message with an OK button",
+          "a usa-modal containing step 1 of 4 of a longer process with a Next button",
+          "a usa-modal that warns \"You are leaving this website\" before an external link and asks the user to confirm"
+        ]
+      },
+      {
+        "issue": "button-label-unclear",
+        "plants": [
+          "a usa-modal asking \"Do you want to cancel your application?\" with buttons labeled \"Yes\" and \"Cancel\"",
+          "a usa-modal whose buttons are labeled \"OK\" and \"No\" for a choice that isn't a yes-or-no question"
+        ]
+      }
+    ]
+  }
+}

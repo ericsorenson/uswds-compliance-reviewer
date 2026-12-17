@@ -23,6 +23,11 @@ crawl = "uswds_eval.crawl:main"
 label = "uswds_eval.label:main"
 alert-classifier = "uswds_eval.alert_classifier:main"
 alert-prompted = "uswds_eval.alert_prompted:main"
+alert-generate = "uswds_eval.alert_generate:main"
+component-generate = "uswds_eval.component_generate:main"
+spot-check = "uswds_eval.spot_check:main"
+rag-eval = "uswds_eval.rag_eval:main"
+rag-export = "uswds_eval.component_generate:export_prompts"
 
 [tool.ruff]
 line-length = 120
