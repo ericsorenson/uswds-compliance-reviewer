@@ -1,0 +1,525 @@
+{
+  "system": "nano",
+  "split": "dev",
+  "prompt": "per-check",
+  "votes": 1,
+  "examples": true,
+  "sampling": "default (topK/temperature ignored outside extensions)",
+  "summary": {
+    "recall": "10/11",
+    "clean_accuracy": "9/13",
+    "planted_with_extra_findings": 4,
+    "errors": 0,
+    "median_seconds": 2.63,
+    "recall_by_check": {
+      "accordion/accordion-hides-critical-content": "1/1",
+      "accordion/accordion-too-little-content": "1/1",
+      "alert/alert-type-not-in-text": "0/1",
+      "alert/alert-wrong-severity": "1/1",
+      "button/button-for-navigation": "1/1",
+      "button/button-label-unclear": "1/1",
+      "card/card-misused": "1/1",
+      "link/link-for-action": "1/1",
+      "link/vague-link-text": "1/1",
+      "modal/button-label-unclear": "1/1",
+      "modal/modal-misused": "1/1"
+    },
+    "clean_by_component": {
+      "alert": "3/3",
+      "button": "1/2",
+      "card": "3/3",
+      "link": "1/3",
+      "modal": "1/2"
+    }
+  },
+  "results": [
+    {
+      "id": "cmp-e84c9bf6cb",
+      "problems": [
+        "button-for-navigation",
+        "button-label-unclear"
+      ],
+      "error": null,
+      "seconds": 19.94,
+      "answers": [
+        {
+          "button-for-navigation": {
+            "evidence": "The markup contains a `<a href=\"/about-our-office\" class=\"usa-button\">Learn more about our office</a>` which links to another page. This indicates a button for navigation.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The button label is \"Learn more about our office,\" which is a vague phrase and doesn't clearly explain the action the user will take. It doesn't lead with a verb.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-ae9e4e65a8",
+      "problems": [
+        "button-for-navigation",
+        "button-label-unclear"
+      ],
+      "error": null,
+      "seconds": 1.95,
+      "answers": [
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is an `<a>` tag with `href='/replacement-card/apply'`, indicating navigation to another page.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The button label is \"Replacement card application\", which is descriptive and leads with a noun phrase rather than a verb. It's somewhat vague about the action.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-0c53a4d5f1",
+      "problems": [],
+      "error": null,
+      "seconds": 1.85,
+      "answers": [
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is a `<button type=\"submit\">` labeled \u201cSubmit grant application,\u201d which indicates form submission rather than navigation to another page.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The button label is \u201cSubmit grant application,\u201d which leads with the verb \u201cSubmit\u201d and clearly describes the action.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-0689b5951b",
+      "problems": [
+        "button-for-navigation"
+      ],
+      "error": null,
+      "seconds": 1.75,
+      "answers": [
+        {
+          "button-for-navigation": {
+            "evidence": "The markup includes an `<a>` tag with `href='/replace-card/apply'`, indicating navigation to another page.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The button label is \"Request a replacement card\", which leads with a verb and clearly describes the action.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-920d381cba",
+      "problems": [
+        "vague-link-text"
+      ],
+      "error": null,
+      "seconds": 2.45,
+      "answers": [
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \"click here,\" which does not describe the destination or purpose of the link.",
+            "applies": true
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to `/registration/start` which initiates a registration process.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-f70637e403",
+      "problems": [
+        "link-for-action"
+      ],
+      "error": null,
+      "seconds": 1.81,
+      "answers": [
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \u201cdelete this draft,\u201d which clearly describes the action.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The element is an <a> with href=\"#\" and onclick=\"deleteDraft(); return false;\", so it is a link being used to perform a delete action.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-b7b1271fb1",
+      "problems": [],
+      "error": null,
+      "seconds": 1.76,
+      "answers": [
+        {
+          "vague-link-text": {
+            "evidence": "The link text \"guide to reporting stolen Social Security cards\" describes the destination and purpose of the link.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page, `/identity-theft/reporting-stolen-cards`, and doesn't perform an action directly.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-d736192f43",
+      "problems": [
+        "link-for-action"
+      ],
+      "error": null,
+      "seconds": 1.86,
+      "answers": [
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \u201ccomplete the Small Business Loan Application form,\u201d which describes the destination/purpose of the link.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a specific application form at \"/loans/application-portal\", and the text indicates a form submission, implying an action.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-bbc6dd4c02",
+      "problems": [
+        "link-for-action"
+      ],
+      "error": null,
+      "seconds": 1.87,
+      "answers": [
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \"fill out the Small Business Loan Application form,\" which describes the destination/purpose of the link.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a form, `/loans/application-portal`, which is directly performing an action (filling out an application).",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-e23ba494cb",
+      "problems": [
+        "alert-wrong-severity"
+      ],
+      "error": null,
+      "seconds": 4.86,
+      "answers": [
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--error`, but the message \u201cWe have received your report. Your confirmation number is 82931-XJ.\u201d indicates a successful submission, not an error.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is not for static content; it's a response to a user action (reporting a lost/stolen card).",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading \u2018Submission Successful\u2019 clearly states the alert type.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message confirms the submission and provides a confirmation number. It does not blame the user, use jargon, or lack helpful information.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-5a572d1409",
+      "problems": [],
+      "error": null,
+      "seconds": 3.93,
+      "answers": [
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, which indicates potentially critical information. The message states \u201cSocial Security numbers cannot be changed,\u201d which is important information, but doesn't necessarily represent an immediate threat or action required.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is not persistent background content; it's specific information related to reporting a lost or stolen card.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with \u201cSocial Security numbers cannot be changed,\u201d which names the alert type.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message is informative, explaining a fact about social security numbers. It doesn't tell the user what to do next, blame the user, or use jargon.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-37bf8b7643",
+      "problems": [],
+      "error": null,
+      "seconds": 3.89,
+      "answers": [
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the message states that SAM registration expires in less than 30 days, potentially impacting contract payments. This is critical information that requires action.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is not for static content; it's about an expiring registration that requires action.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with \u201cWarning: SAM registration expiration,\u201d so the alert type is named in the first word of the alert text.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message provides context about why SAM registration needs renewal (avoiding delays in contract payments) and directs the user to a portal. It uses plain language and doesn't blame the user.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-e783efc7f1",
+      "problems": [],
+      "error": null,
+      "seconds": 3.96,
+      "answers": [
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the message states \u201cYou cannot complete this registration without an active System for Award Management (SAM) account.\u201d This is critical information because it prevents the user from completing the task.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is not persistent, non-urgent background content. It provides a requirement for completing the registration form.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with \u201cWarning: SAM.gov account required,\u201d so the alert type is specified in the first word of the alert text.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message tells the user what they need to do: create a SAM.gov account. It is clear and does not blame the user or use jargon.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-53f4cbdcb3",
+      "problems": [],
+      "error": null,
+      "seconds": 3.43,
+      "answers": [
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, which is appropriate because a stolen card poses a risk of identity theft.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert provides information about identity theft and a proactive step to take. It is not for persistent background content.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with \u201cWarning: Protect your identity,\u201d naming the alert type effectively.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message provides context about identity theft and suggests a next step. It doesn\u2019t blame the user or use jargon.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-7c280083b0",
+      "problems": [
+        "card-misused"
+      ],
+      "error": null,
+      "seconds": 3.37,
+      "answers": [
+        {
+          "card-misused": {
+            "evidence": "The markup shows a `usa-card-group` containing three `usa-card` items, each presenting a record of a report with fields like 'Date', 'Amount', and 'Status'. This appears to be a collection of related reports, but the format is more akin to a table. While not strictly a table, using cards to display tabular data doesn't align with USWDS guidance. The content is structured to be read sequentially, listing reports.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-0ac64b1185",
+      "problems": [],
+      "error": null,
+      "seconds": 2.31,
+      "answers": [
+        {
+          "card-misused": {
+            "evidence": "The markup shows a `usa-card-group` containing three `usa-card` items, each describing a specific loan program option. Each card contains a heading, a brief description, and a call-to-action button. This is a collection of related loan options presented to the user, rather than a table row, lone standalone item, a single call to action, sequential text, or decoration.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-1dad36d9e3",
+      "problems": [],
+      "error": null,
+      "seconds": 2.09,
+      "answers": [
+        {
+          "card-misused": {
+            "evidence": "The markup shows a `usa-card-group` containing three `usa-card` items, each presenting a distinct grant opportunity with a title, description, and a link to view guidelines. These cards clearly represent collections of related grant opportunities, which aligns with the USWDS guidance on card usage. They are not misused in any of the ways outlined.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-990f05e1d6",
+      "problems": [],
+      "error": null,
+      "seconds": 2.2,
+      "answers": [
+        {
+          "card-misused": {
+            "evidence": "The markup shows a `usa-card-group` containing three `usa-card` items, each with a heading, short description, and action link/button: \u201cOnline Portal,\u201d \u201cBy Mail,\u201d and \u201cIn Person.\u201d These are different methods for requesting medical records, presented as a collection of related options. There's no indication that a card is being used inappropriately.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-3c3b6eab52",
+      "problems": [
+        "accordion-hides-critical-content",
+        "accordion-too-little-content"
+      ],
+      "error": null,
+      "seconds": 3.33,
+      "answers": [
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The nearest heading is \"Eligibility Requirements.\" The accordion contains information about business ownership, revenue/credit standards, and industry restrictions -- all crucial for determining loan eligibility. However, this information is hidden by default.",
+            "applies": true
+          },
+          "accordion-too-little-content": {
+            "evidence": "Each accordion panel contains a short paragraph explaining a specific eligibility requirement, but the content is concise and doesn't warrant the interaction cost of clicking each header.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-d90647b235",
+      "problems": [
+        "accordion-too-little-content"
+      ],
+      "error": null,
+      "seconds": 2.43,
+      "answers": [
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The collapsed panel contains a single FAQ answer about what to do if a card is stolen. While important, it is a single instruction. The markup doesn't explicitly demonstrate that most users NEED to read this to proceed.",
+            "applies": false
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion has only one panel, offering a single sentence of information. The content is very minimal and doesn't justify the extra interaction cost.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-182feb8b31",
+      "problems": [
+        "button-label-unclear",
+        "modal-misused"
+      ],
+      "error": null,
+      "seconds": 3.99,
+      "answers": [
+        {
+          "modal-misused": {
+            "evidence": "The modal appears after a report is submitted, confirming the submission and stating a confirmation email has been sent. This is a success message, not a modal used to force a decision or action outside of the main workflow.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The only button label is \u201cOK,\u201d which is vague and doesn\u2019t explicitly state what action will occur upon clicking. A better label would be more descriptive, such as \u201cClose\u201d.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-77a98a4f15",
+      "problems": [
+        "button-label-unclear"
+      ],
+      "error": null,
+      "seconds": 2.94,
+      "answers": [
+        {
+          "modal-misused": {
+            "evidence": "The modal is a confirmation dialog for canceling an application and warns that unsaved progress will be lost. This matches the USWDS confirmation modal use case, not a success/error message, multi-step process, or external-link roadblock.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The modal asks, \u201cDo you want to cancel your application?\u201d but the buttons are labeled \u201cYes\u201d and \u201cCancel.\u201d USWDS guidance says these should be clearer, such as \u201cYes, cancel\u201d and \u201cNo, don\u2019t cancel.\u201d",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-4c11fd9e1d",
+      "problems": [],
+      "error": null,
+      "seconds": 2.63,
+      "answers": [
+        {
+          "modal-misused": {
+            "evidence": "The modal is confirming a submission and warns that changes cannot be made after submission. This aligns with the USWDS guidance for modals used to acknowledge user actions with significant consequences, preventing further action without explicit confirmation. It's not a success/error message, multi-step process, or external-link roadblock.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The button \u201cSubmit application\u201d is a good label. The button \u201cReturn to application\u201d is clear.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-24d80d99f9",
+      "problems": [
+        "modal-misused"
+      ],
+      "error": null,
+      "seconds": 2.87,
+      "answers": [
+        {
+          "modal-misused": {
+            "evidence": "The modal is a confirmation dialog about unsaved changes in a grant application, warning the user of potential data loss if they leave the page. This aligns with the USWDS guidance for using modals to prevent users from proceeding without acknowledging a critical action or potential loss of progress. It fits the definition of an acknowledgement before continuing.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The buttons are labeled \u201cSave draft and continue\u201d and \u201cDiscard changes.\u201d They both lead with verbs and clearly describe the actions that will occur when selected.",
+            "applies": false
+          }
+        }
+      ]
+    }
+  ]
+}

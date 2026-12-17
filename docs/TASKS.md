@@ -59,7 +59,10 @@ Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
 - [x] Score Gemini Nano and Qwen3.5 4B on dev, then test
   - Dec 17: per-check prompt adopted after dev trials. Test: Qwen 39/46 found, 23/32 clean left alone;
     Nano 42/46, 6/32 (flags nearly everything). Details in D24.
-- [ ] Owner decides how to handle Nano's false alarms (options at the end of D24)
+- [x] Owner decides how to handle Nano's false alarms: worked examples in the prompt (D24)
+  - Dec 17, test: Nano 36/46 found, 20/32 clean left alone (was 6/32); Qwen 43/46, 25/32.
+- [ ] Fill the missing worked-example slots (accordion clean, modal-misused, alert-type-not-in-text, ...) from a
+  bigger train run, re-test on dev
 - [x] Extension: six-component check in place of the alert-only prototype
 - [ ] Commit the RAG track work (generator, spot-check, rag-eval, extension check, D24); `eval/generated/` undecided
 - [ ] LoRA comparison on the same eval, fixed slot about Dec 19–20 (train split from the same generator)

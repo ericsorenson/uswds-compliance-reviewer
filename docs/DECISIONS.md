@@ -708,6 +708,24 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   checks Nano does reliably, retrieve worked examples (a clean and a flawed one per component, from the train
   split) into its prompt and re-test on dev, or treat a stronger local model as the reviewer and Nano as the
   baseline. The LoRA comparison is unchanged.
+- **Worked examples (Dec 17, owner chose the second option):** per component, a clean example and one per
+  check from the train split, given to the reviewer as prior turns; the answers are written by the judge model
+  and kept only when they match the known label exactly (`uv run rag-examples`). 11 of 17 valid train examples
+  were kept: every component has a clean example except accordion; most flawed ones were dropped because the
+  judge also found a second real problem. Train scenarios are seeded per example, so this small run is the
+  start of the LoRA train set.
+  - Dev: Nano left 9–10 of 13 clean examples alone (was 2–4) and found 8–10 of 11; Qwen 9/11 and 10/13.
+  - Test (one run each, 46 planted, 32 clean):
+
+    | System | Planted found | Clean left alone | Planted with extra findings | Median |
+    |---|---|---|---|---|
+    | Qwen3.5 4B + examples | 43/46 (93%) | 25/32 (78%) | 21 | 2.1 s |
+    | Gemini Nano + examples | 36/46 (78%) | 20/32 (62%) | 17 | 2.6 s |
+
+  - Nano is now right on every clean button, card and alert, and wrong on every clean accordion and modal; it
+    found none of the `alert-type-not-in-text` or `modal-misused` problems. Those are exactly the slots with
+    no worked example (no clean accordion, no flawed modal-misused or alert-type-not-in-text), so filling the
+    missing slots from a bigger train run is the next lever. The extension now uses the same examples.
 
 ---
 
@@ -858,3 +876,5 @@ widening to other issues.*
 - **Option 2 across six components (Dec 17, D24 test set):** with the guidance in a per-check prompt, Qwen3.5
   4B found 39 of 46 planted problems and left 23 of 32 clean examples alone; Gemini Nano flagged nearly every
   clean example (6 of 32 left alone). How the answer is asked for mattered as much as the guidance itself.
+  With a worked clean and flawed example per component in the prompt, Nano left 20 of 32 alone and Qwen found
+  43 of 46 and left 25 of 32 alone: retrieved examples helped the smallest model most.
