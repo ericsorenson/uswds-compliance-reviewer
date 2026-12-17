@@ -14,6 +14,8 @@ export interface Check {
 interface ComponentPrompt {
   system: string;
   schema: object;
+  /** Worked examples (a clean one and one per check), given to the model as prior turns. */
+  examples: { user: string; assistant: string }[];
   checks: Check[];
 }
 

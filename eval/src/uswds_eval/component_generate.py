@@ -102,7 +102,14 @@ def plan(split: str, per_check: int, clean: int, components: list[str] | None = 
                 "component": component,
                 "check": check["id"] if check else None,
                 "plant": i % len(check["plants"]) if check else None,  # the plants are used in turn
-                "scenario": rng.choice(scenarios),
+                # Train draws each scenario from its own seed, so a small train run (worked examples for the
+                # reviewer's prompt) is the start of a bigger one (LoRA data). Dev and test keep the shared
+                # sequence they were generated with, so their ids don't change.
+                "scenario": (
+                    random.Random(f"{SEED}-train-{component}-{check['id'] if check else 'clean'}-{i}").choice(scenarios)
+                    if split == "train"
+                    else rng.choice(scenarios)
+                ),
             }
             key = json.dumps(spec | {"position": i}, sort_keys=True)
             spec["id"] = "cmp-" + hashlib.sha1(key.encode()).hexdigest()[:10]
@@ -237,11 +244,15 @@ PROMPTS_JSON = EVAL_DIR / "guidance" / "rag-prompts.json"
 def export_prompts() -> None:
     """Writes the reviewer's exact prompts and schemas per component for the extension (copied in by its
     `npm run generate:guidance`), so the extension asks Gemini Nano exactly what the eval measured."""
+    from .rag_examples import load_examples
+
+    examples = load_examples()
     out = {}
     for component, checks in checks_by_component().items():
         out[component] = {
             "system": reviewer_prompt(component, checks),
             "schema": reviewer_schema(checks),
+            "examples": examples.get(component, []),
             "checks": [
                 {
                     "id": c["id"],

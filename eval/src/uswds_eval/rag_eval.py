@@ -46,6 +46,7 @@ from .component_generate import (
     reviewer_schema,
 )
 from .paths import EVAL_DIR
+from .rag_examples import load_examples
 
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 PROFILE = EVAL_DIR / ".chrome-nano"
@@ -126,8 +127,8 @@ class Nano:
                 time.sleep(2)
             print("Chrome's model: available", flush=True)
 
-    def ask(self, system: str, user: str, schema: dict) -> str:
-        return self.page.evaluate("([s, u, j]) => window.review(s, u, j)", [system, user, schema])
+    def ask(self, system: str, user: str, schema: dict, examples: list[dict] = ()) -> str:
+        return self.page.evaluate("([s, u, j, e]) => window.review(s, u, j, e)", [system, user, schema, list(examples)])
 
     @property
     def sampling(self) -> str | None:
@@ -151,8 +152,13 @@ class Local:
     def __enter__(self):
         return self
 
-    def ask(self, system: str, user: str, schema: dict) -> str:
-        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    def ask(self, system: str, user: str, schema: dict, examples: list[dict] = ()) -> str:
+        turns = [
+            t
+            for e in examples
+            for t in ({"role": "user", "content": e["user"]}, {"role": "assistant", "content": e["assistant"]})
+        ]
+        messages = [{"role": "system", "content": system}, *turns, {"role": "user", "content": user}]
         if self.lmstudio:
             body = {
                 "model": self.model,
@@ -212,7 +218,9 @@ def _variant_per_check(component: str, checks: list[dict]) -> tuple[str, dict]:
 VARIANTS = {"list": _variant_list, "reason-first": _variant_reason_first, "per-check": _variant_per_check}
 
 
-def run(system, items: list[dict], variant: str = "per-check", votes: int = 1) -> list[dict]:
+def run(
+    system, items: list[dict], variant: str = "per-check", votes: int = 1, examples: dict | None = None
+) -> list[dict]:
     """Asks each example `votes` times; with more than one, a problem counts only if most answers report it
     (self-consistency, which turns Gemini Nano's unseeded sampling into a vote)."""
     by_component = checks_by_component()
@@ -225,7 +233,8 @@ def run(system, items: list[dict], variant: str = "per-check", votes: int = 1) -
         answers, errors = [], []
         for _ in range(votes):
             try:
-                answers.append(json.loads(system.ask(instructions, review_prompt(item), schema)))
+                shots = (examples or {}).get(item["component"], [])
+                answers.append(json.loads(system.ask(instructions, review_prompt(item), schema, shots)))
             except Exception as exc:  # a failed answer is a missing vote; all failed is scored as a miss
                 errors.append(f"{type(exc).__name__}: {exc}"[:300])
         error, problems = (errors[0] if errors and not answers else None), None
@@ -279,6 +288,11 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="Only the first N scored examples (for a quick look)")
     parser.add_argument("--probe", action="store_true", help="Only check (and download) Chrome's model")
     parser.add_argument("--prompt", choices=tuple(VARIANTS), default="per-check", help="How the answer is asked for")
+    parser.add_argument(
+        "--examples",
+        action="store_true",
+        help="Put the worked examples (eval/guidance/rag-examples.json) in the prompt",
+    )
     parser.add_argument("--votes", type=int, default=1, help="Ask each example N times and keep majority problems")
     parser.add_argument("--ollama", default="http://localhost:11434")
     parser.add_argument("--lmstudio", default="http://localhost:1234")
@@ -298,13 +312,18 @@ def main() -> None:
             Nano() if name == "nano" else Local(name if ":" in name else f"ollama:{name}", args.ollama, args.lmstudio)
         )
         with system as running:
-            results = run(running, items, args.prompt, args.votes)
+            examples = load_examples() if args.examples else None
+            results = run(running, items, args.prompt, args.votes, examples)
             sampling = getattr(running, "sampling", "temperature 0")
         summary = score(items, results)
         print(f"Sampling: {sampling}")
         print(json.dumps(summary, indent=2))
         slug = re.sub(r"[^a-z0-9.]+", "-", name.lower()).strip("-")
-        suffix = f"-{args.prompt}" + (f"-vote{args.votes}" if args.votes > 1 else "")
+        suffix = (
+            f"-{args.prompt}"
+            + ("-examples" if args.examples else "")
+            + (f"-vote{args.votes}" if args.votes > 1 else "")
+        )
         out = OUT_DIR / f"rag-{args.split}-{slug}{suffix}.json"
         out.write_text(
             json.dumps(
@@ -313,6 +332,7 @@ def main() -> None:
                     "split": args.split,
                     "prompt": args.prompt,
                     "votes": args.votes,
+                    "examples": args.examples,
                     "sampling": sampling,
                     "summary": summary,
                     "results": results,

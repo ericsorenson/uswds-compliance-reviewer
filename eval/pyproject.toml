@@ -28,6 +28,7 @@ component-generate = "uswds_eval.component_generate:main"
 spot-check = "uswds_eval.spot_check:main"
 rag-eval = "uswds_eval.rag_eval:main"
 rag-export = "uswds_eval.component_generate:export_prompts"
+rag-examples = "uswds_eval.rag_examples:main"
 
 [tool.ruff]
 line-length = 120

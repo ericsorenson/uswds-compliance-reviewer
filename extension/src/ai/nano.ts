@@ -60,7 +60,14 @@ export async function checkComponents(targets: ComponentContext[], progress: Che
     if (!session) {
       session = await model.create({
         ...LANGUAGES,
-        initialPrompts: [{ role: 'system', content: promptFor(component).system }],
+        initialPrompts: [
+          { role: 'system', content: promptFor(component).system },
+          // Worked examples for this component (D24), the same turns the eval used.
+          ...promptFor(component).examples.flatMap((e) => [
+            { role: 'user' as const, content: e.user },
+            { role: 'assistant' as const, content: e.assistant },
+          ]),
+        ],
         monitor(m: DownloadMonitor) {
           m.addEventListener('downloadprogress', (event) => progress.onDownload?.(event.loaded));
         },

@@ -11,9 +11,11 @@ window.startModel = async () => {
   window.progress = 1;
   s.destroy();
 };
-window.review = async (system, user, schema) => {
-  if (!bases.has(system)) {
-    const opts = { ...LANGS, initialPrompts: [{ role: 'system', content: system }] };
+window.review = async (system, user, schema, examples = []) => {
+  const key = JSON.stringify([system, examples]);
+  if (!bases.has(key)) {
+    const turns = examples.flatMap((e) => [{ role: 'user', content: e.user }, { role: 'assistant', content: e.assistant }]);
+    const opts = { ...LANGS, initialPrompts: [{ role: 'system', content: system }, ...turns] };
     let base;
     try {
       base = await LanguageModel.create({ ...opts, topK: 1, temperature: 0.001 });
@@ -22,9 +24,9 @@ window.review = async (system, user, schema) => {
       base = await LanguageModel.create(opts);
       window.sampling = `default (greedy refused: ${e.message})`;
     }
-    bases.set(system, base);
+    bases.set(key, base);
   }
-  const session = await bases.get(system).clone();
+  const session = await bases.get(key).clone();
   try {
     return await session.prompt(user, { responseConstraint: schema });
   } finally {
