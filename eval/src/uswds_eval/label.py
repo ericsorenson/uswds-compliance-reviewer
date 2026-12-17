@@ -25,12 +25,14 @@ Usage (from eval/):
     uv run label --split dev
     uv run label --split train --sample 40   # type-balanced sample, for checking teacher models
     uv run label --split test --pass static  # ask only the static-content question on labeled alerts
+    uv run label --generated generated/alerts-batch1.json  # review generated examples blind (D21)
     uv run label --stats          # progress and timing only (never prints alert content or outcomes)
 Labels are saved after every alert to labels/alert-type.json, so it's safe to stop and resume.
 """
 
 import argparse
 import hashlib
+import html
 import json
 import mimetypes
 import os
@@ -129,8 +131,48 @@ def _guidance(ids: tuple[str, ...] = GUIDANCE_IDS) -> list[dict]:
     return [{k: items[g][k] for k in ("id", "title", "text", "source")} for g in ids]
 
 
-def make_handler(split: str, labels_path: Path, labeler: str, sample: int | None = None, mode: str = "label"):
-    alerts = load_alerts(split)
+def generated_alerts(path: Path) -> list[dict]:
+    """The review queue of a generated batch (`uv run alert-generate`), shaped like real alerts so the same
+    blind labeling page can be used. The reviewer never sees the teacher's intended label."""
+    items = json.loads(path.read_text())["items"]
+    alerts = []
+    for item in items:
+        if not item.get("in_review"):
+            continue
+        text = item["text"]
+        markup = (
+            f'<div class="usa-alert usa-alert--{item["styled_type"]}"><div class="usa-alert__body">'
+            f'<h4 class="usa-alert__heading">{html.escape(text["heading"])}</h4>'
+            f'<p class="usa-alert__text">{html.escape(text["body"])}</p></div></div>'
+        )
+        alerts.append(
+            {
+                "id": item["id"],
+                "site": "Generated example",
+                "kind": "alert",
+                "type": item["styled_type"],
+                "legacy_markup": False,
+                "hidden": False,
+                "heading": text["heading"],
+                "html": markup,
+                "html_truncated": False,
+                "page_title": text["page_title"],
+                "preceding_heading": text["preceding_heading"],
+                "pages": [],
+            }
+        )
+    return sorted(alerts, key=lambda a: _order(a["id"]))
+
+
+def make_handler(
+    split: str,
+    labels_path: Path,
+    labeler: str,
+    sample: int | None = None,
+    mode: str = "label",
+    alerts: list[dict] | None = None,
+):
+    alerts = alerts if alerts is not None else load_alerts(split)
     if sample:
         alerts = balanced_sample(alerts, sample)
     if mode == "static":  # only alerts that already have a type label
@@ -307,6 +349,11 @@ def main() -> None:
         default="label",
         help="static: ask only whether each already-labeled alert is static content",
     )
+    parser.add_argument(
+        "--generated",
+        type=Path,
+        help="Review a generated batch's queue blind, e.g. generated/alerts-batch1.json (labels go to labels/)",
+    )
     parser.add_argument("--sample", type=int, help="Label a fixed, type-balanced sample of this size (train only)")
     parser.add_argument("--labels", type=Path, default=LABELS_JSON, help="Labels file (default: %(default)s)")
     parser.add_argument("--labeler", default="primary", help="Who is labeling (a name or role, not an email)")
@@ -320,7 +367,13 @@ def main() -> None:
         return
     if args.sample and args.split != "train":
         parser.error("--sample is only for the train split: test and dev are labeled in full")
-    handler = make_handler(args.split, args.labels, args.labeler, args.sample, args.mode)
+    alerts = None
+    if args.generated:
+        alerts = generated_alerts(args.generated)
+        args.split = "generated"
+        if args.labels == LABELS_JSON:  # never mix reviews of generated examples into the real-alert labels
+            args.labels = LABELS_JSON.with_name(f"generated-{args.generated.stem.removeprefix('alerts-')}.json")
+    handler = make_handler(args.split, args.labels, args.labeler, args.sample, args.mode, alerts)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
     url = f"http://127.0.0.1:{args.port}/"
     scope = (
@@ -328,6 +381,8 @@ def main() -> None:
     )
     if args.mode == "static":
         scope = f"the static-content question on {scope}"
+    if args.generated:
+        scope = f"the review queue of {args.generated}"
     print(f"Labeling {scope} at {url} (Ctrl+C to stop). Labels: {args.labels}", flush=True)
     if not args.no_open:
         webbrowser.open(url)
