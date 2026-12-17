@@ -42,6 +42,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D21 | LoRA fine-tuning with Claude as teacher, tested against three cheaper approaches | Decided | Reasoning, rubric | Model functionality, innovation |
 | D22 | Alert labels are blind to the styled type; the outcome is derived | Decided | Reasoning (anchoring), measured | Evaluation design |
 | D23 | Alerts judged only against the USWDS guidance; real alerts don't check teachers | Decided | Measured (train sample) | Evaluation design, model functionality |
+| D24 | RAG reviewer first, scored on generated, model-checked examples; LoRA compared after | Decided | Reasoning, rubric, trial | Evaluation design, model functionality |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -634,6 +635,51 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   styled, which is noted as a limitation of the pass.
 - **Would change our mind:** if the generated-example review can't produce a clear teacher error rate.
 
+### D24. RAG reviewer first, scored on generated, model-checked examples; LoRA compared after
+*Dec 16 · Owner decided; Claude recommended the guardrails*
+
+- **Question:** After several rounds of hand labeling on one component, the owner can't hand-review that many
+  examples for every component. Can models build and grade the evals, and which approach comes first?
+- **Decision:**
+  1. **Focus: the RAG reviewer** (O9 option 2): Gemini Nano in Chrome, with the component's guidance looked
+     up and put in the prompt. Most feasible to deploy (no server, nothing leaves the browser). LoRA is
+     compared after the RAG reviewer works across components, in a fixed time slot (about Dec 19–20), because
+     the rubric's top band says "Model successfully trained … Includes a LoRA if trained".
+  2. **The task widens** from picking alert types to flagging component use that doesn't match the USWDS
+     guidance, across six components: button, link, alert, card, accordion, modal. The first five are the
+     most common content components on the 87 USWDS sites in the survey (accordion 79, button 73, link 39,
+     alert 33, card 28); modal is rare there but its guidance is almost all about content.
+  3. **Checks are the taxonomy's judgment issues (D17)**, 13 of them across the six components
+     (`eval/guidance/checks.json`), with their guidance citations. Problems a rule can catch (sentence case,
+     file type and size on file links, duplicate link text) stay with the extension's rules.
+  4. **Generated, model-checked examples become the main eval for the RAG reviewer.** Each example has one
+     planted problem, or none, so the expected answer is known by construction and scoring is mechanical:
+     was the planted issue flagged, and were clean examples left alone. The teacher (Gemma 4 31B) writes
+     the markup; an independent judge (Qwen3.8 27B), shown all of the component's checks but not the planted
+     one, confirms it. Only examples the judge confirms are scored; the rest stay in the file.
+- **Guardrails:**
+  - **The model under test never writes or grades its own tests.** Teacher and judge are different, larger
+    models than Gemini Nano.
+  - **The judge is checked against a person.** The owner spot-checks about 10 examples per component, blind,
+    and the judge's agreement with the owner is reported with every score.
+  - **Splits are by scenario**: test, dev and training examples never share a government-service scenario.
+  - **The owner's real-alert labels (D10, D22, D23) stay** as a real-world check on the alert checks.
+  - **Extra findings on an example with a planted problem aren't counted as false positives**: in the
+    trial, the judge found genuine second problems (for example a link styled as a button). False
+    positives are measured on clean examples only.
+- **Changes D10:** generated examples, not owner labels, are now the main eval for the RAG reviewer. D10's
+  reason still holds and is met differently: the grader isn't the system under test, and the owner's
+  spot-check measures the grader.
+- **Known limits:**
+  - Keeping only judge-confirmed examples leaves out ambiguous cases, so scores describe clear-cut problems,
+    not borderline ones.
+  - The teacher and judge share blind spots with each other that the spot-check may not reveal at its size.
+  - Generated markup is cleaner than real pages.
+- **Trial (Dec 16, 6 button and modal examples on the first draft of the checks):** the judge found every
+  planted problem and nothing in the clean example; teacher about 18 s and judge 30–225 s per example.
+- **Would change our mind:** if the spot-check shows the judge disagreeing with the owner on more than about
+  1 in 5 examples, or if Gemini Nano can't run the checks at usable speed.
+
 ---
 
 ## Open
@@ -742,6 +788,27 @@ widening to other issues.*
 - **Trade-off:** a strong privacy story (no page content leaves the browser, which also resolves O3) and no
   serving cost, against a day of conversion work, a large first download, hardware users may not have,
   and partial Firefox coverage.
+- **Option 2 in more detail (Dec 16): Gemini Nano plus a USWDS guidance lookup**, proposed as a baseline, not a
+  replacement for the fine-tuned model.
+  - Retrieval is a direct lookup, not similarity search: the extension already knows each element's component
+    (`usa-alert`, `usa-modal`, …), so it puts that component's guidance (D16) in the prompt. The whole guidance
+    set is 561 items across 39 components, about 30,000 tokens (about 120 KB, CC0), and fits in the extension;
+    the largest component (link) is about 2,300 tokens, alert about 900.
+  - For: no serving cost, nothing leaves the browser, and guidance in the prompt already works (O10).
+  - Against: quality unknown (small models varied widely on alerts, D8); no LoRA, so it can't be the trained
+    model; Chrome only, with no usable Firefox equivalent; needs 22 GB of disk and 4 GB of GPU memory or 16 GB of
+    RAM. Context size and JSON-output support still need checking against Chrome's documentation.
+  - Measuring it needs real Chrome with the model downloaded, not Playwright's bundled Chromium. Planned once
+    the test-split comparison is set up.
+  - Prototype built Dec 16, then widened to six components under D24: **Check components** in the popup,
+    shown only where Chrome's `LanguageModel` exists. It reviews buttons, links, alerts, cards, accordions and
+    modals, using the prompts the eval exports (`uv run rag-export`), so the extension asks exactly what the
+    eval measures. Chrome docs checked Dec 16: extensions since Chrome 138, web pages since 148, no manifest
+    permission, `responseConstraint` since 137. Test page: `extension/test-pages/ai-components.html`
+    (made-up components, not eval data).
+  - The eval drives the owner's installed Chrome (159) itself rather than Playwright's launch, whose default
+    flags turn off component updates and background networking; with its own profile, Gemini Nano downloaded
+    in about 2 minutes. First call per component about 45 s (session set-up), then about 2 s per element.
 
 ### O10. Guidance in the prompt vs. learned by fine-tuning
 - **Context:** with the guidance extracted (D16), the relevant items for a component could be put in the
@@ -755,3 +822,7 @@ widening to other issues.*
 - **First data (Dec 16):** option 2 alone already does most of the work on `alert-wrong-severity`. With the
   guidance on alert types in the prompt, Qwen3.5 4B matched the student on 14 of 16 dev alerts at 0.8 s
   median (D21, second result). Options 1 and 3 can only be measured once a fine-tuned model exists.
+  (The dev numbers predate the static-content pass, which left only 4 dev alerts scorable for type; treat
+  them as an early signal.)
+- **Option 2 in the browser (Dec 16):** the same approach could run on Chrome's built-in Gemini Nano, with the
+  element's component guidance looked up from a bundled copy of the guidance. Added as a baseline under O9.
