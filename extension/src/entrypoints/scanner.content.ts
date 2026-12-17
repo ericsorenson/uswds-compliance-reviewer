@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
-import type { PopupMessage, ScanResult } from '../lib/messages';
+import { collectComponents } from '../ai/components';
+import type { ComponentsResult, PopupMessage, ScanResult } from '../lib/messages';
 import { cssSelector } from '../lib/selector';
 import { scanPage } from '../rules';
 import type { ElementFinding } from '../rules/types';
@@ -33,6 +34,7 @@ export default defineContentScript({
     window.__uswdsReviewerLoaded = true;
 
     let current: ElementFinding[] = [];
+    let components: Element[] = [];
 
     function clearHighlights() {
       for (const el of document.querySelectorAll(`[${ATTR}]`)) el.removeAttribute(ATTR);
@@ -66,8 +68,13 @@ export default defineContentScript({
       };
     }
 
-    function focus(index: number) {
-      const element = current[index]?.element;
+    function listComponents(): ComponentsResult {
+      const { found, total } = collectComponents(document);
+      components = found.map(({ element }) => element);
+      return { components: found.map(({ context }) => context), total };
+    }
+
+    function focus(element: Element | undefined) {
       if (!element?.isConnected) return;
       element.scrollIntoView({ behavior: 'smooth', block: 'center' });
       element.removeAttribute(FOCUS_ATTR);
@@ -88,7 +95,14 @@ export default defineContentScript({
           });
           return true;
         case 'focus':
-          focus(message.index);
+          focus(current[message.index]?.element);
+          sendResponse(null);
+          break;
+        case 'components':
+          sendResponse(listComponents());
+          break;
+        case 'focus-component':
+          focus(components[message.index]);
           sendResponse(null);
           break;
         case 'clear':

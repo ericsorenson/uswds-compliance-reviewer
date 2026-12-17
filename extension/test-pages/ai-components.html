@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Renew your fishing permit – AI component check test page</title>
+    <link rel="stylesheet" href="/node_modules/@uswds/uswds/dist/css/uswds.min.css" />
+    <style>
+      .label { font-weight: bold; margin-top: 2rem; }
+      .label.ok { color: #00a91c; }
+      .label.bad { color: #d83933; }
+      /* Show the modals inline so they can be seen and scanned without USWDS JavaScript. */
+      .usa-modal { position: static; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <main class="grid-container usa-prose padding-bottom-6">
+      <h1>AI component check test page</h1>
+      <p>
+        Made-up components for trying the on-device AI check (<strong>Check components</strong> in the popup, Chrome
+        only). Each is labeled with what a reviewer following the USWDS guidance would expect. These are illustrations,
+        not part of the eval's test or dev sets.
+      </p>
+
+      <h2>Buttons</h2>
+      <p class="label ok">Expected: no finding</p>
+      <p>Ready to renew? <button type="button" class="usa-button">Renew your permit</button></p>
+      <p class="label bad">Expected: button used for navigation</p>
+      <p>Want to know who we are? <a class="usa-button" href="/about-our-office">About our office</a></p>
+      <p class="label bad">Expected: unclear button label</p>
+      <p>Finished the form? <button type="button" class="usa-button">Permit renewal</button></p>
+
+      <h2>Links</h2>
+      <p class="label ok">Expected: no finding</p>
+      <p>See the <a class="usa-link" href="/fees">permit fee schedule</a> before you apply.</p>
+      <p class="label bad">Expected: vague link text</p>
+      <p>To read the full fishing regulations, <a class="usa-link" href="/regulations">click here</a>.</p>
+      <p class="label bad">Expected: link used for an action</p>
+      <p>Changed your mind? <a class="usa-link" href="#" onclick="return false">Delete this draft application</a></p>
+
+      <h2>Alerts</h2>
+      <p class="label ok">Expected: no finding</p>
+      <div class="usa-alert usa-alert--success">
+        <div class="usa-alert__body">
+          <h3 class="usa-alert__heading">Success: application submitted</h3>
+          <p class="usa-alert__text">We received your renewal on May 3. Your confirmation number is FR-20931.</p>
+        </div>
+      </div>
+      <p class="label bad">Expected: alert type doesn't fit the message</p>
+      <div class="usa-alert usa-alert--error">
+        <div class="usa-alert__body">
+          <h3 class="usa-alert__heading">Payment received</h3>
+          <p class="usa-alert__text">Your payment of $35 was processed. Your permit is now active.</p>
+        </div>
+      </div>
+      <p class="label bad">Expected: alert used for static content</p>
+      <div class="usa-alert usa-alert--info">
+        <div class="usa-alert__body">
+          <h3 class="usa-alert__heading">About fishing permits</h3>
+          <p class="usa-alert__text">A fishing permit lets you fish in state waters for one year. Permits fund habitat restoration across the state.</p>
+        </div>
+      </div>
+
+      <h2>Cards</h2>
+      <p class="label bad">Expected: card used where another pattern fits (table rows)</p>
+      <ul class="usa-card-group">
+        <li class="usa-card tablet:grid-col-4"><div class="usa-card__container"><div class="usa-card__header"><h3 class="usa-card__heading">Permit FR-1001</h3></div><div class="usa-card__body"><p>Issued: Jan 4 · Fee: $35 · Status: Active</p></div></div></li>
+        <li class="usa-card tablet:grid-col-4"><div class="usa-card__container"><div class="usa-card__header"><h3 class="usa-card__heading">Permit FR-1002</h3></div><div class="usa-card__body"><p>Issued: Feb 9 · Fee: $35 · Status: Expired</p></div></div></li>
+        <li class="usa-card tablet:grid-col-4"><div class="usa-card__container"><div class="usa-card__header"><h3 class="usa-card__heading">Permit FR-1003</h3></div><div class="usa-card__body"><p>Issued: Mar 2 · Fee: $50 · Status: Active</p></div></div></li>
+      </ul>
+
+      <h2>Before you apply</h2>
+      <p class="label bad">Expected: accordion hides content everyone needs</p>
+      <div class="usa-accordion">
+        <h3 class="usa-accordion__heading"><button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="acc-1">Who is eligible</button></h3>
+        <div id="acc-1" class="usa-accordion__content usa-prose" hidden><p>Every applicant must be a state resident aged 16 or older with no fishing violations in the last 3 years.</p></div>
+        <h3 class="usa-accordion__heading"><button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="acc-2">Application deadline</button></h3>
+        <div id="acc-2" class="usa-accordion__content usa-prose" hidden><p>All renewals must be submitted by May 31. Late applications are not accepted.</p></div>
+      </div>
+
+      <h2>Dialogs</h2>
+      <p class="label bad">Expected: modal used where a less disruptive pattern fits</p>
+      <div class="usa-modal" id="m1" aria-labelledby="m1-heading" aria-describedby="m1-desc">
+        <div class="usa-modal__content"><div class="usa-modal__main">
+          <h2 class="usa-modal__heading" id="m1-heading">You are leaving this website</h2>
+          <div class="usa-prose"><p id="m1-desc">You are about to visit an external site. We are not responsible for its content.</p></div>
+          <div class="usa-modal__footer"><ul class="usa-button-group">
+            <li class="usa-button-group__item"><button type="button" class="usa-button">Continue</button></li>
+            <li class="usa-button-group__item"><button type="button" class="usa-button usa-button--unstyled">Go back</button></li>
+          </ul></div>
+        </div></div>
+      </div>
+    </main>
+  </body>
+</html>

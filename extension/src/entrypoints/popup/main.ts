@@ -1,5 +1,7 @@
 import { browser } from 'wxt/browser';
-import type { PopupMessage, ScanResult } from '../../lib/messages';
+import type { AiFinding } from '../../ai/component-check';
+import { availability, checkComponents } from '../../ai/nano';
+import type { ComponentsResult, PopupMessage, ScanResult } from '../../lib/messages';
 import { linkLabel, ruleTitle, splitReference } from '../../lib/rule-info';
 import type { Finding, Severity } from '../../rules/types';
 
@@ -15,6 +17,12 @@ const clearButton = requireElement<HTMLButtonElement>('#clear');
 const summary = requireElement<HTMLElement>('#summary');
 const status = requireElement<HTMLDivElement>('#status');
 const groupsContainer = requireElement<HTMLElement>('#groups');
+const aiPanel = requireElement<HTMLElement>('#ai');
+const aiText = requireElement<HTMLParagraphElement>('#ai-text');
+const aiButton = requireElement<HTMLButtonElement>('#ai-check');
+const aiStatus = requireElement<HTMLSpanElement>('#ai-status');
+const aiProgress = requireElement<HTMLProgressElement>('#ai-progress');
+const aiResults = element('div', 'ai-results');
 
 // Static, trusted SVG markup (never page content).
 const ICONS = {
@@ -63,6 +71,8 @@ function showStatus(kind: 'success' | 'info' | 'problem', message: string) {
 }
 
 function resetResults() {
+  aiResults.remove();
+  aiResults.replaceChildren();
   summary.hidden = true;
   status.hidden = true;
   groupsContainer.replaceChildren();
@@ -175,15 +185,18 @@ function setScanning(scanning: boolean) {
   scanLabel.textContent = scanning ? 'Scanning…' : 'Scan this page';
 }
 
+async function injectScanner() {
+  await browser.scripting.executeScript({
+    target: { tabId: await activeTabId() },
+    files: ['/content-scripts/scanner.js'],
+  });
+}
+
 scanButton.addEventListener('click', async () => {
   setScanning(true);
   resetResults();
   try {
-    const tabId = await activeTabId();
-    await browser.scripting.executeScript({
-      target: { tabId },
-      files: ['/content-scripts/scanner.js'],
-    });
+    await injectScanner();
     const result = await send<ScanResult | null>({ type: 'scan' });
     if (!result) throw new Error('The scan failed in the page');
     render(result);
@@ -202,3 +215,118 @@ clearButton.addEventListener('click', async () => {
   await send({ type: 'clear' });
   resetResults();
 });
+
+// On-device AI check (D24, O9 option 2): Gemini Nano through Chrome's Prompt API, with each component's USWDS
+// guidance in the prompt. Hidden where the API doesn't exist (Firefox, older Chrome).
+
+// Short titles for the judgment issues the check reports (taxonomy.json, D17).
+const AI_TITLES: Record<string, string> = {
+  'button-for-navigation': 'Button used for navigation',
+  'button-label-unclear': 'Unclear button label',
+  'vague-link-text': 'Vague link text',
+  'link-for-action': 'Link used for an action',
+  'alert-wrong-severity': 'Alert type doesn’t fit the message',
+  'alert-for-static-content': 'Alert used for static content',
+  'alert-type-not-in-text': 'Alert text doesn’t name its type',
+  'alert-message-unhelpful': 'Unhelpful alert message',
+  'card-misused': 'Card used where another pattern fits',
+  'accordion-hides-critical-content': 'Accordion hides content everyone needs',
+  'accordion-too-little-content': 'Accordion with too little content',
+  'modal-misused': 'Modal used where a less disruptive pattern fits',
+};
+
+function renderAiFinding(finding: AiFinding): HTMLLIElement {
+  const item = element('li', 'finding');
+  const main = element('button', 'finding-main');
+  main.type = 'button';
+  main.title = 'Show on page';
+  main.addEventListener('click', () => void send({ type: 'focus-component', index: finding.index }));
+  main.append(element('span', 'explanation', finding.reason || finding.check.problem));
+  item.append(main);
+  const fix = element('p', 'fix', `${finding.check.problem} `);
+  const link = element('a', undefined, 'USWDS docs ↗');
+  link.href = finding.url;
+  link.target = '_blank';
+  link.rel = 'noreferrer';
+  link.title = finding.check.guidance.map((g) => g.title).join(' · ');
+  fix.append(link);
+  item.append(fix);
+  return item;
+}
+
+function renderAiResults(findings: AiFinding[]) {
+  aiResults.replaceChildren();
+  const groups = new Map<string, AiFinding[]>();
+  for (const finding of findings) groups.set(finding.check.id, [...(groups.get(finding.check.id) ?? []), finding]);
+  for (const [id, mine] of [...groups].sort((a, b) => b[1].length - a[1].length)) {
+    const details = element('details', 'group notice');
+    details.open = groups.size <= 3;
+    const head = element('summary');
+    head.insertAdjacentHTML('beforeend', ICONS.notice);
+    const title = element('span', 'group-title', AI_TITLES[id] ?? id);
+    title.append(element('span', 'ai-tag', 'AI'));
+    head.append(title, element('span', 'count', String(mine.length)));
+    head.insertAdjacentHTML('beforeend', ICONS.chevron);
+    const list = element('ol', 'findings');
+    list.append(...mine.map(renderAiFinding));
+    details.append(head, list);
+    aiResults.append(details);
+  }
+  groupsContainer.prepend(aiResults);
+}
+
+async function setUpAi() {
+  const state = await availability();
+  if (state === 'unsupported') return;
+  aiPanel.hidden = false;
+  if (state === 'unavailable') {
+    aiText.textContent =
+      'Chrome’s built-in model isn’t available on this computer. It needs 22 GB of free disk and a GPU with more than 4 GB of memory, or 16 GB of RAM.';
+    aiButton.disabled = true;
+    return;
+  }
+  if (state !== 'available') aiStatus.textContent = 'The first check downloads the model (a few GB).';
+}
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+aiButton.addEventListener('click', async () => {
+  aiButton.disabled = true;
+  aiResults.remove();
+  aiProgress.hidden = false;
+  aiProgress.removeAttribute('value');
+  aiStatus.textContent = 'Starting…';
+  try {
+    await injectScanner();
+    const { components, total } = await send<ComponentsResult>({ type: 'components' });
+    if (!components.length) {
+      aiStatus.textContent = 'No buttons, links, alerts, cards, accordions or modals on this page.';
+      return;
+    }
+    const result = await checkComponents(components, {
+      onDownload: (fraction) => {
+        aiProgress.value = fraction;
+        aiStatus.textContent = `Downloading the model… ${Math.round(fraction * 100)}%`;
+      },
+      onComponent: (done, count) => {
+        aiProgress.value = done / count;
+        aiStatus.textContent = `Checking ${Math.min(done + 1, count)} of ${count}…`;
+      },
+    });
+    const skipped = total > result.checked ? ` (the first ${result.checked} of ${total})` : '';
+    const failed = result.failed ? `, ${result.failed} couldn’t be checked` : '';
+    aiStatus.textContent = `Checked ${plural(result.checked, 'component')}${skipped} in ${result.seconds.toFixed(0)} s: ${plural(result.findings.length, 'possible problem')}${failed}.`;
+    renderAiResults(result.findings);
+  } catch (error) {
+    console.error(error);
+    aiStatus.textContent =
+      error instanceof Error && /Cannot access|cannot be scripted/i.test(error.message)
+        ? 'This page can’t be checked.'
+        : `The check failed: ${error instanceof Error ? error.message : String(error)}`;
+  } finally {
+    aiProgress.hidden = true;
+    aiButton.disabled = false;
+  }
+});
+
+void setUpAi();

@@ -26,6 +26,22 @@
       <button id="clear" type="button" class="secondary" hidden>Clear highlights</button>
     </div>
 
+    <section id="ai" class="ai" aria-labelledby="ai-title" hidden>
+      <div class="ai-head">
+        <h2 id="ai-title">Component content</h2>
+        <span class="ai-badge">On-device AI · beta</span>
+      </div>
+      <p class="ai-text" id="ai-text">
+        Gemini Nano, built into Chrome, reads each button, link, alert, card, accordion and modal and checks it
+        against the USWDS guidance. Nothing leaves your computer.
+      </p>
+      <div class="ai-actions">
+        <button id="ai-check" type="button" class="secondary">Check components</button>
+        <span id="ai-status" class="ai-status" role="status" aria-live="polite"></span>
+      </div>
+      <progress id="ai-progress" class="ai-progress" max="1" value="0" hidden></progress>
+    </section>
+
     <section id="summary" class="summary" aria-label="Scan summary" hidden>
       <div class="stat stat-error">
         <span class="stat-value" id="error-count">0</span>

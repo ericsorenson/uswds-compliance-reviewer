@@ -1,0 +1,117 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { findingsFor, parseAnswer, promptFor, reviewPrompt } from '../src/ai/component-check';
+import { COMPONENTS, type ComponentContext, collectComponents, MAX_PER_COMPONENT } from '../src/ai/components';
+import prompts from '../src/ai/rag-prompts.json';
+
+function collect(html: string, title = 'Apply for benefits') {
+  document.title = title;
+  document.body.innerHTML = html;
+  return collectComponents(document);
+}
+
+beforeEach(() => {
+  document.body.innerHTML = '';
+});
+
+describe('collectComponents', () => {
+  it('finds each component with its page title and nearest heading above', () => {
+    const { found } = collect(`
+      <h2>Your account</h2>
+      <p>Ready? <a class="usa-button" href="/apply">Start your application</a></p>
+      <h3>Status</h3>
+      <div class="usa-alert usa-alert--warning"><div class="usa-alert__body"><p class="usa-alert__text">Your session will expire.</p></div></div>`);
+    expect(found.map(({ context }) => [context.component, context.precedingHeading])).toEqual([
+      ['button', 'Your account'],
+      ['alert', 'Status'],
+    ]);
+    expect(found[0]?.context.pageTitle).toBe('Apply for benefits');
+  });
+
+  it('includes the sentence around a button or link, and drops icons and scripts', () => {
+    const { found } = collect(
+      '<p>Questions? <a class="usa-link" href="/contact">Contact us</a><svg><title>icon</title></svg><script>x()</script></p>',
+    );
+    expect(found[0]?.context.html).toBe('<p>Questions? <a class="usa-link" href="/contact">Contact us</a></p>');
+  });
+
+  it('keeps attributes the checks depend on, such as href and onclick', () => {
+    const { found } = collect('<a class="usa-link" href="#" onclick="del()">Delete this draft</a>');
+    expect(found[0]?.context.html).toContain('onclick="del()"');
+  });
+
+  it('reviews buttons inside a modal with the modal, and a card group as one component', () => {
+    const { found } = collect(`
+      <div class="usa-modal"><button class="usa-button">Yes</button></div>
+      <ul class="usa-card-group"><li class="usa-card">A</li><li class="usa-card">B</li></ul>
+      <div class="usa-site-alert"><div class="usa-alert">Site-wide</div></div>`);
+    expect(found.map(({ context }) => context.component)).toEqual(['card', 'modal']);
+  });
+
+  it('skips repeated identical markup and caps how many of each component are checked', () => {
+    const buttons = Array.from(
+      { length: MAX_PER_COMPONENT + 5 },
+      (_, i) => `<button class="usa-button">Go ${i}</button>`,
+    );
+    const { found, total } = collect(`${buttons.join('')}<button class="usa-button">Go 0</button>`);
+    expect(found).toHaveLength(MAX_PER_COMPONENT);
+    expect(total).toBe(MAX_PER_COMPONENT + 5);
+  });
+});
+
+describe('prompts', () => {
+  it('has a prompt and schema for every component, listing exactly its checks', () => {
+    for (const component of COMPONENTS) {
+      const prompt = promptFor(component);
+      const ids = prompt.checks.map((c) => c.id);
+      expect(ids.length).toBeGreaterThan(0);
+      for (const id of ids) expect(prompt.system).toContain(id);
+      expect(
+        (prompt.schema as { properties: { problems: { items: { enum: string[] } } } }).properties.problems.items.enum,
+      ).toEqual(ids);
+    }
+  });
+
+  it('fills the review template the eval used, safely', () => {
+    const context: ComponentContext = {
+      index: 0,
+      component: 'link',
+      pageTitle: 'Renew $& now',
+      precedingHeading: '',
+      html: '<a class="usa-link" href="/x">here</a>',
+    };
+    const prompt = reviewPrompt(context);
+    expect(prompt).toBe(
+      prompts.review_template
+        .replace('{page_title}', () => 'Renew $& now')
+        .replace('{preceding_heading}', '(none)')
+        .replace('{html}', () => context.html),
+    );
+    expect(prompt).not.toContain('{');
+  });
+});
+
+describe('findings', () => {
+  const context: ComponentContext = { index: 3, component: 'alert', pageTitle: '', precedingHeading: '', html: '' };
+
+  it('turns each reported problem into a finding with the component’s USWDS page', () => {
+    const answer = parseAnswer('{"problems": ["alert-wrong-severity"], "reason": "Says it worked."}', 'alert');
+    const [finding] = findingsFor(context, answer);
+    expect(finding).toMatchObject({ index: 3, component: 'alert', reason: 'Says it worked.' });
+    expect(finding?.check.id).toBe('alert-wrong-severity');
+    expect(finding?.check.guidance.map((g) => g.id)).toContain('alert/accessibility/2');
+    expect(finding?.url).toBe('https://designsystem.digital.gov/components/alert/');
+  });
+
+  it('reports nothing for an empty answer', () => {
+    expect(findingsFor(context, parseAnswer('{"problems": [], "reason": "Fine."}', 'alert'))).toEqual([]);
+  });
+
+  it('drops checks that belong to another component, repeats, and malformed answers', () => {
+    const answer = parseAnswer(
+      '{"problems": ["vague-link-text", "alert-for-static-content", "alert-for-static-content"]}',
+      'alert',
+    );
+    expect(answer.problems).toEqual(['alert-for-static-content']);
+    expect(() => parseAnswer('{"problem": "x"}', 'alert')).toThrow();
+  });
+});

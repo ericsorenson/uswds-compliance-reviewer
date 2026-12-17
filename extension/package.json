@@ -14,6 +14,7 @@
     "zip:firefox": "wxt zip -b firefox",
     "generate:icons": "node scripts/render-icons.mjs",
     "generate:classes": "node scripts/generate-known-classes.mjs && node scripts/generate-deprecated-classes.mjs",
+    "generate:guidance": "node scripts/copy-guidance.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "postinstall": "wxt prepare",

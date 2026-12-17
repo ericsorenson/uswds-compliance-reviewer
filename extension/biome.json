@@ -14,7 +14,8 @@
       "!test-results",
       "!playwright-report",
       "!test-pages",
-      "!src/rules/*-classes.json"
+      "!src/rules/*-classes.json",
+      "!src/ai/rag-prompts.json"
     ]
   },
   "formatter": {
