@@ -36,17 +36,28 @@ export function reviewPrompt(context: ComponentContext): string {
 
 export interface Answer {
   problems: string[];
-  reason: string;
+  /** What the model saw for each problem it reported, by check id. */
+  reasons: Record<string, string>;
 }
 
+/** Reads the per-check answer (`{"<check id>": {"evidence": "...", "applies": true}, ...}`); checks the component
+ * doesn't have are ignored. */
 export function parseAnswer(raw: string, component: Component): Answer {
-  const value = JSON.parse(raw) as Partial<Answer>;
-  if (!Array.isArray(value.problems)) throw new Error('The model’s answer did not match the expected shape');
-  const allowed = new Set(promptFor(component).checks.map((c) => c.id));
-  return {
-    problems: [...new Set(value.problems.filter((p): p is string => typeof p === 'string' && allowed.has(p)))],
-    reason: typeof value.reason === 'string' ? value.reason : '',
-  };
+  const value: unknown = JSON.parse(raw);
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    throw new Error('The model’s answer did not match the expected shape');
+  }
+  const checks = promptFor(component).checks;
+  if (!checks.some((c) => c.id in value)) throw new Error('The model’s answer did not match the expected shape');
+  const answer: Answer = { problems: [], reasons: {} };
+  for (const check of checks) {
+    const entry = (value as Record<string, unknown>)[check.id] as { evidence?: unknown; applies?: unknown } | undefined;
+    if (entry?.applies === true) {
+      answer.problems.push(check.id);
+      answer.reasons[check.id] = typeof entry.evidence === 'string' ? entry.evidence : '';
+    }
+  }
+  return answer;
 }
 
 export interface AiFinding {
@@ -72,7 +83,7 @@ export function findingsFor(context: ComponentContext, answer: Answer): AiFindin
             index: context.index,
             component: context.component,
             check,
-            reason: answer.reason,
+            reason: answer.reasons[id] ?? '',
             url: componentUrl(context.component),
           },
         ]

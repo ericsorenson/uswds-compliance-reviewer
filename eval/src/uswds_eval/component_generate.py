@@ -198,6 +198,36 @@ def answer_schema(checks: list[dict]) -> dict:
     }
 
 
+REVIEWER_ENDING = (
+    "Go through the problems one at a time. For each, say what in this {component}'s markup is relevant, then answer"
+    " applies: true only if the markup clearly shows that problem, otherwise false. Most components have no problem."
+)
+
+
+def reviewer_prompt(component: str, checks: list[dict]) -> str:
+    """The deployed reviewer's instructions (D24): the judge's instructions with a per-check answer, which in dev
+    trials cut small models' false alarms on clean components (O10)."""
+    base = checks_prompt(component, checks)
+    return base[: base.index("Answer with the ids")] + REVIEWER_ENDING.format(component=component)
+
+
+def reviewer_schema(checks: list[dict]) -> dict:
+    one = {
+        "type": "object",
+        "properties": {"evidence": {"type": "string"}, "applies": {"type": "boolean"}},
+        "required": ["evidence", "applies"],
+    }
+    ids = [c["id"] for c in checks]
+    return {"type": "object", "properties": dict.fromkeys(ids, one), "required": ids}
+
+
+def reviewer_problems(answer: dict) -> list[str]:
+    """Problem ids from either answer shape: the judge's list or the reviewer's per-check object."""
+    if isinstance(answer.get("problems"), list):
+        return answer["problems"]
+    return [k for k, v in answer.items() if isinstance(v, dict) and v.get("applies") is True]
+
+
 REVIEW_TEMPLATE = review_prompt(
     {"page_title": "{page_title}", "preceding_heading": "{preceding_heading}", "html": "{html}"}
 )
@@ -210,8 +240,8 @@ def export_prompts() -> None:
     out = {}
     for component, checks in checks_by_component().items():
         out[component] = {
-            "system": checks_prompt(component, checks),
-            "schema": answer_schema(checks),
+            "system": reviewer_prompt(component, checks),
+            "schema": reviewer_schema(checks),
             "checks": [
                 {
                     "id": c["id"],

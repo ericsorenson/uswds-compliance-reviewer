@@ -28,7 +28,7 @@ import re
 import subprocess
 import threading
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -36,7 +36,15 @@ import httpx
 
 from .alert_classifier import OUT_DIR
 from .alert_generate import GENERATED_DIR
-from .component_generate import answer_schema, checks_by_component, checks_prompt, review_prompt
+from .component_generate import (
+    answer_schema,
+    checks_by_component,
+    checks_prompt,
+    review_prompt,
+    reviewer_problems,
+    reviewer_prompt,
+    reviewer_schema,
+)
 from .paths import EVAL_DIR
 
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
@@ -121,6 +129,10 @@ class Nano:
     def ask(self, system: str, user: str, schema: dict) -> str:
         return self.page.evaluate("([s, u, j]) => window.review(s, u, j)", [system, user, schema])
 
+    @property
+    def sampling(self) -> str | None:
+        return self.page.evaluate("window.sampling || null")
+
     def __exit__(self, *exc) -> None:
         self.playwright.stop()
         self.chrome.terminate()
@@ -160,7 +172,7 @@ class Local:
             "format": schema,
             "stream": False,
             "think": False,
-            "options": {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": 512},
+            "options": {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": 1500},
         }
         response = self.client.post("/api/chat", json=body)
         response.raise_for_status()
@@ -170,22 +182,58 @@ class Local:
         self.client.close()
 
 
-def run(system, items: list[dict]) -> list[dict]:
+LIST_ENDING = "Answer with the ids of the problems this"
+
+
+def _instructions(component: str, checks: list[dict], ending: str) -> str:
+    base = checks_prompt(component, checks)
+    return base[: base.index(LIST_ENDING)] + ending
+
+
+def _variant_list(component: str, checks: list[dict]) -> tuple[str, dict]:
+    return checks_prompt(component, checks), answer_schema(checks)
+
+
+def _variant_reason_first(component: str, checks: list[dict]) -> tuple[str, dict]:
+    ending = (
+        f"First describe in one or two sentences what this {component} actually says and does, then give the ids of"
+        " the problems the markup clearly shows (an empty list if none). Most components have no problem."
+    )
+    schema = answer_schema(checks)
+    schema["properties"] = {"reason": schema["properties"]["reason"], "problems": schema["properties"]["problems"]}
+    schema["required"] = ["reason", "problems"]
+    return _instructions(component, checks, ending), schema
+
+
+def _variant_per_check(component: str, checks: list[dict]) -> tuple[str, dict]:
+    return reviewer_prompt(component, checks), reviewer_schema(checks)
+
+
+VARIANTS = {"list": _variant_list, "reason-first": _variant_reason_first, "per-check": _variant_per_check}
+
+
+def run(system, items: list[dict], variant: str = "per-check", votes: int = 1) -> list[dict]:
+    """Asks each example `votes` times; with more than one, a problem counts only if most answers report it
+    (self-consistency, which turns Gemini Nano's unseeded sampling into a vote)."""
     by_component = checks_by_component()
     results = []
     for n, item in enumerate(items, 1):
         checks = by_component[item["component"]]
         allowed = {c["id"] for c in checks}
         start = time.perf_counter()
-        error, problems = None, None
-        try:
-            raw = system.ask(checks_prompt(item["component"], checks), review_prompt(item), answer_schema(checks))
-            answer = json.loads(raw)
-            problems = sorted(set(answer["problems"]) & allowed)
-        except Exception as exc:  # a failed answer is scored as a miss and reported
-            error = f"{type(exc).__name__}: {exc}"[:300]
+        instructions, schema = VARIANTS[variant](item["component"], checks)
+        answers, errors = [], []
+        for _ in range(votes):
+            try:
+                answers.append(json.loads(system.ask(instructions, review_prompt(item), schema)))
+            except Exception as exc:  # a failed answer is a missing vote; all failed is scored as a miss
+                errors.append(f"{type(exc).__name__}: {exc}"[:300])
+        error, problems = (errors[0] if errors and not answers else None), None
+        if answers:
+            counts = Counter(p for a in answers for p in set(reviewer_problems(a)) & allowed)
+            problems = sorted(p for p, c in counts.items() if c > votes / 2)
         seconds = round(time.perf_counter() - start, 2)
-        results.append({"id": item["id"], "problems": problems, "error": error, "seconds": seconds})
+        results.append({"id": item["id"], "problems": problems, "error": error, "seconds": seconds, "answers": answers})
         mark = "ERR" if error else ("hit " if item["check"] in (problems or []) else "    ")
         print(
             f"  [{n}/{len(items)}] {seconds:6.1f}s {item['component']:<9} {item['check'] or 'clean':<34} {mark}"
@@ -230,6 +278,8 @@ def main() -> None:
     parser.add_argument("--systems", nargs="+", default=["nano"])
     parser.add_argument("--limit", type=int, help="Only the first N scored examples (for a quick look)")
     parser.add_argument("--probe", action="store_true", help="Only check (and download) Chrome's model")
+    parser.add_argument("--prompt", choices=tuple(VARIANTS), default="per-check", help="How the answer is asked for")
+    parser.add_argument("--votes", type=int, default=1, help="Ask each example N times and keep majority problems")
     parser.add_argument("--ollama", default="http://localhost:11434")
     parser.add_argument("--lmstudio", default="http://localhost:1234")
     args = parser.parse_args()
@@ -243,18 +293,33 @@ def main() -> None:
     items = items[: args.limit] if args.limit else items
     OUT_DIR.mkdir(exist_ok=True)
     for name in args.systems:
-        print(f"\n{name} on {len(items)} judge-confirmed {args.split} examples", flush=True)
+        print(f"\n{name} ({args.prompt}) on {len(items)} judge-confirmed {args.split} examples", flush=True)
         system = (
             Nano() if name == "nano" else Local(name if ":" in name else f"ollama:{name}", args.ollama, args.lmstudio)
         )
         with system as running:
-            results = run(running, items)
+            results = run(running, items, args.prompt, args.votes)
+            sampling = getattr(running, "sampling", "temperature 0")
         summary = score(items, results)
+        print(f"Sampling: {sampling}")
         print(json.dumps(summary, indent=2))
         slug = re.sub(r"[^a-z0-9.]+", "-", name.lower()).strip("-")
-        out = OUT_DIR / f"rag-{args.split}-{slug}.json"
+        suffix = f"-{args.prompt}" + (f"-vote{args.votes}" if args.votes > 1 else "")
+        out = OUT_DIR / f"rag-{args.split}-{slug}{suffix}.json"
         out.write_text(
-            json.dumps({"system": name, "split": args.split, "summary": summary, "results": results}, indent=2) + "\n"
+            json.dumps(
+                {
+                    "system": name,
+                    "split": args.split,
+                    "prompt": args.prompt,
+                    "votes": args.votes,
+                    "sampling": sampling,
+                    "summary": summary,
+                    "results": results,
+                },
+                indent=2,
+            )
+            + "\n"
         )
         print(f"Wrote {out}")
 

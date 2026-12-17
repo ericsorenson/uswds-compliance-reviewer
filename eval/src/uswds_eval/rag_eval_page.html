@@ -12,7 +12,18 @@ window.startModel = async () => {
   s.destroy();
 };
 window.review = async (system, user, schema) => {
-  if (!bases.has(system)) bases.set(system, await LanguageModel.create({ ...LANGS, initialPrompts: [{ role: 'system', content: system }] }));
+  if (!bases.has(system)) {
+    const opts = { ...LANGS, initialPrompts: [{ role: 'system', content: system }] };
+    let base;
+    try {
+      base = await LanguageModel.create({ ...opts, topK: 1, temperature: 0.001 });
+      window.sampling = base.topK === 1 ? 'greedy (topK 1)' : 'default (topK/temperature ignored outside extensions)';
+    } catch (e) {
+      base = await LanguageModel.create(opts);
+      window.sampling = `default (greedy refused: ${e.message})`;
+    }
+    bases.set(system, base);
+  }
   const session = await bases.get(system).clone();
   try {
     return await session.prompt(user, { responseConstraint: schema });

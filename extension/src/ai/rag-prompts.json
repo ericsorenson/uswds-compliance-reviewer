@@ -3,27 +3,44 @@
   "review_template": "Page title: {page_title}\nNearest heading above the component: {preceding_heading}\n\n```html\n{html}\n```",
   "components": {
     "button": {
-      "system": "You review USWDS button components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- button-for-navigation: A button used to navigate to another page; navigation should be a link.\n  USWDS guidance: Important actions: Use buttons for the most important actions you want users to take on your site, such as Download, Sign up or Log out. Linking between a site’s pages: Use regular links instead.\n- button-label-unclear: A button (including an accordion header or modal action) whose label is vague or doesn't lead with a verb, such as \"Submit\", \"Click here\", \"Yes\" or \"Complaint filing\" instead of \"File a complaint\".\n  USWDS guidance: Use meaningful expansion button labels: Aim for informative labels like “Explore federal compliance checklists” rather than vague ones like “Click here.” Keep button text short: Button text should be as short as possible with action words that clearly explain what will happen when the button is selected (for example, Download, View, or Sign up). Lead with a verb: Make the first word of the button’s text a verb. For example, instead of Complaint filing, label the button File a complaint. Use clear header and button text: The header should clearly state what’s happening or what action the modal is prompting the user to do. The button text should indicate what will happen when selected and avoid ambiguity. For example, if a modal asks “Do you want to cancel?” the button options should not be “yes” and “cancel” — instead use something like “Yes, cancel” and “No, don’t cancel.”\n\nAnswer with the ids of the problems this button has (an empty list if none) and one short sentence of reason.",
+      "system": "You review USWDS button components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- button-for-navigation: A button used to navigate to another page; navigation should be a link.\n  USWDS guidance: Important actions: Use buttons for the most important actions you want users to take on your site, such as Download, Sign up or Log out. Linking between a site’s pages: Use regular links instead.\n- button-label-unclear: A button (including an accordion header or modal action) whose label is vague or doesn't lead with a verb, such as \"Submit\", \"Click here\", \"Yes\" or \"Complaint filing\" instead of \"File a complaint\".\n  USWDS guidance: Use meaningful expansion button labels: Aim for informative labels like “Explore federal compliance checklists” rather than vague ones like “Click here.” Keep button text short: Button text should be as short as possible with action words that clearly explain what will happen when the button is selected (for example, Download, View, or Sign up). Lead with a verb: Make the first word of the button’s text a verb. For example, instead of Complaint filing, label the button File a complaint. Use clear header and button text: The header should clearly state what’s happening or what action the modal is prompting the user to do. The button text should indicate what will happen when selected and avoid ambiguity. For example, if a modal asks “Do you want to cancel?” the button options should not be “yes” and “cancel” — instead use something like “Yes, cancel” and “No, don’t cancel.”\n\nGo through the problems one at a time. For each, say what in this button's markup is relevant, then answer applies: true only if the markup clearly shows that problem, otherwise false. Most components have no problem.",
       "schema": {
         "type": "object",
         "properties": {
-          "problems": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "button-for-navigation",
-                "button-label-unclear"
-              ]
-            }
+          "button-for-navigation": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           },
-          "reason": {
-            "type": "string"
+          "button-label-unclear": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           }
         },
         "required": [
-          "problems",
-          "reason"
+          "button-for-navigation",
+          "button-label-unclear"
         ]
       },
       "checks": [
@@ -66,27 +83,44 @@
       ]
     },
     "link": {
-      "system": "You review USWDS link components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- vague-link-text: Link text that doesn't describe its destination out of context, such as \"click here\".\n  USWDS guidance: Use unique, meaningful link text: Link text should explain the link's purpose and help the user understand the link's destination. Vague and repetitive text like “click here” or “read more” is unhelpful to those using screen-reading software. Screen-reading software collects all page links into a single list, and users typically start with that list. When they do so, they will not be able to tell the difference between links with similar wording. Provide text context for external links: Following a link is a user decision. Users need enough information to make that decision - short links without context often don’t provide that. Plain, straightforward text can be the best way to communicate to users that a link will take them away from your site, which can be useful whether the external link is to either a government or a non-government site. When possible, use the content of the link text itself to indicate where it goes. By itself, an external link indicator (like an icon) can be ambiguous. Adding plain text can help make any link destination more clear.\n Example 1:\n > CDC recommends using sunscreen when you’re outside to reduce your risk of skin damage and skin cancer.\n > To ensure food safety during an emergency, the Red Cross recommends you do not open the refrigerator or freezer.\n Example 2:\n > [Sun safety guidance [cdc.gov]](https://www.cdc.gov/skin-cancer/sun-safety/).\n > [Food safety during an emergency [redcross.org]](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/food-safety.html) Don’t use generic link text: Vague text like “click here” and “read more” is confusing and repetitive, especially to people using screen readers. Link text should describe the destination and explain where users will go if they follow the link.\n- link-for-action: A link used to perform an action (submit, delete, toggle); actions should be buttons.\n  USWDS guidance: Screen readers handle buttons and links differently: When styling links to look like buttons, remember that screen readers handle links slightly differently than they do buttons. Pressing the Space key triggers a button, but pressing the Enter key triggers a link.\n\nAnswer with the ids of the problems this link has (an empty list if none) and one short sentence of reason.",
+      "system": "You review USWDS link components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- vague-link-text: Link text that doesn't describe its destination out of context, such as \"click here\".\n  USWDS guidance: Use unique, meaningful link text: Link text should explain the link's purpose and help the user understand the link's destination. Vague and repetitive text like “click here” or “read more” is unhelpful to those using screen-reading software. Screen-reading software collects all page links into a single list, and users typically start with that list. When they do so, they will not be able to tell the difference between links with similar wording. Provide text context for external links: Following a link is a user decision. Users need enough information to make that decision - short links without context often don’t provide that. Plain, straightforward text can be the best way to communicate to users that a link will take them away from your site, which can be useful whether the external link is to either a government or a non-government site. When possible, use the content of the link text itself to indicate where it goes. By itself, an external link indicator (like an icon) can be ambiguous. Adding plain text can help make any link destination more clear.\n Example 1:\n > CDC recommends using sunscreen when you’re outside to reduce your risk of skin damage and skin cancer.\n > To ensure food safety during an emergency, the Red Cross recommends you do not open the refrigerator or freezer.\n Example 2:\n > [Sun safety guidance [cdc.gov]](https://www.cdc.gov/skin-cancer/sun-safety/).\n > [Food safety during an emergency [redcross.org]](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/food-safety.html) Don’t use generic link text: Vague text like “click here” and “read more” is confusing and repetitive, especially to people using screen readers. Link text should describe the destination and explain where users will go if they follow the link.\n- link-for-action: A link used to perform an action (submit, delete, toggle); actions should be buttons.\n  USWDS guidance: Screen readers handle buttons and links differently: When styling links to look like buttons, remember that screen readers handle links slightly differently than they do buttons. Pressing the Space key triggers a button, but pressing the Enter key triggers a link.\n\nGo through the problems one at a time. For each, say what in this link's markup is relevant, then answer applies: true only if the markup clearly shows that problem, otherwise false. Most components have no problem.",
       "schema": {
         "type": "object",
         "properties": {
-          "problems": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "vague-link-text",
-                "link-for-action"
-              ]
-            }
+          "vague-link-text": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           },
-          "reason": {
-            "type": "string"
+          "link-for-action": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           }
         },
         "required": [
-          "problems",
-          "reason"
+          "vague-link-text",
+          "link-for-action"
         ]
       },
       "checks": [
@@ -121,29 +155,76 @@
       ]
     },
     "alert": {
-      "system": "You review USWDS alert components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- alert-wrong-severity: The alert type doesn't match the message, such as a success message in an error alert.\n  USWDS guidance: Use the appropriate alert type: - Informative: Non-critical information, such as status. For informative alert types, consider using “Announcement” or a more precise term as the first word.\n - Warning: Potentially critical information that might impact the experience or require action. \n - Success: Information that indicates an action was successful. \n - Error: Information that indicates an action failed.\n - Emergency: Critical, high-priority information that will impact the experience and might require immediate action.\n- alert-for-static-content: An alert used for persistent, non-urgent background content; a summary box or plain text fits better.\n  USWDS guidance: System status messages: An alert may be a notification that keeps people informed of the status of the system and may or may not require the user to respond. Such notifications may be errors, warnings, and general updates. Validation messages: An alert may be a validation message that informs a user they just took an action that needs to be corrected or a confirmation that a task was completed successfully.\n- alert-type-not-in-text: The alert's text doesn't start with a word naming its type (such as \"Error\", \"Warning\" or \"Announcement\"), so color and icon are the only signal of the alert type.\n  USWDS guidance: Create short and clear alert titles: The alert heading should include the alert type and can provide more about the alert, but shouldn’t include more than one line of text. Add any additional alert details in the body text of the alert. Start the alert’s text with a word describing the alert type: Specify the type of alert in the first word of its text. Depending on the type of alert component (informative, warning, etc.), that text may be set as heading or body copy. Users should be able to understand the purpose of the alert without relying solely on its color or the shape of its icon. If leading with the alert type makes the alert itself unclear, consider including it in the body text.\n- alert-message-unhelpful: An error or warning alert that doesn't tell the user what to do next, blames the user, or uses jargon or codes instead of plain language.\n  USWDS guidance: Consider next steps: When the user is required to do something in response to an alert, let them know what they need to do, and make that task as easy as possible. Think about how much context to provide with your message. For example, a system status message may require more contextual information than a validation message. Write the message in concise, human-readable language; avoid jargon and computer code. Be polite: Be polite in error messages — don’t blame the user. Alerts are an opportunity: Users will read a message that helps them resolve an error even if they generally won’t read documentation; include some educational material in your error message.\n\nAnswer with the ids of the problems this alert has (an empty list if none) and one short sentence of reason.",
+      "system": "You review USWDS alert components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- alert-wrong-severity: The alert type doesn't match the message, such as a success message in an error alert.\n  USWDS guidance: Use the appropriate alert type: - Informative: Non-critical information, such as status. For informative alert types, consider using “Announcement” or a more precise term as the first word.\n - Warning: Potentially critical information that might impact the experience or require action. \n - Success: Information that indicates an action was successful. \n - Error: Information that indicates an action failed.\n - Emergency: Critical, high-priority information that will impact the experience and might require immediate action.\n- alert-for-static-content: An alert used for persistent, non-urgent background content; a summary box or plain text fits better.\n  USWDS guidance: System status messages: An alert may be a notification that keeps people informed of the status of the system and may or may not require the user to respond. Such notifications may be errors, warnings, and general updates. Validation messages: An alert may be a validation message that informs a user they just took an action that needs to be corrected or a confirmation that a task was completed successfully.\n- alert-type-not-in-text: The alert's text doesn't start with a word naming its type (such as \"Error\", \"Warning\" or \"Announcement\"), so color and icon are the only signal of the alert type.\n  USWDS guidance: Create short and clear alert titles: The alert heading should include the alert type and can provide more about the alert, but shouldn’t include more than one line of text. Add any additional alert details in the body text of the alert. Start the alert’s text with a word describing the alert type: Specify the type of alert in the first word of its text. Depending on the type of alert component (informative, warning, etc.), that text may be set as heading or body copy. Users should be able to understand the purpose of the alert without relying solely on its color or the shape of its icon. If leading with the alert type makes the alert itself unclear, consider including it in the body text.\n- alert-message-unhelpful: An error or warning alert that doesn't tell the user what to do next, blames the user, or uses jargon or codes instead of plain language.\n  USWDS guidance: Consider next steps: When the user is required to do something in response to an alert, let them know what they need to do, and make that task as easy as possible. Think about how much context to provide with your message. For example, a system status message may require more contextual information than a validation message. Write the message in concise, human-readable language; avoid jargon and computer code. Be polite: Be polite in error messages — don’t blame the user. Alerts are an opportunity: Users will read a message that helps them resolve an error even if they generally won’t read documentation; include some educational material in your error message.\n\nGo through the problems one at a time. For each, say what in this alert's markup is relevant, then answer applies: true only if the markup clearly shows that problem, otherwise false. Most components have no problem.",
       "schema": {
         "type": "object",
         "properties": {
-          "problems": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "alert-wrong-severity",
-                "alert-for-static-content",
-                "alert-type-not-in-text",
-                "alert-message-unhelpful"
-              ]
-            }
+          "alert-wrong-severity": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           },
-          "reason": {
-            "type": "string"
+          "alert-for-static-content": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
+          },
+          "alert-type-not-in-text": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
+          },
+          "alert-message-unhelpful": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           }
         },
         "required": [
-          "problems",
-          "reason"
+          "alert-wrong-severity",
+          "alert-for-static-content",
+          "alert-type-not-in-text",
+          "alert-message-unhelpful"
         ]
       },
       "checks": [
@@ -206,26 +287,28 @@
       ]
     },
     "card": {
-      "system": "You review USWDS card components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- card-misused: Cards used where another pattern fits: as table rows, as a lone standalone item, for a single call to action, for text meant to be read in sequence, or only to put a border around content.\n  USWDS guidance: Collections of related content: Cards help present a collection of related groups of content, like articles or sections of a website. Tabular data: Don't use a card as a substitute for a table row. Simple calls to action: Use a button instead. Standalone content: Consider an aside or another standalone element. Sequential, continuous text: Cards should be self-contained and modular. If the reader is meant to read from card to card, consider a list or simple body text and headings. Don't use the card component only for decoration: Use the card component for cards, not for any type of content that's designed to have a border around it.\n\nAnswer with the ids of the problems this card has (an empty list if none) and one short sentence of reason.",
+      "system": "You review USWDS card components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- card-misused: Cards used where another pattern fits: as table rows, as a lone standalone item, for a single call to action, for text meant to be read in sequence, or only to put a border around content.\n  USWDS guidance: Collections of related content: Cards help present a collection of related groups of content, like articles or sections of a website. Tabular data: Don't use a card as a substitute for a table row. Simple calls to action: Use a button instead. Standalone content: Consider an aside or another standalone element. Sequential, continuous text: Cards should be self-contained and modular. If the reader is meant to read from card to card, consider a list or simple body text and headings. Don't use the card component only for decoration: Use the card component for cards, not for any type of content that's designed to have a border around it.\n\nGo through the problems one at a time. For each, say what in this card's markup is relevant, then answer applies: true only if the markup clearly shows that problem, otherwise false. Most components have no problem.",
       "schema": {
         "type": "object",
         "properties": {
-          "problems": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "card-misused"
-              ]
-            }
-          },
-          "reason": {
-            "type": "string"
+          "card-misused": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           }
         },
         "required": [
-          "problems",
-          "reason"
+          "card-misused"
         ]
       },
       "checks": [
@@ -262,27 +345,44 @@
       ]
     },
     "accordion": {
-      "system": "You review USWDS accordion components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- accordion-hides-critical-content: Information most users must read (requirements, deadlines) is hidden in a collapsed accordion.\n  USWDS guidance: If users will only need a few specific pieces of content within a page: If users need to see most or all of the information on a page: Use well-formatted text instead.\n- accordion-too-little-content: An accordion with too little content to be worth condensing (one or two short panels), adding clicks without saving space.\n  USWDS guidance: If you have only a small space to display a lot of content: If there is not enough content to warrant condensing: Accordions increase cognitive load and interaction cost because users have to make decisions about what headers to click on.\n\nAnswer with the ids of the problems this accordion has (an empty list if none) and one short sentence of reason.",
+      "system": "You review USWDS accordion components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- accordion-hides-critical-content: Information most users must read (requirements, deadlines) is hidden in a collapsed accordion.\n  USWDS guidance: If users will only need a few specific pieces of content within a page: If users need to see most or all of the information on a page: Use well-formatted text instead.\n- accordion-too-little-content: An accordion with too little content to be worth condensing (one or two short panels), adding clicks without saving space.\n  USWDS guidance: If you have only a small space to display a lot of content: If there is not enough content to warrant condensing: Accordions increase cognitive load and interaction cost because users have to make decisions about what headers to click on.\n\nGo through the problems one at a time. For each, say what in this accordion's markup is relevant, then answer applies: true only if the markup clearly shows that problem, otherwise false. Most components have no problem.",
       "schema": {
         "type": "object",
         "properties": {
-          "problems": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "accordion-hides-critical-content",
-                "accordion-too-little-content"
-              ]
-            }
+          "accordion-hides-critical-content": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           },
-          "reason": {
-            "type": "string"
+          "accordion-too-little-content": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           }
         },
         "required": [
-          "problems",
-          "reason"
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
         ]
       },
       "checks": [
@@ -317,27 +417,44 @@
       ]
     },
     "modal": {
-      "system": "You review USWDS modal components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- modal-misused: A modal used where a less disruptive pattern fits: a success or error message, a multi-step process, or a \"you are leaving this site\" notice before an external link.\n  USWDS guidance: Confirmation: Use modals to force the user to complete a task or make a decision that requires their full attention outside of the main workflow. These modals are usually triggered by a user action on the page and offer more than one option to proceed — such as a “yes” and “no” button. They are commonly used to confirm user actions or tasks that can’t be undone.\n Examples:\n - “Your work isn’t saved. Do you want to proceed?”\n - “Are you sure you want to cancel?” Acknowledgement before continuing: These modals are used as a “gate” to prevent users from moving forward without acknowledging or answering specific information in the modal. A key differentiator of these modals is that a user should not be able to close the modal or escape without making a selection — this means the “close” button should be disabled on these modals. It also means there needs to be a clear way to accept or reject the content in the modal.\n Examples:\n - “By using this website, you are agreeing to our privacy policy.”\n - “Your session is about to timeout. Do you need more time?”\n - “Are you 65 or older?” Explanatory content without disrupting a process: A modal can be used to display information without taking users away from a process or task. These modals usually show optional information to help a user gain further understanding about what they’re doing — for instance, displaying a privacy policy while creating an account or viewing an in-depth definition or explanation while filling out a form. Typically these modals don’t require a user to take action other than closing it. Every time!: Before using a modal, consider whether there’s another component that might be less disruptive for the user. Modals should be a last resort. Multi-step process: Avoid complicated user flows in a modal that may take the user away from the original page. A multi-step process is better suited to an individual page, guiding the user and accommodating complexities in the user flow. Error, success, or warning messages: When these relate to a form field, these are better displayed in the context of the page (such as showing an error next to a missing required field). When these relate to page-level messages (such as confirming that a form has been successfully submitted), they should appear as an alert at the top of the page where the user is taken next. Don't roadblock external links with a modal window or dialog box: Allow users to follow external links without taking a separate action to acknowledge leaving your site. Roadblock notices result in a poor user experience and are redundant with both the link's destination context and your site's policies and notices page (see Link guidance).\n- button-label-unclear: A button (including an accordion header or modal action) whose label is vague or doesn't lead with a verb, such as \"Submit\", \"Click here\", \"Yes\" or \"Complaint filing\" instead of \"File a complaint\".\n  USWDS guidance: Use meaningful expansion button labels: Aim for informative labels like “Explore federal compliance checklists” rather than vague ones like “Click here.” Keep button text short: Button text should be as short as possible with action words that clearly explain what will happen when the button is selected (for example, Download, View, or Sign up). Lead with a verb: Make the first word of the button’s text a verb. For example, instead of Complaint filing, label the button File a complaint. Use clear header and button text: The header should clearly state what’s happening or what action the modal is prompting the user to do. The button text should indicate what will happen when selected and avoid ambiguity. For example, if a modal asks “Do you want to cancel?” the button options should not be “yes” and “cancel” — instead use something like “Yes, cancel” and “No, don’t cancel.”\n\nAnswer with the ids of the problems this modal has (an empty list if none) and one short sentence of reason.",
+      "system": "You review USWDS modal components on U.S. government websites against the U.S. Web Design\nSystem guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.\n\nProblems to check for:\n- modal-misused: A modal used where a less disruptive pattern fits: a success or error message, a multi-step process, or a \"you are leaving this site\" notice before an external link.\n  USWDS guidance: Confirmation: Use modals to force the user to complete a task or make a decision that requires their full attention outside of the main workflow. These modals are usually triggered by a user action on the page and offer more than one option to proceed — such as a “yes” and “no” button. They are commonly used to confirm user actions or tasks that can’t be undone.\n Examples:\n - “Your work isn’t saved. Do you want to proceed?”\n - “Are you sure you want to cancel?” Acknowledgement before continuing: These modals are used as a “gate” to prevent users from moving forward without acknowledging or answering specific information in the modal. A key differentiator of these modals is that a user should not be able to close the modal or escape without making a selection — this means the “close” button should be disabled on these modals. It also means there needs to be a clear way to accept or reject the content in the modal.\n Examples:\n - “By using this website, you are agreeing to our privacy policy.”\n - “Your session is about to timeout. Do you need more time?”\n - “Are you 65 or older?” Explanatory content without disrupting a process: A modal can be used to display information without taking users away from a process or task. These modals usually show optional information to help a user gain further understanding about what they’re doing — for instance, displaying a privacy policy while creating an account or viewing an in-depth definition or explanation while filling out a form. Typically these modals don’t require a user to take action other than closing it. Every time!: Before using a modal, consider whether there’s another component that might be less disruptive for the user. Modals should be a last resort. Multi-step process: Avoid complicated user flows in a modal that may take the user away from the original page. A multi-step process is better suited to an individual page, guiding the user and accommodating complexities in the user flow. Error, success, or warning messages: When these relate to a form field, these are better displayed in the context of the page (such as showing an error next to a missing required field). When these relate to page-level messages (such as confirming that a form has been successfully submitted), they should appear as an alert at the top of the page where the user is taken next. Don't roadblock external links with a modal window or dialog box: Allow users to follow external links without taking a separate action to acknowledge leaving your site. Roadblock notices result in a poor user experience and are redundant with both the link's destination context and your site's policies and notices page (see Link guidance).\n- button-label-unclear: A button (including an accordion header or modal action) whose label is vague or doesn't lead with a verb, such as \"Submit\", \"Click here\", \"Yes\" or \"Complaint filing\" instead of \"File a complaint\".\n  USWDS guidance: Use meaningful expansion button labels: Aim for informative labels like “Explore federal compliance checklists” rather than vague ones like “Click here.” Keep button text short: Button text should be as short as possible with action words that clearly explain what will happen when the button is selected (for example, Download, View, or Sign up). Lead with a verb: Make the first word of the button’s text a verb. For example, instead of Complaint filing, label the button File a complaint. Use clear header and button text: The header should clearly state what’s happening or what action the modal is prompting the user to do. The button text should indicate what will happen when selected and avoid ambiguity. For example, if a modal asks “Do you want to cancel?” the button options should not be “yes” and “cancel” — instead use something like “Yes, cancel” and “No, don’t cancel.”\n\nGo through the problems one at a time. For each, say what in this modal's markup is relevant, then answer applies: true only if the markup clearly shows that problem, otherwise false. Most components have no problem.",
       "schema": {
         "type": "object",
         "properties": {
-          "problems": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "modal-misused",
-                "button-label-unclear"
-              ]
-            }
+          "modal-misused": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           },
-          "reason": {
-            "type": "string"
+          "button-label-unclear": {
+            "type": "object",
+            "properties": {
+              "evidence": {
+                "type": "string"
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "evidence",
+              "applies"
+            ]
           }
         },
         "required": [
-          "problems",
-          "reason"
+          "modal-misused",
+          "button-label-unclear"
         ]
       },
       "checks": [

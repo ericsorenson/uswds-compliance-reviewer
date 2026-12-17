@@ -65,9 +65,9 @@ describe('prompts', () => {
       const ids = prompt.checks.map((c) => c.id);
       expect(ids.length).toBeGreaterThan(0);
       for (const id of ids) expect(prompt.system).toContain(id);
-      expect(
-        (prompt.schema as { properties: { problems: { items: { enum: string[] } } } }).properties.problems.items.enum,
-      ).toEqual(ids);
+      const schema = prompt.schema as { properties: Record<string, unknown>; required: string[] };
+      expect(Object.keys(schema.properties)).toEqual(ids);
+      expect(schema.required).toEqual(ids);
     }
   });
 
@@ -93,8 +93,11 @@ describe('prompts', () => {
 describe('findings', () => {
   const context: ComponentContext = { index: 3, component: 'alert', pageTitle: '', precedingHeading: '', html: '' };
 
+  const answerFor = (applies: Record<string, boolean>, evidence = 'Says it worked.') =>
+    JSON.stringify(Object.fromEntries(Object.entries(applies).map(([id, a]) => [id, { evidence, applies: a }])));
+
   it('turns each reported problem into a finding with the component’s USWDS page', () => {
-    const answer = parseAnswer('{"problems": ["alert-wrong-severity"], "reason": "Says it worked."}', 'alert');
+    const answer = parseAnswer(answerFor({ 'alert-wrong-severity': true, 'alert-type-not-in-text': false }), 'alert');
     const [finding] = findingsFor(context, answer);
     expect(finding).toMatchObject({ index: 3, component: 'alert', reason: 'Says it worked.' });
     expect(finding?.check.id).toBe('alert-wrong-severity');
@@ -103,15 +106,20 @@ describe('findings', () => {
   });
 
   it('reports nothing for an empty answer', () => {
-    expect(findingsFor(context, parseAnswer('{"problems": [], "reason": "Fine."}', 'alert'))).toEqual([]);
+    const answer = parseAnswer(answerFor({ 'alert-wrong-severity': false, 'alert-type-not-in-text': false }), 'alert');
+    expect(findingsFor(context, answer)).toEqual([]);
   });
 
-  it('drops checks that belong to another component, repeats, and malformed answers', () => {
-    const answer = parseAnswer(
-      '{"problems": ["vague-link-text", "alert-for-static-content", "alert-for-static-content"]}',
-      'alert',
-    );
+  it('drops checks that belong to another component, non-true answers, and malformed answers', () => {
+    const raw = JSON.stringify({
+      'vague-link-text': { evidence: 'x', applies: true },
+      'alert-for-static-content': { evidence: 'Always shown.', applies: true },
+      'alert-wrong-severity': { evidence: 'x', applies: 'yes' },
+    });
+    const answer = parseAnswer(raw, 'alert');
     expect(answer.problems).toEqual(['alert-for-static-content']);
+    expect(answer.reasons).toEqual({ 'alert-for-static-content': 'Always shown.' });
     expect(() => parseAnswer('{"problem": "x"}', 'alert')).toThrow();
+    expect(() => parseAnswer('[]', 'alert')).toThrow();
   });
 });
