@@ -557,6 +557,18 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   - Caveats: dev has only 2 wrong-type alerts. The classifier should be re-run once the Claude-generated
     training data exists, which is the fair comparison.
   - So far this supports the decision: the cheapest approach doesn't work on real data alone.
+  - **Note (Dec 18): re-running it today gives different counts, for a known reason.** The committed
+    `eval/baselines/alert-classifier-dev.json` scored dev against the labels as they were at 09:37 on Dec 16.
+    At 10:54 the owner's static-content answers (D23) relabeled 12 of the 14 "correct" dev alerts as static
+    content, and those count as neither correct nor wrong. So a re-run reports 2 correct alerts instead of 14,
+    and at most 2 false positives instead of 14.
+    - **The model's output is identical:** the same 102 training alerts, the same 47% agreement on train, and
+      the same predictions and probabilities for all 16 dev alerts (0.29–0.36 for the styled type).
+    - **Checked:** the original code (commit `5f96e80`) reproduces the committed file exactly with the original
+      labels, and gives today's counts with today's labels. Neither the code changes since nor the updated
+      dependencies change anything.
+    - **The conclusion stands:** no threshold separates the 2 wrong-type alerts from the rest. The committed
+      file stays as the record of the result cited above.
 - **Second result (Dec 16): the prompted base model (option 1).**
   - Untrained small models via Ollama (`uv run alert-prompted`), given the alert's visible text, page title,
     nearest heading and the USWDS guidance on alert types, name the best-fitting type and any other
