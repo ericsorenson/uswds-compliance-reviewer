@@ -1,4 +1,4 @@
-/** Plain-language titles for rule ids, for the popup. Unknown ids fall back to the id itself. */
+/** Plain-language titles for rule ids, for the side panel. Unknown ids fall back to the id itself. */
 const TITLES: Record<string, string> = {
   'unknown-usa-class': 'Possible typo in a USWDS class',
   'custom-usa-class': 'Custom class using the USWDS prefix',

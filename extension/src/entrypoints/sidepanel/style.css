@@ -20,6 +20,7 @@
   --success: #00a91c;
   --success-bg: #ecf3ec;
   --code-bg: #eef0f1;
+  --selected-bg: #e8f1fa;
   --shadow: 0 1px 2px rgb(0 0 0 / 6%);
   color-scheme: light dark;
 }
@@ -46,6 +47,7 @@
     --success: #70e17b;
     --success-bg: #17301a;
     --code-bg: #2b3035;
+    --selected-bg: #1d2b38;
     --shadow: none;
   }
 }
@@ -61,8 +63,9 @@
 }
 
 body {
-  width: 420px;
-  max-height: 600px;
+  /* Fills the side panel; the findings list scrolls between the header and the footer. */
+  height: 100vh;
+  min-width: 280px;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -73,7 +76,7 @@ body {
     sans-serif;
   color: var(--text);
   background: var(--bg);
-  /* Long words, class names and URLs wrap instead of widening the popup. */
+  /* Long words, class names and URLs wrap instead of widening the panel. */
   overflow-wrap: anywhere;
 }
 
@@ -102,6 +105,7 @@ h1 {
 /* Buttons */
 .toolbar {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 0 16px 14px;
   border-bottom: 1px solid var(--border);
@@ -116,6 +120,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  white-space: nowrap;
   min-height: 38px;
   padding: 0 16px;
   border-radius: 6px;
@@ -348,6 +353,16 @@ button:disabled {
 .finding:first-child {
   border-top: 0;
 }
+/* The finding whose element is outlined on the page. */
+.finding.selected {
+  background: var(--selected-bg);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.locate-note {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--warning);
+}
 .finding-main {
   display: block;
   width: 100%;
@@ -408,6 +423,11 @@ button:disabled {
   color: var(--primary-hover);
 }
 
+.finding-main:hover .selector,
+.finding.selected .selector {
+  color: var(--primary);
+}
+
 /* On-device AI check */
 .ai {
   margin: 12px 16px 0;
@@ -454,18 +474,26 @@ button:disabled {
   min-height: 28px;
   font: inherit;
 }
-.ai-actions {
+.ai-toggle {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
 }
-.ai-actions .secondary {
-  min-height: 32px;
-  padding: 0 12px;
+.ai-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
 }
 .ai-status {
+  margin: 8px 0 0;
   color: var(--muted);
   font-size: 12.5px;
+}
+.ai-status:empty {
+  display: none;
 }
 .ai-progress {
   width: 100%;
@@ -492,6 +520,7 @@ button:disabled {
 }
 
 .footer {
+  margin-top: auto;
   padding: 10px 16px 12px;
   font-size: 11px;
   color: var(--muted);

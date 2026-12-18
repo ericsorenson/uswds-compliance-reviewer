@@ -57,6 +57,11 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
 - [x] Reviewer API: a local service, `POST /review` with markup, title and heading, returning per-check findings;
   same prompt and worked examples as the eval (Environment setup: "accessible via an API endpoint") `infra`
 - [x] Extension: "use local server" option next to on-device Gemini Nano `extension` (D26)
+- [x] `scripts/try-local-server.sh`: starts Ollama, the reviewer API and the test pages, builds the extension, and
+  stops what it started on Ctrl-C `infra`
+- [x] Extension in a side panel; one "Check this page" for rules and AI with combined results; clicking a finding
+  outlines its element (D28) `extension`
+- [ ] Owner checks the side panel in Firefox, and the "click the icon on this tab" message after switching tabs
 - [ ] Owner spot-check of the judge, about 60 test examples (Model functionality: "thoughtful evaluation") `eval`
 - [x] Commit `eval/generated/` (training data and eval sets) for reproducibility `data`
 - [ ] Docs: architecture overview, model card, API reference, deployment and run steps, sampling write-up,
@@ -74,7 +79,8 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
 
 ## RAG reviewer track (D24, done Dec 18)
 - [x] Gemini Nano alert check in the popup, prototype (O9 option 2)
-- [ ] Owner tries **Check components** on `extension/test-pages/ai-components.html`
+- [x] Owner tries the AI check on `extension/test-pages/ai-components.html` *(Dec 18, with the local server; led
+  to D28)*
 - [x] Checks for six components from the taxonomy's judgment issues (`eval/guidance/checks.json`)
 - [x] Generator: one planted problem or none, judge-confirmed (`uv run component-generate`)
 - [x] Generate dev and test sets

@@ -1,7 +1,7 @@
 import type { ComponentContext } from '../ai/components';
 import type { Finding } from '../rules/types';
 
-/** Messages the popup sends to the content script. */
+/** Messages the side panel sends to the content script. */
 export type PopupMessage =
   | { type: 'scan' }
   | { type: 'focus'; index: number }
@@ -16,6 +16,13 @@ export interface ComponentsResult {
   components: ComponentContext[];
   /** Distinct components found, including any beyond the per-check limits. */
   total: number;
+}
+
+/** Reply to `focus` and `focus-component`: whether the element is still on the page, and whether it can be seen
+ * (a closed modal or collapsed accordion can't be scrolled to). */
+export interface FocusResult {
+  found: boolean;
+  visible: boolean;
 }
 
 export interface ScanResult {

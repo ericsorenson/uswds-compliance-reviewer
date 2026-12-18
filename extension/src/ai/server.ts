@@ -38,7 +38,7 @@ export async function serverInfo(fetcher: typeof fetch = fetch): Promise<ServerI
   }
 }
 
-/** Turns the server's findings into the popup's, using the extension's own copy of the checks. Findings for a
+/** Turns the server's findings into the side panel's, using the extension's own copy of the checks. Findings for a
  * check the extension doesn't know are dropped. */
 export function toFindings(batch: ComponentContext[], response: ServerResponse): AiFinding[] {
   return response.findings.flatMap((f) => {

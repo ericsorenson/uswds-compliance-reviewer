@@ -46,6 +46,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D25 | LoRA on Qwen3 4B with MLX (Qwen3.5 4B couldn't be trained locally), on per-check answers from the train split | Decided | Rubric, comparison with D24 | Model functionality |
 | D26 | The reviewer as a local API, and a "local server" option in the extension | Decided | Rubric (API endpoint), D24 and D25 results | Environment setup, inference pipeline |
 | D27 | Greedy decoding with a JSON schema, one answer per component | Decided | Sampling comparison on dev and test | Inference pipeline, sampling |
+| D28 | Side panel instead of a popup; one "Check this page" runs the rules and the AI review together | Decided | Owner trial of the extension | Demo, innovation |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -855,6 +856,60 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
     produced unusable output without one.
 - **Would change our mind:** a model whose errors look like noise rather than bias (voting would then help),
   or a backend without schema support (then the valid-output rate needs tracking).
+
+### D28. Side panel instead of a popup; one "Check this page" runs the rules and the AI review together
+*Dec 18 · Owner, while trying the extension with the local server (options from Claude Code)*
+
+- **Question:** Trying the extension end to end, the owner found three problems:
+  - the popup had no room for the results: Chrome caps popups at 800 × 600 px, and ours was 420 × 600;
+  - "Scan this page" (rules) and "Check components" (AI) looked like rival buttons, with separate results;
+  - clicking an AI finding scrolled the page but highlighted nothing.
+- **Options for space:**
+  1. a wider popup, still 600 px tall;
+  2. an "Open full report" tab;
+  3. a side panel;
+  4. outlines and notes drawn on the page itself.
+
+  Claude Code recommended 1 and then 2, warning that a side panel might not get page access. The owner chose
+  the side panel (option 3).
+- **Decision:**
+  - **Side panel.** WXT builds one `sidepanel` entrypoint as Chrome's `side_panel` and Firefox's
+    `sidebar_action`. The toolbar icon has no popup: clicking it opens the panel (`background.ts`).
+    - **Page access is unchanged.** That click is still what grants `activeTab`, so the extension reads a page
+      only after the user clicks the icon on it. Chrome adds the `sidePanel` permission, which shows no install
+      warning and gives no page access. Firefox needs nothing new.
+    - **The panel stays open across tabs.** Results belong to the tab that was checked and clear when the user
+      switches tabs or that page reloads.
+    - **Tabs not yet clicked.** On a tab where the icon hasn't been clicked, the panel says to click it.
+  - **One button.** "Check this page" runs the rules first, which take under a second and show at once, then the
+    AI review (D24, D26).
+    - **One list and one set of counts.** AI findings are tagged "AI", count as notices because they are
+      judgment calls rather than rule failures, and are listed after the rules' errors and warnings, ahead of the
+      rules' own notices.
+    - **A checkbox turns the AI review off.** It sits next to the model choice.
+    - **A failed AI review leaves the rule results in place.**
+  - **Show on page.** Clicking a finding:
+    - outlines its element in blue and keeps the outline until another finding is chosen or highlights are
+      cleared, whether the finding came from the rules or the AI;
+    - marks the finding as selected in the panel;
+    - says when the element is hidden (a closed modal, a collapsed accordion, a mobile-only menu) or no longer
+      on the page.
+- **Checked:**
+  - **Unit tests:** all 84 pass.
+  - **End-to-end tests:** 20 pass in Chromium and Firefox. New ones cover:
+    - the combined counts and order;
+    - the AI review switched off;
+    - a page that's clean for both;
+    - selecting a finding, including hidden elements;
+    - the outline on the real content script.
+  - **Narrowest panel:** the layout holds at 320 px, the narrowest Chrome allows.
+  - **Owner's checks in Chrome:** the side panel and the single button.
+  - **Not yet checked:** the side panel in Firefox, and the "click the icon on this tab" path in either
+    browser.
+- **Would change our mind:**
+  - if a browser stops granting `activeTab` when the icon opens the panel; the fallback is option 2, the
+    report tab;
+  - if a model ever needs minutes per page; the AI review would then go back to its own button.
 
 ---
 

@@ -21,20 +21,17 @@
           <circle cx="10.5" cy="10.5" r="6.5" />
           <path d="m15.5 15.5 5 5" />
         </svg>
-        <span id="scan-label">Scan this page</span>
+        <span id="scan-label">Check this page</span>
       </button>
       <button id="clear" type="button" class="secondary" hidden>Clear highlights</button>
     </div>
 
     <section id="ai" class="ai" aria-labelledby="ai-title" hidden>
       <div class="ai-head">
-        <h2 id="ai-title">Component content</h2>
+        <h2 id="ai-title">AI review</h2>
         <span class="ai-badge" id="ai-badge">On-device AI · beta</span>
       </div>
-      <p class="ai-text" id="ai-text">
-        Gemini Nano, built into Chrome, reads each button, link, alert, card, accordion and modal and checks it
-        against the USWDS guidance. Nothing leaves your computer.
-      </p>
+      <p class="ai-text" id="ai-text"></p>
       <div class="ai-engine" id="ai-engine-row" hidden>
         <label for="ai-engine">Model</label>
         <select id="ai-engine">
@@ -42,10 +39,11 @@
           <option value="nano">On-device: Gemini Nano</option>
         </select>
       </div>
-      <div class="ai-actions">
-        <button id="ai-check" type="button" class="secondary">Check components</button>
-        <span id="ai-status" class="ai-status" role="status" aria-live="polite"></span>
-      </div>
+      <label class="ai-toggle">
+        <input id="ai-enabled" type="checkbox" checked />
+        Also check what each component says
+      </label>
+      <p id="ai-status" class="ai-status" role="status" aria-live="polite"></p>
       <progress id="ai-progress" class="ai-progress" max="1" value="0" hidden></progress>
     </section>
 

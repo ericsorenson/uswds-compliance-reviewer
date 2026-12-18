@@ -1,4 +1,4 @@
-/** A thin wrapper around Chrome's built-in Prompt API (Gemini Nano), used from the popup (D24, O9 option 2).
+/** A thin wrapper around Chrome's built-in Prompt API (Gemini Nano), used from the side panel (D24, O9 option 2).
  * Chrome 138+ for extensions; no manifest permission. Not available in Firefox, where the check is hidden. */
 
 import { type AiFinding, findingsFor, parseAnswer, promptFor, reviewPrompt } from './component-check';

@@ -1,9 +1,9 @@
 import { expect, type Page, test } from '@playwright/test';
-import type { PopupMessage, ScanResult } from '../src/lib/messages';
+import type { ComponentsResult, FocusResult, PopupMessage, ScanResult } from '../src/lib/messages';
 
 // Loads the built content script into the test page with a minimal stand-in for the
-// extension messaging API, then drives it the way the popup does. This checks the real
-// bundle and the highlighting in each browser engine; the popup and executeScript
+// extension messaging API, then drives it the way the side panel does. This checks the real
+// bundle and the highlighting in each browser engine; the side panel and executeScript
 // injection still need a manual check in the real browsers.
 const SCANNER = '.output/chrome-mv3/content-scripts/scanner.js';
 
@@ -92,4 +92,35 @@ test('re-injecting the script does not duplicate listeners', async ({ page }) =>
   await page.addScriptTag({ path: SCANNER });
   const second = await send<ScanResult>(page, { type: 'scan' });
   expect(second.findings).toEqual(first.findings);
+});
+
+test('showing a finding outlines just that element, and says when it is hidden', async ({ page }) => {
+  await loadScanner(page);
+  await send<ScanResult>(page, { type: 'scan' });
+  const { components } = await send<ComponentsResult>(page, { type: 'components' });
+  expect(components.length).toBeGreaterThan(1);
+  const focused = page.locator('[data-uswds-reviewer-focus]');
+
+  // AI findings point at components the rules may not have outlined; the selection outline must show anyway.
+  expect(await send<FocusResult>(page, { type: 'focus-component', index: 0 })).toEqual({ found: true, visible: true });
+  await expect(focused).toHaveCount(1);
+  const style = await focused.evaluate((el) => {
+    const { outlineStyle, outlineColor } = getComputedStyle(el);
+    return { outlineStyle, outlineColor };
+  });
+  expect(style).toEqual({ outlineStyle: 'solid', outlineColor: 'rgb(0, 94, 162)' });
+
+  // Selecting another finding moves the outline; it stays after the flash ends.
+  await send(page, { type: 'focus', index: 1 });
+  await expect(focused).toHaveCount(1);
+  await page.waitForTimeout(1600);
+  expect(await focused.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
+
+  // An element that takes no space can't be shown.
+  await page.evaluate(() => {
+    const el = document.querySelector('[data-uswds-reviewer-focus]') as HTMLElement;
+    el.style.display = 'none';
+  });
+  expect(await send<FocusResult>(page, { type: 'focus', index: 1 })).toEqual({ found: true, visible: false });
+  expect(await send<FocusResult>(page, { type: 'focus', index: 999 })).toEqual({ found: false, visible: false });
 });

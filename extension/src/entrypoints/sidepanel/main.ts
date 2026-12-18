@@ -2,13 +2,13 @@ import { browser } from 'wxt/browser';
 import type { AiFinding } from '../../ai/component-check';
 import { availability, checkComponents } from '../../ai/nano';
 import { checkWithServer, SERVER_URL, type ServerInfo, serverInfo } from '../../ai/server';
-import type { ComponentsResult, PopupMessage, ScanResult } from '../../lib/messages';
+import type { ComponentsResult, FocusResult, PopupMessage, ScanResult } from '../../lib/messages';
 import { linkLabel, ruleTitle, splitReference } from '../../lib/rule-info';
 import type { Finding, Severity } from '../../rules/types';
 
 function requireElement<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
-  if (!element) throw new Error(`Popup markup is missing ${selector}`);
+  if (!element) throw new Error(`Panel markup is missing ${selector}`);
   return element;
 }
 
@@ -20,13 +20,12 @@ const status = requireElement<HTMLDivElement>('#status');
 const groupsContainer = requireElement<HTMLElement>('#groups');
 const aiPanel = requireElement<HTMLElement>('#ai');
 const aiText = requireElement<HTMLParagraphElement>('#ai-text');
-const aiButton = requireElement<HTMLButtonElement>('#ai-check');
+const aiToggle = requireElement<HTMLInputElement>('#ai-enabled');
 const aiStatus = requireElement<HTMLSpanElement>('#ai-status');
 const aiProgress = requireElement<HTMLProgressElement>('#ai-progress');
 const aiBadge = requireElement<HTMLSpanElement>('#ai-badge');
 const aiEngineRow = requireElement<HTMLDivElement>('#ai-engine-row');
 const aiEngine = requireElement<HTMLSelectElement>('#ai-engine');
-const aiResults = element('div', 'ai-results');
 
 // Static, trusted SVG markup (never page content).
 const ICONS = {
@@ -75,12 +74,24 @@ function showStatus(kind: 'success' | 'info' | 'problem', message: string) {
 }
 
 function resetResults() {
-  aiResults.remove();
-  aiResults.replaceChildren();
   summary.hidden = true;
   status.hidden = true;
   groupsContainer.replaceChildren();
   clearButton.hidden = true;
+}
+
+/** Highlights a finding's element on the page and marks the finding as selected in the panel. */
+async function showOnPage(item: HTMLLIElement, message: PopupMessage) {
+  for (const el of groupsContainer.querySelectorAll('.finding.selected')) el.classList.remove('selected');
+  item.querySelector('.locate-note')?.remove();
+  item.classList.add('selected');
+  const result = await send<FocusResult>(message).catch(() => null);
+  const note = !result?.found
+    ? 'This element is no longer on the page. Check the page again.'
+    : !result.visible
+      ? 'This element is hidden right now (for example inside a closed modal, a collapsed accordion or a mobile menu), so it can’t be shown.'
+      : null;
+  if (note) item.querySelector('.finding-main')?.after(element('p', 'locate-note', note));
 }
 
 function renderFinding(finding: Finding, index: number): HTMLLIElement {
@@ -89,7 +100,7 @@ function renderFinding(finding: Finding, index: number): HTMLLIElement {
   const main = element('button', 'finding-main');
   main.type = 'button';
   main.title = 'Show on page';
-  main.addEventListener('click', () => void send({ type: 'focus', index }));
+  main.addEventListener('click', () => void showOnPage(item, { type: 'focus', index }));
   main.append(element('span', 'explanation', finding.explanation));
   const selector = element('span', 'selector');
   selector.innerHTML = ICONS.locate;
@@ -158,21 +169,30 @@ function setCount(id: string, value: number) {
   valueEl.parentElement?.classList.toggle('has-items', value > 0);
 }
 
-function render(result: ScanResult) {
+const ruleCount = (result: ScanResult, severity: Severity) =>
+  result.findings.filter((f) => f.severity === severity).length;
+const elementsText = (result: ScanResult) => `${result.uswdsElementCount.toLocaleString()} USWDS elements`;
+
+/** Shows the rule findings. With the AI review still to come, a clean result says so only for the rules. */
+function render(result: ScanResult, aiPending: boolean) {
   resetResults();
   if (result.uswdsElementCount === 0 && result.findings.length === 0) {
     showStatus('info', 'No USWDS components found on this page.');
     return;
   }
-  const count = (severity: Severity) => result.findings.filter((f) => f.severity === severity).length;
-  setCount('error-count', count('error'));
-  setCount('warning-count', count('warning'));
-  setCount('notice-count', count('notice'));
+  setCount('error-count', ruleCount(result, 'error'));
+  setCount('warning-count', ruleCount(result, 'warning'));
+  setCount('notice-count', ruleCount(result, 'notice'));
   setCount('element-count', result.uswdsElementCount);
   summary.hidden = false;
 
   if (result.findings.length === 0) {
-    showStatus('success', `No problems found in ${result.uswdsElementCount.toLocaleString()} USWDS elements.`);
+    showStatus(
+      aiPending ? 'info' : 'success',
+      aiPending
+        ? `The rules found no problems in ${elementsText(result)}. The AI review is next.`
+        : `No problems found in ${elementsText(result)}.`,
+    );
     return;
   }
   const groups = groupFindings(result.findings);
@@ -186,7 +206,7 @@ function render(result: ScanResult) {
 function setScanning(scanning: boolean) {
   scanButton.disabled = scanning;
   scanButton.classList.toggle('scanning', scanning);
-  scanLabel.textContent = scanning ? 'Scanning…' : 'Scan this page';
+  scanLabel.textContent = scanning ? 'Checking…' : 'Check this page';
 }
 
 async function injectScanner() {
@@ -196,20 +216,48 @@ async function injectScanner() {
   });
 }
 
+// The panel can only read a tab after the user clicks the toolbar icon on it (activeTab). The grant ends when the
+// page navigates, and a tab the user switches to hasn't been granted yet.
+const NOT_ALLOWED =
+  'Can’t read this tab yet. Click the USWDS Compliance Reviewer icon in the toolbar while on this tab, then try again. (Browsers never allow internal pages such as settings or the new tab page.)';
+const isNotAllowed = (error: unknown) =>
+  error instanceof Error && /Cannot access|cannot be scripted|Missing host permission|permission/i.test(error.message);
+
+// The panel stays open across tabs and page loads; results always belong to the tab that was scanned.
+let scannedTab: number | null = null;
+
+function forgetResults() {
+  scannedTab = null;
+  resetResults();
+  aiStatus.textContent = '';
+}
+
+browser.tabs.onActivated.addListener(async () => {
+  if (scannedTab !== null && (await activeTabId().catch(() => null)) !== scannedTab) forgetResults();
+});
+browser.tabs.onUpdated.addListener((tabId, change) => {
+  if (tabId === scannedTab && change.status === 'loading') forgetResults();
+});
+
 scanButton.addEventListener('click', async () => {
   setScanning(true);
-  resetResults();
+  forgetResults();
   try {
+    const tab = await activeTabId();
     await injectScanner();
     const result = await send<ScanResult | null>({ type: 'scan' });
     if (!result) throw new Error('The scan failed in the page');
-    render(result);
+    scannedTab = tab;
+    // Rules first (instant), then the AI review, whose findings join the same list and counts.
+    const withAi = aiReady();
+    render(result, withAi);
+    if (withAi) {
+      const findings = await runAi(tab);
+      if (findings && scannedTab === tab) addAiFindings(result, findings);
+    }
   } catch (error) {
     console.error(error);
-    showStatus(
-      'problem',
-      'This page can’t be scanned. Browsers block extensions on internal pages (settings, new tab, extension stores).',
-    );
+    showStatus('problem', isNotAllowed(error) ? NOT_ALLOWED : 'The scan failed on this page.');
   } finally {
     setScanning(false);
   }
@@ -220,9 +268,9 @@ clearButton.addEventListener('click', async () => {
   resetResults();
 });
 
-// AI check of component content (D24, D26): Gemini Nano through Chrome's Prompt API, or the local reviewer API
-// (`uv run reviewer-api`), both with each component's USWDS guidance and worked examples in the prompt. Hidden
-// when neither is available (for example Firefox without the local server).
+// AI review of component content (D24, D26), run after the rules by the same button: Gemini Nano through Chrome's
+// Prompt API, or the local reviewer API (`uv run reviewer-api`), both with each component's USWDS guidance and
+// worked examples in the prompt. Hidden when neither is available (for example Firefox without the local server).
 
 // Short titles for the judgment issues the check reports (taxonomy.json, D17).
 const AI_TITLES: Record<string, string> = {
@@ -245,8 +293,12 @@ function renderAiFinding(finding: AiFinding): HTMLLIElement {
   const main = element('button', 'finding-main');
   main.type = 'button';
   main.title = 'Show on page';
-  main.addEventListener('click', () => void send({ type: 'focus-component', index: finding.index }));
+  main.addEventListener('click', () => void showOnPage(item, { type: 'focus-component', index: finding.index }));
   main.append(element('span', 'explanation', finding.reason || finding.check.problem));
+  const locate = element('span', 'selector');
+  locate.innerHTML = ICONS.locate;
+  locate.append(element('span', 'locate-label', `Show this ${finding.component} on the page`));
+  main.append(locate);
   item.append(main);
   const fix = element('p', 'fix', `${finding.check.problem} `);
   const link = element('a', undefined, 'USWDS docs ↗');
@@ -259,36 +311,57 @@ function renderAiFinding(finding: AiFinding): HTMLLIElement {
   return item;
 }
 
-function renderAiResults(findings: AiFinding[]) {
-  aiResults.replaceChildren();
+function renderAiGroups(findings: AiFinding[]): HTMLDetailsElement[] {
   const groups = new Map<string, AiFinding[]>();
   for (const finding of findings) groups.set(finding.check.id, [...(groups.get(finding.check.id) ?? []), finding]);
-  for (const [id, mine] of [...groups].sort((a, b) => b[1].length - a[1].length)) {
-    const details = element('details', 'group notice');
-    details.open = groups.size <= 3;
-    const head = element('summary');
-    head.insertAdjacentHTML('beforeend', ICONS.notice);
-    const title = element('span', 'group-title', AI_TITLES[id] ?? id);
-    title.append(element('span', 'ai-tag', 'AI'));
-    head.append(title, element('span', 'count', String(mine.length)));
-    head.insertAdjacentHTML('beforeend', ICONS.chevron);
-    const list = element('ol', 'findings');
-    list.append(...mine.map(renderAiFinding));
-    details.append(head, list);
-    aiResults.append(details);
+  return [...groups]
+    .sort((a, b) => b[1].length - a[1].length)
+    .map(([id, mine]) => {
+      const details = element('details', 'group notice ai-group');
+      details.open = groups.size <= 3;
+      const head = element('summary');
+      head.insertAdjacentHTML('beforeend', ICONS.notice);
+      const title = element('span', 'group-title', AI_TITLES[id] ?? id);
+      title.append(element('span', 'ai-tag', 'AI'));
+      const count = element('span', 'count', String(mine.length));
+      count.setAttribute('aria-label', `${mine.length} possible problem${mine.length === 1 ? '' : 's'} found by AI`);
+      head.append(title, count);
+      head.insertAdjacentHTML('beforeend', ICONS.chevron);
+      const list = element('ol', 'findings');
+      list.append(...mine.map(renderAiFinding));
+      details.append(head, list);
+      return details;
+    });
+}
+
+/** Adds the AI findings to the rule results: counted as notices (they are judgment calls, not rule failures) and
+ * listed after the rules' errors and warnings, ahead of the rules' own notices. */
+function addAiFindings(result: ScanResult, findings: AiFinding[]) {
+  if (!findings.length) {
+    if (result.findings.length === 0 && result.uswdsElementCount > 0)
+      showStatus('success', `No problems found in ${elementsText(result)}.`);
+    return;
   }
-  groupsContainer.prepend(aiResults);
+  status.hidden = true;
+  setCount('error-count', ruleCount(result, 'error'));
+  setCount('warning-count', ruleCount(result, 'warning'));
+  setCount('notice-count', ruleCount(result, 'notice') + findings.length);
+  setCount('element-count', result.uswdsElementCount);
+  summary.hidden = false;
+  const firstRuleNotice = groupsContainer.querySelector('.group.notice:not(.ai-group)');
+  for (const group of renderAiGroups(findings)) groupsContainer.insertBefore(group, firstRuleNotice);
+  clearButton.hidden = false;
 }
 
 const NANO_TEXT =
-  'Gemini Nano, built into Chrome, reads each button, link, alert, card, accordion and modal and checks it against the USWDS guidance. Nothing leaves your computer.';
+  'Gemini Nano, built into Chrome, reviews each component’s content against the USWDS guidance. Nothing leaves your computer.';
 let server: ServerInfo | null = null;
 
 function showEngine() {
   const useServer = aiEngine.value === 'server' && server;
   aiBadge.textContent = useServer ? 'Local AI · beta' : 'On-device AI · beta';
   aiText.textContent = useServer
-    ? `The reviewer server on this computer (${server?.model}) reads each button, link, alert, card, accordion and modal and checks it against the USWDS guidance. Markup goes only to ${SERVER_URL}.`
+    ? `${server?.model.replace(/^(ollama|lmstudio):/, '')} reviews each component’s content against the USWDS guidance, on this computer (${SERVER_URL}).`
     : NANO_TEXT;
 }
 
@@ -301,7 +374,8 @@ async function setUpAi() {
     aiPanel.hidden = false;
     aiText.textContent =
       'Chrome’s built-in model isn’t available on this computer. It needs 22 GB of free disk and a GPU with more than 4 GB of memory, or 16 GB of RAM. Or start the local reviewer server (uv run reviewer-api).';
-    aiButton.disabled = true;
+    aiToggle.checked = false;
+    aiToggle.disabled = true;
     return;
   }
   aiPanel.hidden = false;
@@ -315,18 +389,19 @@ async function setUpAi() {
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-aiButton.addEventListener('click', async () => {
-  aiButton.disabled = true;
-  aiResults.remove();
+const aiReady = () => !aiPanel.hidden && aiToggle.checked && !aiToggle.disabled;
+
+/** Runs the AI review on the scanned tab. Reports progress and errors in the AI section; null if it failed, so the
+ * rule results stay as they are. */
+async function runAi(tab: number): Promise<AiFinding[] | null> {
   aiProgress.hidden = false;
   aiProgress.removeAttribute('value');
-  aiStatus.textContent = 'Starting…';
+  aiStatus.textContent = 'Starting the AI review…';
   try {
-    await injectScanner();
-    const { components, total } = await send<ComponentsResult>({ type: 'components' });
+    const { components, total } = (await browser.tabs.sendMessage(tab, { type: 'components' })) as ComponentsResult;
     if (!components.length) {
-      aiStatus.textContent = 'No buttons, links, alerts, cards, accordions or modals on this page.';
-      return;
+      aiStatus.textContent = 'No buttons, links, alerts, cards, accordions or modals for the AI to review.';
+      return [];
     }
     const progress = {
       onDownload: (fraction: number) => {
@@ -335,7 +410,7 @@ aiButton.addEventListener('click', async () => {
       },
       onComponent: (done: number, count: number) => {
         aiProgress.value = done / count;
-        aiStatus.textContent = `Checking ${Math.min(done + 1, count)} of ${count}…`;
+        aiStatus.textContent = `AI reviewing ${Math.min(done + 1, count)} of ${count}…`;
       },
     };
     const result =
@@ -344,20 +419,18 @@ aiButton.addEventListener('click', async () => {
         : await checkComponents(components, progress);
     const skipped = total > result.checked ? ` (the first ${result.checked} of ${total})` : '';
     const failed = result.failed ? `, ${result.failed} couldn’t be checked` : '';
-    aiStatus.textContent = `Checked ${plural(result.checked, 'component')}${skipped} in ${result.seconds.toFixed(0)} s: ${plural(result.findings.length, 'possible problem')}${failed}.`;
-    renderAiResults(result.findings);
+    aiStatus.textContent = `AI reviewed ${plural(result.checked, 'component')}${skipped} in ${result.seconds.toFixed(0)} s: ${plural(result.findings.length, 'possible problem')}${failed}.`;
+    return result.findings;
   } catch (error) {
     console.error(error);
     aiStatus.textContent =
-      error instanceof Error && /Cannot access|cannot be scripted/i.test(error.message)
-        ? 'This page can’t be checked.'
-        : error instanceof TypeError && aiEngine.value === 'server'
-          ? 'The local server isn’t answering. Is `uv run reviewer-api` still running?'
-          : `The check failed: ${error instanceof Error ? error.message : String(error)}`;
+      error instanceof TypeError && aiEngine.value === 'server'
+        ? 'The AI review stopped: the local server isn’t answering. Is `uv run reviewer-api` still running?'
+        : `The AI review failed: ${error instanceof Error ? error.message : String(error)}`;
+    return null;
   } finally {
     aiProgress.hidden = true;
-    aiButton.disabled = false;
   }
-});
+}
 
 void setUpAi();
