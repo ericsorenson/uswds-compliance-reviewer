@@ -62,6 +62,7 @@ step, including Firefox: [Deployment](docs/DEPLOYMENT.md).
 | [Deployment](docs/DEPLOYMENT.md) | Running it locally; reproducing the evaluation and the LoRA |
 | [Evaluation](docs/EVALUATION.md) | How the test set was made, metrics, all results, limitations |
 | [Extension README](extension/README.md) | The rules, development and tests |
+| [Nano vs. Qwen](docs/NANO_GAP.md) | Where Gemini Nano falls behind, the patterns, and ways to close the gap |
 | [Demo script](docs/DEMO.md) | The 15-minute presentation: talk, demo steps, likely questions |
 | [Decisions](docs/DECISIONS.md) | Every design decision with its options, evidence and who decided |
 | [Tasks](docs/TASKS.md) | The project's task list |

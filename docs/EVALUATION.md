@@ -103,6 +103,8 @@ alone). Going through the checks one at a time, evidence before answer, fixed it
 
 Filling the missing example slots (11 to 18) helped both models. Nano is right on every clean button and card, but
 still wrong on every clean accordion (0/3) and modal (0/6), even with a clean example of each in the prompt.
+On buttons, links, cards and alerts it matches Qwen exactly; the whole gap is in modals and accordions. Patterns
+and ways to close the gap: [Where Gemini Nano falls behind](NANO_GAP.md).
 
 ### Fine-tuning (LoRA) vs. worked examples
 
