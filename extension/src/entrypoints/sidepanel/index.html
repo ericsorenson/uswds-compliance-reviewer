@@ -11,7 +11,7 @@
       <img class="logo" src="/icon/48.png" alt="" width="36" height="36" />
       <div>
         <h1>USWDS Compliance Reviewer</h1>
-        <p class="tagline">Checks this page against USWDS 3</p>
+        <p class="tagline">Checks this page against the U.S. Web Design System (USWDS 3)</p>
       </div>
     </header>
 
@@ -42,8 +42,8 @@
       <div class="ai-engine" id="ai-engine-row" hidden>
         <label for="ai-engine">Model</label>
         <select id="ai-engine">
-          <option value="server">Local server</option>
-          <option value="nano">On-device: Gemini Nano</option>
+          <option value="server">Reviewer server (this computer)</option>
+          <option value="nano">Gemini Nano (built into Chrome)</option>
         </select>
       </div>
       <p class="ai-text" id="ai-text"></p>
@@ -54,17 +54,17 @@
     <section id="summary" class="summary" aria-label="Scan summary" hidden>
       <div class="stat stat-error">
         <span class="stat-value" id="error-count">0</span>
-        <span class="stat-label">Errors</span>
+        <span class="stat-label" title="Breaks the component, or keeps some people from using it">Errors</span>
       </div>
       <div class="stat stat-warning">
         <span class="stat-value" id="warning-count">0</span>
-        <span class="stat-label">Warnings</span>
+        <span class="stat-label" title="Works for now, but likely to cause problems">Warnings</span>
       </div>
       <div class="stat stat-notice">
         <span class="stat-value" id="notice-count">0</span>
-        <span class="stat-label">Notices</span>
+        <span class="stat-label" title="Worth a look; may be fine">To review</span>
       </div>
-      <p class="scanned">Scanned <strong id="element-count">0</strong> USWDS elements</p>
+      <p class="scanned">Checked <strong id="element-count">0</strong> USWDS elements</p>
     </section>
 
     <div id="status" class="status" role="status" aria-live="polite" hidden></div>

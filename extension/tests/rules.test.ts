@@ -158,7 +158,7 @@ describe('form-input-missing-label', () => {
   it('flags a USWDS input labeled only by a placeholder', () => {
     const [finding] = scan('<input class="usa-input" id="email" placeholder="Email address">');
     expect(finding?.rule).toBe('form-input-missing-label');
-    expect(finding?.explanation).toContain('only a placeholder');
+    expect(finding?.explanation).toContain('only placeholder text');
   });
 
   it('accepts a label by for/id or by wrapping, and skips buttons and hidden inputs', () => {

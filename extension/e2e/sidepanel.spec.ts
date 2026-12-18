@@ -23,23 +23,23 @@ const RESULT: ScanResult = {
       severity: 'error',
       selector: '#search-field-en-small',
       explanation:
-        'This form control has no <label>, only a placeholder. USWDS requires a visible label; a placeholder disappears or isn’t shown to everyone.',
-      suggestedFix: 'Add <label class="usa-label" for="…"> with a matching id on the control.',
+        'This form field has no <label>, only placeholder text, which disappears as soon as people start typing. USWDS requires a visible label.',
+      suggestedFix: 'Add <label class="usa-label" for="…"> with a matching id on the field.',
     },
     ...['usa-nav__primary--mobile', 'usa-nav__primary--desktop'].map((name, i) => ({
       rule: 'custom-usa-class',
       severity: 'notice' as const,
       selector: `html > body > nav > div.usa-nav__inner > ul:nth-of-type(${i + 1})`,
-      explanation: `"${name}" isn't a USWDS class; it looks like this site's own class. USWDS uses the "usa-" prefix to keep its classes apart from other styles, so a custom class with it can't be told apart from official ones and could collide with a future USWDS class.`,
+      explanation: `"${name}" isn’t a USWDS class; it looks like one of this site’s own. Because it starts with "usa-", it’s easy to mistake for an official USWDS class, and a future USWDS version could add a class with the same name.`,
       suggestedFix:
-        'Consider a site-specific prefix for custom classes. See https://github.com/uswds/uswds#css-architecture',
+        'Give the site’s own classes a different prefix. See https://github.com/uswds/uswds#css-architecture',
     })),
     ...['usa-heading', 'usa-content-list', 'usa-layout-docs__main', 'usa-width-one-half'].map((name) => ({
       rule: 'deprecated-uswds-class',
       severity: 'warning' as const,
       selector: '#when-to-use-the-range-slider-component-and-a-very-long-identifier-that-keeps-going',
-      explanation: `"${name}" was removed in USWDS 2.0. It only works while the site still loads older USWDS styles.`,
-      suggestedFix: `USWDS doesn't document a direct replacement. See ${LONG_URL}`,
+      explanation: `"${name}" was removed in USWDS 2.0. It works only if the site still loads styles from that older version.`,
+      suggestedFix: `USWDS doesn’t name a direct replacement. See ${LONG_URL}`,
     })),
   ],
 };
@@ -121,7 +121,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expect(page.locator('#notice-count')).toHaveText('2');
     await expect(page.locator('#element-count')).toHaveText('422');
     await expect(page.locator('.group')).toHaveCount(3);
-    await expect(page.locator('.group').first()).toContainText('Form control has no label');
+    await expect(page.locator('.group').first()).toContainText('Form field has no label');
     await page.screenshot({ path: `test-results/sidepanel-${browserName}-${colorScheme}.png` });
 
     // Open every group, then check nothing is wider than the panel.
@@ -131,7 +131,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expect(page.locator('.group:not([open])')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Migration guide ↗' })).toHaveCount(4);
     await expect(page.getByRole('link', { name: 'USWDS naming guidance ↗' })).toHaveCount(2);
-    await expect(page.locator('.group').last()).toContainText('Custom class using the USWDS prefix');
+    await expect(page.locator('.group').last()).toContainText('Site class that looks like a USWDS class');
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
@@ -154,17 +154,19 @@ test('one check shows the rule findings and the AI review together', async ({ pa
   await expect(page.locator('#ai-enabled')).toBeChecked();
   await page.getByRole('button', { name: 'Check this page' }).click();
 
-  await expect(page.locator('#ai-status')).toHaveText(/AI reviewed 1 component in \d+ s: 1 possible problem\./);
+  await expect(page.locator('#ai-status')).toHaveText(
+    /^AI review done: 1 possible problem in 1 component \(\d+ seconds?\)\.$/,
+  );
   // Two rule notices plus the AI finding; errors and warnings are the rules' alone.
   await expect(page.locator('#error-count')).toHaveText('1');
   await expect(page.locator('#warning-count')).toHaveText('4');
   await expect(page.locator('#notice-count')).toHaveText('3');
   const titles = await page.locator('.group .group-title').allTextContents();
   expect(titles).toEqual([
-    'Form control has no label',
-    'Deprecated USWDS class',
+    'Form field has no label',
+    'Outdated USWDS class',
     'Alert type doesn’t fit the messageAI',
-    'Custom class using the USWDS prefix',
+    'Site class that looks like a USWDS class',
   ]);
   await expect(page.locator('.ai-group')).toContainText('An error alert says the application was submitted.');
   await page.screenshot({ path: 'test-results/sidepanel-combined.png', fullPage: true });
@@ -198,7 +200,7 @@ test('clicking a finding selects it and notes when its element is hidden', async
   await expect(page.locator('.locate-note')).toHaveCount(0);
 
   // Rule finding 2 (the second custom class) is "hidden": the selection moves and a note explains.
-  const custom = page.locator('.group', { hasText: 'Custom class using the USWDS prefix' });
+  const custom = page.locator('.group', { hasText: 'Site class that looks like a USWDS class' });
   await custom.locator('summary').click();
   const hidden = custom.locator('.finding').nth(1);
   await hidden.locator('.finding-main').click();

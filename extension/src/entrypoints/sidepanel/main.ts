@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 import type { AiFinding } from '../../ai/component-check';
 import { availability, checkComponents } from '../../ai/nano';
-import { checkWithServer, SERVER_URL, type ServerInfo, serverInfo } from '../../ai/server';
+import { checkWithServer, type ServerInfo, serverInfo } from '../../ai/server';
 import type { ComponentsResult, FocusResult, PopupMessage, ScanResult } from '../../lib/messages';
 import { linkLabel, ruleTitle, splitReference } from '../../lib/rule-info';
 import type { Finding, Severity } from '../../rules/types';
@@ -87,7 +87,7 @@ async function showOnPage(item: HTMLLIElement, message: PopupMessage) {
   item.classList.add('selected');
   const result = await send<FocusResult>(message).catch(() => null);
   const note = !result?.found
-    ? 'This element is no longer on the page. Check the page again.'
+    ? 'This element isn’t on the page anymore. Check the page again to refresh the results.'
     : !result.visible
       ? 'This element is hidden right now (for example inside a closed modal, a collapsed accordion or a mobile menu), so it can’t be shown.'
       : null;
@@ -125,6 +125,13 @@ function renderFinding(finding: Finding, index: number): HTMLLIElement {
   return item;
 }
 
+// Severity names as people read them; "notice" shows as "to review".
+const SEVERITY_WORDS: Record<Severity, (n: number) => string> = {
+  error: (n) => (n === 1 ? 'error' : 'errors'),
+  warning: (n) => (n === 1 ? 'warning' : 'warnings'),
+  notice: () => 'to review',
+};
+
 interface Group {
   rule: string;
   severity: Severity;
@@ -154,7 +161,7 @@ function renderGroup(group: Group, open: boolean): HTMLDetailsElement {
   head.insertAdjacentHTML('beforeend', ICONS[group.severity]);
   head.append(element('span', 'group-title', ruleTitle(group.rule)));
   const count = element('span', 'count', String(group.items.length));
-  count.setAttribute('aria-label', `${group.items.length} ${group.severity}${group.items.length === 1 ? '' : 's'}`);
+  count.setAttribute('aria-label', `${group.items.length} ${SEVERITY_WORDS[group.severity](group.items.length)}`);
   head.append(count);
   head.insertAdjacentHTML('beforeend', ICONS.chevron);
   const list = element('ol', 'findings');
@@ -177,7 +184,7 @@ const elementsText = (result: ScanResult) => `${result.uswdsElementCount.toLocal
 function render(result: ScanResult, aiPending: boolean) {
   resetResults();
   if (result.uswdsElementCount === 0 && result.findings.length === 0) {
-    showStatus('info', 'No USWDS components found on this page.');
+    showStatus('info', 'This page doesn’t seem to use USWDS: no elements have USWDS classes (usa-…).');
     return;
   }
   setCount('error-count', ruleCount(result, 'error'));
@@ -190,7 +197,7 @@ function render(result: ScanResult, aiPending: boolean) {
     showStatus(
       aiPending ? 'info' : 'success',
       aiPending
-        ? `The rules found no problems in ${elementsText(result)}. The AI review is next.`
+        ? `The rule checks found no problems in ${elementsText(result)}. The AI review is running now.`
         : `No problems found in ${elementsText(result)}.`,
     );
     return;
@@ -219,7 +226,7 @@ async function injectScanner() {
 // The panel can only read a tab after the user clicks the toolbar icon on it (activeTab). The grant ends when the
 // page navigates, and a tab the user switches to hasn't been granted yet.
 const NOT_ALLOWED =
-  'Can’t read this tab yet. Click the USWDS Compliance Reviewer icon in the toolbar while on this tab, then try again. (Browsers never allow internal pages such as settings or the new tab page.)';
+  'The extension can read a page only after you click its icon on that page. Click the USWDS Compliance Reviewer icon in the toolbar, then check again. Browser pages such as Settings and New Tab can’t be checked.';
 const isNotAllowed = (error: unknown) =>
   error instanceof Error && /Cannot access|cannot be scripted|Missing host permission|permission/i.test(error.message);
 
@@ -257,7 +264,12 @@ scanButton.addEventListener('click', async () => {
     }
   } catch (error) {
     console.error(error);
-    showStatus('problem', isNotAllowed(error) ? NOT_ALLOWED : 'The scan failed on this page.');
+    showStatus(
+      'problem',
+      isNotAllowed(error)
+        ? NOT_ALLOWED
+        : 'Something went wrong while checking this page. Reload the page and try again.',
+    );
   } finally {
     setScanning(false);
   }
@@ -274,18 +286,45 @@ clearButton.addEventListener('click', async () => {
 
 // Short titles for the judgment issues the check reports (taxonomy.json, D17).
 const AI_TITLES: Record<string, string> = {
-  'button-for-navigation': 'Button used for navigation',
-  'button-label-unclear': 'Unclear button label',
-  'vague-link-text': 'Vague link text',
-  'link-for-action': 'Link used for an action',
+  'button-for-navigation': 'Button that goes to another page',
+  'button-label-unclear': 'Unclear button text',
+  'vague-link-text': 'Link text doesn’t say where it goes',
+  'link-for-action': 'Link that does an action',
   'alert-wrong-severity': 'Alert type doesn’t fit the message',
-  'alert-for-static-content': 'Alert used for static content',
-  'alert-type-not-in-text': 'Alert text doesn’t name its type',
+  'alert-for-static-content': 'Alert used for content that isn’t urgent',
+  'alert-type-not-in-text': 'Alert type shown only by color and icon',
   'alert-message-unhelpful': 'Unhelpful alert message',
-  'card-misused': 'Card used where another pattern fits',
+  'card-misused': 'Card used where something else fits better',
   'accordion-hides-critical-content': 'Accordion hides content everyone needs',
   'accordion-too-little-content': 'Accordion with too little content',
-  'modal-misused': 'Modal used where a less disruptive pattern fits',
+  'modal-misused': 'Modal that interrupts when it doesn’t need to',
+};
+
+// What to do about each AI finding. Display only: the check descriptions the model sees (rag-prompts.json) stay as
+// they were evaluated (D24).
+const AI_FIXES: Record<string, string> = {
+  'button-for-navigation': 'Use a link (<a href>) to go to another page. Buttons are for actions.',
+  'button-label-unclear':
+    'Start the button text with a verb that says what happens, such as “File a complaint” instead of “Submit”.',
+  'vague-link-text':
+    'Write link text that makes sense on its own, such as “Read the eligibility rules” instead of “Click here”.',
+  'link-for-action':
+    'Use a <button> for actions such as submitting, deleting or opening something. Links are for going to another page.',
+  'alert-wrong-severity': 'Choose the alert type that matches the message: success, info, warning, error or emergency.',
+  'alert-for-static-content':
+    'Alerts are for timely, important messages. For background information that’s always there, use a summary box or plain text.',
+  'alert-type-not-in-text':
+    'Start the alert text with a word that names its type, such as “Error” or “Warning”, so people who can’t see the color or icon still know.',
+  'alert-message-unhelpful':
+    'Say what happened and what to do next, in plain words, without blaming the reader or showing error codes.',
+  'card-misused':
+    'Use cards for a group of related items people choose between. For rows of data use a table, for one call to action use a button, and for text read in order use plain text.',
+  'accordion-hides-critical-content':
+    'Show information most people need, such as requirements or deadlines, on the page instead of inside a closed accordion.',
+  'accordion-too-little-content':
+    'Show this content on the page instead. An accordion adds clicks here without saving space.',
+  'modal-misused':
+    'Use a modal only when people must respond before going on. Show success and error messages in an alert, put steps on their own pages, and link to other sites without a warning pop-up.',
 };
 
 function renderAiFinding(finding: AiFinding): HTMLLIElement {
@@ -300,7 +339,7 @@ function renderAiFinding(finding: AiFinding): HTMLLIElement {
   locate.append(element('span', 'locate-label', `Show this ${finding.component} on the page`));
   main.append(locate);
   item.append(main);
-  const fix = element('p', 'fix', `${finding.check.problem} `);
+  const fix = element('p', 'fix', `${AI_FIXES[finding.check.id] ?? finding.check.problem} `);
   const link = element('a', undefined, 'USWDS docs ↗');
   link.href = finding.url;
   link.target = '_blank';
@@ -353,14 +392,14 @@ function addAiFindings(result: ScanResult, findings: AiFinding[]) {
   clearButton.hidden = false;
 }
 
-const NANO_TEXT = 'Runs on Gemini Nano, built into Chrome. Nothing leaves your computer.';
+const NANO_TEXT = 'Uses Gemini Nano, built into Chrome. The page’s code never leaves your computer.';
 let server: ServerInfo | null = null;
 
 function showEngine() {
   const useServer = aiEngine.value === 'server' && server;
   aiBadge.textContent = useServer ? 'Local AI · beta' : 'On-device AI · beta';
   aiText.textContent = useServer
-    ? `Runs on ${server?.model.replace(/^(ollama|lmstudio):/, '')} on this computer. Markup goes only to ${SERVER_URL}.`
+    ? `Uses ${server?.model.replace(/^(ollama|lmstudio):/, '')} on the reviewer server on this computer. The page’s code isn’t sent to the internet.`
     : NANO_TEXT;
 }
 
@@ -372,7 +411,7 @@ async function setUpAi() {
     if (state === 'unsupported') return;
     aiPanel.hidden = false;
     aiText.textContent =
-      'Chrome’s built-in model isn’t available on this computer. It needs 22 GB of free disk and a GPU with more than 4 GB of memory, or 16 GB of RAM. Or start the local reviewer server (uv run reviewer-api).';
+      'AI review isn’t available on this computer. Chrome’s built-in model needs 22 GB of free disk space and either a graphics card with more than 4 GB of memory or 16 GB of RAM. Developers can run the reviewer server instead (uv run reviewer-api).';
     aiToggle.checked = false;
     aiToggle.disabled = true;
     return;
@@ -383,7 +422,8 @@ async function setUpAi() {
   aiEngine.addEventListener('change', showEngine);
   showEngine();
   if (nanoUsable && state !== 'available' && !server)
-    aiStatus.textContent = 'The first check downloads the model (a few GB).';
+    aiStatus.textContent =
+      'The first AI review downloads Chrome’s model. It needs a few GB and can take several minutes.';
 }
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -399,7 +439,7 @@ async function runAi(tab: number): Promise<AiFinding[] | null> {
   try {
     const { components, total } = (await browser.tabs.sendMessage(tab, { type: 'components' })) as ComponentsResult;
     if (!components.length) {
-      aiStatus.textContent = 'No buttons, links, alerts, cards, accordions or modals for the AI to review.';
+      aiStatus.textContent = 'The AI review found no buttons, links, alerts, cards, accordions or modals on this page.';
       return [];
     }
     const progress = {
@@ -409,23 +449,24 @@ async function runAi(tab: number): Promise<AiFinding[] | null> {
       },
       onComponent: (done: number, count: number) => {
         aiProgress.value = done / count;
-        aiStatus.textContent = `AI reviewing ${Math.min(done + 1, count)} of ${count}…`;
+        aiStatus.textContent = `AI is reviewing component ${Math.min(done + 1, count)} of ${count}…`;
       },
     };
     const result =
       aiEngine.value === 'server' && server
         ? await checkWithServer(components, progress)
         : await checkComponents(components, progress);
-    const skipped = total > result.checked ? ` (the first ${result.checked} of ${total})` : '';
-    const failed = result.failed ? `, ${result.failed} couldn’t be checked` : '';
-    aiStatus.textContent = `AI reviewed ${plural(result.checked, 'component')}${skipped} in ${result.seconds.toFixed(0)} s: ${plural(result.findings.length, 'possible problem')}${failed}.`;
+    const skipped =
+      total > result.checked ? ` To keep it quick, it reviewed the first ${result.checked} of ${total}.` : '';
+    const failed = result.failed ? ` ${plural(result.failed, 'component')} couldn’t be reviewed.` : '';
+    aiStatus.textContent = `AI review done: ${plural(result.findings.length, 'possible problem')} in ${plural(result.checked, 'component')} (${plural(Math.round(result.seconds), 'second')}).${skipped}${failed}`;
     return result.findings;
   } catch (error) {
     console.error(error);
     aiStatus.textContent =
       error instanceof TypeError && aiEngine.value === 'server'
-        ? 'The AI review stopped: the local server isn’t answering. Is `uv run reviewer-api` still running?'
-        : `The AI review failed: ${error instanceof Error ? error.message : String(error)}`;
+        ? 'The AI review stopped because the reviewer server isn’t responding. Check that `uv run reviewer-api` is still running.'
+        : `The AI review didn’t finish: ${error instanceof Error ? error.message : String(error)}`;
     return null;
   } finally {
     aiProgress.hidden = true;

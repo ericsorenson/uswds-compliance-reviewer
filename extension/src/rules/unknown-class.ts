@@ -15,7 +15,7 @@ const DEPRECATED = new Map<string, DeprecatedClass>(Object.entries(deprecatedCla
 const MIGRATION_GUIDE = 'https://designsystem.digital.gov/documentation/migration/';
 
 function deprecatedFix(entry: DeprecatedClass): string {
-  if (!entry.replacement) return `USWDS doesn't document a direct replacement. See ${MIGRATION_GUIDE}`;
+  if (!entry.replacement) return `USWDS doesn’t name a direct replacement. See ${MIGRATION_GUIDE}`;
   const classes = entry.replacement.split('.').filter(Boolean).join(' ');
   const caveat = entry.replacementNotInV3?.length
     ? ` (${entry.replacementNotInV3.join(', ')} was later removed too; check the USWDS 3 docs)`
@@ -78,7 +78,7 @@ export const unknownClassRule: Rule = {
             rule: 'deprecated-uswds-class',
             severity: 'warning',
             element,
-            explanation: `"${name}" was removed in USWDS ${deprecated.removedIn}. It only works while the site still loads older USWDS styles.`,
+            explanation: `"${name}" was removed in USWDS ${deprecated.removedIn}. It works only if the site still loads styles from that older version.`,
             suggestedFix: deprecatedFix(deprecated),
           });
           continue;
@@ -89,7 +89,7 @@ export const unknownClassRule: Rule = {
             rule: 'unknown-usa-class',
             severity: 'warning',
             element,
-            explanation: `"${name}" is not a USWDS ${knownClasses.uswdsVersion} class, so no USWDS styles or behavior apply to it. It looks like a typo.`,
+            explanation: `"${name}" isn’t a USWDS ${knownClasses.uswdsVersion} class, so no USWDS styles or behavior apply to it. It may be a typo.`,
             suggestedFix: `Did you mean "${suggestion}"?`,
           });
         } else {
@@ -97,8 +97,8 @@ export const unknownClassRule: Rule = {
             rule: 'custom-usa-class',
             severity: 'notice',
             element,
-            explanation: `"${name}" isn't a USWDS class; it looks like this site's own class. USWDS uses the "usa-" prefix to keep its classes apart from other styles, so a custom class with it can't be told apart from official ones and could collide with a future USWDS class.`,
-            suggestedFix: `Consider a site-specific prefix for custom classes. See ${CSS_ARCHITECTURE}`,
+            explanation: `"${name}" isn’t a USWDS class; it looks like one of this site’s own. Because it starts with "usa-", it’s easy to mistake for an official USWDS class, and a future USWDS version could add a class with the same name.`,
+            suggestedFix: `Give the site’s own classes a different prefix. See ${CSS_ARCHITECTURE}`,
           });
         }
       }

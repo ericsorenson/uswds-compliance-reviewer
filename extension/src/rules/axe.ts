@@ -6,21 +6,35 @@ import type { ElementFinding, Severity } from './types';
  * an issue in the eval's issue list (eval/taxonomy.json) run; general accessibility auditing is
  * axe's own extension's job.
  */
-const AXE_RULES: Record<string, { rule: string; severity: Severity }> = {
-  label: { rule: 'form-input-missing-label', severity: 'error' },
-  'select-name': { rule: 'form-input-missing-label', severity: 'error' },
-  'image-alt': { rule: 'image-missing-alt', severity: 'error' },
-  'heading-order': { rule: 'skipped-heading-level', severity: 'warning' },
+const AXE_RULES: Record<string, { rule: string; severity: Severity; explanation: string; fix: string }> = {
+  label: {
+    rule: 'form-input-missing-label',
+    severity: 'error',
+    explanation:
+      'This form field has no label that screen readers can announce, so people using them aren’t told what to enter.',
+    fix: 'Add <label class="usa-label" for="…"> with a matching id on the field.',
+  },
+  'select-name': {
+    rule: 'form-input-missing-label',
+    severity: 'error',
+    explanation:
+      'This dropdown has no label that screen readers can announce, so people using them aren’t told what to choose.',
+    fix: 'Add <label class="usa-label" for="…"> with a matching id on the dropdown.',
+  },
+  'image-alt': {
+    rule: 'image-missing-alt',
+    severity: 'error',
+    explanation: 'This image has no alt text, so screen reader users don’t know what it shows.',
+    fix: 'Add alt text that says what the image shows, or alt="" if it’s only decoration.',
+  },
+  'heading-order': {
+    rule: 'skipped-heading-level',
+    severity: 'warning',
+    explanation:
+      'This heading skips a level (for example, an h4 right after an h2), which makes the page’s outline confusing for screen reader users.',
+    fix: 'Use the next heading level down. If it needs to look different, change its style, not its level.',
+  },
 };
-
-/** Condenses axe's "Fix any of the following:\n  ..." summary to one line. */
-function summarize(failureSummary: string | undefined): string {
-  return (failureSummary ?? '')
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line && !/^Fix (any|all) of the following:$/.test(line))
-    .join(' Or: ');
-}
 
 export async function runAxe(document: Document): Promise<ElementFinding[]> {
   const results = await axe.run(document, {
@@ -38,8 +52,9 @@ export async function runAxe(document: Document): Promise<ElementFinding[]> {
               rule: mapping.rule,
               severity: mapping.severity,
               element: node.element,
-              explanation: `${violation.help} (axe-core: ${violation.id}). ${summarize(node.failureSummary)}`.trim(),
-              suggestedFix: `See ${violation.helpUrl}`,
+              // Our own wording: axe's messages are written for accessibility specialists.
+              explanation: mapping.explanation,
+              suggestedFix: `${mapping.fix} See ${violation.helpUrl}`,
             },
           ]
         : [],

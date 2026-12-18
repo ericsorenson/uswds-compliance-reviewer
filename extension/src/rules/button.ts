@@ -17,9 +17,9 @@ export const buttonRule: Rule = {
             severity: 'warning',
             element,
             explanation:
-              'This link is styled as a button but has no href, so it is not focusable or announced as a link.',
+              'This link looks like a button but has no href, so keyboard users can’t reach it and screen readers don’t announce it as a link.',
             suggestedFix:
-              'Add an href. If it triggers an action rather than navigating, use <button type="button"> instead.',
+              'Add an href. If it does something on the page instead of going somewhere, use <button type="button">.',
           });
         }
         continue;
@@ -28,8 +28,8 @@ export const buttonRule: Rule = {
         rule: 'button-wrong-element',
         severity: 'error',
         element,
-        explanation: `"usa-button" is on a <${tag}>, which looks like a button but cannot be reached or activated with a keyboard.`,
-        suggestedFix: 'Use <button> for actions or <a href> for navigation.',
+        explanation: `This <${tag}> has the usa-button class, so it looks like a button, but people using a keyboard can’t reach it or press it.`,
+        suggestedFix: 'Use <button> for actions, or <a href> to go to another page.',
       });
     }
     return findings;

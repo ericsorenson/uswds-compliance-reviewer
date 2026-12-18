@@ -39,9 +39,8 @@ export const colorRule: Rule = {
         rule: 'hardcoded-color',
         severity: 'warning',
         element,
-        explanation: `This USWDS component sets its color inline (${colors.join('; ')}), bypassing the USWDS color tokens and theme.`,
-        suggestedFix:
-          'Use a USWDS color utility class (such as text-primary or bg-base-lightest) or a theme setting instead of an inline color.',
+        explanation: `This USWDS component sets its color in a style attribute (${colors.join('; ')}), so it ignores the site’s USWDS colors and theme.`,
+        suggestedFix: 'Use a USWDS color class (such as text-primary or bg-base-lightest) or a theme setting instead.',
       });
     }
     return findings;

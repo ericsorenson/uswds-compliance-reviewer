@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start everything needed to try the extension's "Local server" option, then wait.
+# Start everything needed to try the extension's "Reviewer server" model option, then wait.
 #
 #   scripts/try-local-server.sh            # Chrome build
 #   scripts/try-local-server.sh --firefox  # Firefox build
@@ -94,7 +94,7 @@ fi
 cat <<STEPS
   2. Open http://127.0.0.1:8080/test-pages/ai-components.html
   3. Click the extension icon to open the side panel. With "Also review how components are used, with AI" ticked
-     (and "Local server" chosen if the Model row shows), click "Check this page".
+     (and "Reviewer server (this computer)" chosen if the Model row shows), click "Check this page".
 
 Reviewer API logs: tail -f $LOGS/reviewer-api.log
 Press Ctrl-C here when you're done.

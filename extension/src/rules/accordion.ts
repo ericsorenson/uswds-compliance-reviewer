@@ -10,7 +10,7 @@ export const accordionRule: Rule = {
           rule: 'accordion-button-not-button',
           severity: 'error',
           element: button,
-          explanation: `The accordion toggle is a <${button.localName}>, so keyboard and screen reader users cannot operate it.`,
+          explanation: `The part people click to open this accordion is a <${button.localName}>, not a button, so people using a keyboard or screen reader can’t open it.`,
           suggestedFix: 'Use <button type="button" class="usa-accordion__button">.',
         });
       }
@@ -20,7 +20,7 @@ export const accordionRule: Rule = {
           severity: 'error',
           element: button,
           explanation:
-            'The accordion button has no aria-expanded attribute, so screen readers cannot tell whether its panel is open. USWDS JavaScript normally sets this on page load, so the USWDS script may not be running.',
+            'The accordion button has no aria-expanded attribute, so screen readers can’t tell people whether its panel is open. The USWDS script normally adds it when the page loads, so the script may not be running.',
           suggestedFix:
             'Add aria-expanded="false" (or "true" if the panel starts open) to the markup, and make sure uswds.js is loaded.',
         });
@@ -32,7 +32,7 @@ export const accordionRule: Rule = {
           severity: 'error',
           element: button,
           explanation:
-            'The accordion button has no aria-controls attribute, so USWDS JavaScript cannot find the panel it opens.',
+            'The accordion button has no aria-controls attribute, so the USWDS script can’t find the panel it should open.',
           suggestedFix: 'Set aria-controls to the id of the matching .usa-accordion__content element.',
         });
       } else if (!button.ownerDocument.getElementById(controls)) {
@@ -40,7 +40,7 @@ export const accordionRule: Rule = {
           rule: 'accordion-aria-controls-missing-target',
           severity: 'error',
           element: button,
-          explanation: `aria-controls points to "${controls}", but no element on the page has that id.`,
+          explanation: `The accordion button’s aria-controls points to "${controls}", but nothing on the page has that id, so the button can’t open its panel.`,
           suggestedFix: 'Give the matching .usa-accordion__content element that id, or fix the aria-controls value.',
         });
       }
