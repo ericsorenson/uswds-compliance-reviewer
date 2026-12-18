@@ -2,7 +2,7 @@
 
 Historical (D8): part of the feasibility harness (`uv run feasibility`), whose results in feasibility/results/ the
 decision log cites. Not part of the current pipeline (docs/DEPLOYMENT.md). The current reviewer's
-model client is `rag_eval.Local`; this one's settings are frozen to match the committed results.
+model client is `reviewer.Local`; this one's settings are frozen to match the committed results.
 """
 
 import json

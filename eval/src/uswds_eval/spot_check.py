@@ -21,10 +21,10 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .component_generate import checks_by_component, expected_problems
 from .guidance import load_guidance
 from .label import USWDS_DIST
 from .paths import EVAL_DIR, GENERATED_DIR
+from .reviewer import checks_by_component, expected_problems
 
 UI_HTML = Path(__file__).with_name("spot_check_ui.html")
 SEED = "uswds-spot-check-2026-12-16"

@@ -2,7 +2,7 @@
 with the same prompt for comparison.
 
 Every system gets the same instructions: the component's checks with their USWDS guidance, looked up by component
-(`component_generate.checks_body`), and a JSON answer schema. The default `--prompt per-check` is the deployed
+(`reviewer.checks_body`), and a JSON answer schema. The default `--prompt per-check` is the deployed
 reviewer's (`reviewer_prompt`, `reviewer_schema`); `list` and `reason-first` are the earlier variants (O10). Only
 judge-confirmed examples are scored.
 
@@ -34,20 +34,20 @@ from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-import httpx
-
-from .component_generate import (
+from .paths import BASELINES_DIR, EVAL_DIR, GENERATED_DIR
+from .reviewer import (
+    Local,
     answer_schema,
     checks_body,
     checks_by_component,
     checks_prompt,
+    load_examples,
     majority,
+    parse_answer,
     review_prompt,
     reviewer_prompt,
     reviewer_schema,
 )
-from .paths import BASELINES_DIR, EVAL_DIR, GENERATED_DIR
-from .rag_examples import load_examples
 
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 PROFILE = EVAL_DIR / ".chrome-nano"
@@ -158,59 +158,6 @@ class Nano:
         self.server.shutdown()
 
 
-class Local:
-    """A local model with the same prompt and schema: Ollama (`ollama:`) or LM Studio (`lmstudio:`)."""
-
-    def __init__(self, name: str, ollama: str, lmstudio: str, temperature: float = 0.0, constrained: bool = True):
-        self.name = name
-        self.temperature = temperature
-        self.constrained = constrained  # JSON-schema-constrained decoding; off measures the valid-output rate
-        self.sampling = f"temperature {temperature}" + ("" if constrained else ", no schema")
-        self.lmstudio = name.startswith("lmstudio:")
-        self.model = name.split(":", 1)[1]
-        self.client = httpx.Client(base_url=lmstudio if self.lmstudio else ollama, timeout=900)
-
-    def __enter__(self):
-        return self
-
-    def ask(self, system: str, user: str, schema: dict, examples: list[dict] = (), seed: int = 0) -> str:
-        turns = [
-            t
-            for e in examples
-            for t in ({"role": "user", "content": e["user"]}, {"role": "assistant", "content": e["assistant"]})
-        ]
-        messages = [{"role": "system", "content": system}, *turns, {"role": "user", "content": user}]
-        if self.lmstudio:
-            body = {
-                "model": self.model,
-                "messages": messages,
-                "temperature": self.temperature,
-                "seed": seed,
-                "max_tokens": 6000,
-                "stream": False,
-            }
-            if self.constrained:
-                body["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": schema}}
-            response = self.client.post("/v1/chat/completions", json=body)
-            response.raise_for_status()
-            return response.json()["choices"][0]["message"]["content"]
-        body = {
-            "model": self.model,
-            "messages": messages,
-            "stream": False,
-            "think": False,
-            "options": {"temperature": self.temperature, "seed": seed, "num_ctx": 8192, "num_predict": 1500},
-        }
-        if self.constrained:
-            body["format"] = schema
-        response = self.client.post("/api/chat", json=body)
-        response.raise_for_status()
-        return response.json()["message"]["content"]
-
-    def __exit__(self, *exc) -> None:
-        self.client.close()
-
-
 def _variant_list(component: str, checks: list[dict]) -> tuple[str, dict]:
     return checks_prompt(component, checks), answer_schema(checks)
 
@@ -228,21 +175,6 @@ def _variant_reason_first(component: str, checks: list[dict]) -> tuple[str, dict
 
 def _variant_per_check(component: str, checks: list[dict]) -> tuple[str, dict]:
     return reviewer_prompt(component, checks), reviewer_schema(checks)
-
-
-def parse_answer(raw: str, checks: list[dict]) -> dict:
-    """The model's JSON answer. Without a schema the model may wrap it in a code fence or leave out checks; an
-    answer that isn't a JSON object, or is missing a check, is invalid (counted in the valid-output rate)."""
-    text = raw.strip()
-    fenced = re.search(r"```(?:json)?\s*(.*?)```", text, re.S)
-    answer = json.loads(fenced.group(1) if fenced else text)
-    if not isinstance(answer, dict):
-        raise ValueError("answer is not a JSON object")
-    if "problems" not in answer:
-        missing = [c["id"] for c in checks if not isinstance(answer.get(c["id"]), dict)]
-        if missing:
-            raise ValueError(f"answer is missing checks: {missing}")
-    return answer
 
 
 VARIANTS = {"list": _variant_list, "reason-first": _variant_reason_first, "per-check": _variant_per_check}

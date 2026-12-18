@@ -21,10 +21,17 @@ import argparse
 import time
 from typing import Literal
 
-from .component_generate import checks_by_component, majority, review_prompt, reviewer_prompt, reviewer_schema
 from .guidance import load_guidance
-from .rag_eval import Local, parse_answer
-from .rag_examples import load_examples
+from .reviewer import (
+    Local,
+    checks_by_component,
+    load_examples,
+    majority,
+    parse_answer,
+    review_prompt,
+    reviewer_prompt,
+    reviewer_schema,
+)
 
 MAX_COMPONENTS = 40
 MAX_HTML = 6000

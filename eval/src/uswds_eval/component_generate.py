@@ -29,11 +29,9 @@ from pathlib import Path
 import httpx
 
 from .generation import JUDGE, SCENARIOS, TEACHER, TEACHER_SYSTEM, GenerationError, chat
-from .guidance import load_guidance
-from .paths import EVAL_DIR, GENERATED_DIR
-from .taxonomy import issues
+from .paths import GENERATED_DIR
+from .reviewer import answer_schema, checks_by_component, checks_prompt, review_prompt
 
-CHECKS_JSON = EVAL_DIR / "guidance" / "checks.json"
 SEED = "uswds-components-2026-12-16"
 SPLIT_SIZES = {"test": 10, "dev": 5, "train": 10}  # scenarios per split
 DEFAULTS = {"test": (4, 6), "dev": (1, 3), "train": (6, 10)}  # (examples per check, clean examples per component)
@@ -58,24 +56,6 @@ SKELETONS = {
     "</li></ul></div></div></div></div>",
 }
 CLASS_FOR = {c: f"usa-{c}" for c in SKELETONS}
-
-
-def checks_by_component() -> dict[str, list[dict]]:
-    """Each component's checks: judgment issues from the taxonomy (D17), with their description and guidance
-    citations, plus the generator's ways of planting them."""
-    taxonomy = issues()
-    out = {}
-    for component, entries in json.loads(CHECKS_JSON.read_text())["components"].items():
-        out[component] = [
-            {
-                "id": e["issue"],
-                "problem": taxonomy[e["issue"]].description,
-                "guidance": list(taxonomy[e["issue"]].guidance),
-                "plants": e["plants"],
-            }
-            for e in entries
-        ]
-    return out
 
 
 def split_scenarios() -> dict[str, list[str]]:
@@ -115,10 +95,6 @@ def plan(split: str, per_check: int, clean: int, components: list[str] | None = 
             spec["id"] = "cmp-" + hashlib.sha1(key.encode()).hexdigest()[:10]
             specs.append(spec)
     return specs
-
-
-def _guidance_lines(check: dict) -> str:
-    return " ".join(f"{g['title']}: {g['text']}".strip() for g in load_guidance(check["guidance"]))
 
 
 def teacher_prompt(spec: dict, checks: list[dict]) -> str:
@@ -169,131 +145,6 @@ def parse_teacher(content: str, component: str) -> dict:
     if CLASS_FOR[component] not in html or re.search(r"<(script|style|html|head)\b", html, re.IGNORECASE):
         raise ValueError(f"markup lacks {CLASS_FOR[component]} or has disallowed elements")
     return fields | {"html": html}
-
-
-def checks_body(component: str, checks: list[dict]) -> str:
-    """What every reviewer prompt starts with: the component's checks, each with the USWDS guidance it rests on (the
-    retrieval step of the RAG reviewer is this lookup by component). The prompts differ only in how to answer."""
-    listed = "\n".join(f"- {c['id']}: {c['problem']}\n  USWDS guidance: {_guidance_lines(c)}" for c in checks)
-    return f"""You review USWDS {component} components on U.S. government websites against the U.S. Web Design
-System guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.
-
-Problems to check for:
-{listed}
-
-"""
-
-
-def checks_prompt(component: str, checks: list[dict]) -> str:
-    """The judge's instructions: the checks, answered as a list of problem ids. (Also rag-eval's `list` variant.)"""
-    return (
-        checks_body(component, checks)
-        + f"Answer with the ids of the problems this {component} has (an empty list if none) and one short sentence"
-        " of reason."
-    )
-
-
-def review_prompt(item: dict) -> str:
-    return f"""Page title: {item["page_title"]}
-Nearest heading above the component: {item["preceding_heading"]}
-
-```html
-{item["html"]}
-```"""
-
-
-def answer_schema(checks: list[dict]) -> dict:
-    return {
-        "type": "object",
-        "properties": {
-            "problems": {"type": "array", "items": {"type": "string", "enum": [c["id"] for c in checks]}},
-            "reason": {"type": "string"},
-        },
-        "required": ["problems", "reason"],
-    }
-
-
-REVIEWER_ENDING = (
-    "Go through the problems one at a time. For each, say what in this {component}'s markup is relevant, then answer"
-    " applies: true only if the markup clearly shows that problem, otherwise false. Most components have no problem."
-)
-
-
-def reviewer_prompt(component: str, checks: list[dict]) -> str:
-    """The deployed reviewer's instructions (D24): the judge's instructions with a per-check answer, which in dev
-    trials cut small models' false alarms on clean components (O10)."""
-    return checks_body(component, checks) + REVIEWER_ENDING.format(component=component)
-
-
-def reviewer_schema(checks: list[dict]) -> dict:
-    one = {
-        "type": "object",
-        "properties": {"evidence": {"type": "string"}, "applies": {"type": "boolean"}},
-        "required": ["evidence", "applies"],
-    }
-    ids = [c["id"] for c in checks]
-    return {"type": "object", "properties": dict.fromkeys(ids, one), "required": ids}
-
-
-def reviewer_problems(answer: dict) -> list[str]:
-    """Problem ids from either answer shape: the judge's list or the reviewer's per-check object."""
-    if isinstance(answer.get("problems"), list):
-        return answer["problems"]
-    return [k for k, v in answer.items() if isinstance(v, dict) and v.get("applies") is True]
-
-
-def majority(answers: list[dict], checks: list[dict], votes: int) -> list[str]:
-    """The problems more than half of `votes` answers report, in check order (self-consistency voting). A failed
-    vote counts as reporting nothing, so failures make a finding harder to reach, never easier."""
-    allowed = {c["id"] for c in checks}
-    counts = Counter(p for a in answers for p in set(reviewer_problems(a)) & allowed)
-    return [c["id"] for c in checks if counts[c["id"]] > votes / 2]
-
-
-def expected_problems(item: dict, include_judge_extras: bool = False) -> list[str]:
-    """The answer an example is scored against: its planted problem, or none for a clean example. With
-    `include_judge_extras`, also any second problem the judge found (what the first LoRA run trained on, D25)."""
-    planted = [item["check"]] if item["check"] else []
-    if not include_judge_extras or not item.get("judge"):
-        return planted
-    return planted + sorted(set(item["judge"]["problems"]) - set(planted))
-
-
-REVIEW_TEMPLATE = review_prompt(
-    {"page_title": "{page_title}", "preceding_heading": "{preceding_heading}", "html": "{html}"}
-)
-PROMPTS_JSON = EVAL_DIR / "guidance" / "rag-prompts.json"
-
-
-def export_prompts() -> None:
-    """Writes the reviewer's exact prompts and schemas per component for the extension (copied in by its
-    `npm run generate:guidance`), so the extension asks Gemini Nano exactly what the eval measured."""
-    from .rag_examples import load_examples  # here, not at the top: rag_examples imports this module
-
-    examples = load_examples()
-    out = {}
-    for component, checks in checks_by_component().items():
-        out[component] = {
-            "system": reviewer_prompt(component, checks),
-            "schema": reviewer_schema(checks),
-            "examples": examples.get(component, []),
-            "checks": [
-                {
-                    "id": c["id"],
-                    "problem": c["problem"],
-                    "guidance": [{"id": g["id"], "title": g["title"]} for g in load_guidance(c["guidance"])],
-                }
-                for c in checks
-            ],
-        }
-    payload = {
-        "description": "Generated by `uv run rag-export` from eval/guidance/checks.json and taxonomy.json (D24). "
-        "Fill review_template's {page_title}, {preceding_heading} and {html}.",
-        "review_template": REVIEW_TEMPLATE,
-        "components": out,
-    }
-    PROMPTS_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
-    print(f"Wrote {PROMPTS_JSON}")
 
 
 def is_valid(spec: dict, problems: list[str]) -> bool:

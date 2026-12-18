@@ -9,6 +9,10 @@ of prompts:
 | Extension, on-device | `extension/src/ai/nano.ts` | Gemini Nano in Chrome |
 | Evaluation harness | `eval/src/uswds_eval/rag_eval.py` | Any of the above, scored on the eval sets |
 
+The Python side of every step (retrieval, prompts, worked examples, model client, parsing, voting) is in
+`eval/src/uswds_eval/reviewer.py`, which the API, the eval and the prompt export share; the extension's TypeScript
+equivalent is `extension/src/ai/component-check.ts`.
+
 ## Steps
 
 ```
@@ -48,7 +52,7 @@ For each component there is one clean example and one example per check, taken f
 the generated data (never dev or test). The judge model wrote each example's answer, and an answer was kept only
 when it exactly matched the example's known label. 18 of the 19 slots are filled; `alert-wrong-severity` has no
 example, because no judge answer matched its label. Built by `uv run rag-examples`
-(`eval/src/uswds_eval/rag_examples.py`).
+(`eval/src/uswds_eval/rag_examples.py`) and loaded by `reviewer.load_examples`.
 
 The examples go into the conversation as earlier user and assistant turns, so the model sees the exact answer
 format and how cautious to be before it sees the real component.
@@ -106,7 +110,7 @@ extension: in the eval's web page they're silently ignored, so Nano results vary
 
 `parse_answer` (Python) and `parseAnswer` (TypeScript) read the answer object, tolerate a Markdown code fence
 around it, and reject an answer that leaves out a check. The problems are the checks with `applies: true`. With
-votes, a problem is kept when more than half of the votes report it (`component_generate.majority`, shared by the
+votes, a problem is kept when more than half of the votes report it (`reviewer.majority`, shared by the
 eval and the API; a failed vote counts as reporting nothing), and the first matching vote's evidence is shown.
 
 ### 6. Cite

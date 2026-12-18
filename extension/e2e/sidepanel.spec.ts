@@ -167,13 +167,16 @@ test('one check shows the rule findings and the AI review together', async ({ pa
   await expect(page.locator('#error-count')).toHaveText('1');
   await expect(page.locator('#warning-count')).toHaveText('4');
   await expect(page.locator('#notice-count')).toHaveText('3');
+  // Group order: rule errors and warnings, then AI findings, then the rules' notices. (The AI group's title is
+  // followed by its "AI" tag, so it's matched by its start.)
   const titles = await page.locator('.group .group-title').allTextContents();
   expect(titles).toEqual([
     'Form field has no label',
     'Outdated USWDS class',
-    'Alert type doesn’t fit the messageAI',
+    expect.stringMatching(/^Alert type doesn’t fit the message/),
     'Site class that looks like a USWDS class',
   ]);
+  await expect(page.locator('.ai-group .ai-tag')).toHaveText('AI');
   await expect(page.locator('.ai-group')).toContainText('An error alert says the application was submitted.');
   await page.screenshot({ path: 'test-results/sidepanel-combined.png', fullPage: true });
 });

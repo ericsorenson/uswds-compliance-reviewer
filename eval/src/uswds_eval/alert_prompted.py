@@ -1,7 +1,7 @@
 """Prompted base-model baseline for `alert-wrong-severity` (D21 option 1; also answers O10).
 
 Historical (D21, D23): produced baselines/alert-prompted-dev-*.json. Not part of the current pipeline
-(docs/DEPLOYMENT.md); its model settings are frozen to match those results (`rag_eval.Local` is the current client).
+(docs/DEPLOYMENT.md); its model settings are frozen to match those results (`reviewer.Local` is the current client).
 
 A small local model, with no fine-tuning, reads an alert's visible text and page context plus the USWDS
 guidance on alert types, and names the type that fits best (and any others that would be reasonable). The

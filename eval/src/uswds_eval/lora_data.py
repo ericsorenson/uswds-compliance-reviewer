@@ -26,9 +26,9 @@ import re
 
 import httpx
 
-from .component_generate import checks_by_component, expected_problems, review_prompt, reviewer_prompt
 from .generation import TEACHER, GenerationError, chat
 from .paths import GENERATED_DIR
+from .reviewer import checks_by_component, expected_problems, review_prompt, reviewer_prompt
 
 VALID_SHARE = 0.1
 

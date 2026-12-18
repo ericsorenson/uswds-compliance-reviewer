@@ -17,7 +17,10 @@ import json
 
 import httpx
 
-from .component_generate import (
+from .generation import JUDGE, GenerationError, chat
+from .paths import GENERATED_DIR
+from .reviewer import (
+    EXAMPLES_JSON,
     checks_by_component,
     expected_problems,
     review_prompt,
@@ -25,20 +28,9 @@ from .component_generate import (
     reviewer_prompt,
     reviewer_schema,
 )
-from .generation import JUDGE, GenerationError, chat
-from .paths import EVAL_DIR, GENERATED_DIR
 
-EXAMPLES_JSON = EVAL_DIR / "guidance" / "rag-examples.json"
 # Every answer the writer gave, saved as it goes, so a stopped run loses nothing and a rerun asks only for new ones.
 ANSWERS_JSON = GENERATED_DIR / "rag-examples-answers.json"
-
-
-def load_examples() -> dict[str, list[dict]]:
-    """{component: [{user, assistant}, ...]}, or {} if the examples haven't been built."""
-    if not EXAMPLES_JSON.exists():
-        return {}
-    data = json.loads(EXAMPLES_JSON.read_text())
-    return {c: [{"user": e["user"], "assistant": e["assistant"]} for e in ex] for c, ex in data["components"].items()}
 
 
 def main() -> None:

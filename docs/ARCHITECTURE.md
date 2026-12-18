@@ -52,6 +52,7 @@ harness (`uv run rag-export` writes `eval/guidance/rag-prompts.json`; the extens
 | On-device AI | `extension/src/ai/nano.ts` | Gemini Nano through Chrome's Prompt API |
 | Server client | `extension/src/ai/server.ts` | Calls the reviewer API in batches of 4 components |
 | Reviewer API | `eval/src/uswds_eval/reviewer_api.py` | The AI reviewer as an HTTP service ([API reference](API.md)) |
+| Reviewer core | `eval/src/uswds_eval/reviewer.py` | Checks, prompts, worked examples, model client and voting, shared by the API, the eval and the prompt export |
 | Evaluation harness | `eval/` | Generates and scores the eval sets, trains the LoRA, exports the prompts ([evaluation](EVALUATION.md)) |
 
 ## What happens on "Check this page"
