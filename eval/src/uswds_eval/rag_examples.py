@@ -21,6 +21,8 @@ from .alert_generate import GENERATED_DIR, JUDGE, GenerationError, chat
 from .paths import EVAL_DIR
 
 EXAMPLES_JSON = EVAL_DIR / "guidance" / "rag-examples.json"
+# Every answer the writer gave, saved as it goes, so a stopped run loses nothing and a rerun asks only for new ones.
+ANSWERS_JSON = GENERATED_DIR / "rag-examples-answers.json"
 
 
 def load_examples() -> dict[str, list[dict]]:
@@ -49,33 +51,53 @@ def main() -> None:
     by_component = checks_by_component()
     wanted = {(c, k["id"]) for c, checks in by_component.items() for k in checks} | {(c, None) for c in by_component}
     chosen: dict[tuple, dict] = {}
+    cache = json.loads(ANSWERS_JSON.read_text()) if ANSWERS_JSON.exists() else {}
+    if not cache and EXAMPLES_JSON.exists():  # seed from the examples already kept
+        kept = json.loads(EXAMPLES_JSON.read_text())
+        if kept.get("writer") == args.writer:
+            cache = {
+                f"{args.writer}|{e['id']}": json.loads(e["assistant"]) for ex in kept["components"].values() for e in ex
+            }
     with httpx.Client(base_url=args.host, timeout=900) as client:
         for item in items:
             slot = (item["component"], item["check"])
             if slot not in wanted or slot in chosen:
                 continue
             checks = by_component[item["component"]]
+            key = f"{args.writer}|{item['id']}"
             try:
-                answer, _, _ = chat(
-                    client,
-                    args.writer,
-                    reviewer_prompt(item["component"], checks),
-                    review_prompt(item),
-                    json.loads,
-                    0,
-                    temperature=0,
-                    max_tokens=12000,
-                    schema=reviewer_schema(checks),
-                )
+                if key in cache:
+                    if cache[key] is None:
+                        raise GenerationError("no valid answer on an earlier run")
+                    answer = cache[key]
+                else:
+                    answer, _, _ = chat(
+                        client,
+                        args.writer,
+                        reviewer_prompt(item["component"], checks),
+                        review_prompt(item),
+                        json.loads,
+                        0,
+                        temperature=0,
+                        max_tokens=12000,
+                        schema=reviewer_schema(checks),
+                    )
+                    cache[key] = answer
+                    ANSWERS_JSON.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\n")
             except GenerationError as error:
-                print(f"  {item['component']:<9} {item['check'] or 'clean':<34} dropped ({error})")
+                cache[key] = None
+                ANSWERS_JSON.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\n")
+                print(f"  {item['component']:<9} {item['check'] or 'clean':<34} dropped ({error})", flush=True)
                 continue
             # The judge answers reasoning first, so its JSON can carry extra keys; keep the reviewer's shape only.
             answer = {c["id"]: answer[c["id"]] for c in checks if c["id"] in answer}
             got = sorted(reviewer_problems(answer))
             expected = [item["check"]] if item["check"] else []
             ok = got == expected and len(answer) == len(checks)
-            print(f"  {item['component']:<9} {item['check'] or 'clean':<34} {'kept' if ok else 'dropped'} {got}")
+            print(
+                f"  {item['component']:<9} {item['check'] or 'clean':<34} {'kept' if ok else 'dropped'} {got}",
+                flush=True,
+            )
             if ok:
                 chosen[slot] = {
                     "id": item["id"],
