@@ -11,7 +11,10 @@ its evaluation and the sampling experiment are worth 40+ of the 100 rubric point
 
 Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
 
-`[~]` = no longer needed; the note says what replaced it.
+`[~]` = no longer needed or not done; the note says what replaced it or why.
+
+Only **Finish line** is current. The tracks below it are the original plan, kept for the record; every item
+there is now checked off or marked `[~]`.
 
 ---
 
@@ -74,6 +77,8 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
   - Dec 18: script in `docs/DEMO.md` and slides in `slides/` (axe on the demo test page, not a real site). Still
     to do: the spot-check result and a recorded rehearsal.
 - [x] Decide: drop the axe-core slice (show axe separately in the demo) *(D29, Dec 18)*
+- [ ] *If time allows:* Claude on Bedrock as the frontier baseline, same prompt and schema (D15, promised but not
+  run; Innovation: "where the field currently sits") `eval`
 - [ ] *If time allows:* split `button-label-unclear` into `button-label-no-verb` (noun-phrase plant) and
   `button-label-vague` (vague or 10+ word plants) `eval` `extension`
   - **Why:** Nano flagged "Renew your permit" as not leading with a verb (owner's screenshot, Dec 18). On test,
@@ -107,7 +112,7 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
   - Dec 16: all written (dev 31, test 88, none failed); judging paused at 2 of 119. Rerunning
     `uv run component-generate --split dev && uv run component-generate --split test` resumes the judging only.
 - [x] Blind spot-check page (`uv run spot-check`)
-- [ ] Owner spot-checks about 10 test examples per component; judge agreement with the owner
+- [~] Owner spot-checks about 10 test examples per component; judge agreement with the owner *(moved to Finish line)*
 - [x] Eval harness drives real Chrome (Prompt API on a local page) and scores Gemini Nano per check (`uv run rag-eval`)
 - [x] Score Gemini Nano and Qwen3.5 4B on dev, then test
   - Dec 17: per-check prompt adopted after dev trials. Test: Qwen 39/46 found, 23/32 clean left alone;
@@ -132,32 +137,42 @@ system. Items marked *(replaced by D24)* are kept for the record; the rest still
 ### Feasibility test `eval` `model`
 - [~] Write ~20 broken USWDS snippets by hand (cover both rule-catchable and judgment errors) *(replaced by D24)*
   - The generator plants one problem per example; rule-catchable problems are left to the extension's rules.
-- [ ] Run them through axe-core, the extension's rules, 1–2 candidate ~3B base models (from models WebLLM supports), and Claude on Bedrock
+- [~] Run them through axe-core, the extension's rules, 1–2 candidate ~3B base models (from models WebLLM supports), and Claude on Bedrock *(replaced by D24)*
+  - Feasibility runs with Ollama models informed the base model (D8); Qwen3.5 4B was then chosen on the D24 eval.
+    Claude on Bedrock wasn't run; it's an optional Finish line item.
 - **Done when:** a base model is picked and the go / switch-to-fallback decision is made
 
 ### Data pipeline `data`
 - [~] Render the official USWDS component examples with Playwright (8–10 components) *(replaced by D24)*
 - [~] Script to break them: deprecated/misspelled classes, missing ARIA, broken structure, hard-coded colors, judgment-type errors *(replaced by D24)*
-- [ ] JSON findings format: reuse the extension's `Finding` type (`rule, severity, selector, explanation, suggestedFix`)
+- [x] JSON findings format: reuse the extension's `Finding` type (`rule, severity, selector, explanation, suggestedFix`)
+  - AI findings become `Finding`s in `extension/src/ai/component-check.ts` (`aiFinding`).
 - [~] Hand-label ~50 real .gov snippets *(replaced by D24)*
   - Replaced by the owner's blind spot-check of about 60 generated test examples, which measures the judge.
 - **Done when:** training data and an eval set exist, with some error types held out entirely
 
 ### Scoring and baselines `eval`
-- [ ] Scoring script: precision and recall per error type, with rule-catchable and judgment errors reported separately
-- [ ] Baseline results: axe-core, the extension's rules, the base model, Claude on Bedrock
+- [x] Scoring script: precision and recall per error type, with rule-catchable and judgment errors reported separately
+  - `uv run rag-eval` scores planted problems found and clean examples left alone, per check and component.
+    The rules are scored separately ([Evaluation](EVALUATION.md#rule-checks)).
+- [x] Baseline results: axe-core, the extension's rules, the base model, Claude on Bedrock
+  - Done: untrained Qwen3 4B, Qwen3.5 4B with guidance only, Gemini Nano, the rules; axe is shown in the demo
+    (D29). Not done: Claude on Bedrock (optional Finish line item).
 - [~] **Lock the eval set** *(replaced by D24)*
   - The test split is fixed by scenario in `component_generate.py` (seeded); judged test examples are the locked set.
 - **Done when:** the baseline rows of the results table are filled in
 
 ### LoRA training `model`
-- [ ] First training run; review its mistakes; second run
+- [x] First training run; review its mistakes; second run
+  - One run (D25, `docs/MODEL.md`). The second run (planted-only labels, other settings) is listed as next
+    work: worked examples beat the adapter by the margin set in advance.
 - **Done when:** a trained adapter exists
 
 ### Evaluation and sampling `eval`
-- [ ] Evaluate the LoRA model on the locked eval set
-- [ ] Sampling comparison: greedy, temperature/top-p, JSON-schema-constrained decoding, self-consistency (5 samples, keep findings in 3 or more)
-- [ ] Record accuracy, valid-output rate and latency for each method
+- [x] Evaluate the LoRA model on the locked eval set *(test: 30/46 found, 29/32 clean left alone)*
+- [x] Sampling comparison: greedy, temperature/top-p, JSON-schema-constrained decoding, self-consistency (5 samples, keep findings in 3 or more)
+  - D27, on the deployed model: greedy, temperature 0.7, 5-way voting, with and without the schema.
+- [x] Record accuracy, valid-output rate and latency for each method *(D27, `docs/INFERENCE.md`)*
 - **Done when:** the main results table is complete (this is the safety net)
 
 ---
@@ -167,6 +182,8 @@ system. Items marked *(replaced by D24)* are kept for the record; the rest still
 ### Endpoint and API `infra`
 - D24: the deployed reviewer runs on the device (Gemini Nano), so a hosted endpoint is only needed if the LoRA
   model is demoed or served.
+- D26: the endpoint is the local reviewer API (FastAPI on 127.0.0.1:8787), not a cloud service. Cloud options
+  for later are compared in [NANO_GAP.md](NANO_GAP.md#beyond-nano-cloud-models-with-the-users-own-account-or-key).
 - [~] SageMaker real-time endpoint (vLLM-based container + adapter) *(replaced by D24)*
 - [~] API Gateway (API key, usage limits) + Lambda (batching, removing page text) *(replaced by D24)*
 - [~] Small load test *(replaced by D24)*
@@ -175,25 +192,28 @@ system. Items marked *(replaced by D24)* are kept for the record; the rest still
 ### Extension calls the model `extension`
 - [x] Split the page into chunks by `usa-` component *(D24: sent to Gemini Nano on the device, not an API)*
 - [x] Merge model findings into the list, labeled by source *(popup "Component content" panel, AI tag)*
-- [~] Update the Firefox `data_collection_permissions` to `websiteContent` and document what is sent *(replaced by D24: nothing leaves the device, and the AI panel is Chrome-only)*
+- [~] Update the Firefox `data_collection_permissions` to `websiteContent` and document what is sent *(replaced by D24 and D26: the AI review goes to Gemini Nano on the device or to the reviewer server on the
+  user's own computer; nothing goes to the developer or a third party, so it stays `none`)*
 - **Done when:** it works on a real .gov page
 
 ### Documentation `docs`
-- [ ] Architecture overview, model card, API reference, deployment steps, sampling write-up with data, evaluation results
+- [x] Architecture overview, model card, API reference, deployment steps, sampling write-up with data, evaluation results *(see Finish line)*
 - **Done when:** all five documentation areas the rubric lists are covered
 
 ### Demo `docs`
-- [ ] Rehearse: axe and this extension side by side
-- [ ] Record the rehearsal (screen recording, one take; the fallback if the live demo fails)
-- [ ] **Shut down the endpoints**
+- [~] Rehearse: axe and this extension side by side *(moved to Finish line; axe is shown separately, D29)*
+- [~] Record the rehearsal (screen recording, one take; the fallback if the live demo fails) *(moved to Finish line)*
+- [~] **Shut down the endpoints** *(nothing runs in the cloud, D26. A Bedrock baseline, if run, calls
+  on-demand models and leaves nothing running)*
 
 ---
 
 ## Stretch (only if the schedule gets ahead) `stretch`
-- [ ] WebLLM in-browser model: merge the LoRA, quantize to 4-bit, convert with MLC-LLM, run it in the extension. One day maximum.
+- [~] *(not done: Gemini Nano covers in-browser review, D24 and D30)* WebLLM in-browser model: merge the LoRA, quantize to 4-bit, convert with MLC-LLM, run it in the extension. One day maximum.
   WebGPU support differs between Chrome and Firefox; check before starting.
 
 ## Fallbacks
 - **The LoRA barely beats the base model:** present the cost argument and analyze where small models fall short
+  - This happened (D25): the adapter tied the base model, and worked examples won. `docs/MODEL.md` reports it.
 - **The extension slips:** demo the API with a simple Gradio side-by-side page
 - **The model track isn't feasible:** switch to music library metadata normalization

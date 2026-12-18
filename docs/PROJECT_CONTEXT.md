@@ -1,5 +1,10 @@
 # USWDS Compliance Reviewer: Project Context
 
+> **Historical (Dec 7–9 plan).** This is the original planning handoff, kept for the record. The design changed:
+> the reviewer runs on a local API (FastAPI and Ollama, D26) or Gemini Nano in Chrome (D24), not SageMaker, and
+> worked examples replaced the LoRA as the shipped approach (D25). For the system as built, see the
+> [README](../README.md), [Architecture](ARCHITECTURE.md) and [Decisions](DECISIONS.md).
+
 Handoff summary from a planning session (Dec 7–9, 2026). Intended to be dropped into the repo
 (e.g., as `CLAUDE.md` or `docs/PROJECT_CONTEXT.md`) so a new Claude Code session can continue.
 
