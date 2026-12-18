@@ -36,8 +36,8 @@ On a locked test set of 78 generated, judge-confirmed components (46 with a plan
 | Qwen3 4B untrained + 18 worked examples | 43/46 (93%) | 30/32 (94%) | 4.8 s |
 
 Worked examples in the prompt did more than fine-tuning: the LoRA made the model faster, not more accurate. Greedy
-decoding with a JSON schema beat temperature sampling and voting. All scores assume the judge model's labels; the
-owner's spot-check of the judge is still to come. Full results and limits: [Evaluation](docs/EVALUATION.md).
+decoding with a JSON schema beat temperature sampling and voting. The scores use a judge model's labels; in a blind
+spot-check, the owner agreed with 44 of 53 of them, and the model found every problem the owner saw. Full results and limits: [Evaluation](docs/EVALUATION.md).
 
 ## Quick start
 

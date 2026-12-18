@@ -11,8 +11,9 @@ components alone, at about 2 seconds per component. Gemini Nano with the same pr
 21 of 32 clean components alone. A LoRA fine-tune of Qwen3 4B was faster but no more accurate than the untrained
 model, and well behind worked examples in the prompt.
 
-All scores assume the judge model's labels are right. The owner's blind spot-check of the judge is still to come
-(see [Limitations](#limitations)).
+The scores use the judge model's labels. In a blind spot-check of 53 scored test examples, the owner agreed with
+those labels on 44 (83%), within the 1-in-5 disagreement limit set in advance (D24). Scored against the owner's own
+answers, Qwen3.5 still found every problem the owner saw ([Owner spot-check](#owner-spot-check)).
 
 ## The eval set
 
@@ -133,11 +134,43 @@ The sampling comparison (greedy vs. temperature 0.7 vs. 5-vote majority, with an
   agreeing that it starts with a verb and flagging it anyway. The check combines two questions ("is it vague?",
   "does it start with a verb?"). Splitting it is on the task list.
 
+### Owner spot-check
+
+Dec 18. The owner answered 60 test examples (10 per component, a fixed random sample) blind, without seeing the
+planted answer or the judge's (`uv run spot-check --split test`; answers in `eval/labels/spot-check-test.json`).
+53 of them are judge-confirmed and used in the scores.
+
+- **Agreement:** the owner agreed with the scoring label (is the planted problem there, or is a clean example
+  clean?) on **44 of 53 (83%)**. D24 set "more than about 1 in 5 disagree" as the point to revisit the scores; this
+  is under it. On all 60, the judge agreed with the owner on 48.
+- **Which way the 9 disagreements go:** on 6, the owner didn't see the planted problem at all (2
+  `button-for-navigation`, 2 `button-label-unclear`, 1 `card-misused`, 1 `link-for-action`). On 3 clean examples,
+  the owner saw a problem (two accordions, one alert). So the labels lean toward finding problems the owner
+  considers arguable, not toward missing them.
+- **The owner also saw second problems** on planted examples, most often `alert-type-not-in-text` (5 alerts).
+  That's the check Qwen3.5 adds most often as an extra finding, so some of those "extras" may be right.
+
+Scored against the owner's answers instead of the judge's, on the same 53 examples. "Found" counts the 22 planted
+problems the owner saw; "left alone" counts the 28 examples where the owner saw no problem at all:
+
+| System | Judge labels: found | Judge labels: left alone | Owner: found | Owner: left alone |
+|---|---|---|---|---|
+| Qwen3.5 4B + 18 examples (shipped) | 28/28 | 23/25 | **22/22** | 21/28 |
+| Gemini Nano + 18 examples | 27/28 | 16/25 | 21/22 | 16/28 |
+| Qwen3 4B + 18 examples | 25/28 | 24/25 | 21/22 | 23/28 |
+| Qwen3 4B LoRA | 18/28 | 22/25 | 15/22 | 24/28 |
+
+- **The conclusions hold:** the shipped reviewer finds every problem the owner sees, Nano raises the most false
+  alarms, and worked examples beat the LoRA on finding problems.
+- **False alarms are higher by the owner's standard** (21 of 28 left alone for Qwen3.5), mostly because the model
+  agrees with the judge on the 6 planted problems the owner didn't see.
+- **Small sample, one person:** 53 examples and a single labeler, so treat these as a check on the labels, not as
+  new headline numbers.
+
 ## Limitations
 
-- **The judge isn't verified yet.** Every score assumes the judge's labels are right. The owner's blind spot-check
-  of about 60 test examples (`uv run spot-check --split test`) will report how often the owner agrees with the judge.
-  If they disagree on more than about 1 in 5, the scores need revisiting (D24).
+- **The judge's labels are checked on a sample only.** The owner agreed with 44 of 53 (above). The rest of the test
+  set rests on the judge, and the owner is one person.
 - **Clear-cut cases only.** Keeping only judge-confirmed examples leaves out ambiguous ones, so these scores describe
   clear problems, not borderline ones.
 - **Shared blind spots.** The teacher and judge may miss the same things, and a spot-check of this size may not

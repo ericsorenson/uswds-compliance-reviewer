@@ -156,5 +156,6 @@ Sources: [Sign in with ChatGPT quickstart](https://developers.openai.com/siwc/qu
 - **Small numbers:** the gap rests on 9 clean modals and accordions and 15 planted ones in test.
 - **One Nano run:** Nano's sampling isn't seeded, and its dev results varied between runs (2–4 of 13 clean left
   alone over four runs, D24).
-- **Judge labels:** all labels come from the judge model, pending the owner's spot-check.
+- **Judge labels:** all labels come from the judge model. The owner's spot-check agreed with 44 of 53, and the owner
+  saw a problem on 2 of the clean accordions in that sample, so some of Nano's accordion flags may be defensible.
 - **Model version:** Nano is `v3Nano` 2025.06.30.1229 (D24). A newer Chrome model could behave differently.

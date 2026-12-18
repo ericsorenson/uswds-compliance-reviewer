@@ -131,9 +131,9 @@ grading its own tests.
 - **False alarms are possible.** On test, 2 of 32 clean components got a finding. The "unclear button text" check is
   the weakest: it combines two questions, and both models have flagged labels that do start with a verb ("Renew your
   permit"). Findings are worded as possible problems and need a person's review.
-- **Generated test data.** The scores come from generated examples that a judge model confirmed. The owner's
-  spot-check of the judge is still to come, so the scores rest on the judge being right
-  ([Evaluation limitations](EVALUATION.md#limitations)).
+- **Generated test data.** The scores come from generated examples that a judge model confirmed. In the owner's
+  blind spot-check, the owner agreed with the judge's labels on 44 of 53 scored examples (83%), and the model found
+  every problem the owner saw ([Owner spot-check](EVALUATION.md#owner-spot-check)).
 - **Clear-cut problems only.** Ambiguous examples were left out of scoring.
 - **Coverage.** Six components and 12 checks out of the USWDS guidance. Other components get only the rule checks.
 - **English only**, and checks written for U.S. government sites.

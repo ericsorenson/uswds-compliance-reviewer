@@ -66,7 +66,9 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
 - [x] Extension in a side panel; one "Check this page" for rules and AI with combined results; clicking a finding
   outlines its element (D28) `extension`
 - [ ] Owner checks the side panel in Firefox, and the "click the icon on this tab" message after switching tabs
-- [ ] Owner spot-check of the judge, about 60 test examples (Model functionality: "thoughtful evaluation") `eval`
+- [x] Owner spot-check of the judge, about 60 test examples (Model functionality: "thoughtful evaluation") `eval`
+  - Dec 18: owner agreed with 44 of 53 scored labels (83%), under D24's 1-in-5 limit. Against the owner's
+    answers, Qwen3.5 found 22/22 and left 21/28 alone. D31's condition (many bad labels) isn't met.
 - [x] Commit `eval/generated/` (training data and eval sets) for reproducibility `data`
 - [x] Docs: architecture overview, model card, API reference, deployment and run steps, sampling write-up,
   evaluation results; README entry point (Technical documentation) `docs`

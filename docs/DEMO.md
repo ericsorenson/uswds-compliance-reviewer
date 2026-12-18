@@ -4,8 +4,8 @@
 timings add up to 5:00 per section, so there's no slack: rehearse with a timer and cut the lines marked *(cut if
 short)* first.
 
-Numbers below are from the locked test set (78 examples). **If the spot-check changes them, update this file and
-[Evaluation](EVALUATION.md) together.**
+Numbers below are from the locked test set (78 examples). The owner's spot-check (Dec 18) left them standing: 44 of 53
+labels agreed.
 
 ---
 
@@ -85,7 +85,8 @@ the task has one right answer per check, so randomness only added mistakes, and 
 
 ### Limits and what's next (4:00–5:00)
 
-"The scores assume the judge's labels are right; I spot-checked a sample by hand. *(Say the spot-check result here.)*
+"The scores assume the judge's labels are right; I spot-checked 53 of them blind and agreed with 44,
+and the model found every problem I saw.
 Gemini Nano matched the server model on buttons, links, cards and alerts but flagged every clean modal and
 accordion, so in Nano mode the extension reviews only those four. And
 the model sometimes over-flags button text. Everything is documented: the model card, the inference pipeline,
@@ -161,7 +162,8 @@ Short answers. Point to the doc for detail.
 - **Why not just use a big model like Claude or GPT?** Page code would leave the computer, and every check would
   cost money and need a network. A 4B model locally found 45 of 46. (MODEL.md)
 - **Isn't a test set written by a model circular?** The teacher wrote it, a different model judged it without knowing
-  the answer, and failed examples were dropped. The owner's spot-check measures how often the judge is right.
+  the answer, and failed examples were dropped. I checked 53 by hand, blind, and agreed with 44 of the labels; most disagreements were planted problems I
+  found arguable.
   (EVALUATION.md)
 - **Why did the LoRA not help?** 111 training examples is small, and its labels included second problems the judge
   found, which likely taught it to mix checks up (D25). Worked examples give the same signal without training.
