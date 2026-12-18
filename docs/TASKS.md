@@ -70,9 +70,9 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
   - Dec 18: `docs/ARCHITECTURE.md`, `MODEL.md`, `INFERENCE.md` (with sampling), `API.md`, `DEPLOYMENT.md`,
     `EVALUATION.md`; README rewritten as the entry point; extension README updated for the side panel.
   - Update the scores once the owner's spot-check of the judge is done.
-- [ ] Demo: script (axe next to the extension on a real page, Nano vs. API), rehearsal, backup video `docs`
+- [ ] Demo: script (axe next to the extension on a real page, Nano vs. API), rehearsal (recorded, as the fallback) `docs`
   - Dec 18: script in `docs/DEMO.md` and slides in `slides/` (axe on the demo test page, not a real site). Still
-    to do: the spot-check result, a rehearsal, the backup video.
+    to do: the spot-check result and a recorded rehearsal.
 - [x] Decide: drop the axe-core slice (show axe separately in the demo) *(D29, Dec 18)*
 - [ ] *If time allows:* split `button-label-unclear` into `button-label-no-verb` (noun-phrase plant) and
   `button-label-vague` (vague or 10+ word plants) `eval` `extension`
@@ -94,7 +94,7 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
 |---|---|
 | Dec 18 | LoRA test results; sampling comparison; start the reviewer API |
 | Dec 19 | Finish the API and the extension's server option; owner spot-check; start the docs |
-| Dec 20 | Finish the docs; demo script, rehearsal, backup video |
+| Dec 20 | Finish the docs; demo script, recorded rehearsal |
 | Dec 21 | Buffer and submit |
 
 ## RAG reviewer track (D24, done Dec 18)
@@ -184,7 +184,7 @@ system. Items marked *(replaced by D24)* are kept for the record; the rest still
 
 ### Demo `docs`
 - [ ] Rehearse: axe and this extension side by side
-- [ ] Record a backup video
+- [ ] Record the rehearsal (screen recording, one take; the fallback if the live demo fails)
 - [ ] **Shut down the endpoints**
 
 ---

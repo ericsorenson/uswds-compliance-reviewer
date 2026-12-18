@@ -9,6 +9,15 @@ Numbers below are from the locked test set (78 examples). **If the spot-check ch
 
 ---
 
+## Rehearsal (record it)
+
+Do one full timed run-through with the same setup as the day, and record the screen: **Cmd-Shift-5**, then
+**Record Entire Screen** (stop it from the menu bar). Keep the take unless something went badly wrong; it is the
+fallback if the live demo fails. Note the time each demo step starts, so you can jump to it. If you'll present
+remotely or on another computer, also copy the recording to a USB stick or cloud storage.
+
+---
+
 ## Before you start (the day of)
 
 - [ ] `scripts/try-local-server.sh` running (Ollama warm, reviewer API on 8787, test pages on 8080)
@@ -22,7 +31,7 @@ Numbers below are from the locked test set (78 examples). **If the spot-check ch
 - [ ] One warm-up check on each page, so the model is loaded and the first check isn't slow. Then click **Clear
       highlights** and reload both pages.
 - [ ] Other tabs, notifications and bookmarks bar hidden. Zoom 125% so the room can read the panel.
-- [ ] Backup video open in a player, paused at 0:00
+- [ ] The rehearsal recording open in a player, paused at the start of the demo
 - [ ] Slides open: `cd slides && npm install && npm start` (reveal.js, works offline once installed). Press **S**
       for the speaker view with notes and a timer, **F** for full screen. Fill in the spot-check result on the last
       slide first.
@@ -181,6 +190,6 @@ Short answers. Point to the doc for detail.
 | The AI review says the server isn't responding | Check the terminal running `try-local-server.sh`; switch the model to Gemini Nano and carry on |
 | The first check is slow | The model wasn't warm. Talk through the rule findings while it loads |
 | The panel says it can't read the page | Click the toolbar icon on that tab again (the permission ends when the page reloads) |
-| Nothing works | Play the backup video from the matching timestamp |
+| Nothing works | Play the rehearsal recording from the matching step and talk over it |
 
 After the presentation: stop `try-local-server.sh` (Ctrl-C) so nothing keeps listening.
