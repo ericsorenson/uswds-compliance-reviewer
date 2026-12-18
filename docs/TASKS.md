@@ -61,8 +61,11 @@ Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
     Nano 42/46, 6/32 (flags nearly everything). Details in D24.
 - [x] Owner decides how to handle Nano's false alarms: worked examples in the prompt (D24)
   - Dec 17, test: Nano 36/46 found, 20/32 clean left alone (was 6/32); Qwen 43/46, 25/32.
-- [ ] Fill the missing worked-example slots (accordion clean, modal-misused, alert-type-not-in-text, ...) from a
-  bigger train run, re-test on dev
+- [x] Fill the missing worked-example slots from a bigger train run, re-test on dev
+  - Dec 17: full train split generated (123 of 138 valid); 18 of 19 slots filled (missing
+    `alert-wrong-severity`). Dev: Nano 10/11 found, 9–11/13 clean left alone; Qwen 11/11, 13/13.
+- [x] Re-run test with the 18 worked examples
+  - Dec 17: Qwen 45/46 found, 30/32 clean left alone; Nano 43/46, 21/32 (clean accordions and modals 0/9).
 - [x] Extension: six-component check in place of the alert-only prototype
 - [ ] Commit the RAG track work (generator, spot-check, rag-eval, extension check, D24); `eval/generated/` undecided
 - [ ] LoRA comparison on the same eval, fixed slot about Dec 19–20 (train split from the same generator)

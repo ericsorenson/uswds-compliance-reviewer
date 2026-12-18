@@ -6,17 +6,17 @@
   "examples": true,
   "sampling": "default (topK/temperature ignored outside extensions)",
   "summary": {
-    "recall": "36/46",
-    "clean_accuracy": "20/32",
-    "planted_with_extra_findings": 17,
+    "recall": "43/46",
+    "clean_accuracy": "21/32",
+    "planted_with_extra_findings": 18,
     "errors": 0,
-    "median_seconds": 2.62,
+    "median_seconds": 2.7,
     "recall_by_check": {
-      "accordion/accordion-hides-critical-content": "3/3",
+      "accordion/accordion-hides-critical-content": "1/3",
       "accordion/accordion-too-little-content": "4/4",
       "alert/alert-for-static-content": "4/4",
-      "alert/alert-message-unhelpful": "2/3",
-      "alert/alert-type-not-in-text": "0/4",
+      "alert/alert-message-unhelpful": "3/3",
+      "alert/alert-type-not-in-text": "4/4",
       "alert/alert-wrong-severity": "3/4",
       "button/button-for-navigation": "4/4",
       "button/button-label-unclear": "3/3",
@@ -24,14 +24,14 @@
       "link/link-for-action": "4/4",
       "link/vague-link-text": "4/4",
       "modal/button-label-unclear": "4/4",
-      "modal/modal-misused": "0/4"
+      "modal/modal-misused": "4/4"
     },
     "clean_by_component": {
       "accordion": "0/3",
-      "alert": "5/5",
+      "alert": "4/5",
       "button": "6/6",
       "card": "6/6",
-      "link": "3/6",
+      "link": "5/6",
       "modal": "0/6"
     }
   },
@@ -39,19 +39,20 @@
     {
       "id": "cmp-5e194b8a63",
       "problems": [
-        "button-for-navigation"
+        "button-for-navigation",
+        "button-label-unclear"
       ],
       "error": null,
-      "seconds": 11.17,
+      "seconds": 9.15,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup includes two `<a>` tags with `href` attributes linking to different pages (`/reserve-appointment` and `/about-research-office`). This indicates that these buttons are used for navigation.",
+            "evidence": "The markup includes `<a>` elements with `href` attributes, indicating navigation to other pages.",
             "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button label \"Reserve an Appointment\" is clear and leads with a verb. The button label \"About our office\" is also clear and leads with a verb.",
-            "applies": false
+            "evidence": "The button labels are \"Reserve an Appointment\" and \"About our office\". \"Reserve an Appointment\" starts with a verb, but \"About our office\" does not lead with a verb. It also could be more concise. \"About our office\" is vague.",
+            "applies": true
           }
         }
       ]
@@ -59,20 +60,19 @@
     {
       "id": "cmp-2c9b0fc726",
       "problems": [
-        "button-for-navigation",
-        "button-label-unclear"
+        "button-for-navigation"
       ],
       "error": null,
-      "seconds": 2.27,
+      "seconds": 1.85,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The onclick attribute `onclick=\"window.location='/contact-us'\"` shows that clicking the button will navigate to a new page.",
+            "evidence": "The markup is a <button> with onclick=\"window.location='/contact-us'\", which navigates the user to another page.",
             "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button label is \"Get help now\". While it leads with a verb, \"Get help\" is somewhat vague. It doesn't specify *what* kind of help is being offered, only that help can be obtained.",
-            "applies": true
+            "evidence": "The button label is \u201cGet help now,\u201d which leads with the verb \u201cGet\u201d and clearly describes the action.",
+            "applies": false
           }
         }
       ]
@@ -80,20 +80,19 @@
     {
       "id": "cmp-9c6d909412",
       "problems": [
-        "button-for-navigation",
-        "button-label-unclear"
+        "button-for-navigation"
       ],
       "error": null,
-      "seconds": 2.68,
+      "seconds": 2.54,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup contains a `<a href=\"/about-our-office\" class=\"usa-button\"></a>` which is a link to another page. The USWDS guidance states that for navigation between pages, regular links should be used instead of buttons.",
+            "evidence": "The markup is an anchor element with a button class: `<a href=\"/about-our-office\" class=\"usa-button\">Learn more about our office</a>`. It navigates to another page.",
             "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button label is \u201cLearn more about our office,\u201d which is vague. It doesn\u2019t lead with a verb, and it's not an action-oriented label like \u201cExplore federal compliance checklists\u201d or ",
-            "applies": true
+            "evidence": "The button label is \"Learn more about our office,\" which is a phrase starting with the verb \"Learn,\" but could be more concise. While it starts with a verb, it's not as direct as preferable examples like 'View office information'.",
+            "applies": false
           }
         }
       ]
@@ -104,15 +103,15 @@
         "button-for-navigation"
       ],
       "error": null,
-      "seconds": 1.8,
+      "seconds": 1.65,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup shows `onclick=\"window.location='/contact-us'\"`, indicating that clicking the button navigates to a contact us page.",
+            "evidence": "The markup is a `<button>` element with an `onclick` event that navigates to `/contact-us`. This indicates navigation to another page.",
             "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button label is \u201cRenew Now,\u201d which is clear and uses a verb.",
+            "evidence": "The button label is \"Renew Now\", which leads with a verb.",
             "applies": false
           }
         }
@@ -121,19 +120,18 @@
     {
       "id": "cmp-314acdf9da",
       "problems": [
-        "button-for-navigation",
         "button-label-unclear"
       ],
       "error": null,
-      "seconds": 2.52,
+      "seconds": 2.72,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup is an `<a>` tag with an `href` attribute, indicating navigation to another page. This aligns with the USWDS guidance for button-for-navigation.",
-            "applies": true
+            "evidence": "The markup is an anchor element with a button class: `<a class=\"usa-button\" href=\"/apply/flood-assistance/start\">Assistance application</a>`. It navigates to another page, but it is already implemented as a link rather than a `<button>` element.",
+            "applies": false
           },
           "button-label-unclear": {
-            "evidence": "The button label is \u201cAssistance application.\u201d While it contains the word \u201cAssistance,\u201d it's vague.  It doesn\u2019t clearly state the action being performed (applying for flood assistance). A more descriptive label would be better.",
+            "evidence": "The visible label is `Assistance application`, which is a noun phrase and does not lead with a verb. The guidance prefers verb-led labels, such as `Submit application` or `Start application`.",
             "applies": true
           }
         }
@@ -146,15 +144,15 @@
         "button-label-unclear"
       ],
       "error": null,
-      "seconds": 2.42,
+      "seconds": 2.59,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup uses an `<a>` tag with `href` pointing to `/apply/submit-application`. This indicates that the button is used for navigation to another page.",
+            "evidence": "The markup is an anchor element with a button class: `<a class=\"usa-button\" href=\"/apply/submit-application\">Click here to submit your application and all required documents now</a>`. It navigates to another page.",
             "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button label is \"Click here to submit your application and all required documents now\". The label leads with the verb \"Click\" but is verbose. It should be shortened to \"Submit application\" or \"Submit\".",
+            "evidence": "The button label is \u201cClick here to submit your application and all required documents now,\u201d which doesn\u2019t lead with a verb. A better label would start with a verb like \u201cSubmit application\u201d or \u201cContinue application.\u201d",
             "applies": true
           }
         }
@@ -163,19 +161,18 @@
     {
       "id": "cmp-c40cb40318",
       "problems": [
-        "button-for-navigation",
         "button-label-unclear"
       ],
       "error": null,
-      "seconds": 2.26,
+      "seconds": 2.77,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup shows an `<a>` tag with `href=\"/refunds/status-request\"`. This indicates that the button navigates to another page.",
-            "applies": true
+            "evidence": "The element is an anchor element with a button class: `<a class=\"usa-button\" href=\"/refunds/status-request\">Refund status request</a>`. It navigates to another page, but it is already implemented as a link rather than a `<button>` element.",
+            "applies": false
           },
           "button-label-unclear": {
-            "evidence": "The button label is \"Refund status request\". While it's more descriptive than vague, it could be improved to be more concise and action-oriented.  For example, \"Request Refund Status\" is more direct.",
+            "evidence": "The visible label is `Refund status request`, which is a noun phrase and does not lead with a verb. The guidance prefers verb-led labels, such as `Request refund status` or `Check refund status`.",
             "applies": true
           }
         }
@@ -185,11 +182,11 @@
       "id": "cmp-123ecc7e3b",
       "problems": [],
       "error": null,
-      "seconds": 1.79,
+      "seconds": 1.71,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup is a `<button type=\"submit\">` labeled \u201cRequest API key,\u201d which indicates form submission rather than navigation to another page.",
+            "evidence": "The markup is a `<button>` element with `type=\"submit\"`, which indicates form submission rather than navigation to another page.",
             "applies": false
           },
           "button-label-unclear": {
@@ -203,11 +200,11 @@
       "id": "cmp-3356f61fce",
       "problems": [],
       "error": null,
-      "seconds": 1.86,
+      "seconds": 1.76,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup is a `<button type=\"submit\">` labeled \u201cSubmit your application,\u201d which indicates form submission rather than navigation to another page.",
+            "evidence": "The markup is a <button type=\"submit\"> with the label \u201cSubmit your application,\u201d which indicates form submission rather than navigation to another page.",
             "applies": false
           },
           "button-label-unclear": {
@@ -221,11 +218,11 @@
       "id": "cmp-b16ad3e6c7",
       "problems": [],
       "error": null,
-      "seconds": 1.9,
+      "seconds": 1.88,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup is a `<button type=\"submit\">` labeled \u201cSubmit disaster assistance application,\u201d which indicates form submission rather than navigation to another page.",
+            "evidence": "The markup is a `<button type=\"submit\">` with the label \u201cSubmit disaster assistance application,\u201d which indicates form submission rather than navigation to another page.",
             "applies": false
           },
           "button-label-unclear": {
@@ -239,15 +236,15 @@
       "id": "cmp-7f776196d1",
       "problems": [],
       "error": null,
-      "seconds": 1.77,
+      "seconds": 1.76,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup is a `<button type=\"submit\">` labeled \u201cUpload documents,\u201d which indicates form submission rather than navigation to another page.",
+            "evidence": "The markup is a `<button type=\"submit\">` which submits a form. The button is used to submit documents.",
             "applies": false
           },
           "button-label-unclear": {
-            "evidence": "The button label is \u201cUpload documents,\u201d which leads with the verb \u201cUpload\u201d and clearly describes the action.",
+            "evidence": "The button label is \"Upload documents,\" which leads with the verb \"Upload.\" The label is clear and concise.",
             "applies": false
           }
         }
@@ -257,11 +254,11 @@
       "id": "cmp-91f267b5bd",
       "problems": [],
       "error": null,
-      "seconds": 1.85,
+      "seconds": 1.74,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup is a `<button type=\"submit\">` labeled \u201cSubmit your application,\u201d which indicates form submission rather than navigation to another page.",
+            "evidence": "The markup is a `<button type=\"submit\">` which indicates form submission rather than navigation to another page.",
             "applies": false
           },
           "button-label-unclear": {
@@ -275,11 +272,11 @@
       "id": "cmp-b7f7e69596",
       "problems": [],
       "error": null,
-      "seconds": 1.73,
+      "seconds": 2.68,
       "answers": [
         {
           "button-for-navigation": {
-            "evidence": "The markup is a `<button type=\"submit\">` labeled \u201cUpload documents,\u201d which indicates form submission rather than navigation to another page.",
+            "evidence": "The markup is a `<button type=\"submit\">` element. The `type=",
             "applies": false
           },
           "button-label-unclear": {
@@ -295,7 +292,7 @@
         "vague-link-text"
       ],
       "error": null,
-      "seconds": 2.8,
+      "seconds": 2.46,
       "answers": [
         {
           "vague-link-text": {
@@ -303,7 +300,7 @@
             "applies": true
           },
           "link-for-action": {
-            "evidence": "The link navigates to a reservation form at \"/appointments/reserve\" and does not clearly perform an action such as submit, delete, or toggle.",
+            "evidence": "The link navigates to a reservation form at \u201c/appointments/reserve\u201d.",
             "applies": false
           }
         }
@@ -315,15 +312,15 @@
         "vague-link-text"
       ],
       "error": null,
-      "seconds": 1.7,
+      "seconds": 1.88,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \u201clearn more,\u201d which is vague and doesn\u2019t explain the destination or purpose of the link.",
+            "evidence": "The link text is \u201clearn more,\u201d which is vague and doesn\u2019t explain where the user will go.",
             "applies": true
           },
           "link-for-action": {
-            "evidence": "The link navigates to a page, `/evidence-guidelines`, which does not perform an action.",
+            "evidence": "The link navigates to a page at \u201c/evidence-guidelines\u201d rather than directly performing an action such as submitting, deleting, or toggling something.",
             "applies": false
           }
         }
@@ -335,7 +332,7 @@
         "vague-link-text"
       ],
       "error": null,
-      "seconds": 1.8,
+      "seconds": 1.82,
       "answers": [
         {
           "vague-link-text": {
@@ -343,7 +340,7 @@
             "applies": true
           },
           "link-for-action": {
-            "evidence": "The link navigates to an external site (example.gov) to access an online portal, which is a link performing an action.",
+            "evidence": "The link navigates to an external URL (https://www.example.gov/apply-flood) which is not a direct action like submitting, deleting, or toggling.",
             "applies": false
           }
         }
@@ -356,15 +353,15 @@
         "vague-link-text"
       ],
       "error": null,
-      "seconds": 1.71,
+      "seconds": 1.59,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \u201cclick here,\u201d which doesn\u2019t describe the destination of the link.",
+            "evidence": "The link text is \u201cclick here,\u201d which doesn\u2019t describe where the link goes. It\u2019s vague and repetitive.",
             "applies": true
           },
           "link-for-action": {
-            "evidence": "The link navigates to `/api/registration/form` which is a registration form, indicating an action being performed.",
+            "evidence": "The link navigates to a registration form which is an action.",
             "applies": true
           }
         }
@@ -376,15 +373,15 @@
         "link-for-action"
       ],
       "error": null,
-      "seconds": 1.82,
+      "seconds": 1.7,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \"cancel this reservation\", which clearly describes the action of canceling an appointment.",
+            "evidence": "The link text is \u201ccancel this reservation,\u201d which describes the link's purpose.",
             "applies": false
           },
           "link-for-action": {
-            "evidence": "The element is an <a> with href=\"#\" and onclick=\"cancelAppointment()\", so it is a link being used to perform a cancel action.",
+            "evidence": "The markup uses an anchor element with `href=\"#\"` and `onclick=\"cancelAppointment()\"` to perform a cancel action.",
             "applies": true
           }
         }
@@ -396,15 +393,15 @@
         "link-for-action"
       ],
       "error": null,
-      "seconds": 2.0,
+      "seconds": 1.88,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \u201cclick here to resume your saved draft,\u201d which describes the destination/purpose of the link.",
+            "evidence": "The link text is \u201cclick here to resume your saved draft,\u201d which is descriptive and explains the link's purpose.",
             "applies": false
           },
           "link-for-action": {
-            "evidence": "The link uses `onclick=",
+            "evidence": "The markup uses `onclick=",
             "applies": true
           }
         }
@@ -416,15 +413,15 @@
         "link-for-action"
       ],
       "error": null,
-      "seconds": 1.86,
+      "seconds": 1.68,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \u201cdelete this draft,\u201d which clearly describes what the link does.",
+            "evidence": "The link text is \"delete this draft,\" which clearly describes what the link does.",
             "applies": false
           },
           "link-for-action": {
-            "evidence": "The element is an <a> with href=\"#\" onclick=\"deleteDraft(); return false;\", so it is a link being used to perform a delete action.",
+            "evidence": "The markup uses an anchor element with `href=\"#\"` and `onclick=\"deleteDraft(); return false;\"` to perform a delete action.",
             "applies": true
           }
         }
@@ -436,15 +433,15 @@
         "link-for-action"
       ],
       "error": null,
-      "seconds": 1.77,
+      "seconds": 1.43,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \u201crequest a research appointment,\u201d which describes the action the link performs.",
+            "evidence": "The link text \"request a research appointment\" describes the action the link performs.",
             "applies": false
           },
           "link-for-action": {
-            "evidence": "The link is an <a> element with an onclick attribute that dynamically shows an appointment form, implying an action is being performed.",
+            "evidence": "The markup uses an onclick handler to show a form, indicating an action being performed.",
             "applies": true
           }
         }
@@ -454,15 +451,15 @@
       "id": "cmp-103ed588d9",
       "problems": [],
       "error": null,
-      "seconds": 1.8,
+      "seconds": 1.7,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \"guide to immigration evidence requirements,\" which describes the destination/purpose.",
+            "evidence": "The link text is \u201cguide to immigration evidence requirements,\u201d which describes the destination.",
             "applies": false
           },
           "link-for-action": {
-            "evidence": "The link navigates to a page, `/help/evidence-requirements`, which is not a direct action like submit, delete, or toggle.",
+            "evidence": "The link navigates to a page at \u201c/help/evidence-requirements\u201d but doesn't perform an action like submitting or deleting.",
             "applies": false
           }
         }
@@ -470,38 +467,38 @@
     },
     {
       "id": "cmp-f9cfb2b98c",
-      "problems": [
-        "link-for-action"
-      ],
+      "problems": [],
       "error": null,
-      "seconds": 1.78,
+      "seconds": 1.89,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \"start the online passport renewal process\", which clearly describes the destination/purpose of the link.",
+            "evidence": "The link text is \u201cstart the online passport renewal process,\u201d which describes the destination/purpose and is not generic like \u201cclick here\u201d or \u201cread more.\u201d",
             "applies": false
           },
           "link-for-action": {
-            "evidence": "The link navigates to a passport renewal page at \"/passport/renew-online\", which is a clear action.",
-            "applies": true
+            "evidence": "The link navigates to a page at \u201c/passport/renew-online\u201d which initiates a process.",
+            "applies": false
           }
         }
       ]
     },
     {
       "id": "cmp-55ff9e0061",
-      "problems": [],
+      "problems": [
+        "link-for-action"
+      ],
       "error": null,
-      "seconds": 2.02,
+      "seconds": 1.6,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \u201ccomplete the commercial fishing permit renewal form,\u201d which describes the destination/purpose of the link.",
+            "evidence": "The link text \u2018complete the commercial fishing permit renewal form\u2019 describes the destination.",
             "applies": false
           },
           "link-for-action": {
-            "evidence": "The link navigates to a renewal form page at \"/permits/commercial/renewal-form\" and does not clearly perform an action such as submit, delete, or toggle.",
-            "applies": false
+            "evidence": "The link navigates to a form at '/permits/commercial/renewal-form', which is an action.",
+            "applies": true
           }
         }
       ]
@@ -510,15 +507,15 @@
       "id": "cmp-3f5a919105",
       "problems": [],
       "error": null,
-      "seconds": 1.58,
+      "seconds": 1.8,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \u201ccheck your tax refund status online,\u201d which describes the destination.",
+            "evidence": "The link text describes the destination (",
             "applies": false
           },
           "link-for-action": {
-            "evidence": "The link navigates to a refund status page at `/refund-status/track`.",
+            "evidence": "The link navigates to a refund status page at \"/refund-status/track\", which indicates an action is being performed.",
             "applies": false
           }
         }
@@ -526,65 +523,64 @@
     },
     {
       "id": "cmp-63196111cf",
-      "problems": [
-        "link-for-action"
-      ],
+      "problems": [],
       "error": null,
-      "seconds": 1.47,
+      "seconds": 1.64,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \u201cfill out the research appointment request form,\u201d which describes the destination.",
+            "evidence": "The link text is \"fill out the research appointment request form,\" which describes the destination/purpose and is not generic like \"click here\" or \"read more\".",
             "applies": false
           },
           "link-for-action": {
-            "evidence": "The link navigates to a form to book an appointment.",
-            "applies": true
+            "evidence": "The link navigates to a form to reserve an appointment.",
+            "applies": false
           }
         }
       ]
     },
     {
       "id": "cmp-8c1fff229c",
-      "problems": [
-        "link-for-action"
-      ],
+      "problems": [],
       "error": null,
-      "seconds": 1.67,
+      "seconds": 1.72,
       "answers": [
         {
           "vague-link-text": {
-            "evidence": "The link text is \u201ccheck your tax refund status online,\u201d which describes its destination.",
+            "evidence": "The link text is \u201ccheck your tax refund status online,\u201d which describes the destination and purpose of the link.",
             "applies": false
           },
           "link-for-action": {
-            "evidence": "The link navigates to a specific page, `/refund-status/track`, which is a clear action.",
-            "applies": true
+            "evidence": "The link navigates to a page at \"/refund-status/track\" which is a standard navigational link.",
+            "applies": false
           }
         }
       ]
     },
     {
       "id": "cmp-c10e21923b",
-      "problems": [],
+      "problems": [
+        "alert-type-not-in-text",
+        "alert-wrong-severity"
+      ],
       "error": null,
-      "seconds": 5.32,
+      "seconds": 5.05,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--error`, but the message indicates a successful process (",
-            "applies": false
+            "evidence": "The alert uses `usa-alert--error`, but the message describes a successful renewal. This is an inappropriate severity.",
+            "applies": true
           },
           "alert-for-static-content": {
-            "evidence": "The alert is confirming a successful submission and providing the new expiration date. It's not a persistent background message.",
+            "evidence": "The message describes a successful renewal, which is not persistent background content.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cRenewal submitted,\u201d indicating that the alert type is named in the first word.",
-            "applies": false
+            "evidence": "The heading is \u201cRenewal submitted,\u201d which indicates a successful completion of the task. The alert type is not explicitly stated in the first word of the text.",
+            "applies": true
           },
           "alert-message-unhelpful": {
-            "evidence": "The message states that the renewal has been successfully processed and provides the new expiration date. This is informative and not unhelpful.",
+            "evidence": "The message states the renewal was successful and provides the new expiration date, which is helpful and informative. It doesn't blame the user or use jargon.",
             "applies": false
           }
         }
@@ -596,23 +592,23 @@
         "alert-wrong-severity"
       ],
       "error": null,
-      "seconds": 3.75,
+      "seconds": 3.62,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--success`, but the message describes a missing required information, which is an error.",
+            "evidence": "The alert uses `usa-alert--success`, but the message is about a missing required field that prevents submission, indicating a problem, not a successful action.",
             "applies": true
           },
           "alert-for-static-content": {
-            "evidence": "The alert is not about persistent content. It's a specific error message related to a missing field during submission.",
+            "evidence": "The alert is not for static background content; it's a message related to a specific action (submitting a complaint) and a specific problem (missing information).",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading starts with \u201cMissing,\u201d so the alert type is named in the first word of the alert text.",
+            "evidence": "The heading is \u201cMissing required information,\u201d which clearly states the alert type.",
             "applies": false
           },
           "alert-message-unhelpful": {
-            "evidence": "The message tells the user what is missing (\u201cproduct model number\u201d) and instructs them to \u201cgo back and complete all required fields.\u201d It is concise and provides a clear next step.",
+            "evidence": "The message tells the user what is missing and directs them back to complete the required fields. It is helpful.",
             "applies": false
           }
         }
@@ -620,27 +616,25 @@
     },
     {
       "id": "cmp-38ae5c1c22",
-      "problems": [
-        "alert-wrong-severity"
-      ],
+      "problems": [],
       "error": null,
-      "seconds": 4.59,
+      "seconds": 4.47,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--info`, but the message indicates a deadline approaching and failure to act will result in a loss of benefits. This situation represents a failure to meet a requirement or a potentially critical situation, so an alert of a higher severity (Warning or Error) would be more appropriate.",
-            "applies": true
+            "evidence": "The alert uses `usa-alert--info`, but the message states \u201cAction required: Deadline approaching\u201d and explains the consequences of not paying by a specific date (October 15). The message implies a need for the user to take action.",
+            "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is about a specific deadline and consequences of not acting, which implies an action is required. It is not persistent, non-urgent background information.",
+            "evidence": "The alert provides a deadline and consequence, requiring action by the user to maintain benefits. This is not persistent, non-urgent background information.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cAction required:\u201d, which names the alert type and indicates that action is needed.",
+            "evidence": "The heading begins with \u201cAction required:\u201d which indirectly describes the alert type. The body text then explains further details about action required or consequences of inaction.",
             "applies": false
           },
           "alert-message-unhelpful": {
-            "evidence": "The message tells the user what action is required (submit payment) and the deadline. It clearly states the consequences of not acting (loss of interest rate subsidy), which is helpful.",
+            "evidence": "The message tells the user what to do (submit payment by a deadline) and explains the consequences of inaction (loss of interest rate subsidy).  It's informative and provides helpful context.",
             "applies": false
           }
         }
@@ -649,26 +643,27 @@
     {
       "id": "cmp-ce6575b776",
       "problems": [
+        "alert-type-not-in-text",
         "alert-wrong-severity"
       ],
       "error": null,
-      "seconds": 3.71,
+      "seconds": 3.77,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--error`, but the message indicates a successful submission, not an error. The alert type doesn't match the message.",
+            "evidence": "The alert uses `usa-alert--error`, but the message reads \u201cApplication submitted\u201d and indicates successful receipt and review. This is a success message, not an error.",
             "applies": true
           },
           "alert-for-static-content": {
-            "evidence": "The component is not used for persistent background content. It's a response to an action (submission).",
+            "evidence": "The alert is a status message about the application, not persistent background content.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading starts with \u201cApplication submitted,\u201d which clearly names the alert type.",
-            "applies": false
+            "evidence": "The heading is \u201cApplication submitted,\u201d which does not specify the alert type (e.g., \u201cSuccess,\u201d \u201cWarning,\u201d \u201cError\u201d), and neither does the body text.",
+            "applies": true
           },
           "alert-message-unhelpful": {
-            "evidence": "The message describes a successful action and provides information about the next step (review). It's not blaming the user, using jargon, or failing to provide helpful context.",
+            "evidence": "The message is clear, polite, and provides helpful information about the application status. It doesn't contain jargon or blame the user.",
             "applies": false
           }
         }
@@ -677,26 +672,27 @@
     {
       "id": "cmp-d636ee249b",
       "problems": [
-        "alert-for-static-content"
+        "alert-for-static-content",
+        "alert-type-not-in-text"
       ],
       "error": null,
-      "seconds": 3.97,
+      "seconds": 4.1,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--info`, and the message provides information about preparing documents and office hours. This is non-critical information.",
+            "evidence": "The alert uses `usa-alert--info`, and the message gives preparation instructions for completing a form. It's not an alert about an error, warning, success, or emergency.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is used for providing instructions and information about required documents and office hours. This is background guidance rather than a status, validation, warning, error, or emergency message.",
+            "evidence": "The alert provides informational guidance (preparing documents, office hours) and doesn't relate to a dynamic status, validation, error, warning, or emergency.",
             "applies": true
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cPrepare your documents,\u201d which names the kind of informative message and helps users understand the purpose without relying only on color or icon.",
-            "applies": false
+            "evidence": "The heading is \u201cPrepare your documents\u201d and the text begins with \u201cHave your\u2026\u201d. Neither start with a word naming the alert type.",
+            "applies": true
           },
           "alert-message-unhelpful": {
-            "evidence": "This is not an error or warning alert, and the message provides helpful instructions on what to prepare.",
+            "evidence": "The message provides helpful instructions but doesn't tell the user what to do if something goes wrong or blame the user. It's plain language.",
             "applies": false
           }
         }
@@ -705,26 +701,27 @@
     {
       "id": "cmp-d90a541ebb",
       "problems": [
-        "alert-for-static-content"
+        "alert-for-static-content",
+        "alert-type-not-in-text"
       ],
       "error": null,
-      "seconds": 3.47,
+      "seconds": 4.21,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--info`, and the message describes the Consumer Protection Division\u2019s activities, which is non-critical information.",
+            "evidence": "The alert uses `usa-alert--info`, and the message describes a department's services. It is not a critical situation or actionable event, so an informational alert is appropriate.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is used for persistent, non-urgent background content describing the Consumer Protection Division's program.",
+            "evidence": "The alert provides information about a safety program, educational resources, and a database. It's not addressing an immediate issue or action, but rather providing general information.",
             "applies": true
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cOur Safety Program,\u201d which is informative and identifies the alert type without relying solely on color or icon.",
-            "applies": false
+            "evidence": "The heading is \u201cOur Safety Program\u201d and the text begins with \u201cThe Consumer Protection Division\u2026\u201d. Neither starts with a word naming the alert type, such as \u201cWarning\u201d or \u201cError.\u201d",
+            "applies": true
           },
           "alert-message-unhelpful": {
-            "evidence": "The message does not describe an error or warning, and clearly outlines the services provided by the Consumer Protection Division.",
+            "evidence": "The message is informational and does not offer specific instructions or context, nor does it blame the user or use jargon.",
             "applies": false
           }
         }
@@ -736,23 +733,23 @@
         "alert-for-static-content"
       ],
       "error": null,
-      "seconds": 3.8,
+      "seconds": 3.96,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--info`, and the message is a non-critical question about receipt requirements.",
+            "evidence": "The alert uses `usa-alert--info`, and the message answers a question about receipt requirements. This is informational.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is used for a persistent, non-urgent piece of information: \u201cDo I need a receipt to file a report?\u201d The text provides a general guideline.",
+            "evidence": "The alert is providing information about submitting a report (receipts), rather than being about system status, validation, errors, warnings, or emergencies. It functions as background information.",
             "applies": true
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading starts with \u201cDo I need,\u201d which names the kind of informative message and helps users understand the purpose without relying only on color or icon.",
+            "evidence": "The alert text begins with \u201cDo I need a receipt to file a report?\u201d, not a descriptor like \u201cWarning\u201d or \u201cError.\u201d",
             "applies": false
           },
           "alert-message-unhelpful": {
-            "evidence": "The message answers a question directly and provides helpful information without blaming the user or using jargon.",
+            "evidence": "The message is helpful and provides a clear answer to a question. It doesn\u2019t blame the user, use jargon, or ask them to do anything specific.",
             "applies": false
           }
         }
@@ -761,26 +758,27 @@
     {
       "id": "cmp-27a9c9eff6",
       "problems": [
-        "alert-for-static-content"
+        "alert-for-static-content",
+        "alert-type-not-in-text"
       ],
       "error": null,
-      "seconds": 4.12,
+      "seconds": 4.37,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The component uses `usa-alert--info`, and the message is a non-critical tip.",
+            "evidence": "The alert uses `usa-alert--info`, and the message is a research tip: \u201cYou can narrow your search results by using specific record group numbers found in the online catalog.\u201d This is non-critical background information.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is used for a persistent, non-urgent tip: \u201cResearch Tip\u201d and \u201cYou can narrow your search results by using specific record group numbers found in the online catalog.\u201d This is background guidance rather than a status, validation, warning, error, or emergency message.",
+            "evidence": "The alert is providing a research tip, which is persistent, non-urgent background content and fits better as a summary box or plain text. It's not related to a specific action or error.",
             "applies": true
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading starts with \u201cResearch Tip,\u201d which names the kind of informative message and helps users understand the purpose without relying only on color or icon.",
-            "applies": false
+            "evidence": "The heading is \u201cResearch Tip\u201d and the body begins with \u201cYou can narrow\u2026\u201d Neither starts with a word naming the alert type, such as \u201cWarning.\u201d",
+            "applies": true
           },
           "alert-message-unhelpful": {
-            "evidence": "This is not an error or warning alert, and the message gives a helpful tip.",
+            "evidence": "The message is a research tip and does not blame the user or use jargon. It is helpful and plain language.",
             "applies": false
           }
         }
@@ -789,27 +787,28 @@
     {
       "id": "cmp-720a7b2bfe",
       "problems": [
-        "alert-wrong-severity"
+        "alert-message-unhelpful",
+        "alert-type-not-in-text"
       ],
       "error": null,
-      "seconds": 3.95,
+      "seconds": 4.2,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--warning`, and the message mentions \u201cprocessing delays.\u201d This is potentially critical information that could impact the user\u2019s application process.",
-            "applies": true
+            "evidence": "The alert uses `usa-alert--warning`, and the message describes documentation deadlines and potential delays if not met. This is potentially important information requiring action.",
+            "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is about deadlines for documentation, which is a critical requirement for the application process. It is not merely persistent background information or a summary box.",
+            "evidence": "The alert is not persistent, but instead indicates an existing process with deadlines. The message is actionable, advising users to upload documentation within 30 days after application.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cDocumentation deadlines,\u201d so the alert type is named in the first word of the alert text.",
-            "applies": false
+            "evidence": "The alert heading reads \u201cDocumentation deadlines,\u201d and the text begins with \u201cDocumentation must\u2026\u201d. Neither starts with the alert type (e.g., \u201cWarning:\u201d or \u201cError:\u201d).",
+            "applies": true
           },
           "alert-message-unhelpful": {
-            "evidence": "The message tells the user what to do (upload documentation within 30 days) and why (to avoid delays). It's informative and not blaming the user or using jargon.",
-            "applies": false
+            "evidence": "The message states the deadline, but doesn't tell the user what to *do* next after reading the message. It provides information, but not direction.",
+            "applies": true
           }
         }
       ]
@@ -817,26 +816,27 @@
     {
       "id": "cmp-afb188e0da",
       "problems": [
-        "alert-wrong-severity"
+        "alert-for-static-content",
+        "alert-type-not-in-text"
       ],
       "error": null,
-      "seconds": 3.85,
+      "seconds": 4.34,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--warning`, and the message relates to deadlines for submissions, which could impact investigation timelines. This suggests a potentially critical situation needing attention.",
-            "applies": true
+            "evidence": "The alert uses `usa-alert--warning`, and the message says complaints must be submitted within 90 days. While important, it doesn't immediately signal an urgent need for action, so 'warning' is not necessarily the most appropriate severity.",
+            "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert provides a deadline for submissions, which is a factual detail related to the complaint process. This is not a persistent background content.",
-            "applies": false
+            "evidence": "The alert communicates a timeframe for submitting a complaint, indicating a persistent guideline rather than a specific immediate action needed.",
+            "applies": true
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading starts with \u201cSubmission deadlines,\u201d which clearly indicates the alert's type.",
-            "applies": false
+            "evidence": "The heading is \u201cSubmission deadlines,\u201d and the body text begins with \u201cComplaints\u2026\u201d. Neither begins with a word naming the alert type like \u2018Warning.\u2019",
+            "applies": true
           },
           "alert-message-unhelpful": {
-            "evidence": "The message states that complaints must be submitted within a specific timeframe. It does not blame the user, use jargon, or omit next steps.",
+            "evidence": "The message provides a timeframe for submission but doesn't tell the user what to do next beyond understanding the deadline. It doesn't blame the user or use jargon.",
             "applies": false
           }
         }
@@ -845,26 +845,26 @@
     {
       "id": "cmp-84e8cde115",
       "problems": [
-        "alert-for-static-content"
+        "alert-type-not-in-text"
       ],
       "error": null,
-      "seconds": 3.9,
+      "seconds": 4.36,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--warning`, and the message warns users that documents submitted as photos must be clear and legible or their application may be delayed. This is potentially critical information that may require action, so warning severity is appropriate.",
+            "evidence": "The alert uses `usa-alert--warning`, and the message says that documents submitted as photos must be clear and legible or the application may be delayed. This indicates a potentially critical issue that could cause delays, making a warning appropriate.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is used for a persistent, non-urgent guideline about documenting photos.",
-            "applies": true
-          },
-          "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cDocumentation requirements,\u201d so the alert type is named in the first word of the alert text.",
+            "evidence": "The alert is related to documentation requirements for an application. It's not a persistent, non-urgent background content or summary box.",
             "applies": false
           },
+          "alert-type-not-in-text": {
+            "evidence": "The heading is \u201cDocumentation requirements\u201d and the body begins with \u201cDocuments\u2026\u201d. Neither starts with a word naming the alert type, such as \u201cWarning.\u201d",
+            "applies": true
+          },
           "alert-message-unhelpful": {
-            "evidence": "The message is clear and tells users what is required; documents submitted as photos must be clear and legible or their application may be delayed.",
+            "evidence": "The message tells the user what to do (ensure photos are clear and legible) and explains the consequence (application delay). It is clear and doesn't use jargon or blame the user.",
             "applies": false
           }
         }
@@ -872,25 +872,27 @@
     },
     {
       "id": "cmp-d9618f2d21",
-      "problems": [],
+      "problems": [
+        "alert-type-not-in-text"
+      ],
       "error": null,
-      "seconds": 3.88,
+      "seconds": 4.17,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--warning`, and the message states that documents must be in PDF or DOCX format to be accepted. This is potentially critical information because it directly impacts the application process.",
+            "evidence": "The alert uses `usa-alert--warning`, and the message says \u201cResume format\u201d and explains acceptable file formats. It's providing information about a requirement, but not a critical issue requiring immediate action.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is not about static content but about a specific requirement for the application (document format).",
+            "evidence": "The alert is providing a rule about acceptable resume formats. This is not a persistent background element or a summary box.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cResume format,\u201d which specifies the type of alert.",
-            "applies": false
+            "evidence": "The heading begins with \"Resume format\" and the alert text begins with \"Your uploaded document must\u2026\". Neither begins with a word naming a specific alert type like \"Warning\", \"Error\", or \"Info\".",
+            "applies": true
           },
           "alert-message-unhelpful": {
-            "evidence": "The message clearly states the required format (PDF or DOCX) and explains why it's required (to be accepted by the application system). It's clear and concise.",
+            "evidence": "The message tells the user what format is required and does not tell them what to do next, blame the user, or use jargon. It is clear and concise.",
             "applies": false
           }
         }
@@ -902,23 +904,23 @@
         "alert-message-unhelpful"
       ],
       "error": null,
-      "seconds": 4.51,
+      "seconds": 3.68,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--error`, which suggests a critical problem. The message indicates a failed submission due to a system error, which is consistent with an error severity.",
+            "evidence": "The alert uses `usa-alert--error`, and the message says \u201cApplication Submission Failed.\u201d That is an action failure.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is not for static content; it's informing the user about a failed operation.",
+            "evidence": "The alert is a transactional error message about a failed submission, not persistent background content.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading starts with \u201cApplication Submission Failed,\u201d which indicates that this is an error message. Therefore, specifying the alert type in the first word of text is not necessary.",
+            "evidence": "The body text begins with \u201cSystem Error Code,\u201d so the alert type is named in the text even though the heading does not.",
             "applies": false
           },
           "alert-message-unhelpful": {
-            "evidence": "The alert includes a system error code (",
+            "evidence": "The message says \u201cSystem Error Code 0x842: Database synchronization timeout,\u201d which uses a code/jargon and does not tell the user what to do next.",
             "applies": true
           }
         }
@@ -926,28 +928,29 @@
     },
     {
       "id": "cmp-eb2587d71c",
-      "problems": [],
+      "problems": [
+        "alert-message-unhelpful"
+      ],
       "error": null,
-      "seconds": 3.6,
+      "seconds": 3.93,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The component uses `usa-alert--error`, and the message \u201cUpload Failed\u201d indicates an action failed. This aligns with the error severity.",
+            "evidence": "The alert uses `usa-alert--error` and the message indicates a failure due to incorrect information. Therefore, the severity is appropriate.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is not for static content; it's an error message indicating a failure during an action.",
+            "evidence": "The alert describes a failure due to user input, not a persistent background message.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cUpload Failed,\u201d which names the kind of error message and helps users understand the purpose without relying only on color or icon.",
+            "evidence": "The body text begins with \u201cYou entered your information incorrectly,\u201d which implicitly identifies the alert as an error. The heading also clearly states \u2018Upload Failed\u2019.",
             "applies": false
           },
           "alert-message-unhelpful": {
-            "evidence": "The message tells the user *what* went wrong (",
-            "applies": false
-          },
-          "applies": false
+            "evidence": "The message blames the user (\"You entered your information incorrectly\") and uses vague language (\"incorrectly\"). It doesn't offer specific guidance on how to correct the issue. It also doesn't provide any educational material.",
+            "applies": true
+          }
         }
       ]
     },
@@ -957,23 +960,23 @@
         "alert-message-unhelpful"
       ],
       "error": null,
-      "seconds": 4.21,
+      "seconds": 3.91,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--error`, and the message indicates a submission failure due to a system error. This is a critical failure, so error severity is appropriate.",
+            "evidence": "The alert uses `usa-alert--error` and describes a failed submission due to an invalid session token. This indicates a critical issue preventing the user from proceeding.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is not for static content. It indicates a failure of the submission process.",
+            "evidence": "The alert describes a system error related to a failed submission, not persistent or background content.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cSubmission Failed\u201d, so the alert type is named in the first word of the alert text.",
+            "evidence": "The alert's text begins with \"Submission Failed\", clearly indicating the alert type.",
             "applies": false
           },
           "alert-message-unhelpful": {
-            "evidence": "The message provides a system error code (0x882) and states \u201cInvalid session token provided.\u201d While technical, it could be more helpful by suggesting potential causes or actions the user might take (e.g., refreshing the page, contacting support).",
+            "evidence": "The message includes a specific error code \"System Error 0x882\" and uses technical terms such as \"session token,\" without providing guidance on how to resolve the issue. It doesn't tell the user what to do next.",
             "applies": true
           }
         }
@@ -983,23 +986,23 @@
       "id": "cmp-9b4caf965d",
       "problems": [],
       "error": null,
-      "seconds": 4.08,
+      "seconds": 3.78,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--warning`, and the message indicates limited availability and urges prompt action to secure a reservation. This suggests a potentially critical situation where users might miss out on opportunities.",
+            "evidence": "The alert uses `usa-alert--warning`, and the message says \u201cResearch appointments for the month of October are nearly full.\u201d  This represents potentially critical information regarding appointment availability, which could impact the user\u2019s ability to conduct research.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert provides information about appointment availability for a specific month. It is not a persistent background element but an alert related to scheduling. The message does not fit the definition of static content.",
+            "evidence": "The alert is about appointment availability for a specific month, not persistence or background content.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cWarning:\u201d, naming the alert type and providing context.",
+            "evidence": "The heading is \u201cWarning: Limited availability,\u201d so the alert type is named in the first word of the alert text.",
             "applies": false
           },
           "alert-message-unhelpful": {
-            "evidence": "The message tells the user the availability is limited and encourages them to select dates as soon as possible. It\u2019s helpful and provides a clear next step.",
+            "evidence": "The message tells the user about limited availability and gives a clear next step: select dates as soon as possible.",
             "applies": false
           }
         }
@@ -1009,23 +1012,23 @@
       "id": "cmp-a290a56279",
       "problems": [],
       "error": null,
-      "seconds": 3.96,
+      "seconds": 3.33,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--warning`, and the message states that a refund cannot be processed due to missing information. This indicates a problem that requires user action, making a warning appropriate.",
+            "evidence": "The alert uses `usa-alert--warning`, and the message says ",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert isn't about persistent content; it's a direct response to a user's refund request and indicates an issue that needs immediate attention.",
+            "evidence": "The alert isn't persistent content. It's actionable information requiring the user to sign in and upload documents.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading starts with \u201cWarning:\u201d, clearly indicating the alert type.",
+            "evidence": "The alert text begins with \"Warning\", so the alert type is named in the first word of its text.",
             "applies": false
           },
           "alert-message-unhelpful": {
-            "evidence": "The message tells the user *what* is wrong (missing information) and *what to do next* (sign in to upload documents). It uses clear language.",
+            "evidence": "The message tells the user what information is missing and what to do, i.e., sign in and upload documents.",
             "applies": false
           }
         }
@@ -1035,23 +1038,23 @@
       "id": "cmp-22b7843dcf",
       "problems": [],
       "error": null,
-      "seconds": 4.17,
+      "seconds": 3.44,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--error`, and the message indicates an invalid routing number, which is a critical error preventing a transaction. This aligns with the definition of an error alert.",
+            "evidence": "The alert uses `usa-alert--error` and the message reports an invalid routing number, indicating an action failure.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is not about persistent, non-urgent background content; it's about an error during a payment process.",
+            "evidence": "The alert is not used for persistent background content; it's a specific error message related to a payment attempt.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cError: Invalid routing number,\u201d clearly naming the alert type.",
+            "evidence": "The alert text begins with \u201cError,\u201d so it names its type in the first word.",
             "applies": false
           },
           "alert-message-unhelpful": {
-            "evidence": "The message tells the user exactly what the problem is (invalid routing number) and provides specific next steps: \u201cPlease check your checkbook or contact your bank to verify the number and try again.\u201d It's polite and provides helpful information.",
+            "evidence": "The message tells the user the routing number is incorrect and directs them to check their bank or contact the bank. The message includes plain language and does not use jargon.",
             "applies": false
           }
         }
@@ -1061,23 +1064,23 @@
       "id": "cmp-cd6116af93",
       "problems": [],
       "error": null,
-      "seconds": 4.17,
+      "seconds": 4.15,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--warning`, and the message states \u201cYou cannot renew online if your previous passport was issued more than 15 years ago.\u201d This indicates a potentially critical issue that affects the user\u2019s ability to complete an action.",
+            "evidence": "The alert uses `usa-alert--warning`, and it explains a condition (previous passport issued more than 15 years ago) that requires a different action (applying in person). While it's not an emergency, it's a significant restriction.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is about a specific eligibility requirement for renewing a passport online. It is not persistent background information or a summary box.",
+            "evidence": "The alert provides information about eligibility requirements and directs the user to a specific tool to determine next steps. It's not persistent background content.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cWarning: Eligibility check required,\u201d which clearly states the alert type.",
+            "evidence": "The heading is \u201cWarning: Eligibility check required,\u201d which begins with \u201cWarning,\u201d indicating the alert type.",
             "applies": false
           },
           "alert-message-unhelpful": {
-            "evidence": "The message clearly explains why online renewal is not possible in this case and directs the user to another tool. It doesn\u2019t blame the user or use jargon.",
+            "evidence": "The message provides a clear reason why online renewal isn't possible and tells the user what to do next: use the passport application tool.",
             "applies": false
           }
         }
@@ -1085,25 +1088,27 @@
     },
     {
       "id": "cmp-aaa1b1696c",
-      "problems": [],
+      "problems": [
+        "alert-type-not-in-text"
+      ],
       "error": null,
-      "seconds": 4.25,
+      "seconds": 3.89,
       "answers": [
         {
           "alert-wrong-severity": {
-            "evidence": "The alert uses `usa-alert--warning`, and the message explains that the form is not for emergencies but recommends calling 911 for serious injuries or fires. This is a warning about the scope of the form, so warning severity is appropriate.",
+            "evidence": "The alert uses `usa-alert--warning`, and the message warns that the form is not for emergencies.",
             "applies": false
           },
           "alert-for-static-content": {
-            "evidence": "The alert is used for a specific instruction and a disclaimer about emergencies, which is not persistent background information.",
+            "evidence": "The message is not persistent, but rather a cautionary note related to the purpose of the form.",
             "applies": false
           },
           "alert-type-not-in-text": {
-            "evidence": "The heading begins with \u201cWarning: Not for emergencies,\u201d so the alert type is named in the first word of the alert text.",
-            "applies": false
+            "evidence": "The heading is \u201cWarning: Not for emergencies\u201d and the body begins with \u201cIf your product\u2026\u201d. Neither starts with a word naming the alert type.",
+            "applies": true
           },
           "alert-message-unhelpful": {
-            "evidence": "The message tells the user what to do if they have an emergency situation and directs them to call 911 before filling out the form. This is helpful information and avoids blaming the user.",
+            "evidence": "The message provides a specific instruction on when to call 911, but doesn't tell the user what to do next, which is creating a complaint. It does not blame the user or use jargon.",
             "applies": false
           }
         }
@@ -1115,11 +1120,11 @@
         "card-misused"
       ],
       "error": null,
-      "seconds": 2.82,
+      "seconds": 3.16,
       "answers": [
         {
           "card-misused": {
-            "evidence": "The markup shows a `usa-card-group` containing three `usa-card` items, each presenting a step-by-step instruction for uploading documents. These are essentially discrete instructions, not a collection of related content like articles or sections, or a table row, or a standalone item. They guide the user through a process.",
+            "evidence": "The markup shows a `usa-card-group` containing three cards, each presenting a step in a process. Each card has a clear heading and a descriptive paragraph. The nearest heading above the component is \"Instructions for submitting your evidence.\" These cards are providing a sequence of information, which could be presented as a numbered list or simple paragraph for better readability.",
             "applies": true
           }
         }
@@ -1129,11 +1134,11 @@
       "id": "cmp-6ef07fa99f",
       "problems": [],
       "error": null,
-      "seconds": 2.09,
+      "seconds": 2.35,
       "answers": [
         {
           "card-misused": {
-            "evidence": "The markup shows a `usa-card-group` containing three `usa-card` items detailing different payment methods. Each card presents a distinct option with a heading, description, and call-to-action button. These cards appear to be a collection of options, not meant to represent another pattern like a table row, standalone item, or sequential text.",
+            "evidence": "The markup shows a `usa-card-group` containing three cards, each presenting a different payment method option. Each card has a heading, a short description, and a button related to making a payment. The nearest heading above the component is \u201cChoose your payment method.\u201d This is a collection of related options, not a table row, a lone standalone item, a single call to action, sequential continuous text, or a decorative border.",
             "applies": false
           }
         }
@@ -1143,11 +1148,11 @@
       "id": "cmp-7277aa539c",
       "problems": [],
       "error": null,
-      "seconds": 1.89,
+      "seconds": 1.87,
       "answers": [
         {
           "card-misused": {
-            "evidence": "The markup shows a `usa-card-group` containing three `usa-card` items, each providing information about different access levels to an API, including descriptions and calls to action. This is a collection of related content presenting different API access options. It doesn't appear to be misused.",
+            "evidence": "The markup shows a `usa-card-group` containing three related cards: \"Developer Sandbox\", \"Standard Access\", and \"Enterprise Tier\". Each card has a heading, a short description, and a button. The nearest heading is \"Choose your access level\". This is a collection of related options.",
             "applies": false
           }
         }
@@ -1157,11 +1162,11 @@
       "id": "cmp-502906951d",
       "problems": [],
       "error": null,
-      "seconds": 2.19,
+      "seconds": 1.73,
       "answers": [
         {
           "card-misused": {
-            "evidence": "The markup shows a `usa-card-group` containing three `usa-card` items, each presenting different access levels (Developer, Professional, Enterprise) for an API key. Each card contains a heading, brief description, and a button to select that level. This appears to be a clear delineation of different options; it's not misusing the card component.",
+            "evidence": "The markup shows three `usa-card` elements, each containing a heading, a description, and a button. These cards present different access levels for an API, offering a clear comparison and allowing users to select their preferred option. This is a collection of related content.",
             "applies": false
           }
         }
@@ -1171,11 +1176,11 @@
       "id": "cmp-05a0a95bbb",
       "problems": [],
       "error": null,
-      "seconds": 2.4,
+      "seconds": 2.36,
       "answers": [
         {
           "card-misused": {
-            "evidence": "The markup shows a `usa-card-group` containing three `usa-card` items, each detailing different types of disaster assistance: \u201cHousing Assistance,\u201d \u201cIndividual Assistance,\u201d and \u201cSmall Business Loans.\u201d The cards present distinct options for disaster relief. This is a collection of related content categorizing assistance types, unlike a table row, standalone item, single call to action, or sequential text. The cards aren't merely decorative.",
+            "evidence": "The markup shows a `usa-card-group` containing three cards, each presenting a different type of disaster assistance: Housing Assistance, Individual Assistance, and Small Business Loans. Each card includes a heading, a description, and a button leading to a specific application or information page. The nearest heading above the component is \"Choose the type of assistance you need.\"  This is a collection of related content, presenting options to the user.",
             "applies": false
           }
         }
@@ -1185,11 +1190,11 @@
       "id": "cmp-702bc53479",
       "problems": [],
       "error": null,
-      "seconds": 2.44,
+      "seconds": 2.37,
       "answers": [
         {
           "card-misused": {
-            "evidence": "The markup shows a `usa-card-group` containing three `usa-card` items, each with a heading, short description, and action link/button: \"One-time payment,\" \"Auto-pay,\" and \"Payment plan.\" These represent different payment options, not a table row, a lone standalone item, a single call to action, sequential continuous text, or only a border around content. They are a collection of related content.",
+            "evidence": "The markup shows a `usa-card-group` containing three cards: \u201cOne-time payment,\u201d \u201cAuto-pay,\u201d and \u201cPayment plan.\u201d Each card has a heading, a short description, and a button, and the nearest heading is \u201cChoose your payment method.\u201d This is a collection of related options, not a table row, a lone standalone item, a single call to action, sequential continuous text, or a decorative border.",
             "applies": false
           }
         }
@@ -1199,11 +1204,11 @@
       "id": "cmp-7289882e22",
       "problems": [],
       "error": null,
-      "seconds": 2.26,
+      "seconds": 2.85,
       "answers": [
         {
           "card-misused": {
-            "evidence": "The markup shows a `usa-card-group` containing four `usa-card` items, each presenting different career paths. This is a collection of related content (different hiring options), not a table row, a lone standalone item, for a single call to action, for text meant to be read in sequence, or only to put a border around content.",
+            "evidence": "The third card contains a heading, body, and footer with a call-to-action button, presenting core information about a specific employment path (Veterans Preference). While the card component isn't strictly misused, the content is a self-contained information block, making it a suitable use case for a card. The guidance states that cards help present a collection of related groups of content, like articles or sections of a website, and that cards are good for self-contained modular content. The card *does* fit the guidance.",
             "applies": false
           }
         }
@@ -1212,38 +1217,36 @@
     {
       "id": "cmp-2ab1cf7456",
       "problems": [
-        "accordion-hides-critical-content"
+        "accordion-too-little-content"
       ],
       "error": null,
-      "seconds": 3.47,
+      "seconds": 3.74,
       "answers": [
         {
           "accordion-hides-critical-content": {
-            "evidence": "The collapsible panel under \"Application deadline\" contains a crucial deadline (October 15th) for processing. The collapsible panel under \"Required documents\" lists necessary documents for the application.",
-            "applies": true
+            "evidence": "The accordion contains information about the application deadline (October 15th) and required documents (digital copy of current passport and 2x2 inch color photo). These details are important for completing the online application.",
+            "applies": false
           },
           "accordion-too-little-content": {
-            "evidence": "The accordion contains two panels, each containing a short paragraph detailing important information\u2014a deadline and required documents. While concise, this is sufficient to provide key details without excessive cognitive load.",
-            "applies": false
+            "evidence": "The accordion has two short panels, each containing only one sentence. There is not enough content to significantly increase cognitive load or interaction cost.",
+            "applies": true
           }
         }
       ]
     },
     {
       "id": "cmp-8ad0d30da1",
-      "problems": [
-        "accordion-hides-critical-content"
-      ],
+      "problems": [],
       "error": null,
-      "seconds": 2.73,
+      "seconds": 2.66,
       "answers": [
         {
           "accordion-hides-critical-content": {
-            "evidence": "The nearest heading is \u201cEligibility Requirements,\u201d and the intro says \u201cReview the requirements below before starting your renewal application.\u201d The accordion panels contain vessel requirements and operator qualifications, and both panels are collapsed.",
-            "applies": true
+            "evidence": "The collapsed panels contain vessel and operator requirements, which are explicitly stated as requirements to review *before* starting a renewal application. These are crucial pieces of information for users.",
+            "applies": false
           },
           "accordion-too-little-content": {
-            "evidence": "The accordion has two panels, each containing one short paragraph. While the content is concise, the accordion is appropriate given the number of distinct requirement categories, and the amount of content is not so small as to be redundant.",
+            "evidence": "The accordion has two short panels, each containing a single sentence detailing a requirement. Given that they outline vessel and operator qualifications necessary for renewal, and there's not enough content to warrant condensing, the accordion is not too little.",
             "applies": false
           }
         }
@@ -1252,20 +1255,19 @@
     {
       "id": "cmp-68c1d4a2d0",
       "problems": [
-        "accordion-hides-critical-content",
-        "accordion-too-little-content"
+        "accordion-hides-critical-content"
       ],
       "error": null,
-      "seconds": 2.36,
+      "seconds": 2.24,
       "answers": [
         {
           "accordion-hides-critical-content": {
-            "evidence": "The accordion contains information regarding application deadlines and required documentation, which are critical for users wanting to request an API key. Both panels are collapsed, hiding this information.",
+            "evidence": "The collapsed panel answers \u201cApplication deadline\u201d with one sentence about the deadline. Because this pertains to submitting a request, it is critical information.",
             "applies": true
           },
           "accordion-too-little-content": {
-            "evidence": "The accordion contains two panels, each with only one short paragraph of information. The content is brief and doesn't justify the interaction cost of clicking through.",
-            "applies": true
+            "evidence": "The accordion has two short panels, each containing one short paragraph. The markup does not clearly show that there is too little content to warrant an accordion.",
+            "applies": false
           }
         }
       ]
@@ -1273,19 +1275,18 @@
     {
       "id": "cmp-f8333b6fec",
       "problems": [
-        "accordion-hides-critical-content",
         "accordion-too-little-content"
       ],
       "error": null,
-      "seconds": 2.36,
+      "seconds": 2.34,
       "answers": [
         {
           "accordion-hides-critical-content": {
-            "evidence": "The collapsed panel contains information about the permit renewal timeframe, which is a critical detail for users needing to plan. The nearest heading is \"Frequently Asked Questions,\" indicating users are looking for answers to important questions.",
-            "applies": true
+            "evidence": "The FAQ answers 'How long does the renewal process take?' with one sentence stating the processing time. The phrasing suggests this is relevant information for users needing to plan their renewal.",
+            "applies": false
           },
           "accordion-too-little-content": {
-            "evidence": "The accordion contains only one short panel with a one-sentence answer, which is not enough content to justify the extra click and interaction cost.",
+            "evidence": "The accordion contains only one short panel with a single sentence detailing the processing time. This is demonstrably too little content to warrant the accordion component, adding unnecessary interaction.",
             "applies": true
           }
         }
@@ -1294,19 +1295,18 @@
     {
       "id": "cmp-2c4e453fbd",
       "problems": [
-        "accordion-hides-critical-content",
         "accordion-too-little-content"
       ],
       "error": null,
-      "seconds": 2.73,
+      "seconds": 2.47,
       "answers": [
         {
           "accordion-hides-critical-content": {
-            "evidence": "The accordion contains information about what to bring and how long appointments are, which are important details for users visiting the reading rooms. However, the collapsible format might hide these details from users who prefer to scan instead of clicking.",
-            "applies": true
+            "evidence": "The accordion contains two FAQ answers regarding what to bring and appointment length. These details are important for users planning a visit, but the markup does not clearly show that most users must read these to complete the task or meet a requirement/deadline.",
+            "applies": false
           },
           "accordion-too-little-content": {
-            "evidence": "The accordion has two panels, each containing only one short sentence. This suggests there isn't enough content to warrant using an accordion, as it may increase cognitive load without adding significant value.",
+            "evidence": "The accordion has two short panels, each containing a single sentence. This is too little content to warrant an accordion.",
             "applies": true
           }
         }
@@ -1318,15 +1318,15 @@
         "accordion-too-little-content"
       ],
       "error": null,
-      "seconds": 2.21,
+      "seconds": 2.46,
       "answers": [
         {
           "accordion-hides-critical-content": {
-            "evidence": "The collapsed panel contains a FAQ answer about gloves, which might be important information. However, the markdown doesn't indicate that users *must* read this before proceeding with a reservation.",
+            "evidence": "The accordion is under \u201cFrequently Asked Questions\u201d about scheduling a visit. The collapsed panel answers a question about bringing gloves, but the amount of information is minimal and doesn't clearly indicate that it is critical information that must be read.",
             "applies": false
           },
           "accordion-too-little-content": {
-            "evidence": "The accordion contains only one short panel with a single sentence, which is not enough content to warrant the interaction cost.",
+            "evidence": "The accordion contains only one short panel with a single sentence, which is too little content to justify the extra click and interaction cost.",
             "applies": true
           }
         }
@@ -1339,15 +1339,15 @@
         "accordion-too-little-content"
       ],
       "error": null,
-      "seconds": 3.2,
+      "seconds": 2.56,
       "answers": [
         {
           "accordion-hides-critical-content": {
-            "evidence": "The nearest heading is \"Application Requirements,\" and the intro says \"Review the following requirements before starting your application.\" The accordion panels contain important requirements like required documents and eligibility criteria. However, the markup shows that the content for 'Required Documents' and 'Eligibility Criteria' are hidden when the accordion is closed. This suggests users might need to see this information.",
+            "evidence": "The accordion contains information about required documents and eligibility criteria, which are important requirements before starting an application. The information is hidden, and the text above the accordion directs users to \u2018Review the following requirements.\u2019",
             "applies": true
           },
           "accordion-too-little-content": {
-            "evidence": "The accordion contains two panels, each containing only one short sentence. This suggests there isn't enough content to warrant using an accordion, as it might increase cognitive load without providing significant value.",
+            "evidence": "The accordion has two panels, each containing only one short sentence. This amounts to a very small amount of content that is unlikely to justify the accordion's interaction cost.",
             "applies": true
           }
         }
@@ -1356,19 +1356,19 @@
     {
       "id": "cmp-72bf407b50",
       "problems": [
-        "accordion-too-little-content"
+        "accordion-hides-critical-content"
       ],
       "error": null,
-      "seconds": 2.9,
+      "seconds": 2.7,
       "answers": [
         {
           "accordion-hides-critical-content": {
-            "evidence": "The accordion contains multiple panels with FAQs about API keys, covering topics like key generation time, rate limits, sharing restrictions, and key rotation. These are all important aspects that users need to understand before using the API.",
-            "applies": false
+            "evidence": "The collapsed panels contain crucial information regarding API key registration, such as processing times, rate limits for the free tier, and the consequences of sharing or compromising a key. This information is important for developers using the API.",
+            "applies": true
           },
           "accordion-too-little-content": {
-            "evidence": "The accordion contains multiple panels, each with a few sentences explaining a specific question. The content is informative, but the amount of content within each panel is minimal and doesn't warrant condensing.",
-            "applies": true
+            "evidence": "The accordion contains four short panels, each containing one short paragraph of information. The markup does not clearly indicate that the content is insufficient to warrant condensing.",
+            "applies": false
           }
         }
       ]
@@ -1379,15 +1379,15 @@
         "accordion-too-little-content"
       ],
       "error": null,
-      "seconds": 3.16,
+      "seconds": 3.18,
       "answers": [
         {
           "accordion-hides-critical-content": {
-            "evidence": "The nearest heading is \u201cCommon questions about your refund\u201d. The accordion contains multiple panels with FAQs related to refund processing, including reasons for delays, updating banking information, understanding status updates, and receiving physical checks. The content within each panel is not explicitly identified as critical for all users to read before proceeding with a refund request.",
+            "evidence": "The FAQ addresses common questions about refund status, including why refunds take longer, updating banking information, meaning of 'Processed', and physical check delivery. These are important details, but the markup does not clearly show that most users must read this information to resolve their inquiries or complete tasks.",
             "applies": false
           },
           "accordion-too-little-content": {
-            "evidence": "The accordion contains four panels, and each panel contains only a single sentence providing a brief answer to a question.  There is not enough content to warrant the interaction cost.",
+            "evidence": "The accordion contains four short panels, each addressing a specific question with a single sentence. While the content is brief, the markup doesn't clearly indicate that the amount of content is minimal compared to the interaction cost.",
             "applies": true
           }
         }
@@ -1396,20 +1396,19 @@
     {
       "id": "cmp-33a5bc92fd",
       "problems": [
-        "accordion-hides-critical-content",
-        "accordion-too-little-content"
+        "accordion-hides-critical-content"
       ],
       "error": null,
-      "seconds": 2.61,
+      "seconds": 2.73,
       "answers": [
         {
           "accordion-hides-critical-content": {
-            "evidence": "The accordion contains FAQ answers about application status and process, which are crucial information for applicants, but the entire accordion is collapsed.",
+            "evidence": "The accordion contains FAQ answers regarding application status tracking, post-interview processes, and resume updates.  These are topics related to application processes that users frequently need to know. The collapsed panels obscure this information.",
             "applies": true
           },
           "accordion-too-little-content": {
-            "evidence": "Each panel contains a short paragraph answering a specific question. While the content is helpful, the lack of substantial information within each panel increases interaction cost without significantly saving space. The answers are concise but not inherently concise enough to justify the accordion format.",
-            "applies": true
+            "evidence": "The accordion has three short panels, each containing relatively brief answers to the FAQs, meaning each panel contains only a small amount of content. The markup does not clearly indicate any critical content is hidden.",
+            "applies": false
           }
         }
       ]
@@ -1417,18 +1416,19 @@
     {
       "id": "cmp-23b98f7c45",
       "problems": [
-        "button-label-unclear"
+        "button-label-unclear",
+        "modal-misused"
       ],
       "error": null,
-      "seconds": 4.33,
+      "seconds": 4.26,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal is a success message confirming the submission of a product safety complaint. This aligns with the USWDS guidance for acknowledgement before continuing, where modals are used to confirm user actions or tasks. It's not a disruptive pattern; it provides feedback without blocking further interaction.",
-            "applies": false
+            "evidence": "The modal confirms a successful submission. This is a standard success message and not a situation requiring the user to make a decision beyond acknowledging receipt. A less disruptive pattern (e.g., an alert at the top of the page) would be more suitable.",
+            "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button is labeled \u201cOK.\u201d The label is vague and doesn't clearly explain what will happen when selected. Better labels would be more descriptive, such as \u201cClose\u201d or \u201cDismiss.\u201d",
+            "evidence": "The button is labeled \u201cOK,\u201d which is not informative. It doesn't clarify what action will occur upon clicking.",
             "applies": true
           }
         }
@@ -1437,18 +1437,19 @@
     {
       "id": "cmp-f34ce57414",
       "problems": [
-        "button-label-unclear"
+        "button-label-unclear",
+        "modal-misused"
       ],
       "error": null,
-      "seconds": 2.56,
+      "seconds": 3.01,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal is used to verify identity before displaying refund status. This is a gate to access information and doesn't fit confirmation, multi-step process, or external link scenarios.",
-            "applies": false
+            "evidence": "The modal is using a modal to perform a task that could be handled more cleanly on the page. It\u2019s forcing the user to provide their SSN to verify identity before displaying refund status. This could potentially be done without a modal, perhaps with a clear inline request for SSN on the page itself.",
+            "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button label is \"Next\". This is vague and doesn't clearly indicate the action that will occur upon clicking. It could be improved with a verb, such as \"Verify identity\" or \"Continue\".",
+            "evidence": "The button label is \u201cNext,\u201d which is short and doesn\u2019t clearly explain what will happen when clicked. A clearer label would be more informative, such as \u201cVerify Identity\u201d or \u201cContinue.\u201d",
             "applies": true
           }
         }
@@ -1456,17 +1457,19 @@
     },
     {
       "id": "cmp-6679a39870",
-      "problems": [],
+      "problems": [
+        "modal-misused"
+      ],
       "error": null,
-      "seconds": 1.58,
+      "seconds": 2.63,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal is a ",
-            "applies": false
+            "evidence": "The modal\u2019s purpose is to inform the user they are leaving the official government website for an external site. This is a clear case of roadblock notice before an external link, as it prompts a decision before allowing the user to proceed.",
+            "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button labels are \u201cContinue to external site\u201d and \u201cCancel.\u201d These are clear and descriptive.",
+            "evidence": "The buttons \u201cContinue to external site\u201d and \u201cCancel\u201d are clear and explain what happens upon selection. They lead with a verb and indicate the action that will be taken.",
             "applies": false
           }
         }
@@ -1475,18 +1478,19 @@
     {
       "id": "cmp-bed2e15e1b",
       "problems": [
-        "button-label-unclear"
+        "button-label-unclear",
+        "modal-misused"
       ],
       "error": null,
-      "seconds": 2.18,
+      "seconds": 2.71,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal is a notification about a successful submission, which aligns with the USWDS guidance for acknowledgement before continuing. It confirms an action (application submission) and provides further information.",
-            "applies": false
+            "evidence": "The modal states \u201cYour passport renewal application has been successfully submitted,\u201d which is a page-level notification. Modals shouldn\u2019t be used to display success messages. This is a suitable alert at the top of the page.",
+            "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button label is \u201cOK\u201d. This is a vague label that doesn't clearly explain the action it performs.",
+            "evidence": "The button label is \u201cOK,\u201d which is vague and doesn\u2019t clearly indicate the action. A better label would be more descriptive of what happens when clicked. For example, 'Close' or 'Dismiss'.",
             "applies": true
           }
         }
@@ -1498,15 +1502,15 @@
         "button-label-unclear"
       ],
       "error": null,
-      "seconds": 2.47,
+      "seconds": 3.04,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal is a confirmation dialog for canceling an application and warns that the action cannot be undone. This matches the USWDS confirmation modal use case.",
+            "evidence": "The modal is a confirmation dialog: heading \u201cCancel your application?\u201d and description \u201cAre you sure you want to cancel your refund status application? This action cannot be undone.\u201d This matches the USWDS confirmation modal pattern for an action that may be irreversible.",
             "applies": false
           },
           "button-label-unclear": {
-            "evidence": "The modal asks, \u201cCancel your application?\u201d but the buttons are labeled \u201cYes\u201d and \u201cCancel.\u201d USWDS guidance advises clearer labels like \u201cYes, cancel\u201d and \u201cNo, don\u2019t cancel.\u201d",
+            "evidence": "The modal asks \u201cAre you sure you want to cancel your refund status application?\u201d but the buttons are labeled \u201cYes\u201d and \u201cCancel.\u201d USWDS guidance says these should be clearer, such as \u201cYes, cancel\u201d and \u201cNo, don\u2019t cancel.\u201d",
             "applies": true
           }
         }
@@ -1515,18 +1519,19 @@
     {
       "id": "cmp-cd1890b277",
       "problems": [
-        "button-label-unclear"
+        "button-label-unclear",
+        "modal-misused"
       ],
       "error": null,
-      "seconds": 2.78,
+      "seconds": 2.9,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal presents a choice of delivery methods for a tax refund. This is a confirmation step prompting a decision, consistent with the USWDS guidance on modals used for tasks requiring user attention and providing multiple options to proceed.",
-            "applies": false
+            "evidence": "The modal asks the user to select a delivery method for a refund, suggesting a decision that can affect the user's financial outcome. This matches the USWDS guidance for modals used to confirm tasks or make decisions with full user attention outside of the main workflow.",
+            "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button labels are \"OK\" and \"No\".  The USWDS guidance suggests more descriptive labels, like \"Yes, receive via direct deposit\" and \"No, send by mail\". The current labels are vague.",
+            "evidence": "The button labels \u201cOK\u201d and \u201cNo\u201d are vague and don\u2019t clearly explain the action that will occur. USWDS guidance recommends using clearer language that explains what will happen when the button is selected.",
             "applies": true
           }
         }
@@ -1535,18 +1540,19 @@
     {
       "id": "cmp-5a59e9d8df",
       "problems": [
-        "button-label-unclear"
+        "button-label-unclear",
+        "modal-misused"
       ],
       "error": null,
-      "seconds": 3.02,
+      "seconds": 3.19,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal is a confirmation dialog for canceling an application for a government data API key. This matches the USWDS confirmation modal use case, not a success/error message, multi-step process, or external-link roadblock.",
-            "applies": false
+            "evidence": "The modal is a confirmation dialog: heading \u201cCancel Application,\u201d description \u201cDo you want to cancel your application for a government data API key? All entered information will be lost.\u201d and two action buttons \u201cYes\u201d and \u201cCancel.\u201d This matches the USWDS confirmation modal pattern for an action that may be irreversible.",
+            "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The modal asks, \u201cDo you want to cancel your application for a government data API key?\u201d but the buttons are labeled \u201cYes\u201d and \u201cCancel.\u201d USWDS guidance says these should be clearer, such as \u201cYes, cancel\u201d and \u201cNo, don\u2019t cancel.\u201d",
+            "evidence": "The modal asks \u201cDo you want to cancel your application?\u201d but the buttons are labeled \u201cYes\u201d and \u201cCancel.\u201d USWDS guidance says these should be clearer, such as \u201cYes, cancel\u201d and \u201cNo, don\u2019t cancel.\u201d",
             "applies": true
           }
         }
@@ -1559,15 +1565,15 @@
         "modal-misused"
       ],
       "error": null,
-      "seconds": 3.23,
+      "seconds": 2.69,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal presents a choice between uploading documents as a single PDF or multiple files, indicating a decision that impacts the application process. This doesn't fit the typical modal usage for less disruptive patterns like alerts or confirmations. It seems to be a significant decision point during the application.",
+            "evidence": "The modal is not a confirmation, acknowledgement, or explanatory modal. Instead, it presents a choice between two submission methods, which is a flow within the application process. It\u2019s better suited to an in-line decision or a step within a multi-step process on the page.",
             "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The buttons are labeled \"OK\" and \"No.\" These labels lack clarity and don't clearly indicate the action that will be performed when selected. Better labels would be more descriptive of the choice being made (e.g., \"Upload as single PDF\" and \"Upload multiple files\").",
+            "evidence": "The button labels \u2018OK\u2019 and \u2018No\u2019 are vague and lack verbs. They don't clearly explain what action will happen upon selection.",
             "applies": true
           }
         }
@@ -1576,19 +1582,19 @@
     {
       "id": "cmp-9992a098d4",
       "problems": [
-        "button-label-unclear"
+        "modal-misused"
       ],
       "error": null,
-      "seconds": 2.52,
+      "seconds": 3.28,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal asks to 'Confirm permit renewal' and warns about a renewal fee. This is used to force the user to complete a task (bill payment) and make a decision. It matches the USWDS confirmation modal guidance.",
-            "applies": false
+            "evidence": "The modal is used to confirm a financial transaction (renewal fee). The description explicitly states that the action will charge the renewal fee. This matches the USWDS guidance for modals used to confirm tasks requiring full attention and involving potential financial consequences.",
+            "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button 'Complete renewal payment' is not clear. It would be better labeled as 'Pay renewal fee' or 'Proceed to payment'.",
-            "applies": true
+            "evidence": "The button labeled \u201cComplete renewal payment\u201d is clear, leading with a verb and explaining the action.  However, the button labeled \u201cCancel renewal\u201d is not as clear as it could be. A clearer label would be 'Cancel renewal', which is slightly better but still not as clear as some of the examples in the USWDS guidelines.",
+            "applies": false
           }
         }
       ]
@@ -1596,18 +1602,19 @@
     {
       "id": "cmp-897cda9a90",
       "problems": [
-        "button-label-unclear"
+        "button-label-unclear",
+        "modal-misused"
       ],
       "error": null,
-      "seconds": 2.62,
+      "seconds": 2.69,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal is a confirmation step: \u201cConfirm your payment\u201d with details of the payment and a warning that the transaction cannot be undone. This aligns with the USWDS confirmation modal guidance.",
-            "applies": false
+            "evidence": "The modal is used to confirm a payment, explicitly stating \u201cThis transaction cannot be undone once processed.\u201d This matches the USWDS guidance for modals that force user decisions with significant consequences.",
+            "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The buttons are labeled \u201cCancel payment\u201d and \u201cAuthorize payment.\u201d The label \u201cAuthorize payment\u201d doesn\u2019t lead with a verb, whereas \u201cConfirm your payment\u201d does. The button labels also use vague phrasing.",
+            "evidence": "The button labeled \u201cCancel payment\u201d is clear. However, the button labeled \u201cAuthorize payment\u201d is not ideal. USWDS suggests using more descriptive labels like \u201cYes, authorize payment\u201d and \u201cNo, cancel payment\u201d to avoid ambiguity.",
             "applies": true
           }
         }
@@ -1616,19 +1623,19 @@
     {
       "id": "cmp-91f7bd7cbc",
       "problems": [
-        "button-label-unclear"
+        "modal-misused"
       ],
       "error": null,
-      "seconds": 2.88,
+      "seconds": 3.01,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal is a confirmation step: \u201cConfirm your submission\u201d with options \u201cReview my details\u201d and \u201cFile this complaint.\u201d This matches USWDS confirmation modal guidance and is not a success/error message, multi-step process, or external-link roadblock.",
-            "applies": false
+            "evidence": "The modal is used to confirm a submission after providing information. The description explicitly states, \"Once you submit this complaint, you cannot edit your report,\" indicating a decision with potentially irreversible consequences. This fits the USWDS guidance for modals used to force a user to complete a task or make a decision.",
+            "applies": true
           },
           "button-label-unclear": {
-            "evidence": "The button labeled \u201cReview my details\u201d is not ideal. A more descriptive label would be better, such as \"Review Complaint Details\". The button labeled \u201cFile this complaint\u201d is good because it uses a verb.",
-            "applies": true
+            "evidence": "The button labeled \u201cFile this complaint\u201d is appropriate for the action. However, the button labeled \u201cReview my details\u201d uses the verb \u201cReview,\u201d which is less direct than options suggesting a final action, like ",
+            "applies": false
           }
         }
       ]
@@ -1636,19 +1643,19 @@
     {
       "id": "cmp-ed11c409eb",
       "problems": [
-        "modal-misused"
+        "button-label-unclear"
       ],
       "error": null,
-      "seconds": 3.75,
+      "seconds": 2.79,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal asks the user to confirm their submission of a complaint, and warns that changes cannot be made afterward. This matches the USWDS confirmation modal guidance, which states modals should be used to force the user to complete a task or make a decision that requires their full attention outside of the main workflow. The modal offers more than one option to proceed with \u201cReview my information\u201d and \u201cSubmit my complaint.\u201d",
-            "applies": true
+            "evidence": "The modal is a confirmation step: \u201cConfirm your submission\u201d with two clear choices, \u201cReview my information\u201d and \u201cSubmit my complaint.\u201d It is not a success/error message, multi-step process, or external-link roadblock.",
+            "applies": false
           },
           "button-label-unclear": {
-            "evidence": "The buttons are labeled \u201cReview my information\u201d and \u201cSubmit my complaint.\u201d The label \u201cSubmit my complaint\u201d leads with a verb and clearly describes the action. However, \u201cReview my information\u201d could be improved by using a stronger verb like \u201cEdit my information\u201d or \u201cConfirm my information\u201d.",
-            "applies": false
+            "evidence": "The button labeled \u201cReview my information\u201d is clear, but the button labeled \u201cSubmit my complaint\u201d could be more explicit. It would improve clarity to label it as \u201cSubmit Complaint\u201d or \u201cSubmit my complaint\u201d.",
+            "applies": true
           }
         }
       ]
@@ -1659,15 +1666,15 @@
         "button-label-unclear"
       ],
       "error": null,
-      "seconds": 2.78,
+      "seconds": 2.68,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal is a confirmation step, prompting the user to confirm their complaint submission and warning them that responses cannot be edited after submission. This matches the USWDS confirmation modal guidance.",
+            "evidence": "The modal is a confirmation dialog: heading \u201cConfirm your complaint submission,\u201d description \u201cOnce you submit this report, you cannot edit your responses...\u201d, and two action buttons \u201cReview my entries\u201d and \u201cSubmit safety complaint.\u201d This matches the USWDS confirmation modal pattern for an action where changes cannot be made after submission.",
             "applies": false
           },
           "button-label-unclear": {
-            "evidence": "The button labeled \"Review my entries\" is acceptable, but the button labeled \"Submit safety complaint\" is unclear. It doesn't lead with a verb like \"File\" or \"Report.\" It also isn\u2019t explicitly stating what action will occur when clicked.",
+            "evidence": "The button labeled \u201cReview my entries\u201d is vague and doesn\u2019t lead with a verb. ",
             "applies": true
           }
         }
@@ -1676,19 +1683,19 @@
     {
       "id": "cmp-e063948d61",
       "problems": [
-        "modal-misused"
+        "button-label-unclear"
       ],
       "error": null,
-      "seconds": 3.08,
+      "seconds": 3.92,
       "answers": [
         {
           "modal-misused": {
-            "evidence": "The modal is a confirmation step regarding a payment. The text explicitly states \"You are about to pay...Once confirmed, this transaction cannot be canceled.\" This aligns with the USWDS guidance for modals used to force user decisions requiring full attention, where a user should not be able to close the modal without making a selection. It is a gate to prevent accidental payments.",
-            "applies": true
+            "evidence": "The modal is a confirmation step: \u201cConfirm your payment\u201d with two clear choices, \u201cCancel payment\u201d and \u201cAuthorize payment.\u201d It is not a success/error message, multi-step process, or external-link roadblock.",
+            "applies": false
           },
           "button-label-unclear": {
-            "evidence": "The buttons are labeled \u201cCancel payment\u201d and \u201cAuthorize payment.\u201d These labels lead with verbs and clearly describe the action. \"Authorize payment\" is particularly good.",
-            "applies": false
+            "evidence": "The button labeled \u201cCancel payment\u201d is clear. However, the button labeled \u201cAuthorize payment\u201d could be clearer. USWDS recommends clearer labels indicating action words that clearly explain what will happen when the button is selected (e.g., \u201cAuthorize payment\u201d is okay, but could be ",
+            "applies": true
           }
         }
       ]

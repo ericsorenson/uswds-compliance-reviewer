@@ -726,6 +726,19 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
     found none of the `alert-type-not-in-text` or `modal-misused` problems. Those are exactly the slots with
     no worked example (no clean accordion, no flawed modal-misused or alert-type-not-in-text), so filling the
     missing slots from a bigger train run is the next lever. The extension now uses the same examples.
+  - Full train split (Dec 17): 123 of 138 examples valid; the rebuilt worked examples fill 18 of 19 slots
+    (no `alert-wrong-severity` answer matched its label). Dev: Nano found 10 of 11 and left 9–11 of 13 clean
+    examples alone over two runs; Qwen got all 24 right.
+  - Test with the 18 examples (one run each):
+
+    | System | Planted found | Clean left alone | Planted with extra findings | Median |
+    |---|---|---|---|---|
+    | Qwen3.5 4B + 18 examples | 45/46 (98%) | 30/32 (94%) | 17 | 2.0 s |
+    | Gemini Nano + 18 examples | 43/46 (93%) | 21/32 (66%) | 18 | 2.7 s |
+
+    Nano is right on every clean button and card and nearly every clean link and alert, but still wrong on
+    every clean accordion (0/3) and modal (0/6), even with a clean example of each in the prompt: there, the
+    example alone doesn't override its bias. Not yet weighed against the owner's spot-check of the judge.
 
 ---
 
@@ -877,4 +890,5 @@ widening to other issues.*
   4B found 39 of 46 planted problems and left 23 of 32 clean examples alone; Gemini Nano flagged nearly every
   clean example (6 of 32 left alone). How the answer is asked for mattered as much as the guidance itself.
   With a worked clean and flawed example per component in the prompt, Nano left 20 of 32 alone and Qwen found
-  43 of 46 and left 25 of 32 alone: retrieved examples helped the smallest model most.
+  43 of 46 and left 25 of 32 alone: retrieved examples helped the smallest model most. With examples for 18 of 19 checks: Qwen 45/46
+  and 30/32, Nano 43/46 and 21/32.
