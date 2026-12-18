@@ -51,11 +51,12 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
 - [x] LoRA test results logged in D25 and committed `model`
   - Test: LoRA 30/46 found, 29/32 clean left alone, 2.4 s; untrained 31/46, 29/32, 8.6 s; untrained + worked
     examples 43/46, 30/32. Training made it faster, not more accurate.
-- [ ] Sampling comparison on the deployed model: greedy vs. temperature vs. 5-way voting, with and without the
+- [x] Sampling comparison on the deployed model: greedy vs. temperature vs. 5-way voting, with and without the
   JSON schema; accuracy, valid-output rate, speed (Inference pipeline: "appropriate sampling method") `eval`
-- [ ] Reviewer API: a local service, `POST /review` with markup, title and heading, returning per-check findings;
+  - D27: greedy with the schema is best (test 45/46, 30/32, 2.0 s); temperature added mistakes, voting cost 5x.
+- [x] Reviewer API: a local service, `POST /review` with markup, title and heading, returning per-check findings;
   same prompt and worked examples as the eval (Environment setup: "accessible via an API endpoint") `infra`
-- [ ] Extension: "use local server" option next to on-device Gemini Nano `extension`
+- [x] Extension: "use local server" option next to on-device Gemini Nano `extension` (D26)
 - [ ] Owner spot-check of the judge, about 60 test examples (Model functionality: "thoughtful evaluation") `eval`
 - [x] Commit `eval/generated/` (training data and eval sets) for reproducibility `data`
 - [ ] Docs: architecture overview, model card, API reference, deployment and run steps, sampling write-up,

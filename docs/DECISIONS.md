@@ -44,6 +44,8 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D23 | Alerts judged only against the USWDS guidance; real alerts don't check teachers | Decided | Measured (train sample) | Evaluation design, model functionality |
 | D24 | RAG reviewer first, scored on generated, model-checked examples; LoRA compared after | Decided | Reasoning, rubric, trial | Evaluation design, model functionality |
 | D25 | LoRA on Qwen3 4B with MLX (Qwen3.5 4B couldn't be trained locally), on per-check answers from the train split | Decided | Rubric, comparison with D24 | Model functionality |
+| D26 | The reviewer as a local API, and a "local server" option in the extension | Decided | Rubric (API endpoint), D24 and D25 results | Environment setup, inference pipeline |
+| D27 | Greedy decoding with a JSON schema, one answer per component | Decided | Sampling comparison on dev and test | Inference pipeline, sampling |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -802,6 +804,57 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
     labels included the judge's second problems (35 of 71 flawed examples), so it learned to flag several
     checks at once. A second run would train on the planted check only, with worked examples in the prompt,
     and on more data.
+
+
+### D26. The reviewer as a local API, and a "local server" option in the extension
+*Dec 18 · Owner approved the plan (from the rubric review by Claude Code)*
+
+- **Question:** The rubric's top band for environment setup needs the model "accessible via an API endpoint".
+  The extension's Gemini Nano check runs inside Chrome with no API, and LM Studio and Ollama serve generic
+  model APIs, not this reviewer.
+- **Decision:** `uv run reviewer-api` (`eval/src/uswds_eval/reviewer_api.py`, FastAPI on 127.0.0.1:8787):
+  - `POST /review` takes up to 40 components (component type, markup, page title, nearest heading) and returns
+    findings: the check, its description, the model's evidence, the USWDS guidance it rests on and a link.
+    `GET /health` gives the settings in use, `GET /checks` the checks and guidance, `/docs` an interactive
+    reference generated from the request and response models.
+  - It wraps a local model server (Ollama or LM Studio) with exactly what the eval scores: the component's
+    checks and guidance (the retrieval step), the worked examples, the per-check JSON schema and optional
+    voting. Default model: Qwen3.5 4B with worked examples, the best test result (45/46 found, 30/32 clean
+    left alone, D24).
+  - It listens on 127.0.0.1 only and allows extension origins through CORS, so markup never leaves the
+    computer and the extension needs no new permission.
+- **Extension:** the popup's component panel offers "Local server" next to "On-device: Gemini Nano" when both
+  are available, defaulting to the server because it's more accurate; with the server running it also works in
+  Firefox. Components go in batches of 4 so progress moves.
+- **Why local rather than SageMaker:** the rubric accepts a local deployment; no AWS credentials go near the
+  extension; nothing costs money while idle; and the accurate model runs at about 2 s per component on the
+  laptop. A cloud endpoint would add cost and send page markup off the computer for no accuracy gain.
+- **Would change our mind:** if the course requires a cloud deployment; the API would then run unchanged in a
+  container next to a model server.
+
+### D27. Greedy decoding with a JSON schema, one answer per component
+*Dec 18 · Claude Code, from the sampling comparison (owner approved running it)*
+
+- **Question:** Which sampling method should the reviewer use (O7)?
+- **Comparison (Qwen3.5 4B with worked examples, the API's default; dev 24 examples, test 78):**
+
+  | Sampling | Dev found / clean left alone | Test found / clean left alone | Invalid answers | Median |
+  |---|---|---|---|---|
+  | **Greedy (temperature 0), JSON schema** | 11/11 · 13/13 | **45/46 · 30/32** | 0 | **2.0 s** |
+  | Temperature 0.7, JSON schema | 11/11 · 13/13 | 43/46 · 28/32 | 0 | 2.3 s |
+  | Greedy, no schema | 11/11 · 12/13 | 45/46 · 30/32 | 0 | 2.0 s |
+  | Temperature 0.7, 5 votes (majority) | 11/11 · 13/13 | 43/46 · 30/32 | 0 | 10.5 s |
+
+  Earlier, on Gemini Nano (D24): 3-vote majority made false alarms worse (6/32 to 1/32 clean left alone),
+  because Nano's errors are a steady bias, not noise. Nano's sampling can't be set outside extensions.
+- **Decision:** greedy decoding, constrained to the per-check JSON schema, one answer per component.
+  - Temperature sampling only added mistakes; voting recovered the clean examples but not the missed problems
+    and cost five times the time.
+  - The schema made no difference to accuracy here, and with worked examples the model never produced invalid
+    JSON without it. It stays on as a guarantee: it costs nothing, and the feasibility run (O7) and Nano both
+    produced unusable output without one.
+- **Would change our mind:** a model whose errors look like noise rather than bias (voting would then help),
+  or a backend without schema support (then the valid-output rate needs tracking).
 
 ---
 
