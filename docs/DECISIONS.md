@@ -43,6 +43,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D22 | Alert labels are blind to the styled type; the outcome is derived | Decided | Reasoning (anchoring), measured | Evaluation design |
 | D23 | Alerts judged only against the USWDS guidance; real alerts don't check teachers | Decided | Measured (train sample) | Evaluation design, model functionality |
 | D24 | RAG reviewer first, scored on generated, model-checked examples; LoRA compared after | Decided | Reasoning, rubric, trial | Evaluation design, model functionality |
+| D25 | LoRA on Qwen3 4B with MLX (Qwen3.5 4B couldn't be trained locally), on per-check answers from the train split | Decided | Rubric, comparison with D24 | Model functionality |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -740,6 +741,68 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
     every clean accordion (0/3) and modal (0/6), even with a clean example of each in the prompt: there, the
     example alone doesn't override its bias. Not yet weighed against the owner's spot-check of the judge.
 
+
+### D25. LoRA on Qwen3 4B with MLX, trained on per-check answers from the train split
+*Dec 18 · Owner chose the base model and targets, then the switch to Qwen3 4B (from options laid out by Claude Code)*
+
+- **Question:** How should the LoRA compared with the RAG reviewer (D24) be trained, so the comparison is fair?
+- **Decision:**
+  - **Base model: Qwen3 4B Instruct (2507)**, trained locally with Apple's MLX (`mlx-lm` 0.32.2) on the M5 Pro
+    (O5), on the bf16 weights (`mlx-community/Qwen3-4B-Instruct-2507-bf16`).
+    - The owner first chose Qwen3.5 4B, the prompted reviewer's model. It couldn't be trained here: in
+      training, `mlx-lm` runs Qwen3.5's linear-attention ("gated delta") layers as a token-by-token loop
+      instead of its GPU kernel (`use_kernel=not self.training`), keeping a large state per token per layer.
+      At about 1,400 tokens per example that ran out of the GPU's memory even with LoRA on only the top 8
+      layers and batch 1.
+    - Qwen3 4B is the same size with standard attention. Its untrained copy is scored with the same prompt,
+      so "before and after training" stays like-for-like; the Qwen3.5 scores remain as the best prompted
+      model.
+  - **Targets: per-check answers in the reviewer's exact format**, so the trained model runs through the same
+    `rag-eval` and could drop into the extension. Which checks apply comes from the judge-confirmed label
+    (the planted problem plus any second problem the judge also found; 35 of 71 flawed examples have one).
+    The evidence sentence per check is written by the teacher (Gemma 4 31B, reasoning off) with the answer
+    given, so it explains the label rather than deciding it (`uv run lora-data`).
+  - **Data:** the 123 judge-confirmed train examples (52 clean, 71 flawed); a seeded 12 held out as valid for
+    the loss only. Train shares no scenario with dev or test.
+  - **Prompt during training:** the reviewer's system prompt with its checks and guidance, without worked
+    examples (O10 option 3, guidance plus fine-tuning).
+  - **Settings (`eval/lora/config.yaml`):** LoRA on all layers, rank 16, scale 20, dropout 0.05, AdamW at
+    1e-4, effective batch 4 (batch 1 with 4-step accumulation), about 3 passes,
+    loss on the answers only.
+- **Fair comparison:** the untrained Qwen3 4B (bf16) is scored through the same server and prompt as the
+  LoRA, with and without worked examples, so "before and after training" differ only in the adapter.
+- **Would change our mind:** if the LoRA doesn't beat the untrained bf16 model given the same prompt, or
+  only matches the prompted model with worked examples, training isn't earning its place for this task
+  (D21's condition).
+- **Known limits:** 111 training examples is small; the judge's labels are not yet checked against the
+  owner's spot-check; the generated markup is cleaner than real pages.
+- **Training (Dec 18):** 333 steps (about 3 passes) in about 10 minutes on the M5 Pro, batch 1 with 4-step
+  accumulation. Validation loss fell from 3.11 to 0.32 at the last step (0.53 after one pass), so the final
+  adapter was used. Merged into the base model and served by LM Studio as `uswds-reviewer-qwen3-4b-lora`.
+- **Results (Dec 18, same prompt and server for every row; 78 judge-confirmed test examples, 46 planted, 32
+  clean):**
+
+  | Qwen3 4B (bf16, LM Studio) | Planted found | Clean left alone | Planted with extra findings | Median |
+  |---|---|---|---|---|
+  | Untrained | 31/46 (67%) | 29/32 (91%) | 21 | 8.6 s |
+  | **LoRA** | 30/46 (65%) | 29/32 (91%) | 25 | **2.4 s** |
+  | Untrained + 18 worked examples | **43/46 (93%)** | **30/32 (94%)** | 15 | 4.8 s |
+  | *Reference: Qwen3.5 4B + examples (Ollama, D24)* | 45/46 (98%) | 30/32 (94%) | 17 | 2.0 s |
+
+  Dev (24 examples) agreed: untrained 7/11 and 13/13, LoRA 8/11 and 11/13, untrained with examples 9/11 and
+  13/13; LoRA with examples was worst (7/11, 7/13), as it was trained without them.
+- **What it shows:**
+  - **Training didn't make the model more accurate; it made it faster.** The LoRA learned the short answer
+    style (2.4 s against 8.6 s per component, about 3.5 times faster) but not better judgment.
+  - **Retrieved worked examples beat fine-tuning by far** on the same model (43 against 30 of 46 found).
+    This is D25's "would change our mind" condition: for this task and data size, training isn't earning its
+    place on accuracy. It's the clearest O10 result.
+  - **The LoRA mixes up which check applies.** It found none of the `alert-wrong-severity` (0/4) or modal
+    `button-label-unclear` (0/4) problems and added more second findings (25 of 46). A likely cause: the
+    labels included the judge's second problems (35 of 71 flawed examples), so it learned to flag several
+    checks at once. A second run would train on the planted check only, with worked examples in the prompt,
+    and on more data.
+
 ---
 
 ## Open
@@ -892,3 +955,6 @@ widening to other issues.*
   With a worked clean and flawed example per component in the prompt, Nano left 20 of 32 alone and Qwen found
   43 of 46 and left 25 of 32 alone: retrieved examples helped the smallest model most. With examples for 18 of 19 checks: Qwen 45/46
   and 30/32, Nano 43/46 and 21/32.
+- **Options 1–3 compared (Dec 18, D25, Qwen3 4B, test):** guidance in the prompt only, 31/46 found and 29/32
+  clean left alone; guidance plus a LoRA, 30/46 and 29/32 but 3.5 times faster; guidance plus retrieved worked
+  examples, 43/46 and 30/32. At this data size, examples in the prompt beat fine-tuning on accuracy.

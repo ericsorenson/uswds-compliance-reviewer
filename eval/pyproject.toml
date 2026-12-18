@@ -29,6 +29,7 @@ spot-check = "uswds_eval.spot_check:main"
 rag-eval = "uswds_eval.rag_eval:main"
 rag-export = "uswds_eval.component_generate:export_prompts"
 rag-examples = "uswds_eval.rag_examples:main"
+lora-data = "uswds_eval.lora_data:main"
 
 [tool.ruff]
 line-length = 120
@@ -43,4 +44,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "ruff>=0.17.6",
+]
+train = [
+    "mlx-lm>=0.32.2",
 ]

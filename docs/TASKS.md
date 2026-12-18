@@ -45,7 +45,33 @@ Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
 
 ---
 
-## RAG reviewer track (D24, current focus)
+## Finish line (Dec 18–21, current focus)
+Checked against the rubric on Dec 18. Order matters: each item feeds the docs and the demo.
+
+- [x] LoRA test results logged in D25 and committed `model`
+  - Test: LoRA 30/46 found, 29/32 clean left alone, 2.4 s; untrained 31/46, 29/32, 8.6 s; untrained + worked
+    examples 43/46, 30/32. Training made it faster, not more accurate.
+- [ ] Sampling comparison on the deployed model: greedy vs. temperature vs. 5-way voting, with and without the
+  JSON schema; accuracy, valid-output rate, speed (Inference pipeline: "appropriate sampling method") `eval`
+- [ ] Reviewer API: a local service, `POST /review` with markup, title and heading, returning per-check findings;
+  same prompt and worked examples as the eval (Environment setup: "accessible via an API endpoint") `infra`
+- [ ] Extension: "use local server" option next to on-device Gemini Nano `extension`
+- [ ] Owner spot-check of the judge, about 60 test examples (Model functionality: "thoughtful evaluation") `eval`
+- [x] Commit `eval/generated/` (training data and eval sets) for reproducibility `data`
+- [ ] Docs: architecture overview, model card, API reference, deployment and run steps, sampling write-up,
+  evaluation results; README entry point (Technical documentation) `docs`
+- [ ] Demo: script (axe next to the extension on a real page, Nano vs. API), rehearsal, backup video `docs`
+- [ ] Decide: drop the axe-core slice (show axe separately in the demo)
+- **Done when:** every rubric area has its evidence in the docs and the demo is recorded
+
+| Day | Work |
+|---|---|
+| Dec 18 | LoRA test results; sampling comparison; start the reviewer API |
+| Dec 19 | Finish the API and the extension's server option; owner spot-check; start the docs |
+| Dec 20 | Finish the docs; demo script, rehearsal, backup video |
+| Dec 21 | Buffer and submit |
+
+## RAG reviewer track (D24, done Dec 18)
 - [x] Gemini Nano alert check in the popup, prototype (O9 option 2)
 - [ ] Owner tries **Check components** on `extension/test-pages/ai-components.html`
 - [x] Checks for six components from the taxonomy's judgment issues (`eval/guidance/checks.json`)
@@ -67,8 +93,8 @@ Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
 - [x] Re-run test with the 18 worked examples
   - Dec 17: Qwen 45/46 found, 30/32 clean left alone; Nano 43/46, 21/32 (clean accordions and modals 0/9).
 - [x] Extension: six-component check in place of the alert-only prototype
-- [ ] Commit the RAG track work (generator, spot-check, rag-eval, extension check, D24); `eval/generated/` undecided
-- [ ] LoRA comparison on the same eval, fixed slot about Dec 19–20 (train split from the same generator)
+- [x] Commit the RAG track work (generator, spot-check, rag-eval, extension check, D24)
+- [x] LoRA comparison on the same eval (D25)
 - **Done when:** Nano's scores per check on the test set, with judge agreement, are in the docs
 
 ## Model track (the original Week 1 plan)
