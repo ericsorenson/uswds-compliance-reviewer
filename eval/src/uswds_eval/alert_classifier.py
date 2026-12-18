@@ -1,5 +1,8 @@
 """Baseline for `alert-wrong-severity` with no LLM: a text classifier that predicts an alert's type (D21, option 5).
 
+Historical (D21): produced baselines/alert-classifier-dev.json. Not part of the current pipeline
+(docs/DEPLOYMENT.md).
+
 Trained on real alerts from training-split sites, using the type each site gave the alert as the label. Those
 labels are noisy (some real alerts have the wrong type, which is the point of the issue), but most are right.
 Sister-site copies of the same text are kept once.
@@ -10,7 +13,7 @@ labeled "correct" is a false positive, and "acceptable" alerts count either way 
 
 Usage (from eval/):
     uv run alert-classifier          # cross-validate on train, then score on dev
-Writes baselines/alert-classifier-dev.json. The test split is scored only at milestones.
+Writes baselines/alert-classifier-dev.json. Scores the dev split only.
 """
 
 import json
@@ -24,11 +27,10 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold, cross_val_predict
 from sklearn.pipeline import make_pipeline
 
-from .alerts import ALERTS_JSON, TYPES
+from .alerts import ALERTS_JSON, TYPES, _normalize
 from .label import LABELS_JSON, load_labels
-from .paths import EVAL_DIR
+from .paths import BASELINES_DIR, EVAL_DIR
 
-OUT_DIR = EVAL_DIR / "baselines"
 THRESHOLDS = (0.1, 0.2, 0.3, 0.4, 0.5)
 _SKIP = {"script", "style", "svg", "noscript"}
 
@@ -59,10 +61,6 @@ def alert_text(alert: dict) -> str:
     parser.feed(alert["html"])
     body = re.sub(r"\s+", " ", " ".join(parser.words)).strip()
     return f"{alert['heading'] or ''} {body}".strip()
-
-
-def _normalize(text: str) -> str:
-    return re.sub(r"[^a-z]+", " ", text.lower()).strip()
 
 
 def training_set(alerts: list[dict]) -> list[dict]:
@@ -153,8 +151,8 @@ def main() -> None:
         )
         print(f"| {t} | {hits}/{len(wrong)} | {false_pos}/{len(correct)} |")
 
-    OUT_DIR.mkdir(exist_ok=True)
-    out = OUT_DIR / "alert-classifier-dev.json"
+    BASELINES_DIR.mkdir(exist_ok=True)
+    out = BASELINES_DIR / "alert-classifier-dev.json"
     out.write_text(
         json.dumps(
             {

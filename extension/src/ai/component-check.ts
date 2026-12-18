@@ -1,6 +1,7 @@
-/** The on-device AI check's prompts and findings (D24). The prompts come from the eval harness (`uv run rag-export`,
- * copied by `npm run generate:guidance`), so the extension asks exactly what the eval measured: each component's
- * judgment checks, with the USWDS guidance they rest on, looked up by component. */
+/** The AI review's prompts, findings and result types (D24), shared by Gemini Nano (nano.ts) and the reviewer
+ * server (server.ts). The prompts come from the eval harness (`uv run rag-export`, copied by
+ * `npm run generate:guidance`), so the extension asks exactly what the eval measured: each component's judgment
+ * checks, with the USWDS guidance they rest on, looked up by component. */
 
 import type { Component, ComponentContext } from './components';
 import prompts from './rag-prompts.json';
@@ -71,24 +72,32 @@ export interface AiFinding {
   url: string;
 }
 
+export interface CheckProgress {
+  onDownload?: (fraction: number) => void;
+  onComponent?: (done: number, total: number) => void;
+}
+
+/** What either AI engine returns for one review of the page. */
+export interface CheckResult {
+  findings: AiFinding[];
+  checked: number;
+  /** Components that couldn't be reviewed (the model's answer failed or the request did). */
+  failed: number;
+  seconds: number;
+}
+
 export function componentUrl(component: Component): string {
   return `https://designsystem.digital.gov/components/${component}/`;
 }
 
+/** A finding for one of the component's checks, or null if the extension doesn't know that check id. */
+export function aiFinding(context: ComponentContext, checkId: string, reason: string): AiFinding | null {
+  const check = promptFor(context.component).checks.find((c) => c.id === checkId);
+  return check
+    ? { index: context.index, component: context.component, check, reason, url: componentUrl(context.component) }
+    : null;
+}
+
 export function findingsFor(context: ComponentContext, answer: Answer): AiFinding[] {
-  const checks = promptFor(context.component).checks;
-  return answer.problems.flatMap((id) => {
-    const check = checks.find((c) => c.id === id);
-    return check
-      ? [
-          {
-            index: context.index,
-            component: context.component,
-            check,
-            reason: answer.reasons[id] ?? '',
-            url: componentUrl(context.component),
-          },
-        ]
-      : [];
-  });
+  return answer.problems.flatMap((id) => aiFinding(context, id, answer.reasons[id] ?? '') ?? []);
 }

@@ -1,9 +1,10 @@
 """Scores the RAG reviewer (D24) on the generated component examples: Gemini Nano in real Chrome, and local models
 with the same prompt for comparison.
 
-Every system gets the same instructions the judge got (`component_generate.checks_prompt`: the component's checks
-with their USWDS guidance, looked up by component) and the same JSON answer schema. Only judge-confirmed
-examples are scored.
+Every system gets the same instructions: the component's checks with their USWDS guidance, looked up by component
+(`component_generate.checks_body`), and a JSON answer schema. The default `--prompt per-check` is the deployed
+reviewer's (`reviewer_prompt`, `reviewer_schema`); `list` and `reason-first` are the earlier variants (O10). Only
+judge-confirmed examples are scored.
 
     recall           planted examples where the system flagged the planted issue, per check
     clean accuracy   clean examples where the system flagged nothing, per component
@@ -13,13 +14,14 @@ Systems:
     nano                       Gemini Nano through Chrome's Prompt API. Starts your installed Chrome with its own
                                profile (eval/.chrome-nano), connects over the DevTools protocol, and calls the API
                                from a local page. The first run downloads the model into that profile.
-    ollama:<model>             e.g. ollama:qwen3.5:4b (the planned LoRA base)
+    ollama:<model>             e.g. ollama:qwen3.5:4b (the shipped reviewer model, D26)
     lmstudio:<model>           e.g. lmstudio:google/gemma-4-31b
 
 Usage (from eval/):
     uv run rag-eval --split dev --systems nano ollama:qwen3.5:4b
     uv run rag-eval --probe        # just check that Chrome's model is available (and download it if needed)
-Writes eval/baselines/rag-<split>-<system>.json.
+Writes eval/baselines/rag-<split>-<system><settings>.json, where <settings> names the prompt, examples,
+temperature and votes when they aren't the defaults (e.g. -per-check-examples-t0.7-vote5).
 """
 
 import argparse
@@ -28,30 +30,30 @@ import re
 import subprocess
 import threading
 import time
-from collections import Counter, defaultdict
+from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import httpx
 
-from .alert_classifier import OUT_DIR
-from .alert_generate import GENERATED_DIR
 from .component_generate import (
     answer_schema,
+    checks_body,
     checks_by_component,
     checks_prompt,
+    majority,
     review_prompt,
-    reviewer_problems,
     reviewer_prompt,
     reviewer_schema,
 )
-from .paths import EVAL_DIR
+from .paths import BASELINES_DIR, EVAL_DIR, GENERATED_DIR
 from .rag_examples import load_examples
 
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 PROFILE = EVAL_DIR / ".chrome-nano"
 CDP_PORT = 9333
 PAGE_PORT = 8796
+MODEL_DOWNLOAD_LIMIT = 60 * 60  # seconds; the first download is a few GB
 
 # The page Chrome loads. The Prompt API works on ordinary web pages from Chrome 148 (extensions from 138); one
 # base session per component (its checks as the system prompt), cloned per example so examples don't share
@@ -79,6 +81,14 @@ class Nano:
 
         self.server = ThreadingHTTPServer(("127.0.0.1", PAGE_PORT), Page)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.chrome = self.playwright = None
+        try:
+            return self._start(sync_playwright)
+        except BaseException:  # don't leave Chrome and the page server running (the next run needs the port)
+            self.__exit__()
+            raise
+
+    def _start(self, sync_playwright):
         # Our own Chrome launch, not Playwright's: Playwright's defaults turn off component updates and background
         # networking, which the on-device model download needs.
         self.chrome = subprocess.Popen(
@@ -119,7 +129,12 @@ class Nano:
         if state != "available":
             self.page.click("#start")  # a real click: the download needs user activation
             last = -1
+            deadline = time.monotonic() + MODEL_DOWNLOAD_LIMIT
             while self.page.evaluate("window.availability()") != "available":
+                if time.monotonic() > deadline:
+                    raise RuntimeError(
+                        f"Chrome's model didn't finish downloading in {MODEL_DOWNLOAD_LIMIT // 60} minutes"
+                    )
                 progress = self.page.evaluate("window.progress")
                 if progress is not None and int(progress * 100) != last:
                     last = int(progress * 100)
@@ -127,7 +142,8 @@ class Nano:
                 time.sleep(2)
             print("Chrome's model: available", flush=True)
 
-    def ask(self, system: str, user: str, schema: dict, examples: list[dict] = ()) -> str:
+    def ask(self, system: str, user: str, schema: dict, examples: list[dict] = (), seed: int = 0) -> str:
+        # Chrome's Prompt API can't be seeded: `seed` is accepted (and ignored) so every system is called alike.
         return self.page.evaluate("([s, u, j, e]) => window.review(s, u, j, e)", [system, user, schema, list(examples)])
 
     @property
@@ -135,8 +151,10 @@ class Nano:
         return self.page.evaluate("window.sampling || null")
 
     def __exit__(self, *exc) -> None:
-        self.playwright.stop()
-        self.chrome.terminate()
+        if self.playwright:
+            self.playwright.stop()
+        if self.chrome:
+            self.chrome.terminate()
         self.server.shutdown()
 
 
@@ -193,14 +211,6 @@ class Local:
         self.client.close()
 
 
-LIST_ENDING = "Answer with the ids of the problems this"
-
-
-def _instructions(component: str, checks: list[dict], ending: str) -> str:
-    base = checks_prompt(component, checks)
-    return base[: base.index(LIST_ENDING)] + ending
-
-
 def _variant_list(component: str, checks: list[dict]) -> tuple[str, dict]:
     return checks_prompt(component, checks), answer_schema(checks)
 
@@ -213,7 +223,7 @@ def _variant_reason_first(component: str, checks: list[dict]) -> tuple[str, dict
     schema = answer_schema(checks)
     schema["properties"] = {"reason": schema["properties"]["reason"], "problems": schema["properties"]["problems"]}
     schema["required"] = ["reason", "problems"]
-    return _instructions(component, checks, ending), schema
+    return checks_body(component, checks) + ending, schema
 
 
 def _variant_per_check(component: str, checks: list[dict]) -> tuple[str, dict]:
@@ -247,27 +257,29 @@ def run(
     results = []
     for n, item in enumerate(items, 1):
         checks = by_component[item["component"]]
-        allowed = {c["id"] for c in checks}
         start = time.perf_counter()
         instructions, schema = VARIANTS[variant](item["component"], checks)
         answers, errors = [], []
         for vote in range(votes):
             try:
                 shots = (examples or {}).get(item["component"], [])
-                raw = (
-                    system.ask(instructions, review_prompt(item), schema, shots, seed=vote)
-                    if isinstance(system, Local)
-                    else system.ask(instructions, review_prompt(item), schema, shots)
-                )
+                raw = system.ask(instructions, review_prompt(item), schema, shots, seed=vote)
                 answers.append(parse_answer(raw, checks))
             except Exception as exc:  # a failed answer is a missing vote; all failed is scored as a miss
                 errors.append(f"{type(exc).__name__}: {exc}"[:300])
-        error, problems = (errors[0] if errors and not answers else None), None
-        if answers:
-            counts = Counter(p for a in answers for p in set(reviewer_problems(a)) & allowed)
-            problems = sorted(p for p, c in counts.items() if c > votes / 2)
+        error = errors[0] if errors and not answers else None
+        problems = majority(answers, checks, votes) if answers else None
         seconds = round(time.perf_counter() - start, 2)
-        results.append({"id": item["id"], "problems": problems, "error": error, "seconds": seconds, "answers": answers})
+        results.append(
+            {
+                "id": item["id"],
+                "problems": problems,
+                "error": error,
+                "failed_votes": len(errors),
+                "seconds": seconds,
+                "answers": answers,
+            }
+        )
         mark = "ERR" if error else ("hit " if item["check"] in (problems or []) else "    ")
         print(
             f"  [{n}/{len(items)}] {seconds:6.1f}s {item['component']:<9} {item['check'] or 'clean':<34} {mark}"
@@ -332,7 +344,7 @@ def main() -> None:
         i for i in json.loads((GENERATED_DIR / f"components-{args.split}.json").read_text())["items"] if i["valid"]
     ]
     items = items[: args.limit] if args.limit else items
-    OUT_DIR.mkdir(exist_ok=True)
+    BASELINES_DIR.mkdir(exist_ok=True)
     for name in args.systems:
         print(f"\n{name} ({args.prompt}) on {len(items)} judge-confirmed {args.split} examples", flush=True)
         system = (
@@ -361,7 +373,7 @@ def main() -> None:
             + ("-noschema" if args.no_schema else "")
             + (f"-vote{args.votes}" if args.votes > 1 else "")
         )
-        out = OUT_DIR / f"rag-{args.split}-{slug}{suffix}.json"
+        out = BASELINES_DIR / f"rag-{args.split}-{slug}{suffix}.json"
         out.write_text(
             json.dumps(
                 {

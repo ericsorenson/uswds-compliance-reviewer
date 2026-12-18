@@ -1,4 +1,8 @@
-"""Test cases: small HTML snippets labeled with the taxonomy issues they contain."""
+"""Test cases: small HTML snippets labeled with the taxonomy issues they contain.
+
+Historical (D8): part of the feasibility harness (`uv run feasibility`), whose results in feasibility/results/ the
+decision log cites. Not part of the current pipeline (docs/DEPLOYMENT.md).
+"""
 
 import json
 from dataclasses import dataclass

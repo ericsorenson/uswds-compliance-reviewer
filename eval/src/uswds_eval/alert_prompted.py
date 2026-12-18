@@ -1,5 +1,8 @@
 """Prompted base-model baseline for `alert-wrong-severity` (D21 option 1; also answers O10).
 
+Historical (D21, D23): produced baselines/alert-prompted-dev-*.json. Not part of the current pipeline
+(docs/DEPLOYMENT.md); its model settings are frozen to match those results (`rag_eval.Local` is the current client).
+
 A small local model, with no fine-tuning, reads an alert's visible text and page context plus the USWDS
 guidance on alert types, and names the type that fits best (and any others that would be reasonable). The
 outcome is derived exactly as for the student's labels (`label.outcome`): the model "flags" an alert when the
@@ -25,9 +28,11 @@ from collections import Counter
 
 import httpx
 
-from .alert_classifier import OUT_DIR, alert_text
+from .alert_classifier import alert_text
 from .alerts import ALERTS_JSON, TYPES
-from .label import LABELS_JSON, _guidance, load_labels, outcome
+from .guidance import load_guidance
+from .label import GUIDANCE_IDS, LABELS_JSON, load_labels, outcome
+from .paths import BASELINES_DIR
 
 DEFAULT_MODELS = ("qwen3.5:4b", "llama3.2:3b", "ministral-3:3b", "qwen2.5-coder:3b")
 LMSTUDIO_PREFIX = "lmstudio:"
@@ -45,7 +50,7 @@ Reply in JSON with:
 
 
 def system_prompt() -> str:
-    return SYSTEM.format(guidance="\n\n".join(f"{g['title']}\n{g['text']}" for g in _guidance()))
+    return SYSTEM.format(guidance="\n\n".join(f"{g['title']}\n{g['text']}" for g in load_guidance(GUIDANCE_IDS)))
 
 
 def user_prompt(alert: dict) -> str:
@@ -172,7 +177,7 @@ def main() -> None:
     alerts = {a["id"]: a for a in json.loads(ALERTS_JSON.read_text())["alerts"]}
     labels = {k: v for k, v in load_labels(LABELS_JSON)["labels"].items() if v["split"] == "dev"}
     print(f"Dev alerts: {len(labels)}, student outcomes {dict(Counter(v['outcome'] for v in labels.values()))}\n")
-    OUT_DIR.mkdir(exist_ok=True)
+    BASELINES_DIR.mkdir(exist_ok=True)
     print("| Model | Valid output | Best type = student's | Wrong caught | Correct flagged | Median latency |")
     print("|---|---|---|---|---|---|")
     clients = {  # long timeout: the first call loads the model
@@ -182,7 +187,7 @@ def main() -> None:
     for model in args.models.split(","):
         result = run(clients, model, alerts, labels) | {"system_prompt": system_prompt()}
         name = model.removeprefix(LMSTUDIO_PREFIX).replace(":", "_").replace("/", "_")
-        (OUT_DIR / f"alert-prompted-dev-{name}.json").write_text(
+        (BASELINES_DIR / f"alert-prompted-dev-{name}.json").write_text(
             json.dumps(result, indent=2, ensure_ascii=False) + "\n"
         )
         s = result["summary"]

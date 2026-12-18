@@ -1,4 +1,9 @@
-"""LLM systems under test. All of them get the same prompt and must return the same JSON shape."""
+"""LLM systems under test. All of them get the same prompt and must return the same JSON shape.
+
+Historical (D8): part of the feasibility harness (`uv run feasibility`), whose results in feasibility/results/ the
+decision log cites. Not part of the current pipeline (docs/DEPLOYMENT.md). The current reviewer's
+model client is `rag_eval.Local`; this one's settings are frozen to match the committed results.
+"""
 
 import json
 import time

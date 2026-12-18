@@ -2,6 +2,8 @@
 2.0 or 3.0) or unknown (never a USWDS class). Uses the same class lists as the extension's rules and
 the rendered snapshots saved by `uv run survey`; no network access.
 
+Historical (D20): produced realworld/class-audit.{json,md}. Not part of the current pipeline (docs/DEPLOYMENT.md).
+
 Usage (from eval/):
     uv run class-audit     # writes realworld/class-audit.json and realworld/class-audit.md
 """
@@ -31,9 +33,15 @@ class _ClassCollector(HTMLParser):
                 self.classes.update({c for c in value.split() if USA_CLASS.match(c)})
 
 
+def _survey_snapshots(site_dir) -> list:
+    """The survey's pages (0-home.html, 1.html, 2.html), not the crawl's c01.html… saved later in the same folder:
+    the audit's cited numbers (D20) come from the survey's pages only."""
+    return list(site_dir.glob("[0-9]*.html"))
+
+
 def audit_site(site_dir) -> dict:
     classes: Counter[str] = Counter()
-    for snapshot in sorted(site_dir.glob("*.html")):
+    for snapshot in sorted(_survey_snapshots(site_dir)):
         collector = _ClassCollector()
         collector.feed(snapshot.read_text(errors="replace"))
         classes.update(collector.classes)
@@ -41,7 +49,7 @@ def audit_site(site_dir) -> dict:
     unknown = {c: n for c, n in classes.items() if c not in KNOWN and c not in DEPRECATED}
     return {
         "site": site_dir.name,
-        "pages": len(list(site_dir.glob("*.html"))),
+        "pages": len(_survey_snapshots(site_dir)),
         "usa_classes": len(classes),
         "deprecated": dict(sorted(deprecated.items(), key=lambda kv: -kv[1])),
         "unknown": dict(sorted(unknown.items(), key=lambda kv: -kv[1])),

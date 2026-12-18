@@ -1,4 +1,8 @@
-"""The common shape every system under test returns for one case."""
+"""The common shape every system under test returns for one case.
+
+Historical (D8): part of the feasibility harness (`uv run feasibility`), whose results in feasibility/results/ the
+decision log cites. Not part of the current pipeline (docs/DEPLOYMENT.md).
+"""
 
 from dataclasses import dataclass, field
 from typing import Any, Protocol

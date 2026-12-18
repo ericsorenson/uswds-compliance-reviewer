@@ -1,6 +1,9 @@
 # LoRA for the USWDS component reviewer (D25). Run from eval/:
 #   uv run --group train python -m mlx_lm lora --config lora/config.yaml
 # Data: `uv run lora-data` (train split, judge-confirmed labels, per-check answers in the reviewer's format).
+# For the planted-only run (`lora-data --labels planted`), set data: generated/lora-planted and a new adapter_path.
+# iters and the eval/save interval depend on the data size: iters ~ 3 x (lines in train.jsonl), interval ~ a third
+# of a pass.
 model: mlx-community/Qwen3-4B-Instruct-2507-bf16   # Qwen3.5 4B ran out of memory in training (D25)
 train: true
 data: generated/lora
@@ -15,10 +18,10 @@ lora_parameters:
 optimizer: adamw
 learning_rate: 1.0e-4
 batch_size: 1
-grad_accumulation_steps: 4   # effective batch 4; batch 2 ran out of GPU memory on Qwen3.5
-iters: 333                 # about 3 passes over 111 training examples (batch 1)
+grad_accumulation_steps: 4   # effective batch 4; batch 2 ran out of GPU memory (on Qwen3.5, before the switch)
+iters: 333                 # about 3 passes over the 111 training examples (batch 1)
 steps_per_report: 10
-steps_per_eval: 37
+steps_per_eval: 37         # a third of a pass
 val_batches: -1            # the whole valid set
 save_every: 37
 max_seq_length: 2048

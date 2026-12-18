@@ -2,6 +2,9 @@
 which components they use. Visits each homepage plus up to two same-site linked pages, one page at a
 time, respecting robots.txt. Saves rendered HTML snapshots for later snippet extraction.
 
+Historical (D9): produced realworld/survey.json and the snapshots crawl, alerts and class-audit read. Not part of
+the current pipeline (docs/DEPLOYMENT.md).
+
 Usage (from eval/):
     uv run survey                 # all sites
     uv run survey --limit 3       # first 3 sites, to try it out

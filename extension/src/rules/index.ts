@@ -5,7 +5,7 @@ import { buttonRule } from './button';
 import { cardRule } from './card';
 import { colorRule } from './color';
 import { formLabelRule } from './form-label';
-import type { ElementFinding, Rule } from './types';
+import { type ElementFinding, type Rule, SEVERITY_ORDER } from './types';
 import { unknownClassRule } from './unknown-class';
 
 export const rules: Rule[] = [
@@ -17,8 +17,6 @@ export const rules: Rule[] = [
   colorRule,
   formLabelRule,
 ];
-
-const SEVERITY_ORDER = { error: 0, warning: 1, notice: 2 } as const;
 
 function byPriority(a: ElementFinding, b: ElementFinding): number {
   const bySeverity = SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity];

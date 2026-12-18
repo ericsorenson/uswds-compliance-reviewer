@@ -1,10 +1,10 @@
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { collectComponents } from '../ai/components';
-import type { ComponentsResult, FocusResult, PopupMessage, ScanResult } from '../lib/messages';
+import type { ComponentsResult, FocusResult, PanelMessage, ScanResult } from '../lib/messages';
 import { cssSelector } from '../lib/selector';
 import { scanPage } from '../rules';
-import type { ElementFinding } from '../rules/types';
+import { type ElementFinding, SEVERITY_ORDER, type Severity } from '../rules/types';
 
 const ATTR = 'data-uswds-reviewer';
 const FOCUS_ATTR = 'data-uswds-reviewer-focus';
@@ -29,7 +29,7 @@ declare global {
 }
 
 export default defineContentScript({
-  // Injected by the side panel with scripting.executeScript when the user clicks Scan, never
+  // Injected by the side panel with scripting.executeScript when the user clicks "Check this page", never
   // automatically, so the extension needs no host permissions.
   registration: 'runtime',
   main() {
@@ -55,11 +55,10 @@ export default defineContentScript({
 
     function highlight(findings: ElementFinding[]) {
       addStyles();
-      const rank = { error: 0, warning: 1, notice: 2 } as const;
       for (const finding of findings) {
         // An element with several findings is outlined for the most severe one.
-        const existing = finding.element.getAttribute(ATTR) as keyof typeof rank | null;
-        if (!existing || rank[finding.severity] < rank[existing]) {
+        const existing = finding.element.getAttribute(ATTR) as Severity | null;
+        if (!existing || SEVERITY_ORDER[finding.severity] < SEVERITY_ORDER[existing]) {
           finding.element.setAttribute(ATTR, finding.severity);
         }
       }
@@ -98,7 +97,7 @@ export default defineContentScript({
     // Respond via sendResponse: returning a Promise from the listener is not supported in every
     // browser. For the asynchronous scan (axe-core is async), returning true keeps the channel open
     // until sendResponse is called.
-    browser.runtime.onMessage.addListener((message: PopupMessage, _sender, sendResponse) => {
+    browser.runtime.onMessage.addListener((message: PanelMessage, _sender, sendResponse) => {
       switch (message.type) {
         case 'scan':
           scan().then(sendResponse, (error: unknown) => {

@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import type { ComponentsResult, FocusResult, PopupMessage, ScanResult } from '../src/lib/messages';
+import type { ComponentsResult, FocusResult, PanelMessage, ScanResult } from '../src/lib/messages';
 
 // Loads the built content script into the test page with a minimal stand-in for the
 // extension messaging API, then drives it the way the side panel does. This checks the real
@@ -35,7 +35,7 @@ async function loadScanner(page: Page) {
   await page.addScriptTag({ path: SCANNER });
 }
 
-function send<T>(page: Page, message: PopupMessage): Promise<T> {
+function send<T>(page: Page, message: PanelMessage): Promise<T> {
   return page.evaluate((m) => (window as unknown as TestWindow).__send(m), message) as Promise<T>;
 }
 

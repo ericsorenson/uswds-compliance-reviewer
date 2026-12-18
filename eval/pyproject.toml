@@ -16,9 +16,18 @@ dependencies = [
 ]
 
 [project.scripts]
+# Current pipeline (docs/DEPLOYMENT.md, docs/EVALUATION.md).
+guidance = "uswds_eval.guidance:main"
+component-generate = "uswds_eval.component_generate:main"
+spot-check = "uswds_eval.spot_check:main"
+rag-examples = "uswds_eval.rag_examples:main"
+rag-export = "uswds_eval.component_generate:export_prompts"
+rag-eval = "uswds_eval.rag_eval:main"
+lora-data = "uswds_eval.lora_data:main"
+reviewer-api = "uswds_eval.reviewer_api:main"
+# Earlier phases (docs/DECISIONS.md D8-D23): kept to reproduce the results the decision log cites.
 feasibility = "uswds_eval.feasibility:main"
 survey = "uswds_eval.survey:main"
-guidance = "uswds_eval.guidance:main"
 class-audit = "uswds_eval.class_audit:main"
 alerts = "uswds_eval.alerts:main"
 crawl = "uswds_eval.crawl:main"
@@ -26,13 +35,6 @@ label = "uswds_eval.label:main"
 alert-classifier = "uswds_eval.alert_classifier:main"
 alert-prompted = "uswds_eval.alert_prompted:main"
 alert-generate = "uswds_eval.alert_generate:main"
-component-generate = "uswds_eval.component_generate:main"
-spot-check = "uswds_eval.spot_check:main"
-rag-eval = "uswds_eval.rag_eval:main"
-rag-export = "uswds_eval.component_generate:export_prompts"
-rag-examples = "uswds_eval.rag_examples:main"
-lora-data = "uswds_eval.lora_data:main"
-reviewer-api = "uswds_eval.reviewer_api:main"
 
 [tool.ruff]
 line-length = 120

@@ -106,7 +106,8 @@ extension: in the eval's web page they're silently ignored, so Nano results vary
 
 `parse_answer` (Python) and `parseAnswer` (TypeScript) read the answer object, tolerate a Markdown code fence
 around it, and reject an answer that leaves out a check. The problems are the checks with `applies: true`. With
-votes, a problem is kept when most votes report it, and the first matching vote's evidence is shown.
+votes, a problem is kept when more than half of the votes report it (`component_generate.majority`, shared by the
+eval and the API; a failed vote counts as reporting nothing), and the first matching vote's evidence is shown.
 
 ### 6. Cite
 

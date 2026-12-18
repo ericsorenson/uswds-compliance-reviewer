@@ -111,7 +111,8 @@ with the same prompt, so the before-and-after comparison is like-for-like.
   buttons (0/4), and added more second findings. The likely cause is that its labels included the judge's second
   problems.
 - **Not tried:** other ranks or learning rates, more data, training on the planted check only, or training with worked
-  examples in the prompt. D25 lists these as the next run.
+  examples in the prompt. D25 lists these as the next run. The planted-only data is one option away:
+  `uv run lora-data --labels planted` writes `eval/generated/lora-planted/`.
 
 ## Supporting models
 

@@ -530,13 +530,6 @@ button:disabled {
   margin-top: 10px;
   accent-color: var(--primary);
 }
-.reason {
-  margin: 6px 0 0;
-  font-size: 13px;
-}
-.reason-label {
-  color: var(--muted);
-}
 .ai-tag {
   margin-left: 6px;
   padding: 0 6px;

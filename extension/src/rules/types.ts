@@ -4,7 +4,10 @@
  */
 export type Severity = 'error' | 'warning' | 'notice';
 
-/** One problem found on the page. This is the same shape the model will produce later. */
+/** Most severe first: for sorting findings and choosing an element's outline. */
+export const SEVERITY_ORDER: Record<Severity, number> = { error: 0, warning: 1, notice: 2 };
+
+/** One problem found on the page by a rule. (AI findings have their own shape: `AiFinding`.) */
 export interface Finding {
   /** Stable rule identifier, e.g. "alert-missing-body". */
   rule: string;
@@ -21,6 +24,7 @@ export interface ElementFinding extends Omit<Finding, 'selector'> {
 }
 
 export interface Rule {
+  /** A label for the rule module, for debugging. Findings carry their own `rule` ids. */
   id: string;
   check(root: ParentNode): ElementFinding[];
 }

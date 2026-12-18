@@ -3,7 +3,7 @@ answer, agree with a person?
 
 A fixed random sample (10 per component by default) is shown one at a time: the rendered component, its source,
 the page title and nearest heading, and the component's checks with their USWDS guidance. The owner ticks the
-problems they see, or "None of these". The planted answer and the judge's answer are never shown.
+problems they see (none ticked means none). The planted answer and the judge's answer are never shown.
 
 Usage (from eval/):
     uv run spot-check --split test            # opens the page; answers go to labels/spot-check-test.json
@@ -21,10 +21,10 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .alert_generate import GENERATED_DIR
-from .component_generate import checks_by_component
-from .label import USWDS_DIST, _guidance
-from .paths import EVAL_DIR
+from .component_generate import checks_by_component, expected_problems
+from .guidance import load_guidance
+from .label import USWDS_DIST
+from .paths import EVAL_DIR, GENERATED_DIR
 
 UI_HTML = Path(__file__).with_name("spot_check_ui.html")
 SEED = "uswds-spot-check-2026-12-16"
@@ -61,7 +61,7 @@ def make_handler(split: str, path: Path, labeler: str, per_component: int):
     shown = sample(load_items(split), per_component)
     by_id = {i["id"]: i for i in shown}
     checks = {
-        component: [{"id": c["id"], "problem": c["problem"], "guidance": _guidance(tuple(c["guidance"]))} for c in mine]
+        component: [{"id": c["id"], "problem": c["problem"], "guidance": load_guidance(c["guidance"])} for c in mine]
         for component, mine in checks_by_component().items()
     }
 
@@ -133,11 +133,11 @@ def make_handler(split: str, path: Path, labeler: str, per_component: int):
 def score(split: str) -> None:
     items = {i["id"]: i for i in load_items(split)}
     labels = load_labels(labels_path(split))["labels"]
-    rows = [(items[k], v["problems"]) for k, v in labels.items() if k in items]
+    # An example the judge never answered (it failed every attempt) can't be compared; none are in test.
+    rows = [(items[k], v["problems"]) for k, v in labels.items() if k in items and items[k]["judge"]]
     if not rows:
         print("No spot-check answers yet.")
         return
-    expected = lambda item: [item["check"]] if item["check"] else []  # noqa: E731
 
     def agree(found: list[str], owner: list[str], item: dict) -> bool:
         # The question that matters for scoring: is the planted problem there (or, if clean, is nothing there)?
@@ -147,9 +147,9 @@ def score(split: str) -> None:
 
     judge = sum(agree(i["judge"]["problems"], owner, i) for i, owner in rows)
     exact = sum(set(i["judge"]["problems"]) == set(owner) for i, owner in rows)
-    planted = sum(agree(expected(i), owner, i) for i, owner in rows)
+    planted = sum(agree(expected_problems(i), owner, i) for i, owner in rows)
     scored = [(i, o) for i, o in rows if i["valid"]]
-    scored_ok = sum(agree(expected(i), o, i) for i, o in scored)
+    scored_ok = sum(agree(expected_problems(i), o, i) for i, o in scored)
     print(f"Spot-check of {split}: {len(rows)} examples answered by the owner")
     print(f"  Judge agrees with the owner on the planted question: {judge}/{len(rows)} (exact same set: {exact})")
     print(f"  Planted answer agrees with the owner: {planted}/{len(rows)}")

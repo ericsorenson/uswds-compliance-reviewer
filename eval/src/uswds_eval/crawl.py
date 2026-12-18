@@ -1,5 +1,7 @@
 """Deeper crawl of the showcase sites that have alerts, to find more real alerts (D21 slice).
 
+Historical (D21): produced realworld/crawl.json. Not part of the current pipeline (docs/DEPLOYMENT.md).
+
 The survey saw 3 pages per site; alerts cluster on specific pages (forms, status pages, announcements). This
 visits up to MAX_PAGES same-site pages per alert-bearing site, breadth first, seeded with the links in the
 pages the survey already saved (so no page is fetched twice). Same rules as the survey: robots.txt respected,

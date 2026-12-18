@@ -1,10 +1,10 @@
 import { browser } from 'wxt/browser';
 import type { AiFinding } from '../../ai/component-check';
 import { availability, checkComponents } from '../../ai/nano';
-import { checkWithServer, type ServerInfo, serverInfo } from '../../ai/server';
-import type { ComponentsResult, FocusResult, PopupMessage, ScanResult } from '../../lib/messages';
+import { checkWithServer, ServerError, type ServerInfo, serverInfo } from '../../ai/server';
+import type { ComponentsResult, FocusResult, PanelMessage, ScanResult } from '../../lib/messages';
 import { linkLabel, ruleTitle, splitReference } from '../../lib/rule-info';
-import type { Finding, Severity } from '../../rules/types';
+import { type Finding, SEVERITY_ORDER, type Severity } from '../../rules/types';
 
 function requireElement<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -62,8 +62,9 @@ async function activeTabId(): Promise<number> {
   return tab.id;
 }
 
-async function send<T>(message: PopupMessage): Promise<T> {
-  return browser.tabs.sendMessage(await activeTabId(), message) as Promise<T>;
+/** Sends a message to the content script in a tab. Every step of a check goes to the tab it started on. */
+async function send<T>(tabId: number, message: PanelMessage): Promise<T> {
+  return browser.tabs.sendMessage(tabId, message) as Promise<T>;
 }
 
 function showStatus(kind: 'success' | 'info' | 'problem', message: string) {
@@ -81,11 +82,11 @@ function resetResults() {
 }
 
 /** Highlights a finding's element on the page and marks the finding as selected in the panel. */
-async function showOnPage(item: HTMLLIElement, message: PopupMessage) {
+async function showOnPage(item: HTMLLIElement, message: PanelMessage) {
   for (const el of groupsContainer.querySelectorAll('.finding.selected')) el.classList.remove('selected');
   item.querySelector('.locate-note')?.remove();
   item.classList.add('selected');
-  const result = await send<FocusResult>(message).catch(() => null);
+  const result = scannedTab === null ? null : await send<FocusResult>(scannedTab, message).catch(() => null);
   const note = !result?.found
     ? 'This element isn’t on the page anymore. Check the page again to refresh the results.'
     : !result.visible
@@ -145,10 +146,9 @@ function groupFindings(findings: Finding[]): Group[] {
     group.items.push({ finding, index });
     groups.set(finding.rule, group);
   });
-  const rank: Record<Severity, number> = { error: 0, warning: 1, notice: 2 };
   return [...groups.values()].sort(
     (a, b) =>
-      rank[a.severity] - rank[b.severity] ||
+      SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] ||
       b.items.length - a.items.length ||
       ruleTitle(a.rule).localeCompare(ruleTitle(b.rule)),
   );
@@ -216,9 +216,9 @@ function setScanning(scanning: boolean) {
   scanLabel.textContent = scanning ? 'Checking…' : 'Check this page';
 }
 
-async function injectScanner() {
+async function injectScanner(tabId: number) {
   await browser.scripting.executeScript({
-    target: { tabId: await activeTabId() },
+    target: { tabId },
     files: ['/content-scripts/scanner.js'],
   });
 }
@@ -228,7 +228,7 @@ async function injectScanner() {
 const NOT_ALLOWED =
   'The extension can read a page only after you click its icon on that page. Click the USWDS Compliance Reviewer icon in the toolbar, then check again. Browser pages such as Settings and New Tab can’t be checked.';
 const isNotAllowed = (error: unknown) =>
-  error instanceof Error && /Cannot access|cannot be scripted|Missing host permission|permission/i.test(error.message);
+  error instanceof Error && /Cannot access|cannot be scripted|Missing host permission/i.test(error.message);
 
 // The panel stays open across tabs and page loads; results always belong to the tab that was scanned.
 let scannedTab: number | null = null;
@@ -251,8 +251,8 @@ scanButton.addEventListener('click', async () => {
   forgetResults();
   try {
     const tab = await activeTabId();
-    await injectScanner();
-    const result = await send<ScanResult | null>({ type: 'scan' });
+    await injectScanner(tab);
+    const result = await send<ScanResult | null>(tab, { type: 'scan' });
     if (!result) throw new Error('The scan failed in the page');
     scannedTab = tab;
     // Rules first (instant), then the AI review, whose findings join the same list and counts.
@@ -260,7 +260,11 @@ scanButton.addEventListener('click', async () => {
     render(result, withAi);
     if (withAi) {
       const findings = await runAi(tab);
-      if (findings && scannedTab === tab) addAiFindings(result, findings);
+      if (scannedTab !== tab) return; // The user moved on; these results were cleared.
+      if (findings) addAiFindings(result, findings);
+      else if (result.findings.length === 0 && result.uswdsElementCount > 0)
+        // The AI review failed (its box says why): don't leave "the AI review is running now" on screen.
+        showStatus('success', `The rule checks found no problems in ${elementsText(result)}.`);
     }
   } catch (error) {
     console.error(error);
@@ -276,7 +280,8 @@ scanButton.addEventListener('click', async () => {
 });
 
 clearButton.addEventListener('click', async () => {
-  await send({ type: 'clear' });
+  // Clear the panel even if the page can't be reached any more (it navigated, or the tab closed).
+  if (scannedTab !== null) await send(scannedTab, { type: 'clear' }).catch(console.error);
   resetResults();
 });
 
@@ -394,11 +399,11 @@ function addAiFindings(result: ScanResult, findings: AiFinding[]) {
 
 const NANO_TEXT = 'Uses Gemini Nano, built into Chrome. The page’s code never leaves your computer.';
 let server: ServerInfo | null = null;
+const usingServer = () => aiEngine.value === 'server' && server !== null;
 
 function showEngine() {
-  const useServer = aiEngine.value === 'server' && server;
-  aiBadge.textContent = useServer ? 'Local AI · beta' : 'On-device AI · beta';
-  aiText.textContent = useServer
+  aiBadge.textContent = usingServer() ? 'Local AI · beta' : 'On-device AI · beta';
+  aiText.textContent = usingServer()
     ? `Uses ${server?.model.replace(/^(ollama|lmstudio):/, '')} on the reviewer server on this computer. The page’s code isn’t sent to the internet.`
     : NANO_TEXT;
 }
@@ -437,7 +442,7 @@ async function runAi(tab: number): Promise<AiFinding[] | null> {
   aiProgress.removeAttribute('value');
   aiStatus.textContent = 'Starting the AI review…';
   try {
-    const { components, total } = (await browser.tabs.sendMessage(tab, { type: 'components' })) as ComponentsResult;
+    const { components, total } = await send<ComponentsResult>(tab, { type: 'components' });
     if (!components.length) {
       aiStatus.textContent = 'The AI review found no buttons, links, alerts, cards, accordions or modals on this page.';
       return [];
@@ -452,10 +457,9 @@ async function runAi(tab: number): Promise<AiFinding[] | null> {
         aiStatus.textContent = `AI is reviewing component ${Math.min(done + 1, count)} of ${count}…`;
       },
     };
-    const result =
-      aiEngine.value === 'server' && server
-        ? await checkWithServer(components, progress)
-        : await checkComponents(components, progress);
+    const result = usingServer()
+      ? await checkWithServer(components, progress)
+      : await checkComponents(components, progress);
     const skipped =
       total > result.checked ? ` To keep it quick, it reviewed the first ${result.checked} of ${total}.` : '';
     const failed = result.failed ? ` ${plural(result.failed, 'component')} couldn’t be reviewed.` : '';
@@ -464,8 +468,8 @@ async function runAi(tab: number): Promise<AiFinding[] | null> {
   } catch (error) {
     console.error(error);
     aiStatus.textContent =
-      error instanceof TypeError && aiEngine.value === 'server'
-        ? 'The AI review stopped because the reviewer server isn’t responding. Check that `uv run reviewer-api` is still running.'
+      error instanceof ServerError
+        ? error.message
         : `The AI review didn’t finish: ${error instanceof Error ? error.message : String(error)}`;
     return null;
   } finally {

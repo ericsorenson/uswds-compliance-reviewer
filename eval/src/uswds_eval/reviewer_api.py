@@ -19,15 +19,13 @@ findings with the USWDS guidance they rest on. It listens on 127.0.0.1 only: pag
 
 import argparse
 import time
-from collections import Counter
 from typing import Literal
 
-from .component_generate import checks_by_component, review_prompt, reviewer_problems, reviewer_prompt, reviewer_schema
-from .label import _guidance
+from .component_generate import checks_by_component, majority, review_prompt, reviewer_prompt, reviewer_schema
+from .guidance import load_guidance
 from .rag_eval import Local, parse_answer
 from .rag_examples import load_examples
 
-COMPONENTS = ("button", "link", "alert", "card", "accordion", "modal")
 MAX_COMPONENTS = 40
 MAX_HTML = 6000
 
@@ -38,12 +36,15 @@ def build_app(model: str, ollama: str, lmstudio: str, examples: bool, temperatur
     from pydantic import BaseModel, Field
 
     by_component = checks_by_component()
+    # Built once: each component's instructions and answer schema, and each check's cited guidance.
+    prompts = {c: (reviewer_prompt(c, checks), reviewer_schema(checks)) for c, checks in by_component.items()}
+    cited = {check["id"]: _cited(check) for checks in by_component.values() for check in checks}
     shots = load_examples() if examples else {}
     backend = Local(model, ollama, lmstudio, temperature=temperature)
     settings = {"model": model, "examples": examples, "temperature": temperature, "votes": votes}
 
     class Component(BaseModel):
-        component: Literal[COMPONENTS]  # type: ignore[valid-type]
+        component: Literal[tuple(by_component)]  # type: ignore[valid-type]  # the components checks.json covers
         html: str = Field(max_length=MAX_HTML, description="The component's outer HTML")
         page_title: str = Field("", description="The page's <title>")
         preceding_heading: str = Field("", description="The nearest heading above the component")
@@ -68,7 +69,8 @@ def build_app(model: str, ollama: str, lmstudio: str, examples: bool, temperatur
         index: int
         component: str
         problems: list[str]
-        error: str | None
+        error: str | None = Field(description="Why the component couldn't be reviewed (every vote failed)")
+        failed_votes: int = Field(description="Votes that failed; they count as reporting nothing")
         seconds: float
 
     class ReviewResponse(BaseModel):
@@ -82,7 +84,7 @@ def build_app(model: str, ollama: str, lmstudio: str, examples: bool, temperatur
         "student project; not affiliated with GSA or the USWDS team.",
         version="0.1.0",
     )
-    # The extension calls from its popup (a chrome-extension:// or moz-extension:// origin).
+    # The extension calls from its side panel (a chrome-extension:// or moz-extension:// origin).
     app.add_middleware(
         CORSMiddleware,
         allow_origin_regex=r"^(chrome|moz)-extension://.*$",
@@ -97,7 +99,7 @@ def build_app(model: str, ollama: str, lmstudio: str, examples: bool, temperatur
     @app.get("/checks")
     def checks() -> dict:
         return {
-            component: [{"id": c["id"], "problem": c["problem"], "guidance": _cited(c)} for c in component_checks]
+            component: [{"id": c["id"], "problem": c["problem"], "guidance": cited[c["id"]]} for c in component_checks]
             for component, component_checks in by_component.items()
         }
 
@@ -106,51 +108,27 @@ def build_app(model: str, ollama: str, lmstudio: str, examples: bool, temperatur
         findings, results = [], []
         for index, item in enumerate(request.components):
             component_checks = by_component[item.component]
+            instructions, schema = prompts[item.component]
             start = time.perf_counter()
-            answers, error = [], None
+            answers, errors = [], []
             for vote in range(votes):
                 try:
                     raw = backend.ask(
-                        reviewer_prompt(item.component, component_checks),
-                        review_prompt(item.model_dump()),
-                        reviewer_schema(component_checks),
-                        shots.get(item.component, []),
-                        seed=vote,
+                        instructions, review_prompt(item.model_dump()), schema, shots.get(item.component, []), seed=vote
                     )
                     answers.append(parse_answer(raw, component_checks))
                 except Exception as exc:  # a failed answer is a missing vote
-                    error = f"{type(exc).__name__}: {exc}"[:300]
-            if not answers:
-                results.append(
-                    ComponentResult(
-                        index=index,
-                        component=item.component,
-                        problems=[],
-                        error=error,
-                        seconds=round(time.perf_counter() - start, 2),
-                    )
-                )
-                continue
-            allowed = {c["id"] for c in component_checks}
-            counts = Counter(p for a in answers for p in set(reviewer_problems(a)) & allowed)
-            problems = [c["id"] for c in component_checks if counts[c["id"]] > votes / 2]
+                    errors.append(f"{type(exc).__name__}: {exc}"[:300])
+            problems = majority(answers, component_checks, votes) if answers else []
             for check in (c for c in component_checks if c["id"] in problems):
-                evidence = next(
-                    (
-                        a[check["id"]].get("evidence", "")
-                        for a in answers
-                        if isinstance(a.get(check["id"]), dict) and a[check["id"]].get("applies") is True
-                    ),
-                    "",
-                )
                 findings.append(
                     Finding(
                         index=index,
                         component=item.component,
                         check=check["id"],
                         problem=check["problem"],
-                        evidence=evidence,
-                        guidance=_cited(check),
+                        evidence=_evidence(answers, check["id"]),
+                        guidance=cited[check["id"]],
                         url=f"https://designsystem.digital.gov/components/{item.component}/",
                     )
                 )
@@ -159,7 +137,8 @@ def build_app(model: str, ollama: str, lmstudio: str, examples: bool, temperatur
                     index=index,
                     component=item.component,
                     problems=problems,
-                    error=None,
+                    error=errors[0] if errors and not answers else None,
+                    failed_votes=len(errors),
                     seconds=round(time.perf_counter() - start, 2),
                 )
             )
@@ -170,8 +149,20 @@ def build_app(model: str, ollama: str, lmstudio: str, examples: bool, temperatur
     return app
 
 
+def _evidence(answers: list[dict], check_id: str) -> str:
+    """The first evidence sentence from an answer that says the check applies."""
+    return next(
+        (
+            a[check_id].get("evidence", "")
+            for a in answers
+            if isinstance(a.get(check_id), dict) and a[check_id].get("applies") is True
+        ),
+        "",
+    )
+
+
 def _cited(check: dict) -> list[dict]:
-    return [{"id": g["id"], "title": g["title"]} for g in _guidance(tuple(check["guidance"]))]
+    return [{"id": g["id"], "title": g["title"]} for g in load_guidance(check["guidance"])]
 
 
 def main() -> None:

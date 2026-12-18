@@ -1,4 +1,8 @@
-"""Issue-level scoring: did a system report the labeled issue, and what else did it report?"""
+"""Issue-level scoring: did a system report the labeled issue, and what else did it report?
+
+Historical (D8): part of the feasibility harness (`uv run feasibility`), whose results in feasibility/results/ the
+decision log cites. Not part of the current pipeline (docs/DEPLOYMENT.md).
+"""
 
 import statistics
 from dataclasses import dataclass

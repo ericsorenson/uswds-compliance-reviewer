@@ -28,9 +28,9 @@ from pathlib import Path
 
 import httpx
 
-from .alert_generate import GENERATED_DIR, JUDGE, SCENARIOS, TEACHER, TEACHER_SYSTEM, GenerationError, chat
-from .label import _guidance
-from .paths import EVAL_DIR
+from .generation import JUDGE, SCENARIOS, TEACHER, TEACHER_SYSTEM, GenerationError, chat
+from .guidance import load_guidance
+from .paths import EVAL_DIR, GENERATED_DIR
 from .taxonomy import issues
 
 CHECKS_JSON = EVAL_DIR / "guidance" / "checks.json"
@@ -118,7 +118,7 @@ def plan(split: str, per_check: int, clean: int, components: list[str] | None = 
 
 
 def _guidance_lines(check: dict) -> str:
-    return " ".join(f"{g['title']}: {g['text']}".strip() for g in _guidance(tuple(check["guidance"])))
+    return " ".join(f"{g['title']}: {g['text']}".strip() for g in load_guidance(check["guidance"]))
 
 
 def teacher_prompt(spec: dict, checks: list[dict]) -> str:
@@ -171,10 +171,9 @@ def parse_teacher(content: str, component: str) -> dict:
     return fields | {"html": html}
 
 
-def checks_prompt(component: str, checks: list[dict]) -> str:
-    """The reviewer's instructions for one component: its checks, each with the USWDS guidance it rests on. Shared
-    by the judge and the systems under test, so all are asked the same question (the retrieval step of the RAG
-    reviewer is this lookup by component)."""
+def checks_body(component: str, checks: list[dict]) -> str:
+    """What every reviewer prompt starts with: the component's checks, each with the USWDS guidance it rests on (the
+    retrieval step of the RAG reviewer is this lookup by component). The prompts differ only in how to answer."""
     listed = "\n".join(f"- {c['id']}: {c['problem']}\n  USWDS guidance: {_guidance_lines(c)}" for c in checks)
     return f"""You review USWDS {component} components on U.S. government websites against the U.S. Web Design
 System guidance. Judge only against the guidance below, and only report a problem the markup clearly shows.
@@ -182,7 +181,16 @@ System guidance. Judge only against the guidance below, and only report a proble
 Problems to check for:
 {listed}
 
-Answer with the ids of the problems this {component} has (an empty list if none) and one short sentence of reason."""
+"""
+
+
+def checks_prompt(component: str, checks: list[dict]) -> str:
+    """The judge's instructions: the checks, answered as a list of problem ids. (Also rag-eval's `list` variant.)"""
+    return (
+        checks_body(component, checks)
+        + f"Answer with the ids of the problems this {component} has (an empty list if none) and one short sentence"
+        " of reason."
+    )
 
 
 def review_prompt(item: dict) -> str:
@@ -214,8 +222,7 @@ REVIEWER_ENDING = (
 def reviewer_prompt(component: str, checks: list[dict]) -> str:
     """The deployed reviewer's instructions (D24): the judge's instructions with a per-check answer, which in dev
     trials cut small models' false alarms on clean components (O10)."""
-    base = checks_prompt(component, checks)
-    return base[: base.index("Answer with the ids")] + REVIEWER_ENDING.format(component=component)
+    return checks_body(component, checks) + REVIEWER_ENDING.format(component=component)
 
 
 def reviewer_schema(checks: list[dict]) -> dict:
@@ -235,6 +242,23 @@ def reviewer_problems(answer: dict) -> list[str]:
     return [k for k, v in answer.items() if isinstance(v, dict) and v.get("applies") is True]
 
 
+def majority(answers: list[dict], checks: list[dict], votes: int) -> list[str]:
+    """The problems more than half of `votes` answers report, in check order (self-consistency voting). A failed
+    vote counts as reporting nothing, so failures make a finding harder to reach, never easier."""
+    allowed = {c["id"] for c in checks}
+    counts = Counter(p for a in answers for p in set(reviewer_problems(a)) & allowed)
+    return [c["id"] for c in checks if counts[c["id"]] > votes / 2]
+
+
+def expected_problems(item: dict, include_judge_extras: bool = False) -> list[str]:
+    """The answer an example is scored against: its planted problem, or none for a clean example. With
+    `include_judge_extras`, also any second problem the judge found (what the first LoRA run trained on, D25)."""
+    planted = [item["check"]] if item["check"] else []
+    if not include_judge_extras or not item.get("judge"):
+        return planted
+    return planted + sorted(set(item["judge"]["problems"]) - set(planted))
+
+
 REVIEW_TEMPLATE = review_prompt(
     {"page_title": "{page_title}", "preceding_heading": "{preceding_heading}", "html": "{html}"}
 )
@@ -244,7 +268,7 @@ PROMPTS_JSON = EVAL_DIR / "guidance" / "rag-prompts.json"
 def export_prompts() -> None:
     """Writes the reviewer's exact prompts and schemas per component for the extension (copied in by its
     `npm run generate:guidance`), so the extension asks Gemini Nano exactly what the eval measured."""
-    from .rag_examples import load_examples
+    from .rag_examples import load_examples  # here, not at the top: rag_examples imports this module
 
     examples = load_examples()
     out = {}
@@ -257,7 +281,7 @@ def export_prompts() -> None:
                 {
                     "id": c["id"],
                     "problem": c["problem"],
-                    "guidance": [{"id": g["id"], "title": g["title"]} for g in _guidance(tuple(c["guidance"]))],
+                    "guidance": [{"id": g["id"], "title": g["title"]} for g in load_guidance(c["guidance"])],
                 }
                 for c in checks
             ],
@@ -273,6 +297,8 @@ def export_prompts() -> None:
 
 
 def is_valid(spec: dict, problems: list[str]) -> bool:
+    """Whether the judge confirms the example: it finds the planted problem (extra ones are allowed), or, for a clean
+    example, finds nothing."""
     return spec["check"] in problems if spec["check"] else not problems
 
 
@@ -295,7 +321,10 @@ def main() -> None:
 
     per_check, clean = DEFAULTS[args.split]
     specs = plan(
-        args.split, args.per_check or per_check, args.clean if args.clean is not None else clean, args.component
+        args.split,
+        args.per_check if args.per_check is not None else per_check,
+        args.clean if args.clean is not None else clean,
+        args.component,
     )
     by_component = checks_by_component()
     out_path = args.out or GENERATED_DIR / f"components-{args.split}.json"

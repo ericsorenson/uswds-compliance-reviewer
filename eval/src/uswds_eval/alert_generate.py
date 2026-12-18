@@ -1,5 +1,8 @@
 """Generates training examples for the alert slice with a local teacher, checked by a second local model (D21, D23).
 
+Historical (D21, D23): the alert slice's examples. component-generate replaced it (D24); what both share is in
+`generation`. Not part of the current pipeline (docs/DEPLOYMENT.md).
+
 Each example comes from a fixed spec: a government-service scenario plus one of three kinds.
 
     message     a status or validation message of an intended type, styled with that type (no finding)
@@ -27,50 +30,21 @@ import argparse
 import hashlib
 import json
 import random
-import time
 from collections import Counter
 from datetime import UTC, datetime
 
 import httpx
 
 from .alerts import TYPES
-from .label import STATIC_GUIDANCE_IDS, _guidance
-from .paths import EVAL_DIR
+from .generation import JUDGE, SCENARIOS, TEACHER, TEACHER_SYSTEM, GenerationError, chat
+from .guidance import load_guidance
+from .label import GUIDANCE_IDS, STATIC_GUIDANCE_IDS
+from .paths import EVAL_DIR, GENERATED_DIR
 
-GENERATED_DIR = EVAL_DIR / "generated"
 SEED = "uswds-generate-2026-12-16"
-TEACHER = "google/gemma-4-31b"
-JUDGE = "qwen/qwen3.8-27b"
 SHARES = {"message": 0.5, "mis-styled": 0.25, "static": 0.25}
 REVIEW_AGREEMENTS = 15
 
-SCENARIOS = (
-    "renewing a passport online",
-    "applying for federal student aid",
-    "filing a Freedom of Information Act request",
-    "checking the status of a tax refund",
-    "registering a small business for government contracting",
-    "scheduling a visa interview",
-    "applying for disaster assistance after a flood",
-    "updating a mailing address for Social Security benefits",
-    "submitting a public comment on a proposed rule",
-    "requesting veterans' medical records",
-    "applying for a federal job",
-    "reporting a lost or stolen Social Security card",
-    "enrolling in a health insurance marketplace plan",
-    "booking a campsite at a national park",
-    "applying for a small business loan",
-    "uploading documents for an immigration case",
-    "paying a student loan bill",
-    "signing up for a government data API key",
-    "registering to receive weather emergency notifications",
-    "requesting a replacement Medicare card",
-    "applying for a federal grant",
-    "submitting a product safety complaint",
-    "checking eligibility for food assistance benefits",
-    "renewing a commercial fishing permit",
-    "reserving a library research appointment at a national archive",
-)
 STATIC_FORMS = (
     "a helpful tip",
     "an answer to a frequently asked question",
@@ -98,7 +72,7 @@ def _type_definitions() -> dict[str, str]:
         "Emergency": "emergency",
     }
     out = {}
-    for line in _guidance()[0]["text"].split("\n"):
+    for line in load_guidance(GUIDANCE_IDS)[0]["text"].split("\n"):
         name, _, text = line.strip().lstrip("- ").partition(":")
         if name.strip() in names:
             out[names[name.strip()]] = text.strip()
@@ -131,11 +105,6 @@ def expected_findings(spec: dict) -> list[str]:
     if spec["kind"] == "static":
         return ["alert-for-static-content"]
     return ["alert-wrong-severity"] if spec["kind"] == "mis-styled" else []
-
-
-TEACHER_SYSTEM = """You write realistic example content for U.S. government websites that use the U.S. Web Design
-System (USWDS). Write plainly, the way a federal agency's website would. Use fictional details only: no real
-people, phone numbers, case numbers or web addresses."""
 
 
 def teacher_prompt(spec: dict, definitions: dict[str, str], static_text: str) -> str:
@@ -213,49 +182,6 @@ JUDGE_SCHEMA = {
 }
 
 
-class GenerationError(RuntimeError):
-    pass
-
-
-def chat(
-    client: httpx.Client,
-    model: str,
-    system: str,
-    user: str,
-    parse,
-    seed: int,
-    temperature: float,
-    max_tokens: int,
-    schema: dict | None = None,
-    reasoning: bool = True,
-    attempts: int = 3,
-) -> tuple[dict, float, int]:
-    """(answer, seconds, attempts used). A cut-off or unparsable answer is retried with the next seed."""
-    body = {
-        "model": model,
-        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "stream": False,
-    }
-    if schema:
-        body["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": schema}}
-    if not reasoning:
-        body["reasoning_effort"] = "none"  # LM Studio: answer directly, without a reasoning phase
-    start = time.perf_counter()
-    for attempt in range(attempts):
-        response = client.post("/v1/chat/completions", json=body | {"seed": seed + attempt})
-        response.raise_for_status()
-        choice = response.json()["choices"][0]
-        if choice.get("finish_reason") == "length":
-            continue
-        try:
-            return parse(choice["message"]["content"]), round(time.perf_counter() - start, 2), attempt + 1
-        except (ValueError, KeyError, TypeError):  # json.JSONDecodeError is a ValueError
-            continue
-    raise GenerationError(f"{model}: no valid answer in {attempts} attempts")
-
-
 def agrees(spec: dict, judged: dict) -> bool:
     if spec["kind"] == "static":
         return not judged["status_message"]
@@ -310,7 +236,7 @@ def main() -> None:
         return
 
     definitions = _type_definitions()
-    static_guidance = _guidance(STATIC_GUIDANCE_IDS)
+    static_guidance = load_guidance(STATIC_GUIDANCE_IDS)
     static_text = " ".join(g["text"] for g in static_guidance)
     judge_system = JUDGE_SYSTEM.format(
         static="\n".join(f"- {g['title']}: {g['text']}" for g in static_guidance),

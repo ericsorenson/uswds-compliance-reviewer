@@ -4,14 +4,18 @@ reviewer's exact format, so the trained model is scored by the same `rag-eval` a
 Each example is the reviewer's system prompt (its checks and their USWDS guidance, no worked examples), the
 review prompt (page title, heading, markup) and a per-check answer:
 
-- **applies** comes from the label: the checks the judge confirmed (the planted problem, plus any second
-  problem the judge also found), or none for a clean example.
+- **applies** comes from the label. With `--labels judge` (the default, and the first run's labels): the checks
+  the judge confirmed (the planted problem, plus any second problem the judge also found), or none for a clean
+  example. With `--labels planted`: the planted problem only, as the worked examples and the scoring use (the
+  second run D25 suggests).
 - **evidence** is one sentence per check, written by the teacher (Gemma 4 31B, reasoning off) with the answer
   given, so it explains the label rather than deciding it.
 
     uv run lora-data                    # writes generated/lora/{train,valid}.jsonl
+    uv run lora-data --labels planted   # writes generated/lora-planted/{train,valid}.jsonl
 
-Answers are saved as they go (generated/lora-answers.json), so a stopped run loses nothing. Train shares no
+Answers are saved as they go (generated/lora-answers.json, or lora-answers-planted.json), so a stopped run loses
+nothing. Train shares no
 scenario with dev or test (D24); valid is a seeded 10% of train, for watching the loss only.
 """
 
@@ -22,11 +26,10 @@ import re
 
 import httpx
 
-from .alert_generate import GENERATED_DIR, TEACHER, GenerationError, chat
-from .component_generate import checks_by_component, review_prompt, reviewer_prompt
+from .component_generate import checks_by_component, expected_problems, review_prompt, reviewer_prompt
+from .generation import TEACHER, GenerationError, chat
+from .paths import GENERATED_DIR
 
-ANSWERS_JSON = GENERATED_DIR / "lora-answers.json"
-OUT_DIR = GENERATED_DIR / "lora"
 VALID_SHARE = 0.1
 
 EVIDENCE_SYSTEM = """You explain reviews of USWDS components on U.S. government websites. You are given a component's
@@ -61,26 +64,35 @@ def parse_evidence(text: str, checks: list[dict]) -> dict[str, str]:
     return found
 
 
-def label(item: dict, checks: list[dict]) -> set[str]:
-    judged = item["judge"]["problems"] if isinstance(item["judge"], dict) else []
-    return set(judged) & {c["id"] for c in checks}
+def applies_labels(item: dict, checks: list[dict], labels: str) -> set[str]:
+    """The checks the training answer marks as applying (see --labels)."""
+    return set(expected_problems(item, include_judge_extras=labels == "judge")) & {c["id"] for c in checks}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--teacher", default=TEACHER)
     parser.add_argument("--host", default="http://localhost:1234")
+    parser.add_argument(
+        "--labels",
+        choices=("judge", "planted"),
+        default="judge",
+        help="What applies: every check the judge confirmed (default) or the planted problem only",
+    )
     args = parser.parse_args()
+    suffix = "" if args.labels == "judge" else f"-{args.labels}"
+    answers_json = GENERATED_DIR / f"lora-answers{suffix}.json"
+    out_dir = GENERATED_DIR / f"lora{suffix}"
 
     items = [i for i in json.loads((GENERATED_DIR / "components-train.json").read_text())["items"] if i["valid"]]
     by_component = checks_by_component()
-    cache = json.loads(ANSWERS_JSON.read_text()) if ANSWERS_JSON.exists() else {}
+    cache = json.loads(answers_json.read_text()) if answers_json.exists() else {}
     with httpx.Client(base_url=args.host, timeout=900) as client:
         for n, item in enumerate(items, 1):
             if item["id"] in cache:
                 continue
             checks = by_component[item["component"]]
-            applies = label(item, checks)
+            applies = applies_labels(item, checks, args.labels)
             try:
                 evidence, seconds, _ = chat(
                     client,
@@ -99,7 +111,7 @@ def main() -> None:
             cache[item["id"]] = {
                 c["id"]: {"evidence": evidence[c["id"]], "applies": c["id"] in applies} for c in checks
             }
-            ANSWERS_JSON.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\n")
+            answers_json.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\n")
             print(f"[{n}/{len(items)}] {seconds:5.1f}s {item['component']:<9} {sorted(applies)}", flush=True)
 
     rows = []
@@ -122,12 +134,12 @@ def main() -> None:
     rng = random.Random("uswds-lora-valid-2026-12-18")
     rng.shuffle(rows)
     n_valid = max(1, round(len(rows) * VALID_SHARE))
-    OUT_DIR.mkdir(exist_ok=True)
+    out_dir.mkdir(exist_ok=True)
     for name, part in (("valid", rows[:n_valid]), ("train", rows[n_valid:])):
-        (OUT_DIR / f"{name}.jsonl").write_text(
+        (out_dir / f"{name}.jsonl").write_text(
             "".join(json.dumps({"messages": r["messages"]}, ensure_ascii=False) + "\n" for r in part)
         )
-    print(f"Wrote {OUT_DIR}: {len(rows) - n_valid} train, {n_valid} valid; {len(items) - len(rows)} missing")
+    print(f"Wrote {out_dir}: {len(rows) - n_valid} train, {n_valid} valid; {len(items) - len(rows)} missing")
 
 
 if __name__ == "__main__":

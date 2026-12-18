@@ -1,5 +1,8 @@
 """Splits the showcase sites into test / dev / train, then extracts every alert from the survey snapshots.
 
+Historical (D9): produced realworld/alerts.json and site-split.json. Not part of the current pipeline
+(docs/DEPLOYMENT.md); `TYPES` is still used by alert-generate.
+
 The split is by site (D9), made once for the whole project and before anyone looks at the extracted alerts:
 each USWDS site is assigned by a seeded hash, stratified on whether the site has any alerts, so all three
 splits get alert-bearing sites. Re-running gives the same split.

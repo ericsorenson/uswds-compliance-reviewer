@@ -2,15 +2,13 @@ import type { ComponentContext } from '../ai/components';
 import type { Finding } from '../rules/types';
 
 /** Messages the side panel sends to the content script. */
-export type PopupMessage =
+export type PanelMessage =
   | { type: 'scan' }
   | { type: 'focus'; index: number }
   | { type: 'clear' }
-  /** The page's components, for the on-device AI check. */
+  /** The page's components, for the AI review. */
   | { type: 'components' }
   | { type: 'focus-component'; index: number };
-
-export type { ComponentContext };
 
 export interface ComponentsResult {
   components: ComponentContext[];

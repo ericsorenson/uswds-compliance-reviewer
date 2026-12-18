@@ -17,8 +17,16 @@ import json
 
 import httpx
 
-from .alert_generate import GENERATED_DIR, JUDGE, GenerationError, chat
-from .paths import EVAL_DIR
+from .component_generate import (
+    checks_by_component,
+    expected_problems,
+    review_prompt,
+    reviewer_problems,
+    reviewer_prompt,
+    reviewer_schema,
+)
+from .generation import JUDGE, GenerationError, chat
+from .paths import EVAL_DIR, GENERATED_DIR
 
 EXAMPLES_JSON = EVAL_DIR / "guidance" / "rag-examples.json"
 # Every answer the writer gave, saved as it goes, so a stopped run loses nothing and a rerun asks only for new ones.
@@ -34,14 +42,6 @@ def load_examples() -> dict[str, list[dict]]:
 
 
 def main() -> None:
-    from .component_generate import (
-        checks_by_component,
-        review_prompt,
-        reviewer_problems,
-        reviewer_prompt,
-        reviewer_schema,
-    )
-
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--writer", default=JUDGE, help="LM Studio model that writes the answers")
     parser.add_argument("--host", default="http://localhost:1234")
@@ -92,8 +92,7 @@ def main() -> None:
             # The judge answers reasoning first, so its JSON can carry extra keys; keep the reviewer's shape only.
             answer = {c["id"]: answer[c["id"]] for c in checks if c["id"] in answer}
             got = sorted(reviewer_problems(answer))
-            expected = [item["check"]] if item["check"] else []
-            ok = got == expected and len(answer) == len(checks)
+            ok = got == expected_problems(item) and len(answer) == len(checks)
             print(
                 f"  {item['component']:<9} {item['check'] or 'clean':<34} {'kept' if ok else 'dropped'} {got}",
                 flush=True,

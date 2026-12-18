@@ -1,4 +1,8 @@
-"""Rule-based baselines that run in a real browser: axe-core and the extension's own rules."""
+"""Rule-based baselines that run in a real browser: axe-core and the extension's own rules.
+
+Historical (D8): part of the feasibility harness (`uv run feasibility`), whose results in feasibility/results/ the
+decision log cites. Not part of the current pipeline (docs/DEPLOYMENT.md).
+"""
 
 import time
 from collections.abc import Iterator

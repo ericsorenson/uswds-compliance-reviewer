@@ -13,6 +13,7 @@ Usage (from eval/):
 """
 
 import argparse
+import functools
 import html
 import json
 import re
@@ -44,6 +45,18 @@ GROUPS = {
 # "- **Title.** Body" (most files) or "**Title.** Body" as a plain paragraph (a few files).
 _ITEM_START = re.compile(r"^(?:- )?\*\*(.+?)\*\*\s*(.*)$")
 _CODE_SPAN = re.compile(r"`([^`]+)`")
+
+
+@functools.cache
+def _guidance_items() -> dict[str, dict]:
+    return {i["id"]: i for i in json.loads(GUIDANCE_JSON.read_text())["items"]}
+
+
+def load_guidance(ids: tuple[str, ...] | list[str]) -> list[dict]:
+    """The guidance items with these ids (as cited in checks.json and taxonomy.json), in that order. guidance.json
+    is read once per process."""
+    items = _guidance_items()
+    return [{k: items[g][k] for k in ("id", "title", "text", "source")} for g in ids]
 
 
 def _git(*args: str, cwd: Path | None = None) -> str:

@@ -9,7 +9,7 @@ import {
 } from '../src/ai/components';
 import { checkComponents } from '../src/ai/nano';
 import prompts from '../src/ai/rag-prompts.json';
-import { checkWithServer, serverInfo, toFindings } from '../src/ai/server';
+import { checkWithServer, ServerError, serverInfo, toFindings } from '../src/ai/server';
 
 function collect(html: string, title = 'Apply for benefits') {
   document.title = title;
@@ -180,11 +180,35 @@ describe('local server', () => {
 
   it('reports a server error and treats an unreachable server as absent', async () => {
     const failing = (async () => new Response('no', { status: 502 })) as typeof fetch;
+    await expect(checkWithServer([target(0, 'card')], {}, failing)).rejects.toThrow(ServerError);
     await expect(checkWithServer([target(0, 'card')], {}, failing)).rejects.toThrow('502');
     const down = (async () => {
       throw new TypeError('connection refused');
     }) as typeof fetch;
     expect(await serverInfo(down)).toBeNull();
+    await expect(checkWithServer([target(0, 'card')], {}, down)).rejects.toThrow('isn’t responding');
+  });
+
+  it('keeps going when one batch fails, counting its components as failed', async () => {
+    let calls = 0;
+    const flaky = (async (_url: string, init?: RequestInit) => {
+      calls += 1;
+      if (calls === 1) return new Response('no', { status: 500 });
+      const body = JSON.parse(String(init?.body));
+      return new Response(
+        JSON.stringify({
+          findings: [{ index: 0, component: 'button', check: 'button-label-unclear', evidence: 'No verb.' }],
+          components: body.components.map((_: unknown, i: number) => ({ index: i, error: null })),
+        }),
+      );
+    }) as typeof fetch;
+    const result = await checkWithServer(
+      Array.from({ length: 6 }, (_, i) => target(i, 'button')),
+      {},
+      flaky,
+    );
+    expect(result).toMatchObject({ checked: 6, failed: 4 });
+    expect(result.findings.map((f) => f.index)).toEqual([4]);
   });
 });
 

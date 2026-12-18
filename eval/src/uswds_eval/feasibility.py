@@ -1,5 +1,8 @@
 """Runs the feasibility test: every system on every case, then writes per-system results and a summary.
 
+Historical (D8): the feasibility run, with browser, cases, llm, score and systems. Its results in
+feasibility/results/ are cited in docs/DECISIONS.md. Not part of the current pipeline (docs/DEPLOYMENT.md).
+
 Usage (from eval/):
     uv run feasibility --systems axe,rules,ollama:qwen3.5:4b,bedrock:anthropic.claude-opus-5-5
 """

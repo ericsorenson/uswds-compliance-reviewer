@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
+import { SERVER_URL as SERVER } from '../src/ai/server-url';
 import type { ComponentsResult, ScanResult } from '../src/lib/messages';
 
 // Renders the built side panel with a stand-in for the extension APIs and a realistic scan result, to
@@ -44,7 +45,6 @@ const RESULT: ScanResult = {
   ],
 };
 
-const SERVER = 'http://127.0.0.1:8787';
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
 
 const COMPONENTS: ComponentsResult = {
@@ -60,18 +60,24 @@ const COMPONENTS: ComponentsResult = {
   ],
 };
 
-/** Opens the panel. With `review`, a stand-in reviewer server answers with those findings; without it the server
- * is unreachable (even if a real one is running), so the AI review stays hidden. */
-async function openPanel(page: Page, result: ScanResult, review?: { check: string; evidence: string }[]) {
+/** Opens the panel. With `review`, a stand-in reviewer server answers with those findings; with 'drops reviews' it
+ * answers /health but drops review requests (as if it crashed); without either it is unreachable (even if a real
+ * one is running), so the AI review stays hidden. */
+async function openPanel(
+  page: Page,
+  result: ScanResult,
+  review?: { check: string; evidence: string }[] | 'drops reviews',
+) {
   await page.route(`${SERVER}/**`, (route) => {
     if (!review) return route.abort();
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
     const path = new URL(route.request().url()).pathname;
+    if (review === 'drops reviews' && path === '/review') return route.abort();
     const body =
       path === '/health'
         ? { status: 'ok', model: 'ollama:test', examples: true, temperature: 0, votes: 1 }
         : {
-            findings: review.map((f) => ({ index: 0, component: 'alert', ...f })),
+            findings: (review === 'drops reviews' ? [] : review).map((f) => ({ index: 0, component: 'alert', ...f })),
             components: [{ index: 0, error: null }],
           };
     return route.fulfill({ headers: CORS, contentType: 'application/json', body: JSON.stringify(body) });
@@ -208,4 +214,11 @@ test('clicking a finding selects it and notes when its element is hidden', async
   await expect(hidden).toHaveClass(/selected/);
   await expect(hidden.locator('.locate-note')).toContainText('hidden right now');
   await page.screenshot({ path: 'test-results/sidepanel-selected.png' });
+});
+
+test('if the AI review fails on a clean page, the panel says the rules found nothing', async ({ page }) => {
+  await openPanel(page, { uswdsElementCount: 37, findings: [] }, 'drops reviews');
+  await page.getByRole('button', { name: 'Check this page' }).click();
+  await expect(page.locator('#ai-status')).toContainText('The AI review stopped');
+  await expect(page.locator('#status')).toHaveText('The rule checks found no problems in 37 USWDS elements.');
 });

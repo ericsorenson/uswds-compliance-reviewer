@@ -1,4 +1,4 @@
-/** Finds the USWDS components the on-device AI check reviews (D24) and builds what the model sees for each: the
+/** Finds the USWDS components the AI review checks (D24) and builds what the model sees for each: the
  * component's markup (with a sentence of surrounding text for buttons and links), the page title and the nearest
  * heading above, the same shape as the eval's generated examples. */
 
@@ -17,6 +17,8 @@ export interface ComponentContext {
 export const MAX_PER_COMPONENT = 10;
 export const MAX_TOTAL = 40;
 const MAX_HTML = 4000;
+/** A button's or link's surrounding paragraph or list item is included only up to this size. */
+const MAX_SCOPE_HTML = 1500;
 
 // What to review per component, and ancestors that put an element out of scope: buttons inside a modal are
 // reviewed with the modal (its checks include unclear button labels), cards inside a group with the group.
@@ -36,7 +38,7 @@ const clean = (s: string | null | undefined) => (s ?? '').replace(/\s+/g, ' ').t
 function scope(element: Element, component: Component): Element {
   if (component !== 'button' && component !== 'link') return element;
   const block = element.closest('p, li');
-  return block && block.outerHTML.length <= 1500 ? block : element;
+  return block && block.outerHTML.length <= MAX_SCOPE_HTML ? block : element;
 }
 
 function snippet(element: Element): string {

@@ -1,5 +1,7 @@
 """Local labeling tool for real-world alerts (`alert-wrong-severity`, D19).
 
+Historical (D19, D22): produced labels/alert-type.json. Not part of the current pipeline (docs/DEPLOYMENT.md).
+
 Labeling is blind to the styled type: the labeler first sees the message as plain, unstyled content (classes,
 inline styles and colors removed) with its page context, and picks the type the message *should* have, plus any
 other types that would also be reasonable. Only after saving is the alert revealed as the site styled it. The
@@ -45,11 +47,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .alerts import ALERTS_JSON, TYPES, _normalize
+from .guidance import load_guidance
 from .paths import EVAL_DIR, EXTENSION_DIR
 
 LABELS_JSON = EVAL_DIR / "labels" / "alert-type.json"
 UI_HTML = Path(__file__).with_name("label_ui.html")
-GUIDANCE_JSON = EVAL_DIR / "guidance" / "guidance.json"
 GUIDANCE_IDS = ("alert/accessibility/2", "alert/accessibility/1")
 ORDER_SEED = "uswds-label-2026-12-11"
 # USWDS builds used to reveal an alert as the site styled it: 1.x for legacy markup, 3.x otherwise.
@@ -127,8 +129,8 @@ def save_labels(path: Path, data: dict) -> None:
 
 
 def _guidance(ids: tuple[str, ...] = GUIDANCE_IDS) -> list[dict]:
-    items = {i["id"]: i for i in json.loads(GUIDANCE_JSON.read_text())["items"]}
-    return [{k: items[g][k] for k in ("id", "title", "text", "source")} for g in ids]
+    """The labeling tool's alert guidance; defaults to the alert-type items."""
+    return load_guidance(ids)
 
 
 def generated_alerts(path: Path) -> list[dict]:

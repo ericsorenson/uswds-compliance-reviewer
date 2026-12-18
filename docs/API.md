@@ -111,7 +111,7 @@ curl -X POST http://127.0.0.1:8787/review \
     }
   ],
   "components": [
-    {"index": 0, "component": "alert", "problems": ["alert-wrong-severity", "alert-type-not-in-text"], "error": null, "seconds": 4.03}
+    {"index": 0, "component": "alert", "problems": ["alert-wrong-severity", "alert-type-not-in-text"], "error": null, "failed_votes": 0, "seconds": 4.03}
   ],
   "settings": {"model": "ollama:qwen3.5:4b", "examples": true, "temperature": 0.0, "votes": 1}
 }
@@ -130,7 +130,8 @@ curl -X POST http://127.0.0.1:8787/review \
 | `findings[].url` | The component's USWDS documentation page |
 | `components[]` | One entry per requested component, including those with no problems |
 | `components[].problems` | The check ids that apply (empty if none) |
-| `components[].error` | Why the model gave no usable answer for this component, or `null` |
+| `components[].error` | Why the model gave no usable answer for this component (every vote failed), or `null` |
+| `components[].failed_votes` | Votes whose answer failed; they count as reporting nothing, so a problem still needs more than half of `votes` |
 | `components[].seconds` | Time spent on this component |
 | `settings` | The model and settings that produced this response |
 

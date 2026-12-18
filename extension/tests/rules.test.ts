@@ -235,7 +235,7 @@ describe('ordering', () => {
   });
 });
 
-describe('popup text helpers', () => {
+describe('side panel text helpers', () => {
   it('splits a trailing reference URL off the fix text', async () => {
     const { splitReference, linkLabel } = await import('../src/lib/rule-info');
     expect(splitReference('Replace it. See https://designsystem.digital.gov/documentation/migration/')).toEqual({

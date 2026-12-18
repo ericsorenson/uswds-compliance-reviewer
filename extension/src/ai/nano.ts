@@ -1,7 +1,15 @@
 /** A thin wrapper around Chrome's built-in Prompt API (Gemini Nano), used from the side panel (D24, O9 option 2).
  * Chrome 138+ for extensions; no manifest permission. Not available in Firefox, where the check is hidden. */
 
-import { type AiFinding, findingsFor, parseAnswer, promptFor, reviewPrompt } from './component-check';
+import {
+  type AiFinding,
+  type CheckProgress,
+  type CheckResult,
+  findingsFor,
+  parseAnswer,
+  promptFor,
+  reviewPrompt,
+} from './component-check';
 import type { Component, ComponentContext } from './components';
 
 // The Prompt API isn't in TypeScript's DOM types yet; only what this file uses is declared.
@@ -33,18 +41,6 @@ export async function availability(): Promise<Availability> {
   } catch {
     return 'unavailable';
   }
-}
-
-export interface CheckProgress {
-  onDownload?: (fraction: number) => void;
-  onComponent?: (done: number, total: number) => void;
-}
-
-export interface CheckResult {
-  findings: AiFinding[];
-  checked: number;
-  failed: number;
-  seconds: number;
 }
 
 /** Asks the model about each component. One base session per component type (its checks as the system prompt),
@@ -96,7 +92,7 @@ export async function checkComponents(targets: ComponentContext[], progress: Che
           session.destroy();
         }
       } catch (error) {
-        console.error('On-device check failed for', target.component, target.index, error);
+        console.error('Gemini Nano couldn’t review', target.component, target.index, error);
         failed += 1;
       }
       progress.onComponent?.(i + 1, targets.length);
