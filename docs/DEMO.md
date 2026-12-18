@@ -86,7 +86,8 @@ the task has one right answer per check, so randomness only added mistakes, and 
 ### Limits and what's next (4:00–5:00)
 
 "The scores assume the judge's labels are right; I spot-checked a sample by hand. *(Say the spot-check result here.)*
-Gemini Nano raises too many false alarms to recommend: it left only 21 of 32 clean components alone. And
+Gemini Nano matched the server model on buttons, links, cards and alerts but flagged every clean modal and
+accordion, so in Nano mode the extension reviews only those four. And
 the model sometimes over-flags button text. Everything is documented: the model card, the inference pipeline,
 the API, deployment and the sampling comparison. *(cut if short:)* Next steps would be testing on real pages and
 splitting the button-text check in two. Let me show you."
@@ -148,7 +149,8 @@ usage problems. That's not a flaw in axe; it doesn't know USWDS. It's the gap."
    ([API reference](API.md#post-review)), and click **Execute**. Point at the findings, evidence and guidance in the
    response.
 2. *(cut if short:)* Back in the panel, switch the model to **Gemini Nano**: "Same prompt, built into Chrome, nothing
-   installed. Fewer findings are right, so it's labeled beta."
+   installed. It reviews buttons, links, cards and alerts, where it matched the server; it was unreliable on
+   modals and accordions, so those need the server."
 
 ---
 
@@ -174,8 +176,9 @@ Short answers. Point to the doc for detail.
   extension can only read a page after you click its icon on it. (ARCHITECTURE.md)
 - **What about false alarms?** 2 of 32 clean components were flagged in the test set. Button text is the weak spot,
   which is why splitting that check is next.
-- **Why Gemini Nano at all, if it's worse?** It needs nothing installed, so anyone with recent Chrome can try it. It's
-  marked beta, and the server is the default when it's running.
+- **Why Gemini Nano at all, if it's worse?** It needs nothing installed, so anyone with recent Chrome can use it. It's
+  only worse on modals and accordions; on the other four components it matched the server exactly, so that's all it
+  reviews (D30). The server is the default when it's running.
 - **Why not more data or a bigger LoRA?** Time. The comparison answered the question that mattered: whether
   fine-tuning beat prompting for this task. It didn't.
 - **What would you do with another month?** Test on real government pages with hand labels, split the button-text

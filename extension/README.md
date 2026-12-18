@@ -15,7 +15,8 @@ problem elements, and lists each finding with what to do. Runs in Chrome and Fir
    links, alerts, cards, accordions and modals (`src/ai/components.ts`), and the panel sends them to the chosen
    model:
    - the **reviewer server** on this computer (`src/ai/server.ts`, the [reviewer API](../docs/API.md)), or
-   - **Gemini Nano** in Chrome (`src/ai/nano.ts`).
+   - **Gemini Nano** in Chrome (`src/ai/nano.ts`), for buttons, links, cards and alerts only. Modals and
+     accordions need the reviewer server, because Nano flagged every clean one in the eval (D30).
 
    AI findings join the same list, tagged "AI" and counted under "To review".
 4. Clicking a finding scrolls to its element and keeps a blue outline on it.

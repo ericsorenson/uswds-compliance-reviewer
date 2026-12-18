@@ -2,7 +2,7 @@
  * or the local reviewer API (`uv run reviewer-api`), both with each component's USWDS guidance and worked examples in
  * the prompt. Hidden when neither is available (for example Firefox without the local server). */
 import type { AiFinding, CheckProgress } from '../../ai/component-check';
-import { availability, checkComponents } from '../../ai/nano';
+import { availability, checkComponents, nanoTargets } from '../../ai/nano';
 import { checkWithServer, ServerError, type ServerInfo, serverInfo } from '../../ai/server';
 import type { ComponentsResult } from '../../lib/messages';
 import { plural, requireElement } from './dom';
@@ -17,7 +17,8 @@ const aiBadge = requireElement<HTMLSpanElement>('#ai-badge');
 const aiEngineRow = requireElement<HTMLDivElement>('#ai-engine-row');
 const aiEngine = requireElement<HTMLSelectElement>('#ai-engine');
 
-const NANO_TEXT = 'Uses Gemini Nano, built into Chrome. The page’s code never leaves your computer.';
+const NANO_TEXT =
+  'Uses Gemini Nano, built into Chrome. The page’s code never leaves your computer. Reviews buttons, links, cards and alerts; modals and accordions need the reviewer server.';
 const UNAVAILABLE_TEXT =
   'AI review isn’t available on this computer. Chrome’s built-in model needs 22 GB of free disk space and either a graphics card with more than 4 GB of memory or 16 GB of RAM. Developers can run the reviewer server instead (uv run reviewer-api).';
 
@@ -83,13 +84,23 @@ export async function runAi(tab: number): Promise<AiFinding[] | null> {
         aiStatus.textContent = `AI is reviewing component ${Math.min(done + 1, count)} of ${count}…`;
       },
     };
-    const result = usingServer()
-      ? await checkWithServer(components, progress)
-      : await checkComponents(components, progress);
-    const skipped =
-      total > result.checked ? ` To keep it quick, it reviewed the first ${result.checked} of ${total}.` : '';
+    // Gemini Nano leaves modals and accordions to the reviewer server (D30).
+    const { review, skipped: leftToServer } = usingServer()
+      ? { review: components, skipped: 0 }
+      : nanoTargets(components);
+    const notReviewed =
+      leftToServer > 0
+        ? ` ${leftToServer === 1 ? 'One modal or accordion wasn’t' : `${leftToServer} modals and accordions weren’t`} reviewed: Gemini Nano isn’t reliable on them, so only the reviewer server reviews them.`
+        : '';
+    if (!review.length) {
+      aiStatus.textContent = `The AI review had nothing to review.${notReviewed}`;
+      return [];
+    }
+    const result = usingServer() ? await checkWithServer(review, progress) : await checkComponents(review, progress);
+    const capped =
+      total > components.length ? ` To keep it quick, it looked at the first ${components.length} of ${total}.` : '';
     const failed = result.failed ? ` ${plural(result.failed, 'component')} couldn’t be reviewed.` : '';
-    aiStatus.textContent = `AI review done: ${plural(result.findings.length, 'possible problem')} in ${plural(result.checked, 'component')} (${plural(Math.round(result.seconds), 'second')}).${skipped}${failed}`;
+    aiStatus.textContent = `AI review done: ${plural(result.findings.length, 'possible problem')} in ${plural(result.checked, 'component')} (${plural(Math.round(result.seconds), 'second')}).${capped}${notReviewed}${failed}`;
     return result.findings;
   } catch (error) {
     console.error(error);

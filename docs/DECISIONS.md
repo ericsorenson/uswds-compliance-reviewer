@@ -48,6 +48,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D27 | Greedy decoding with a JSON schema, one answer per component | Decided | Sampling comparison on dev and test | Inference pipeline, sampling |
 | D28 | Side panel instead of a popup; one "Check this page" runs the rules and the AI review together | Decided | Owner trial of the extension | Demo, innovation |
 | D29 | Drop slice 2 (the full axe-core run in the extension); keep the four mapped axe rules | Decided | Reasoning, deadline | Innovation, demo |
+| D30 | Gemini Nano reviews only buttons, links, cards and alerts; modals and accordions need the reviewer server | Decided | Nano vs. Qwen analysis (NANO_GAP.md) | Model functionality, demo |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -953,6 +954,33 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   them, and the USWDS label rule builds on them. The demo runs axe DevTools next to the extension (DEMO.md).
 - **Would change our mind:** feedback that people want one tool rather than two; the content script already
   loads axe-core, so slice 2 would be a small change.
+
+### D30. Gemini Nano reviews only buttons, links, cards and alerts
+*Dec 18 · Owner (recommendation from Claude Code)*
+
+- **Question:** The extension is far more usable when nothing has to be installed, which makes Gemini Nano the
+  engine most users would actually get. But Nano raised many more false alarms than the server model. Can the
+  Nano path be made trustworthy without new training or eval runs?
+- **Evidence:** [Where Gemini Nano falls behind](NANO_GAP.md). On test, Nano matched Qwen3.5 4B exactly on
+  buttons, links, cards and alerts (30/31 found, 21/23 clean left alone for both). The whole gap was modals and
+  accordions: 13/15 found against 15/15, and 0 of 9 clean left alone against 9 of 9.
+- **Options:**
+  1. keep Nano on all six components, marked beta;
+  2. limit Nano to the four components where it matched the server, and leave modals and accordions to the
+     server (the rules still check their markup);
+  3. drop Nano and require the server.
+- **Decision:** Option 2.
+  - With Nano selected, the AI review covers buttons, links, cards and alerts (`NANO_COMPONENTS` in
+    `extension/src/ai/nano.ts`). The AI box says modals and accordions need the reviewer server, and the status
+    line says how many were left out.
+  - The server path is unchanged and still reviews all six.
+  - **How to read the numbers:** this choice was made from test results, so the test score can't measure it
+    fairly. It's a product decision based on the analysis, not a new score. Nano's results in
+    [Evaluation](EVALUATION.md) are unchanged.
+- **Checked:** 88 unit tests (one new: which components Nano reviews) and 24 end-to-end tests in Chromium and
+  Firefox (one new: a stand-in Gemini Nano reviews the button and reports the modal and accordion it left out).
+- **Would change our mind:** a larger dev set for modals and accordions on which a Nano fix (greedy sampling,
+  more clean worked examples) leaves clean ones alone (NANO_GAP.md, opportunities 2, 3 and 6).
 
 ---
 

@@ -133,7 +133,8 @@
           <p class="footnote">Worked examples cut false alarms most: 23 → 30 of 32 clean components left alone.</p>
           <aside class="notes">
             On 78 test components, the shipped setup found 45 of 46 planted problems and left 30 of 32 clean components
-            alone, at about 2 seconds each. Nano finds almost as many but raises far more false alarms.
+            alone, at about 2 seconds each. Nano finds almost as many but raises far more false alarms, all of them on
+            modals and accordions; on the other four components it matched Qwen exactly.
           </aside>
         </section>
 
@@ -183,7 +184,7 @@
               <h3>Limits</h3>
               <ul>
                 <li>Scores assume the judge's labels. Spot-check: <span class="todo">[result]</span></li>
-                <li>Gemini Nano raises too many false alarms to recommend (21/32)</li>
+                <li>Gemini Nano flagged every clean modal and accordion, so it reviews only the other four</li>
                 <li>Button text is the weak spot</li>
               </ul>
             </div>

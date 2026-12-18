@@ -7,7 +7,7 @@ import {
   collectComponents,
   MAX_PER_COMPONENT,
 } from '../src/ai/components';
-import { checkComponents } from '../src/ai/nano';
+import { checkComponents, NANO_COMPONENTS, nanoTargets } from '../src/ai/nano';
 import prompts from '../src/ai/rag-prompts.json';
 import { checkWithServer, ServerError, serverInfo, toFindings } from '../src/ai/server';
 
@@ -219,6 +219,14 @@ describe('on-device check', () => {
     pageTitle: 'Apply',
     precedingHeading: 'Status',
     html: '<button class="usa-button">Submit</button>',
+  });
+
+  it('reviews buttons, links, cards and alerts, and leaves modals and accordions to the server (D30)', () => {
+    const all = COMPONENTS.map((c, i) => target(c, i));
+    const { review, skipped } = nanoTargets(all);
+    expect(review.map((t) => t.component)).toEqual(['button', 'link', 'alert', 'card']);
+    expect(skipped).toBe(2);
+    expect([...NANO_COMPONENTS].sort()).toEqual(['alert', 'button', 'card', 'link']);
   });
 
   /** A stand-in Prompt API that fires 0 and 1 download events on every create(), as Chrome does. */

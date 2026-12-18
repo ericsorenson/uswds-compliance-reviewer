@@ -27,6 +27,16 @@ interface LanguageModelStatic {
 }
 declare const LanguageModel: LanguageModelStatic | undefined;
 
+/** The components Gemini Nano reviews (D30): the ones where it matched the server model on the test set. On modals
+ * and accordions it flagged every clean example (docs/NANO_GAP.md), so only the reviewer server reviews those. */
+export const NANO_COMPONENTS: readonly Component[] = ['button', 'link', 'card', 'alert'];
+
+/** Splits the page's components into those Nano reviews and those it leaves to the reviewer server. */
+export function nanoTargets(targets: ComponentContext[]): { review: ComponentContext[]; skipped: number } {
+  const review = targets.filter((t) => NANO_COMPONENTS.includes(t.component));
+  return { review, skipped: targets.length - review.length };
+}
+
 const LANGUAGES = {
   expectedInputs: [{ type: 'text', languages: ['en'] }],
   expectedOutputs: [{ type: 'text', languages: ['en'] }],

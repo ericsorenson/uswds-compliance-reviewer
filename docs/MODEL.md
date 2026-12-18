@@ -54,7 +54,9 @@ The full prompt, schema and decoding settings are in [Inference](INFERENCE.md).
   the scored setup is the shipped setup.
 
 Gemini Nano is offered because it needs no install at all, but it raises more false alarms: it left 21 of 32 clean
-components alone, against 30 of 32 for Qwen3.5 ([results](EVALUATION.md#results)).
+components alone, against 30 of 32 for Qwen3.5 ([results](EVALUATION.md#results)). Its whole gap was on modals
+and accordions, so in the extension Nano reviews only buttons, links, cards and alerts, where it matched Qwen
+exactly; modals and accordions need the reviewer server (D30, [analysis](NANO_GAP.md)).
 
 ## LoRA fine-tune
 

@@ -70,7 +70,8 @@ After a rebuild, click the extension's reload icon (Chrome) or **Reload** (Firef
    - **Reviewer server (this computer):** the API from step 2. Default when it's running; works in Chrome and
      Firefox.
    - **Gemini Nano (built into Chrome):** Chrome only. It needs 22 GB of free disk space, and either a GPU with
-     more than 4 GB of memory or 16 GB of RAM. The first review downloads the model.
+     more than 4 GB of memory or 16 GB of RAM. The first review downloads the model. Reviews buttons, links, cards
+     and alerts; modals and accordions need the reviewer server (D30).
 4. Click **Check this page**. Rule findings appear at once and AI findings follow. Click a finding to outline its
    element on the page.
 

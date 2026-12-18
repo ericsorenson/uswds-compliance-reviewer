@@ -67,6 +67,7 @@ async function openPanel(
   page: Page,
   result: ScanResult,
   review?: { check: string; evidence: string }[] | 'drops reviews',
+  components: ComponentsResult = COMPONENTS,
 ) {
   await page.route(`${SERVER}/**`, (route) => {
     if (!review) return route.abort();
@@ -109,7 +110,7 @@ async function openPanel(
         scripting: { executeScript: async () => [] },
       };
     },
-    [result, COMPONENTS] as const,
+    [result, components] as const,
   );
   // Chrome's side panel can be dragged as narrow as 320 px.
   await page.setViewportSize({ width: 320, height: 800 });
@@ -224,4 +225,39 @@ test('if the AI review fails on a clean page, the panel says the rules found not
   await page.getByRole('button', { name: 'Check this page' }).click();
   await expect(page.locator('#ai-status')).toContainText('The AI review stopped');
   await expect(page.locator('#status')).toHaveText('The rule checks found no problems in 37 USWDS elements.');
+});
+
+test('Gemini Nano reviews buttons, links, cards and alerts, and says what it left to the server', async ({ page }) => {
+  // A stand-in for Chrome's built-in model that answers "no problem" to every check it's asked about.
+  await page.addInitScript(() => {
+    const session = {
+      prompt: async (_input: string, options: { responseConstraint: { properties: object } }) =>
+        JSON.stringify(
+          Object.fromEntries(
+            Object.keys(options.responseConstraint.properties).map((id) => [id, { evidence: 'Fine.', applies: false }]),
+          ),
+        ),
+      clone: async () => session,
+      destroy: () => {},
+    };
+    (window as unknown as { LanguageModel: unknown }).LanguageModel = {
+      availability: async () => 'available',
+      create: async () => session,
+    };
+  });
+  const context = { pageTitle: 'Apply', precedingHeading: 'Status' };
+  await openPanel(page, { uswdsElementCount: 12, findings: [] }, undefined, {
+    total: 3,
+    components: [
+      { index: 0, component: 'button', html: '<button class="usa-button">Apply now</button>', ...context },
+      { index: 1, component: 'modal', html: '<div class="usa-modal"><h2>Leaving</h2></div>', ...context },
+      { index: 2, component: 'accordion', html: '<div class="usa-accordion"></div>', ...context },
+    ],
+  });
+  await expect(page.locator('#ai-text')).toContainText('modals and accordions need the reviewer server');
+  await page.getByRole('button', { name: 'Check this page' }).click();
+  await expect(page.locator('#ai-status')).toHaveText(
+    /^AI review done: 0 possible problems in 1 component \(\d+ seconds?\)\. 2 modals and accordions weren’t reviewed: Gemini Nano isn’t reliable on them, so only the reviewer server reviews them\.$/,
+  );
+  await expect(page.locator('#status')).toHaveText('No problems found in 12 USWDS elements.');
 });

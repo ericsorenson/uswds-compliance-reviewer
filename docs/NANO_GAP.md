@@ -106,15 +106,14 @@ Ranked by evidence and cost. None of these has been measured yet.
 
 | # | Opportunity | Expected effect | Cost | Caveat |
 |---|---|---|---|---|
-| 1 | **Use Nano only where it's at parity.** With Nano selected, review buttons, links, cards and alerts; leave modals and accordions to the rules, with a note that the server reviews them | Nano's false alarms on these two components go away; their real problems go unreported in Nano mode | An hour in the extension | Chosen from test results, so the test score can't measure it fairly. Report it as a product decision, not a score |
+| 1 | **Use Nano only where it's at parity.** *Done (D30).* With Nano selected, review buttons, links, cards and alerts; leave modals and accordions to the rules, with a note that the server reviews them | Nano's false alarms on these two components go away; their real problems go unreported in Nano mode | An hour in the extension | Chosen from test results, so the test score can't measure it fairly. Report it as a product decision, not a score |
 | 2 | **Greedy sampling in the extension.** Set `topK: 1` and a near-zero `temperature` in `nano.ts`; Chrome accepts these from extensions but ignored them on the eval page | Unknown. Greedy beat sampling for Qwen (D27), but voting didn't help Nano, which points to bias over noise | Minutes to set; measuring it needs an eval that runs inside the extension (half a day) | The eval's Nano numbers were measured with Chrome's default sampling, so the comparison with greedy Qwen isn't fully even |
 | 3 | **More clean worked examples for modals and accordions,** covering the legitimate uses: confirming a destructive action, a session timeout, optional FAQ content | Should teach where the line is, as examples did for the other components | Generate from the train split (`rag-examples`), a few hours with LM Studio | Longer prompts; check Nano's `inputQuota` first |
 | 4 | **A second look at "yes" answers.** For each `applies: true`, ask Nano a short follow-up with only the check, the guidance and its own evidence: does this evidence show the problem? | Targets pattern 2 directly | Half a day; adds time only for flagged checks | Untested; the follow-up could share the same bias |
 | 5 | **Split the button-text check** (already on the task list) into "doesn't lead with a verb" and "vague", and consider a deterministic verb check for the first | Fixes pattern 3 for buttons, and may help modal buttons | A day, with new generated examples | Needs new eval data for the two new checks |
 | 6 | **A bigger dev set for modals and accordions** (`component-generate --split dev --component modal --component accordion`) | Lets 2–4 be tuned without touching test | A few hours with LM Studio | Prerequisite for measuring 2–4 honestly |
 
-**Recommendation:** for the deadline, do 1 only if Nano stays in the demo, and describe it as a product decision
-based on this analysis. After the deadline, the order would be 6, then 2, then 3. That builds the dev set, tries
+**Recommendation:** for the deadline, do 1, described as a product decision based on this analysis (done: D30). After the deadline, the order would be 6, then 2, then 3. That builds the dev set, tries
 the free fix, then the data fix.
 
 ## Limits of this analysis
