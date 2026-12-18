@@ -353,15 +353,14 @@ function addAiFindings(result: ScanResult, findings: AiFinding[]) {
   clearButton.hidden = false;
 }
 
-const NANO_TEXT =
-  'Gemini Nano, built into Chrome, reviews each component’s content against the USWDS guidance. Nothing leaves your computer.';
+const NANO_TEXT = 'Runs on Gemini Nano, built into Chrome. Nothing leaves your computer.';
 let server: ServerInfo | null = null;
 
 function showEngine() {
   const useServer = aiEngine.value === 'server' && server;
   aiBadge.textContent = useServer ? 'Local AI · beta' : 'On-device AI · beta';
   aiText.textContent = useServer
-    ? `${server?.model.replace(/^(ollama|lmstudio):/, '')} reviews each component’s content against the USWDS guidance, on this computer (${SERVER_URL}).`
+    ? `Runs on ${server?.model.replace(/^(ollama|lmstudio):/, '')} on this computer. Markup goes only to ${SERVER_URL}.`
     : NANO_TEXT;
 }
 

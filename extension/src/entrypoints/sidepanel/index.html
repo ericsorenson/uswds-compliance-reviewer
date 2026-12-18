@@ -31,7 +31,14 @@
         <h2 id="ai-title">AI review</h2>
         <span class="ai-badge" id="ai-badge">On-device AI · beta</span>
       </div>
-      <p class="ai-text" id="ai-text"></p>
+      <label class="ai-toggle">
+        <input id="ai-enabled" type="checkbox" aria-describedby="ai-hint" checked />
+        Also review how components are used, with AI
+      </label>
+      <p class="ai-hint" id="ai-hint">
+        Is a button really a link, or a link really a button? Is the label or link text clear? Does each alert’s
+        type fit its message? Is a card, accordion or modal the right pattern for its content?
+      </p>
       <div class="ai-engine" id="ai-engine-row" hidden>
         <label for="ai-engine">Model</label>
         <select id="ai-engine">
@@ -39,10 +46,7 @@
           <option value="nano">On-device: Gemini Nano</option>
         </select>
       </div>
-      <label class="ai-toggle">
-        <input id="ai-enabled" type="checkbox" checked />
-        Also check what each component says
-      </label>
+      <p class="ai-text" id="ai-text"></p>
       <p id="ai-status" class="ai-status" role="status" aria-live="polite"></p>
       <progress id="ai-progress" class="ai-progress" max="1" value="0" hidden></progress>
     </section>

@@ -93,7 +93,7 @@ STEPS
 fi
 cat <<STEPS
   2. Open http://127.0.0.1:8080/test-pages/ai-components.html
-  3. Click the extension icon to open the side panel. With "Also check what each component says" ticked
+  3. Click the extension icon to open the side panel. With "Also review how components are used, with AI" ticked
      (and "Local server" chosen if the Model row shows), click "Check this page".
 
 Reviewer API logs: tail -f $LOGS/reviewer-api.log
