@@ -127,6 +127,7 @@ is a cloud model paid for by the user. Checked Dec 18; not planned before the de
 | **Bring your own Gemini key** | The user pastes a Gemini API key from Google AI Studio; the extension calls Gemini directly | The user, per use; free tier available | Yes |
 | **Bring your own Claude key** | The same with an API key from the Claude Console | The user, per use; billed separately from any Claude.ai plan | Yes |
 | **Sign in with Google** | Google sign-in, then Gemini calls with the user's token | The developer's Google Cloud project, as far as the docs say; per-user billing is undocumented | Needs Google's app review for the broader permissions (weeks) |
+| **Our own Qwen on Bedrock** | Extension → API Gateway (API key, rate limits, spending cap) → a Lambda that builds the same prompts → Bedrock. AWS credentials stay in the Lambda's role. Qwen3.5 isn't on Bedrock's import list (Qwen3 is), so it would be Qwen3 4B imported (43/46, 30/32 locally with worked examples) or the managed Qwen3 32B (not measured) | The project's AWS account: imported models bill per running copy in 5-minute blocks, with a cold start after idling; managed models bill per request | Yes. Markup goes to our own account, not a vendor that may train on it. The API key in the extension can be extracted, so rate limits protect the bill. About 2–3 days with a new eval run |
 | **Sign in with Claude.ai** | — | — | **No.** Anthropic doesn't allow third-party apps to use Free, Pro or Max plan logins; developers must use API keys |
 
 What every cloud option costs:
@@ -139,13 +140,16 @@ What every cloud option costs:
 
 If one is added, the local server and Nano should stay the defaults and the cloud model should be opt-in. Sign in
 with ChatGPT is the friendliest of these (nothing to create or paste for people who already pay for ChatGPT);
-bring-your-own-key is the simplest to build.
+bring-your-own-key is the simplest to build; our own Qwen on Bedrock keeps the data in our account and covers
+all six components, but costs the most to run and needs a new eval.
 
 Sources: [Sign in with ChatGPT quickstart](https://developers.openai.com/siwc/quickstart),
 [Using your ChatGPT plan in other apps](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites),
 [Gemini API billing](https://ai.google.dev/gemini-api/docs/billing),
 [Gemini API terms](https://ai.google.dev/terms),
-[Anthropic's ban on third-party use of Claude plan logins (The Register)](https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access).
+[Anthropic's ban on third-party use of Claude plan logins (The Register)](https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access),
+[Bedrock Custom Model Import](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
+[Qwen3 fully managed in Bedrock](https://aws.amazon.com/about-aws/whats-new/2025/09/qwen3-models-fully-managed-amazon-bedrock).
 
 ## Limits of this analysis
 
