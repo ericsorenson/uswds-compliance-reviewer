@@ -85,13 +85,12 @@ the task has one right answer per check, so randomness only added mistakes, and 
 
 ### Limits and what's next (4:00–5:00)
 
-"The scores assume the judge's labels are right; I spot-checked 53 of them blind and agreed with 44,
-and the model found every problem I saw.
-Gemini Nano matched the server model on buttons, links, cards and alerts but flagged every clean modal and
-accordion, so in Nano mode the extension reviews only those four. And
-the model sometimes over-flags button text. Everything is documented: the model card, the inference pipeline,
-the API, deployment and the sampling comparison. *(cut if short:)* Next steps would be testing on real pages and
-splitting the button-text check in two. Let me show you."
+"I checked the judge's labels by hand, blind: I agreed with 44 of 53, and the model found every problem I saw.
+The hardest part wasn't the model, it was deciding what's right. That's why AI findings are suggestions for a
+person to review, and the rules handle what's certain. Gemini Nano matched the server model on four components but
+flagged every clean modal and accordion, so in Nano mode it reviews only those four. Everything is documented in the
+repository. *(cut if short:)* Next steps would be testing on real pages and splitting the button-text check in two.
+Let me show you."
 
 ---
 
