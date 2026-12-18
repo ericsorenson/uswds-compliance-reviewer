@@ -54,6 +54,9 @@ export async function checkComponents(targets: ComponentContext[], progress: Che
   if (typeof LanguageModel === 'undefined') throw new Error('This browser has no built-in language model');
   const model = LanguageModel;
   const start = performance.now();
+  // Chrome fires downloadprogress (0, then 1) on every create(), even when the model is already on disk, so
+  // progress is only reported when it really has to download.
+  const downloading = (await model.availability(LANGUAGES).catch(() => 'available')) !== 'available';
   const bases = new Map<Component, LanguageModelSession>();
   const base = async (component: Component) => {
     let session = bases.get(component);
@@ -68,9 +71,11 @@ export async function checkComponents(targets: ComponentContext[], progress: Che
             { role: 'assistant' as const, content: e.assistant },
           ]),
         ],
-        monitor(m: DownloadMonitor) {
-          m.addEventListener('downloadprogress', (event) => progress.onDownload?.(event.loaded));
-        },
+        ...(downloading && {
+          monitor(m: DownloadMonitor) {
+            m.addEventListener('downloadprogress', (event) => progress.onDownload?.(event.loaded));
+          },
+        }),
       });
       bases.set(component, session);
     }

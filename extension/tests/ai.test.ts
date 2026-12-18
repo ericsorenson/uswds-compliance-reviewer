@@ -1,6 +1,13 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { findingsFor, parseAnswer, promptFor, reviewPrompt } from '../src/ai/component-check';
-import { COMPONENTS, type ComponentContext, collectComponents, MAX_PER_COMPONENT } from '../src/ai/components';
+import {
+  COMPONENTS,
+  type Component,
+  type ComponentContext,
+  collectComponents,
+  MAX_PER_COMPONENT,
+} from '../src/ai/components';
+import { checkComponents } from '../src/ai/nano';
 import prompts from '../src/ai/rag-prompts.json';
 import { checkWithServer, serverInfo, toFindings } from '../src/ai/server';
 
@@ -178,5 +185,63 @@ describe('local server', () => {
       throw new TypeError('connection refused');
     }) as typeof fetch;
     expect(await serverInfo(down)).toBeNull();
+  });
+});
+
+describe('on-device check', () => {
+  const target = (component: Component, index = 0): ComponentContext => ({
+    index,
+    component,
+    pageTitle: 'Apply',
+    precedingHeading: 'Status',
+    html: '<button class="usa-button">Submit</button>',
+  });
+
+  /** A stand-in Prompt API that fires 0 and 1 download events on every create(), as Chrome does. */
+  function stubModel(state: string) {
+    const answer = (component: Component) =>
+      JSON.stringify(
+        Object.fromEntries(promptFor(component).checks.map((c) => [c.id, { evidence: 'Fine.', applies: false }])),
+      );
+    let component: Component = 'button';
+    const session = {
+      prompt: async () => answer(component),
+      clone: async () => session,
+      destroy: () => {},
+    };
+    vi.stubGlobal('LanguageModel', {
+      availability: async () => state,
+      create: async (options: { initialPrompts: { content: string }[]; monitor?: (m: unknown) => void }) => {
+        component =
+          (['button', 'link'] as const).find((c) => options.initialPrompts[0]?.content === promptFor(c).system) ??
+          'button';
+        options.monitor?.({
+          addEventListener: (_type: string, listener: (e: { loaded: number }) => void) => {
+            listener({ loaded: 0 });
+            listener({ loaded: 1 });
+          },
+        });
+        return session;
+      },
+    });
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('reports no download when the model is already on disk', async () => {
+    stubModel('available');
+    const onDownload = vi.fn();
+    const result = await checkComponents([target('button'), target('link', 1)], { onDownload });
+    expect(onDownload).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ checked: 2, failed: 0, findings: [] });
+  });
+
+  it('reports download progress when the model has to download', async () => {
+    stubModel('downloadable');
+    const onDownload = vi.fn();
+    await checkComponents([target('button')], { onDownload });
+    expect(onDownload.mock.calls).toEqual([[0], [1]]);
   });
 });
