@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { findingsFor, parseAnswer, promptFor, reviewPrompt } from '../src/ai/component-check';
 import { COMPONENTS, type ComponentContext, collectComponents, MAX_PER_COMPONENT } from '../src/ai/components';
 import prompts from '../src/ai/rag-prompts.json';
+import { checkWithServer, serverInfo, toFindings } from '../src/ai/server';
 
 function collect(html: string, title = 'Apply for benefits') {
   document.title = title;
@@ -121,5 +122,61 @@ describe('findings', () => {
     expect(answer.reasons).toEqual({ 'alert-for-static-content': 'Always shown.' });
     expect(() => parseAnswer('{"problem": "x"}', 'alert')).toThrow();
     expect(() => parseAnswer('[]', 'alert')).toThrow();
+  });
+});
+
+describe('local server', () => {
+  const target = (index: number, component: ComponentContext['component']): ComponentContext => ({
+    index,
+    component,
+    pageTitle: 'Renew',
+    precedingHeading: 'Status',
+    html: `<div class="usa-${component}">x</div>`,
+  });
+
+  it('maps the server’s findings onto the extension’s checks and drops unknown ones', () => {
+    const batch = [target(7, 'alert'), target(9, 'link')];
+    const findings = toFindings(batch, {
+      findings: [
+        { index: 0, component: 'alert', check: 'alert-wrong-severity', evidence: 'Says it worked.' },
+        { index: 1, component: 'link', check: 'not-a-check', evidence: 'x' },
+        { index: 5, component: 'link', check: 'vague-link-text', evidence: 'x' },
+      ],
+      components: [],
+    });
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({ index: 7, component: 'alert', reason: 'Says it worked.' });
+    expect(findings[0]?.check.id).toBe('alert-wrong-severity');
+  });
+
+  it('sends components in batches, reports progress and counts failures', async () => {
+    const targets = Array.from({ length: 6 }, (_, i) => target(i, 'button'));
+    const bodies: { components: { component: string; page_title: string }[] }[] = [];
+    const fetcher = (async (_url: string, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body));
+      bodies.push(body);
+      return new Response(
+        JSON.stringify({
+          findings: [{ index: 0, component: 'button', check: 'button-label-unclear', evidence: 'No verb.' }],
+          components: body.components.map((_: unknown, i: number) => ({ index: i, error: i === 1 ? 'x' : null })),
+        }),
+      );
+    }) as typeof fetch;
+    const seen: number[] = [];
+    const result = await checkWithServer(targets, { onComponent: (done) => seen.push(done) }, fetcher);
+    expect(bodies.map((b) => b.components.length)).toEqual([4, 2]);
+    expect(bodies[0]?.components[0]).toMatchObject({ component: 'button', page_title: 'Renew' });
+    expect(seen).toEqual([4, 6]);
+    expect(result.findings.map((f) => f.index)).toEqual([0, 4]);
+    expect(result).toMatchObject({ checked: 6, failed: 2 });
+  });
+
+  it('reports a server error and treats an unreachable server as absent', async () => {
+    const failing = (async () => new Response('no', { status: 502 })) as typeof fetch;
+    await expect(checkWithServer([target(0, 'card')], {}, failing)).rejects.toThrow('502');
+    const down = (async () => {
+      throw new TypeError('connection refused');
+    }) as typeof fetch;
+    expect(await serverInfo(down)).toBeNull();
   });
 });

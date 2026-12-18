@@ -29,12 +29,19 @@
     <section id="ai" class="ai" aria-labelledby="ai-title" hidden>
       <div class="ai-head">
         <h2 id="ai-title">Component content</h2>
-        <span class="ai-badge">On-device AI · beta</span>
+        <span class="ai-badge" id="ai-badge">On-device AI · beta</span>
       </div>
       <p class="ai-text" id="ai-text">
         Gemini Nano, built into Chrome, reads each button, link, alert, card, accordion and modal and checks it
         against the USWDS guidance. Nothing leaves your computer.
       </p>
+      <div class="ai-engine" id="ai-engine-row" hidden>
+        <label for="ai-engine">Model</label>
+        <select id="ai-engine">
+          <option value="server">Local server</option>
+          <option value="nano">On-device: Gemini Nano</option>
+        </select>
+      </div>
       <div class="ai-actions">
         <button id="ai-check" type="button" class="secondary">Check components</button>
         <span id="ai-status" class="ai-status" role="status" aria-live="polite"></span>

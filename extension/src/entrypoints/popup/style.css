@@ -440,6 +440,20 @@ button:disabled {
   color: var(--muted);
   font-size: 12.5px;
 }
+.ai-engine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+.ai-engine label {
+  color: var(--muted);
+}
+.ai-engine select {
+  min-height: 28px;
+  font: inherit;
+}
 .ai-actions {
   display: flex;
   align-items: center;

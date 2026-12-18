@@ -8,9 +8,11 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "anthropic[bedrock]>=2.18.0",
+    "fastapi>=0.168.3",
     "httpx>=0.29",
     "playwright>=1.65,<1.66",
     "scikit-learn>=1.7",
+    "uvicorn>=0.58.0",
 ]
 
 [project.scripts]
@@ -30,6 +32,7 @@ rag-eval = "uswds_eval.rag_eval:main"
 rag-export = "uswds_eval.component_generate:export_prompts"
 rag-examples = "uswds_eval.rag_examples:main"
 lora-data = "uswds_eval.lora_data:main"
+reviewer-api = "uswds_eval.reviewer_api:main"
 
 [tool.ruff]
 line-length = 120

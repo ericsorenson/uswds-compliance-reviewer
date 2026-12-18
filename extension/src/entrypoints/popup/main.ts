@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 import type { AiFinding } from '../../ai/component-check';
 import { availability, checkComponents } from '../../ai/nano';
+import { checkWithServer, SERVER_URL, type ServerInfo, serverInfo } from '../../ai/server';
 import type { ComponentsResult, PopupMessage, ScanResult } from '../../lib/messages';
 import { linkLabel, ruleTitle, splitReference } from '../../lib/rule-info';
 import type { Finding, Severity } from '../../rules/types';
@@ -22,6 +23,9 @@ const aiText = requireElement<HTMLParagraphElement>('#ai-text');
 const aiButton = requireElement<HTMLButtonElement>('#ai-check');
 const aiStatus = requireElement<HTMLSpanElement>('#ai-status');
 const aiProgress = requireElement<HTMLProgressElement>('#ai-progress');
+const aiBadge = requireElement<HTMLSpanElement>('#ai-badge');
+const aiEngineRow = requireElement<HTMLDivElement>('#ai-engine-row');
+const aiEngine = requireElement<HTMLSelectElement>('#ai-engine');
 const aiResults = element('div', 'ai-results');
 
 // Static, trusted SVG markup (never page content).
@@ -216,8 +220,9 @@ clearButton.addEventListener('click', async () => {
   resetResults();
 });
 
-// On-device AI check (D24, O9 option 2): Gemini Nano through Chrome's Prompt API, with each component's USWDS
-// guidance in the prompt. Hidden where the API doesn't exist (Firefox, older Chrome).
+// AI check of component content (D24, D26): Gemini Nano through Chrome's Prompt API, or the local reviewer API
+// (`uv run reviewer-api`), both with each component's USWDS guidance and worked examples in the prompt. Hidden
+// when neither is available (for example Firefox without the local server).
 
 // Short titles for the judgment issues the check reports (taxonomy.json, D17).
 const AI_TITLES: Record<string, string> = {
@@ -275,17 +280,37 @@ function renderAiResults(findings: AiFinding[]) {
   groupsContainer.prepend(aiResults);
 }
 
+const NANO_TEXT =
+  'Gemini Nano, built into Chrome, reads each button, link, alert, card, accordion and modal and checks it against the USWDS guidance. Nothing leaves your computer.';
+let server: ServerInfo | null = null;
+
+function showEngine() {
+  const useServer = aiEngine.value === 'server' && server;
+  aiBadge.textContent = useServer ? 'Local AI · beta' : 'On-device AI · beta';
+  aiText.textContent = useServer
+    ? `The reviewer server on this computer (${server?.model}) reads each button, link, alert, card, accordion and modal and checks it against the USWDS guidance. Markup goes only to ${SERVER_URL}.`
+    : NANO_TEXT;
+}
+
 async function setUpAi() {
-  const state = await availability();
-  if (state === 'unsupported') return;
-  aiPanel.hidden = false;
-  if (state === 'unavailable') {
+  const [state, info] = await Promise.all([availability(), serverInfo()]);
+  server = info;
+  const nanoUsable = state !== 'unsupported' && state !== 'unavailable';
+  if (!nanoUsable && !server) {
+    if (state === 'unsupported') return;
+    aiPanel.hidden = false;
     aiText.textContent =
-      'Chrome’s built-in model isn’t available on this computer. It needs 22 GB of free disk and a GPU with more than 4 GB of memory, or 16 GB of RAM.';
+      'Chrome’s built-in model isn’t available on this computer. It needs 22 GB of free disk and a GPU with more than 4 GB of memory, or 16 GB of RAM. Or start the local reviewer server (uv run reviewer-api).';
     aiButton.disabled = true;
     return;
   }
-  if (state !== 'available') aiStatus.textContent = 'The first check downloads the model (a few GB).';
+  aiPanel.hidden = false;
+  aiEngine.value = server ? 'server' : 'nano';
+  aiEngineRow.hidden = !(server && nanoUsable);
+  aiEngine.addEventListener('change', showEngine);
+  showEngine();
+  if (nanoUsable && state !== 'available' && !server)
+    aiStatus.textContent = 'The first check downloads the model (a few GB).';
 }
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -303,16 +328,20 @@ aiButton.addEventListener('click', async () => {
       aiStatus.textContent = 'No buttons, links, alerts, cards, accordions or modals on this page.';
       return;
     }
-    const result = await checkComponents(components, {
-      onDownload: (fraction) => {
+    const progress = {
+      onDownload: (fraction: number) => {
         aiProgress.value = fraction;
         aiStatus.textContent = `Downloading the model… ${Math.round(fraction * 100)}%`;
       },
-      onComponent: (done, count) => {
+      onComponent: (done: number, count: number) => {
         aiProgress.value = done / count;
         aiStatus.textContent = `Checking ${Math.min(done + 1, count)} of ${count}…`;
       },
-    });
+    };
+    const result =
+      aiEngine.value === 'server' && server
+        ? await checkWithServer(components, progress)
+        : await checkComponents(components, progress);
     const skipped = total > result.checked ? ` (the first ${result.checked} of ${total})` : '';
     const failed = result.failed ? `, ${result.failed} couldn’t be checked` : '';
     aiStatus.textContent = `Checked ${plural(result.checked, 'component')}${skipped} in ${result.seconds.toFixed(0)} s: ${plural(result.findings.length, 'possible problem')}${failed}.`;
@@ -322,7 +351,9 @@ aiButton.addEventListener('click', async () => {
     aiStatus.textContent =
       error instanceof Error && /Cannot access|cannot be scripted/i.test(error.message)
         ? 'This page can’t be checked.'
-        : `The check failed: ${error instanceof Error ? error.message : String(error)}`;
+        : error instanceof TypeError && aiEngine.value === 'server'
+          ? 'The local server isn’t answering. Is `uv run reviewer-api` still running?'
+          : `The check failed: ${error instanceof Error ? error.message : String(error)}`;
   } finally {
     aiProgress.hidden = true;
     aiButton.disabled = false;
