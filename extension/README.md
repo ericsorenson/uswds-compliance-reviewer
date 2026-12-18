@@ -1,27 +1,34 @@
 # USWDS Compliance Reviewer – browser extension
 
-Scans the current page for incorrect use of [USWDS](https://designsystem.digital.gov/) components,
-highlights the problem elements, and lists each finding with a suggested fix. Runs in Chrome
-and Firefox from one codebase using [WXT](https://wxt.dev/).
-
-Rules only so far (the USWDS rules plus selected axe-core checks); nothing leaves the browser.
+Checks the current page for incorrect use of [USWDS](https://designsystem.digital.gov/) components, outlines the
+problem elements, and lists each finding with what to do. Runs in Chrome and Firefox from one codebase using
+[WXT](https://wxt.dev/). The project overview, results and full documentation are in the
+[repository README](../README.md).
 
 ## How it works
 
-1. You click **Scan this page** in the toolbar popup.
-2. The popup injects the scanner content script into the current tab (`scripting.executeScript`).
-3. The scanner runs the rules in `src/rules/` and the mapped axe-core rules against the live DOM, outlines flagged elements
-   (solid red = error, dashed amber = warning), and returns the findings.
-4. Clicking a finding in the popup scrolls to and flashes the element.
+1. Clicking the toolbar icon opens the side panel. That click is also what lets the extension read the current tab.
+2. **Check this page** injects the content script into the tab (`scripting.executeScript`). It runs the rules in
+   `src/rules/` and the mapped axe-core rules against the live page, outlines flagged elements, and returns the
+   findings. These appear at once.
+3. If **Also review how components are used, with AI** is ticked, the content script collects the page's buttons,
+   links, alerts, cards, accordions and modals (`src/ai/components.ts`), and the panel sends them to the chosen
+   model:
+   - the **reviewer server** on this computer (`src/ai/server.ts`, the [reviewer API](../docs/API.md)), or
+   - **Gemini Nano** in Chrome (`src/ai/nano.ts`).
 
-**Permissions:** only `activeTab` and `scripting`. The extension can read a page only after you
-click Scan on it, and never runs in the background.
+   AI findings join the same list, tagged "AI" and counted under "To review".
+4. Clicking a finding scrolls to its element and keeps a blue outline on it.
+
+**Permissions:** `activeTab`, `scripting` and, in Chrome, `sidePanel`. The extension reads a page only after you
+click its icon on that page, and never runs in the background. Markup goes only to Gemini Nano on the device, or to
+the reviewer server on `127.0.0.1`.
 
 ## Rules
 
 Severities: **error** (breaks the component or its accessibility), **warning** (likely a mistake, or
-outdated), **notice** (works, but goes against a USWDS convention). Outlines on the page: solid red,
-dashed amber, dotted teal.
+outdated), **notice**, shown as "To review" (works, but goes against a USWDS convention). Outlines on the page:
+solid red, dashed amber, dotted teal.
 
 | Rule                                     | Severity | Checks                                                                                                                                                                                                                          |
 | ---------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -86,8 +93,8 @@ npm run build:all      # writes .output/chrome-mv3 and .output/firefox-mv3
 ## Tests
 
 ```sh
-npm test               # rule unit tests (Vitest + happy-dom)
-npm run test:e2e       # builds, then runs the content script in Chromium and Firefox (Playwright)
+npm test               # unit tests: rules and AI helpers (Vitest + happy-dom)
+npm run test:e2e       # builds, then tests the content script and side panel in Chromium and Firefox (Playwright)
 npm run typecheck
 npm run lint           # Biome: lint + formatting check (npm run lint:fix to apply fixes)
 npm run check          # typecheck + lint + unit tests
@@ -98,5 +105,11 @@ zero findings, apart from a short list of documented exceptions where the templa
 (see `EXPECTED_IN_TEMPLATES` in `tests/rules.test.ts`). This guards against false positives on
 correct markup.
 
-The end-to-end tests load the built content script into the test page with a stand-in for the
-extension messaging API. They don't cover the popup or script injection; check those by hand.
+The end-to-end tests load the built content script into the test page, and the built side panel into a page, with
+stand-ins for the extension APIs and the reviewer server. They cover the rule findings, highlighting, the combined
+rules-and-AI results and selecting a finding. Opening the side panel from the toolbar and script injection in the
+real browsers still need a manual check.
+
+`npm run generate:guidance` copies the reviewer's prompts, checks and worked examples from
+`eval/guidance/rag-prompts.json` into `src/ai/rag-prompts.json`, so the extension uses exactly what the evaluation
+scored.

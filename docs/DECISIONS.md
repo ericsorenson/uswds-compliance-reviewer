@@ -696,10 +696,12 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   extensions; on the eval page they're silently ignored, so Nano runs with its default sampling and scores vary
   run to run. Asking 3 times and keeping majority problems (self-consistency) didn't help on dev: Nano's false
   alarms are a steady bias, not noise.
-- **Which Nano:** every Nano result here ran on the same model, the one Chrome installed on Dec 16 at 12:11. All
-  eight result files in `eval/baselines/` are dated Dec 17.
-  - **The version:** Chrome 159's profile folder `OptGuideOnDeviceModel/2025.8.8.1141/manifest.json` names the base
-    model `v3Nano`, version `2025.06.30.1229`, with weights of 4.27 GB.
+- **Which Nano:** every Nano result here ran on the same model. The eval starts Chrome with its own profile
+  (`eval/.chrome-nano`), and Chrome installed the model there on Dec 16 at 15:05. All eight result files in
+  `eval/baselines/` are dated Dec 17.
+  - **The version:** that profile's `OptGuideOnDeviceModel/2025.8.8.1141/manifest.json` names the base model
+    `v3Nano`, version `2025.06.30.1229`. The owner's everyday Chrome 159 profile has the same version, installed
+    at 12:11 that day, with weights of 4.27 GB.
   - **Not shown anywhere else:** neither the Prompt API nor `chrome://on-device-internals` reports the version.
   - **Chrome controls it:** Chrome picks and updates the model on its own schedule, so other users, or a later
     rerun, may get a different Nano with different scores.

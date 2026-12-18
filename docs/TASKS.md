@@ -64,10 +64,27 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
 - [ ] Owner checks the side panel in Firefox, and the "click the icon on this tab" message after switching tabs
 - [ ] Owner spot-check of the judge, about 60 test examples (Model functionality: "thoughtful evaluation") `eval`
 - [x] Commit `eval/generated/` (training data and eval sets) for reproducibility `data`
-- [ ] Docs: architecture overview, model card, API reference, deployment and run steps, sampling write-up,
+- [x] Docs: architecture overview, model card, API reference, deployment and run steps, sampling write-up,
   evaluation results; README entry point (Technical documentation) `docs`
+  - Dec 18: `docs/ARCHITECTURE.md`, `MODEL.md`, `INFERENCE.md` (with sampling), `API.md`, `DEPLOYMENT.md`,
+    `EVALUATION.md`; README rewritten as the entry point; extension README updated for the side panel.
+  - Update the scores once the owner's spot-check of the judge is done.
 - [ ] Demo: script (axe next to the extension on a real page, Nano vs. API), rehearsal, backup video `docs`
 - [ ] Decide: drop the axe-core slice (show axe separately in the demo)
+- [ ] *If time allows:* split `button-label-unclear` into `button-label-no-verb` (noun-phrase plant) and
+  `button-label-vague` (vague or 10+ word plants) `eval` `extension`
+  - **Why:** Nano flagged "Renew your permit" as not leading with a verb (owner's screenshot, Dec 18). On test,
+    Nano's false alarms on this check are 8/20; Qwen3.5's are 0/20. But Qwen3.5 also
+    flagged "Renew your permit" in a live API request the same day, so the server model isn't immune.
+  - **Steps:**
+    1. Relabel the 19 valid planted examples from their recorded `plant`; clean examples stay clean.
+    2. Rebuild the button and modal worked examples with the judge.
+    3. Run Qwen3.5 and Nano on dev; only if the split helps, run test once.
+    4. Regenerate the extension's prompts, titles and fixes.
+  - **Cost:** about 2–3 h. Needs the judge loaded in LM Studio and Chrome on CDP port 9333.
+  - **Record:** note in D24 that the change came after seeing this check's test numbers. D25 and D27 stay on the
+    12-check version.
+  - **Smaller alternative:** a panel note that Nano gives more false alarms than the reviewer server.
 - **Done when:** every rubric area has its evidence in the docs and the demo is recorded
 
 | Day | Work |
