@@ -176,6 +176,10 @@ Short answers. Point to the doc for detail.
   extension can only read a page after you click its icon on it. (ARCHITECTURE.md)
 - **What about false alarms?** 2 of 32 clean components were flagged in the test set. Button text is the weak spot,
   which is why splitting that check is next.
+- **Why not let people sign in to ChatGPT, Claude or Google instead?** It's on the list for later, as an opt-in.
+  Sign in with ChatGPT can bill a user's existing plan; a Gemini or Claude API key works too. Anthropic doesn't
+  allow third-party apps to use Claude.ai logins, and Google sign-in would bill my project. Every cloud option
+  sends page markup off the computer, so local stays the default ([cloud options](NANO_GAP.md#beyond-nano-cloud-models-with-the-users-own-account-or-key)).
 - **Why Gemini Nano at all, if it's worse?** It needs nothing installed, so anyone with recent Chrome can use it. It's
   only worse on modals and accordions; on the other four components it matched the server exactly, so that's all it
   reviews (D30). The server is the default when it's running.

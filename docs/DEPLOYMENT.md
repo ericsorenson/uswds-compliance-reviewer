@@ -1,7 +1,9 @@
 # Deployment and run steps
 
 How to run the reviewer on your own computer, and how to reproduce the evaluation and training. Everything runs
-locally; no cloud account is needed. D26 explains why the model isn't hosted in the cloud.
+locally; no cloud account is needed. D26 explains why the model isn't hosted in the cloud, and
+[cloud models with the user's own account or key](NANO_GAP.md#beyond-nano-cloud-models-with-the-users-own-account-or-key)
+compares the options for adding one later (ChatGPT sign-in, a Gemini or Claude API key).
 
 **Developed on:** macOS on an Apple M5 Pro laptop, with Chrome 159, Firefox 140 or later, Node 26, Python 3.13 with
 [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com/) 0.19 or later. LM Studio is needed only to reproduce

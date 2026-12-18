@@ -116,6 +116,37 @@ Ranked by evidence and cost. None of these has been measured yet.
 **Recommendation:** for the deadline, do 1, described as a product decision based on this analysis (done: D30). After the deadline, the order would be 6, then 2, then 3. That builds the dev set, tries
 the free fix, then the data fix.
 
+## Beyond Nano: cloud models with the user's own account or key
+
+Another route to zero-install accuracy, on every component and in every browser (Firefox has no built-in model),
+is a cloud model paid for by the user. Checked Dec 18; not planned before the deadline.
+
+| Option | How it would work | Who pays | Allowed |
+|---|---|---|---|
+| **Sign in with ChatGPT** | OpenAI's sign-in for third-party apps (OpenID Connect with PKCE, no client secret). With the user's consent, requests count against their ChatGPT plan | The user's existing plan (Plus, Pro, and possibly Go; OpenAI's pages disagree) | Yes; the extension would need registering with OpenAI |
+| **Bring your own Gemini key** | The user pastes a Gemini API key from Google AI Studio; the extension calls Gemini directly | The user, per use; free tier available | Yes |
+| **Bring your own Claude key** | The same with an API key from the Claude Console | The user, per use; billed separately from any Claude.ai plan | Yes |
+| **Sign in with Google** | Google sign-in, then Gemini calls with the user's token | The developer's Google Cloud project, as far as the docs say; per-user billing is undocumented | Needs Google's app review for the broader permissions (weeks) |
+| **Sign in with Claude.ai** | — | — | **No.** Anthropic doesn't allow third-party apps to use Free, Pro or Max plan logins; developers must use API keys |
+
+What every cloud option costs:
+
+- **Privacy:** page markup leaves the computer, which D26 chose to avoid, and which matters most for staging and
+  signed-in pages. On Gemini's free tier, Google may use what's sent to improve its products, and human
+  reviewers may read it, unless the key's project is billed. Check each provider's data terms before shipping.
+- **A new site permission** for the provider's API, which shows an install warning.
+- **A new eval run** with that model, on the same prompt and schema, before any accuracy claim.
+
+If one is added, the local server and Nano should stay the defaults and the cloud model should be opt-in. Sign in
+with ChatGPT is the friendliest of these (nothing to create or paste for people who already pay for ChatGPT);
+bring-your-own-key is the simplest to build.
+
+Sources: [Sign in with ChatGPT quickstart](https://developers.openai.com/siwc/quickstart),
+[Using your ChatGPT plan in other apps](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites),
+[Gemini API billing](https://ai.google.dev/gemini-api/docs/billing),
+[Gemini API terms](https://ai.google.dev/terms),
+[Anthropic's ban on third-party use of Claude plan logins (The Register)](https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access).
+
 ## Limits of this analysis
 
 - **Small numbers:** the gap rests on 9 clean modals and accordions and 15 planted ones in test.
