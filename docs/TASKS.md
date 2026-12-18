@@ -39,9 +39,10 @@ Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
     Good example of a judgment-type case for the model track and the write-up.
 - **Done when:** scanning the test page shows the expected findings in Chrome and Firefox
 
-## Slice 2 · axe-core alongside the rules `extension`
-- [ ] Run axe-core in the content script; show its results in the same findings list, labeled by source
-- **Done when:** the side-by-side story works: axe finds nothing on a page where USWDS rules do
+## Slice 2 · axe-core alongside the rules `extension` (dropped, D29)
+- ~~Run axe-core in the content script; show its results in the same findings list, labeled by source~~
+  Dropped Dec 18: axe has its own extension, so the demo shows it beside ours instead. The four mapped axe rules
+  stay (D20).
 
 ---
 
@@ -70,7 +71,9 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
     `EVALUATION.md`; README rewritten as the entry point; extension README updated for the side panel.
   - Update the scores once the owner's spot-check of the judge is done.
 - [ ] Demo: script (axe next to the extension on a real page, Nano vs. API), rehearsal, backup video `docs`
-- [ ] Decide: drop the axe-core slice (show axe separately in the demo)
+  - Dec 18: script in `docs/DEMO.md` and slides in `slides/` (axe on the demo test page, not a real site). Still
+    to do: the spot-check result, a rehearsal, the backup video.
+- [x] Decide: drop the axe-core slice (show axe separately in the demo) *(D29, Dec 18)*
 - [ ] *If time allows:* split `button-label-unclear` into `button-label-no-verb` (noun-phrase plant) and
   `button-label-vague` (vague or 10+ word plants) `eval` `extension`
   - **Why:** Nano flagged "Renew your permit" as not leading with a verb (owner's screenshot, Dec 18). On test,

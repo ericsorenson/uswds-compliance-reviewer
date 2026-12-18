@@ -47,6 +47,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D26 | The reviewer as a local API, and a "local server" option in the extension | Decided | Rubric (API endpoint), D24 and D25 results | Environment setup, inference pipeline |
 | D27 | Greedy decoding with a JSON schema, one answer per component | Decided | Sampling comparison on dev and test | Inference pipeline, sampling |
 | D28 | Side panel instead of a popup; one "Check this page" runs the rules and the AI review together | Decided | Owner trial of the extension | Demo, innovation |
+| D29 | Drop slice 2 (the full axe-core run in the extension); keep the four mapped axe rules | Decided | Reasoning, deadline | Innovation, demo |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -919,6 +920,27 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   - if a browser stops granting `activeTab` when the icon opens the panel; the fallback is option 2, the
     report tab;
   - if a model ever needs minutes per page; the AI review would then go back to its own button.
+
+### D29. Drop slice 2: no full axe-core run in the extension
+*Dec 18 · Owner (recommendation from Claude Code)*
+
+- **Question:** Slice 2 planned to run the full axe-core suite in the content script and list its results in the
+  same findings list, labeled by source. With three days left, is it worth building?
+- **Options:**
+  1. build slice 2;
+  2. drop it and show axe separately in the demo.
+- **Evidence:**
+  - axe already has a dedicated browser extension (axe DevTools), so a second copy inside ours adds nothing for
+    users.
+  - The project's point is what general checkers miss. Running axe on the demo page found one kind of issue
+    (color contrast, 3 elements) and none of the 12 planted usage problems; that contrast is clearer with axe
+    beside the extension than inside it.
+  - The time is better spent on the spot-check, the demo and the rehearsal.
+- **Decision:** Option 2. The four axe-core rules the extension already runs (`label`, `select-name`,
+  `image-alt`, `heading-order`, D20) stay: they're reported under our own issue ids, the rule results count
+  them, and the USWDS label rule builds on them. The demo runs axe DevTools next to the extension (DEMO.md).
+- **Would change our mind:** feedback that people want one tool rather than two; the content script already
+  loads axe-core, so slice 2 would be a small change.
 
 ---
 
