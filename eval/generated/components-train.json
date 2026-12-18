@@ -1,0 +1,3529 @@
+{
+  "description": "Generated component examples for the RAG reviewer (D24). Markup by the teacher with one planted problem (check) or none; checked by an independent judge shown all of the component's checks.",
+  "created": "2026-12-17T17:15:49+00:00",
+  "teacher": "google/gemma-4-31b",
+  "judge": "qwen/qwen3.8-27b",
+  "seed": "uswds-components-2026-12-16",
+  "scenarios": [
+    "submitting a public comment on a proposed rule",
+    "checking eligibility for food assistance benefits",
+    "booking a campsite at a national park",
+    "filing a Freedom of Information Act request",
+    "enrolling in a health insurance marketplace plan",
+    "registering to receive weather emergency notifications",
+    "scheduling a visa interview",
+    "updating a mailing address for Social Security benefits",
+    "requesting a replacement Medicare card",
+    "applying for federal student aid"
+  ],
+  "failed": [],
+  "items": [
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-for-navigation",
+      "plant": 0,
+      "scenario": "checking eligibility for food assistance benefits",
+      "id": "cmp-876827de04",
+      "page_title": "Check Eligibility for Food Assistance | Federal Nutrition Agency",
+      "preceding_heading": "Determine if you qualify",
+      "html": "<p>Review the program requirements to see if your household is eligible for benefits.</p>\n<div class=\"usa-button-group\">\n  <a href=\"/apply-now\" class=\"usa-button\">Start Application</a>\n  <a href=\"/about-our-office\" class=\"usa-button usa-button--outline\">About our office</a>\n</div>",
+      "judge": {
+        "problems": [
+          "button-for-navigation",
+          "button-label-unclear"
+        ],
+        "reason": "The button-styled links navigate to pages, and “About our office” is not a verb-led action label."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 20.2,
+        "judge": 252.19
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-label-unclear",
+      "plant": 0,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-5111186190",
+      "page_title": "Schedule Your Visa Interview | Department of Consular Affairs",
+      "preceding_heading": "Select your appointment time",
+      "html": "<p>Once you have selected a date and time, please confirm your details.</p>\n<a class=\"usa-button\" href=\"/visa/appointment-confirmation\">Interview scheduling</a>",
+      "judge": {
+        "problems": [
+          "button-for-navigation",
+          "button-label-unclear"
+        ],
+        "reason": "It is a button-styled link used for navigation and its label is a vague noun phrase rather than a clear verb-led action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.78,
+        "judge": 30.27
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-c510459c68",
+      "page_title": "Proposed Rulemaking - Federal Aviation Safety Agency",
+      "preceding_heading": "Submit your feedback",
+      "html": "<p>Your comment helps us improve safety standards for regional airports.</p>\n<button type=\"submit\" class=\"usa-button\">Submit public comment</button>",
+      "judge": {
+        "problems": [],
+        "reason": "The button is a form submission action, not navigation, and its label clearly states the action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.13,
+        "judge": 15.47
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "vague-link-text",
+      "plant": 0,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-a13f064c6a",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Next Steps",
+      "html": "<p>Once you have paid your application fee, <a class=\"usa-link\" href=\"/visa-services/schedule\">click here</a> to select an interview date and time.</p>",
+      "judge": {
+        "problems": [
+          "vague-link-text"
+        ],
+        "reason": "The link text “click here” is generic and does not describe its destination."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.83,
+        "judge": 25.97
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "link-for-action",
+      "plant": 0,
+      "scenario": "checking eligibility for food assistance benefits",
+      "id": "cmp-0cd2b425bc",
+      "page_title": "Check Eligibility for Food Assistance",
+      "preceding_heading": "Save your progress",
+      "html": "<p>You can save this application and return later, or <a class=\"usa-link\" href=\"#\" onclick=\"deleteDraft(); return false;\">delete this draft</a> to start over.</p>",
+      "judge": {
+        "problems": [
+          "link-for-action"
+        ],
+        "reason": "The link performs a delete action via onclick, so it should be a button rather than a link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.42,
+        "judge": 15.81
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-a27f36267f",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Next steps for your application",
+      "html": "<p>After you pay your application fee, you can <a class=\"usa-link\" href=\"/visa-services/schedule-appointment\">schedule your visa interview appointment</a> through the online portal.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and it navigates to a scheduling page rather than performing an action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.46,
+        "judge": 15.9
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-wrong-severity",
+      "plant": 0,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-dee2dbce2c",
+      "page_title": "Request a replacement Medicare card | CMS.gov",
+      "preceding_heading": "Order status",
+      "html": "<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Request submitted</h4>\n    <p class=\"usa-alert__text\">Your request for a replacement card was successful. You will receive your new card in the mail within 7 to 10 business days.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-wrong-severity",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert uses an error type for a successful submission and its text does not start with a word naming the alert type, such as “Success.”"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 11.06,
+        "judge": 39.6
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-for-static-content",
+      "plant": 0,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-7ddfde038b",
+      "page_title": "Request a replacement Medicare card | Medicare.gov",
+      "preceding_heading": "How to get a new card",
+      "html": "<div class=\"usa-alert usa-alert--info\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Tip for faster processing</h4>\n    <p class=\"usa-alert__text\">You can request your replacement card faster by logging into your secure account instead of using the paper mail-in form.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-for-static-content"
+        ],
+        "reason": "It is a non-urgent tip rather than a status or validation message, so plain text would be more appropriate."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 11.2,
+        "judge": 109.79
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-type-not-in-text",
+      "plant": 0,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-82e9356d72",
+      "page_title": "Book a Campsite | Pine Ridge National Park",
+      "preceding_heading": "Select Your Dates",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Reservation limits</h4>\n    <p class=\"usa-alert__text\">Reservations are limited to 14 consecutive days per group per campsite.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-for-static-content",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert presents a persistent reservation-limit policy rather than a status or validation message, and its text does not begin with a word naming the alert type."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 9.94,
+        "judge": 52.92
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-message-unhelpful",
+      "plant": 0,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-573caa2f2e",
+      "page_title": "Update Mailing Address | Social Security Administration",
+      "preceding_heading": "Review your changes",
+      "html": "<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Submission Error</h4>\n    <p class=\"usa-alert__text\">You entered your information incorrectly. Please check your address and try again.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-type-not-in-text"
+        ],
+        "reason": "The heading says “Submission Error” instead of starting with “Error,” so the alert type is not the first word."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 9.63,
+        "judge": 88.8
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-965553e4f9",
+      "page_title": "Apply for Federal Student Aid | Federal Student Aid Office",
+      "preceding_heading": "Submit your application",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: Deadline approaching</h4>\n    <p class=\"usa-alert__text\">The deadline for the 2025-2026 aid year is March 15. Please submit your application by this date to ensure you are considered for all available grants.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert is appropriately a warning, starts with “Warning,” and clearly tells users to submit by the deadline."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 12.6,
+        "judge": 24.8
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": "card-misused",
+      "plant": 0,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-76e966df43",
+      "page_title": "Schedule Visa Interview | U.S. Department of State",
+      "preceding_heading": "Your upcoming appointments",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Appointment 1</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p><strong>ID:</strong> V-98210</p>\n        <p><strong>Date:</strong> October 12, 2024</p>\n        <p><strong>Amount:</strong> $185.00</p>\n        <p><strong>Status:</strong> Confirmed</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Manage</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Appointment 2</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p><strong>ID:</strong> V-44102</p>\n        <p><strong>Date:</strong> November 05, 2024</p>\n        <p><strong>Amount:</strong> $185.00</p>\n        <p><strong>Status:</strong> Pending</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Manage</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Appointment 3</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p><strong>ID:</strong> V-10933</p>\n        <p><strong>Date:</strong> December 01, 2024</p>\n        <p><strong>Amount:</strong> $185.00</p>\n        <p><strong>Status:</strong> Scheduled</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Manage</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [
+          "card-misused"
+        ],
+        "reason": "The cards present repeated tabular appointment fields (ID, date, amount, status) that would fit a table better."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 56.37,
+        "judge": 36.96
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-5863dac861",
+      "page_title": "Freedom of Information Act (FOIA) | Federal Agency for Environmental Standards",
+      "preceding_heading": "Choose how to submit your request",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Online Portal</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Submit your request and track its status through our secure digital filing system.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Start online request</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">By Email</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Send your written request as a PDF attachment to our FOIA processing office.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View email guidelines</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">By Mail</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Send a signed physical letter to our headquarters in Washington, D.C.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Get mailing address</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related submission options, which is an appropriate use of the card component."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 42.49,
+        "judge": 23.5
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-hides-critical-content",
+      "plant": 0,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-5955f72e95",
+      "page_title": "Request Records | Federal Bureau of Environmental Oversight",
+      "preceding_heading": "Eligibility and Requirements",
+      "html": "<p>Review the following requirements before submitting your request.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      Who can file a request?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Any person or entity may request records. You must provide a valid mailing address and a clear description of the records you are seeking.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      Are there identity requirements?\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>If you are requesting private personnel or medical records, you must provide a notarized statement or a certified copy of your government-issued ID.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a3\">\n      What are the fee limits?\n    </button>\n  </h4>\n  <div id=\"a3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Applicants must agree to pay search and duplication fees up to $25 unless they qualify for a fee waiver based on public interest.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content"
+        ],
+        "reason": "The accordion hides eligibility, identity, and fee requirements that users must review before submitting a request."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 38.04,
+        "judge": 37.02
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-too-little-content",
+      "plant": 0,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-b89dec6d0d",
+      "page_title": "Enroll in a Health Plan | HealthCare Connect",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about the enrollment process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      When does my coverage begin?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Your coverage begins on the first day of the month following your enrollment.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The single collapsed panel hides the coverage start date and is too little content to warrant an accordion."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 15.17,
+        "judge": 133.87
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-cc0fb80e07",
+      "page_title": "Book a Campsite | Silver Ridge National Park",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about our reservation process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      How do I cancel my reservation?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>You can cancel your booking through your online account dashboard. Cancellations made more than 48 hours before the arrival date are eligible for a full refund minus the non-refundable booking fee.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      What items are prohibited at the campsites?\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>To protect local wildlife and the environment, the following are prohibited: charcoal grills (use provided fire rings), glass containers in beach areas, and motorized vehicles outside of designated parking spaces.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a3\">\n      Are pets allowed in the campgrounds?\n    </button>\n  </h4>\n  <div id=\"a3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Yes, pets are welcome at all Silver Ridge campgrounds. They must be kept on a leash no longer than 6 feet at all times and may not be left unattended in tents or vehicles.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content"
+        ],
+        "reason": "The collapsed panels hide cancellation deadlines and campsite requirements that most campers need before booking."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 41.72,
+        "judge": 124.87
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "modal-misused",
+      "plant": 0,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-525733d050",
+      "page_title": "Submit a FOIA Request | Federal Bureau of Records",
+      "preceding_heading": "Request Submission Form",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Request Submitted</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Your Freedom of Information Act request has been received. A confirmation email with your tracking number has been sent to the address provided.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">OK</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "modal-misused",
+          "button-label-unclear"
+        ],
+        "reason": "It presents a page-level success confirmation in a modal and uses the vague, non-verb button label “OK”."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 22.24,
+        "judge": 66.51
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "button-label-unclear",
+      "plant": 0,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-58607f0d8e",
+      "page_title": "Apply for Federal Student Aid | Student Financial Services",
+      "preceding_heading": "Review Your Application",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Cancel Application</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Do you want to cancel your application? Any unsaved changes will be lost.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Yes</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Cancel</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "button-label-unclear"
+        ],
+        "reason": "The “Yes” and “Cancel” buttons are ambiguous for a “Do you want to cancel?” confirmation."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 24.68,
+        "judge": 19.27
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-b93c530987",
+      "page_title": "Request a replacement Medicare card | Medicare.gov",
+      "preceding_heading": "Order your new card",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your mailing address</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">We will mail your replacement card to the address on file. Please verify that your current address is correct before we process this request to avoid delays.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Update mailing address</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button usa-button--outline\">Confirm and order card</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is a confirmation gate with clear, verb-led button labels, so it fits the USWDS modal and button guidance."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 27.23,
+        "judge": 28.87
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-for-navigation",
+      "plant": 1,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-a849fc078d",
+      "page_title": "How to File a FOIA Request | Federal Office of Records",
+      "preceding_heading": "Submit Your Request",
+      "html": "<p>If you need assistance with your application, please contact our specialists.</p>\n<button type=\"button\" class=\"usa-button\" onclick=\"window.location='/contact-us'\">Contact the FOIA Office</button>",
+      "judge": {
+        "problems": [
+          "button-for-navigation"
+        ],
+        "reason": "The button navigates to another page, so it should be a link instead."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 19.57,
+        "judge": 29.47
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-for-navigation",
+      "plant": 0,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-ae534a6164",
+      "page_title": "Reserve a Campsite | Pine Ridge National Park",
+      "preceding_heading": "Ready to book your stay?",
+      "html": "<div class=\"usa-button-group\">\n  <a href=\"/reservations/book\" class=\"usa-button\">Book your campsite</a>\n  <a href=\"/about/park-history\" class=\"usa-button usa-button--outline\">Learn about our history</a>\n</div>",
+      "judge": null,
+      "valid": null,
+      "seconds": {
+        "teacher": 8.94
+      },
+      "attempts": {
+        "teacher": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-for-navigation",
+      "plant": 1,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-9d24bdb0c9",
+      "page_title": "How to File a FOIA Request | Federal Bureau of Records",
+      "preceding_heading": "Submit your request",
+      "html": "<p>If you have questions about the filing process, you can reach out to our staff for assistance.</p>\n<button type=\"button\" class=\"usa-button\" onclick=\"window.location='/contact-us'\">Contact the FOIA Office</button>",
+      "judge": {
+        "problems": [
+          "button-for-navigation"
+        ],
+        "reason": "The button uses onclick to navigate to /contact-us, which should be a link instead."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 8.06,
+        "judge": 12.31
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-for-navigation",
+      "plant": 0,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-71fedc2ca9",
+      "page_title": "How to File a FOIA Request | Federal Bureau of Archives",
+      "preceding_heading": "Need more information?",
+      "html": "<p>To learn more about our agency's mission, <a href=\"/about-our-office\" class=\"usa-button\">About our office</a>.</p>",
+      "judge": {
+        "problems": [
+          "button-for-navigation",
+          "button-label-unclear"
+        ],
+        "reason": "The anchor is styled as a button to navigate to another page, and its label does not lead with a verb."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.73,
+        "judge": 29.36
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-for-navigation",
+      "plant": 1,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-4194292184",
+      "page_title": "Enroll in a Health Plan | Health Insurance Marketplace",
+      "preceding_heading": "Complete your enrollment",
+      "html": "<p>Ready to submit your application and choose your coverage?</p>\n<button type=\"button\" class=\"usa-button\" onclick=\"window.location='/contact-us'\">Enroll Now</button>",
+      "judge": {
+        "problems": [
+          "button-for-navigation"
+        ],
+        "reason": "The button uses onclick to navigate to another page, so it should be a link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.17,
+        "judge": 20.62
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-label-unclear",
+      "plant": 1,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-c8a027b943",
+      "page_title": "Apply for Federal Student Aid | Federal Student Aid Office",
+      "preceding_heading": "Review your application details",
+      "html": "<p>Please ensure all information is correct before proceeding.</p>\n<a class=\"usa-button\" href=\"/apply/submit\">Continue</a>",
+      "judge": {
+        "problems": [],
+        "reason": "The markup is an anchor link with a short verb label, so it does not clearly violate the navigation or label guidance."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 6.18,
+        "judge": 272.95
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-label-unclear",
+      "plant": 2,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-b7c2f92f74",
+      "page_title": "Replace Your Medicare Card | CMS.gov",
+      "preceding_heading": "Request a new card",
+      "html": "<p>If you have lost your card, please use the link below. \n  <a class=\"usa-button\" href=\"/my-account/replacement-card\">Click here to start the process of requesting a replacement Medicare card</a>\n</p>",
+      "judge": {
+        "problems": [
+          "button-for-navigation",
+          "button-label-unclear"
+        ],
+        "reason": "It is a button-styled link used for navigation and its label uses the vague, overly long phrase “Click here to start the process…”."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 8.05,
+        "judge": 32.79
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-label-unclear",
+      "plant": 0,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-0726ef4a04",
+      "page_title": "Apply for Federal Student Aid | Student Financial Services",
+      "preceding_heading": "Start your application",
+      "html": "<p>Complete the form to determine your eligibility for grants and loans.</p>\n<a class=\"usa-button\" href=\"/apply/fasfa-start\">Application submission</a>",
+      "judge": {
+        "problems": [
+          "button-label-unclear"
+        ],
+        "reason": "The label is a noun phrase rather than a verb-led action like “Start application.”"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.52,
+        "judge": 298.81
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-label-unclear",
+      "plant": 1,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-91e980b000",
+      "page_title": "Submit Public Comment | Federal Environmental Agency",
+      "preceding_heading": "Review your submission",
+      "html": "<p>Please ensure all information is correct before proceeding.</p>\n<button type=\"submit\" class=\"usa-button\">Continue</button>",
+      "judge": {
+        "problems": [],
+        "reason": "The button uses a short verb label and is a form submit action, not clearly navigation or an unclear label."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 5.69,
+        "judge": 33.76
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": "button-label-unclear",
+      "plant": 2,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-6c82e372ea",
+      "page_title": "Schedule Your Visa Interview | Department of Consular Affairs",
+      "preceding_heading": "Select your appointment time",
+      "html": "<p>Please review your selected date and time before proceeding.</p>\n<a class=\"usa-button\" href=\"/visa/confirm-appointment\">Click here to confirm your appointment and schedule your visa interview</a>",
+      "judge": {
+        "problems": [
+          "button-for-navigation",
+          "button-label-unclear"
+        ],
+        "reason": "It is a button-styled link to another page and its label starts with “Click here” instead of a clear action verb."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.31,
+        "judge": 93.38
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-9e49ba6742",
+      "page_title": "Proposed Rulemaking - Office of Environmental Quality",
+      "preceding_heading": "Submit your feedback",
+      "html": "<p>Your comments help us improve this regulation.</p>\n<button type=\"submit\" class=\"usa-button\">Submit public comment</button>",
+      "judge": {
+        "problems": [],
+        "reason": "The button is a form submit action with a clear, verb-led label and is not used for navigation."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 5.95,
+        "judge": 13.71
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-782cf11330",
+      "page_title": "Request a replacement Medicare card | Medicare.gov",
+      "preceding_heading": "How to get your new card",
+      "html": "<p>If you have a registered account, you can download and print a copy immediately.</p>\n<a class=\"usa-button\" href=\"/my-account/replacement-card\">Download your replacement card</a>",
+      "judge": {
+        "problems": [
+          "button-for-navigation"
+        ],
+        "reason": "It is a button-styled link that navigates to another page rather than a regular link."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 7.55,
+        "judge": 66.13
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-66bd1e60cc",
+      "page_title": "Update Your Mailing Address | Social Security Administration",
+      "preceding_heading": "Submit your address change",
+      "html": "<p>Review your information carefully before you send the request.</p>\n<button type=\"submit\" class=\"usa-button\">Update my mailing address</button>",
+      "judge": {
+        "problems": [],
+        "reason": "The button is a form submit action with a clear, verb-led label and is not used for navigation."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.32,
+        "judge": 11.43
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-a11be5f0f0",
+      "page_title": "Schedule your visa interview | U.S. Department of State",
+      "preceding_heading": "Select an appointment date",
+      "html": "<p>Once you have selected your preferred location, you can finalize your time slot.</p>\n<button type=\"submit\" class=\"usa-button\">Confirm appointment date</button>",
+      "judge": {
+        "problems": [],
+        "reason": "The button uses a clear verb-led label for a form action rather than navigation."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.07,
+        "judge": 14.89
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-9d06d97117",
+      "page_title": "Request a replacement Medicare card | Medicare.gov",
+      "preceding_heading": "Request your new card",
+      "html": "<p>If you have lost your card or it was stolen, use the secure portal to order a new one.</p>\n<a class=\"usa-button\" href=\"/request-replacement-card\">Order a replacement card</a>",
+      "judge": {
+        "problems": [],
+        "reason": "The component is a link styled as a button, and its label clearly starts with the verb “Order.”"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.31,
+        "judge": 21.04
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-e2c37f9122",
+      "page_title": "Request a replacement Medicare card | Medicare.gov",
+      "preceding_heading": "How to get your new card",
+      "html": "<p>If you have a registered account, you can download and print your card immediately.</p>\n<a class=\"usa-button\" href=\"/my-account/replacement-card\">Download your replacement card</a>",
+      "judge": {
+        "problems": [],
+        "reason": "The component is a link styled as a button with a clear, verb-led label for the important download action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.04,
+        "judge": 48.55
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-d7eb836fb8",
+      "page_title": "Schedule Your Visa Interview | Department of State",
+      "preceding_heading": "Select an appointment date",
+      "html": "<p>Once you have chosen your preferred consulate location, use the button below to confirm your time slot.</p>\n<button type=\"submit\" class=\"usa-button\">Confirm interview appointment</button>",
+      "judge": {
+        "problems": [],
+        "reason": "The button label starts with a clear verb and describes the action, and there is no indication it is used for navigation."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.75,
+        "judge": 15.22
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-2b01f5bd4f",
+      "page_title": "Enroll in a Health Plan | HealthCare Portal",
+      "preceding_heading": "Select your plan and finish enrollment",
+      "html": "<p>Review your selections to ensure your coverage begins on January 1.</p>\n<button type=\"submit\" class=\"usa-button\">Confirm and enroll in plan</button>",
+      "judge": {
+        "problems": [],
+        "reason": "The button is a submit action with a clear, verb-led label for enrolling, not a navigation link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.94,
+        "judge": 23.2
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-e607edda57",
+      "page_title": "Replace your Medicare card | Medicare.gov",
+      "preceding_heading": "Request a new card online",
+      "html": "<p>If you have a registered account, you can request your replacement card now.</p>\n<a class=\"usa-button\" href=\"/my-account/replacement-card\">Request a replacement card</a>",
+      "judge": {
+        "problems": [],
+        "reason": "It is a link styled as a button with a clear, verb-led label for an important action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.9,
+        "judge": 54.58
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "vague-link-text",
+      "plant": 1,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-8b771aedeb",
+      "page_title": "Apply for Federal Student Aid | Office of Student Funding",
+      "preceding_heading": "Understanding Grant Eligibility",
+      "html": "<p>The Pell Grant is awarded to undergraduate students who display exceptional financial need. Eligibility is determined based on the information provided in your FAFSA application. <a class=\"usa-link\" href=\"/funding/pell-grant-details\">Learn more</a>.</p>",
+      "judge": {
+        "problems": [
+          "vague-link-text"
+        ],
+        "reason": "The link text “Learn more” is generic and does not clearly describe that it leads to Pell Grant details."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 8.26,
+        "judge": 23.32
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "vague-link-text",
+      "plant": 2,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-6374e3d8db",
+      "page_title": "Schedule Your Visa Interview | Department of Consular Affairs",
+      "preceding_heading": "Next Steps",
+      "html": "<p>To select your appointment date and time, please click <a href=\"https://visa-scheduling.example.gov/portal\" class=\"usa-link\">here</a>.</p>",
+      "judge": {
+        "problems": [
+          "vague-link-text"
+        ],
+        "reason": "The link text “here” does not describe the destination or purpose of the link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.67,
+        "judge": 14.7
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "vague-link-text",
+      "plant": 0,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-e0902eadac",
+      "page_title": "Emergency Weather Alerts | National Weather Service",
+      "preceding_heading": "Sign up for notifications",
+      "html": "<p>To begin receiving real-time weather emergency alerts on your mobile device, <a class=\"usa-link\" href=\"/notifications/register\">click here</a>.</p>",
+      "judge": {
+        "problems": [
+          "vague-link-text"
+        ],
+        "reason": "The link text “click here” does not describe the destination or purpose of the link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.29,
+        "judge": 19.42
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "vague-link-text",
+      "plant": 1,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-57cea60880",
+      "page_title": "Update Your Mailing Address | Social Security Administration",
+      "preceding_heading": "How to update your address",
+      "html": "<p>You can change your mailing address online if you receive your benefits via direct deposit. For more information on eligibility and required documentation, <a class=\"usa-link\" href=\"/benefits/address-change-details\">learn more</a>.</p>",
+      "judge": {
+        "problems": [
+          "vague-link-text"
+        ],
+        "reason": "The link text “learn more” does not describe the destination or purpose of the link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.92,
+        "judge": 10.86
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "vague-link-text",
+      "plant": 2,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-e4885d2c04",
+      "page_title": "Proposed Rulemaking - Federal Aviation Safety Agency",
+      "preceding_heading": "How to submit your comments",
+      "html": "<p>To review the full text of the proposed rule and submit your feedback, click <a class=\"usa-link\" href=\"https://www.fasa.gov/proposed-rules/safety-standard-2024\">here</a>.</p>",
+      "judge": {
+        "problems": [
+          "vague-link-text"
+        ],
+        "reason": "The link text “here” does not describe its destination or purpose out of context."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 8.16,
+        "judge": 10.38
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "link-for-action",
+      "plant": 1,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-03d3010dc9",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Next steps for your application",
+      "html": "<p>If you have already paid your fee, <a class=\"usa-link\" href=\"javascript:void(0)\" onclick=\"document.getElementById('appointment-form').submit();\">click here to schedule your interview appointment</a>.</p>",
+      "judge": {
+        "problems": [
+          "vague-link-text",
+          "link-for-action"
+        ],
+        "reason": "The link uses “click here” and a JavaScript link to submit a form, which should be a button."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 8.16,
+        "judge": 39.45
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "link-for-action",
+      "plant": 0,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-eb25d75ac7",
+      "page_title": "Apply for Federal Student Aid | Federal Student Aid Office",
+      "preceding_heading": "Manage your application drafts",
+      "html": "<p>If you no longer need this application, you can <a class=\"usa-link\" href=\"#\" onclick=\"deleteDraft()\">delete this draft</a> to start over.</p>",
+      "judge": {
+        "problems": [
+          "link-for-action"
+        ],
+        "reason": "The link performs a delete action via onclick and href=\"#\", so it should be a button."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.66,
+        "judge": 16.1
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "link-for-action",
+      "plant": 1,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-2251531107",
+      "page_title": "Apply for Federal Student Aid | Department of Education",
+      "preceding_heading": "Next steps for your application",
+      "html": "<p>If you have already started an application, you can <a class=\"usa-link\" href=\"javascript:void(0)\" onclick=\"document.getElementById('application-form').submit();\">resume your application here</a> to complete the process.</p>",
+      "judge": {
+        "problems": [
+          "link-for-action"
+        ],
+        "reason": "The link submits a form via JavaScript, which is an action that should be implemented as a button."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 8.12,
+        "judge": 13.01
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "link-for-action",
+      "plant": 0,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-f1b3f3ff93",
+      "page_title": "Request a Replacement Medicare Card | Medicare.gov",
+      "preceding_heading": "Manage your request",
+      "html": "<p>If you no longer need this replacement, <a class=\"usa-link\" href=\"#\" onclick=\"deleteRequest(); return false;\">delete this draft</a> and return to your dashboard.</p>",
+      "judge": {
+        "problems": [
+          "link-for-action"
+        ],
+        "reason": "The link triggers a delete action via onclick and href=\"#\", so it should be a button rather than a link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.86,
+        "judge": 15.85
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": "link-for-action",
+      "plant": 1,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-22a2e0e8a3",
+      "page_title": "Freedom of Information Act (FOIA) Requests | Federal Agency of Records",
+      "preceding_heading": "Submit your request",
+      "html": "<p>If you need help with the online portal, <a class=\"usa-link\" href=\"javascript:void(0)\">click here to open the request guide</a> for step-by-step instructions.</p>",
+      "judge": {
+        "problems": [
+          "vague-link-text",
+          "link-for-action"
+        ],
+        "reason": "The link uses generic “click here” text and a javascript:void(0) href, which suggests an action rather than a clear destination."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.71,
+        "judge": 54.24
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-16f7f12b94",
+      "page_title": "Enroll in a Health Plan | HealthCare Nexus",
+      "preceding_heading": "Next steps for enrollment",
+      "html": "<p>To begin your application, <a class=\"usa-link\" href=\"/enrollment/start-application\">create an account on the HealthCare Nexus portal</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and is navigation to an application page rather than a direct action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.56,
+        "judge": 19.07
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-2a02c16a0c",
+      "page_title": "FOIA Requests | Federal Agency of Logistics",
+      "preceding_heading": "How to submit your request",
+      "html": "<p>For more information on the process, read our <a class=\"usa-link\" href=\"/foia/filing-guide\">FOIA request filing guide</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and is not used to perform an action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.68,
+        "judge": 11.2
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-99be2f9e1a",
+      "page_title": "Update Your Mailing Address | Social Security Administration",
+      "preceding_heading": "How to change your address",
+      "html": "<p>For more information, read the <a class=\"usa-link\" href=\"/benefits/mailing-address-requirements\">requirements for mailing address updates</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and is not vague or used to perform an action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.4,
+        "judge": 12.31
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-ceaec8f8f2",
+      "page_title": "Emergency Weather Notifications | National Weather Service",
+      "preceding_heading": "Stay Informed",
+      "html": "<p>To start receiving alerts, <a class=\"usa-link\" href=\"/notifications/registration-form\">complete the weather notification registration form</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes the destination and does not use vague wording or perform an action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 5.83,
+        "judge": 12.49
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-5671522439",
+      "page_title": "Enroll in a Health Plan | HealthCare Marketplace",
+      "preceding_heading": "Next steps for enrollment",
+      "html": "<p>To begin your application, <a class=\"usa-link\" href=\"/enrollment/start-application\">create an account on the HealthCare Marketplace portal</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and is not a vague or action-only link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.22,
+        "judge": 19.91
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-3e7edc97bf",
+      "page_title": "Proposed Rulemaking - Federal Maritime Safety Agency",
+      "preceding_heading": "How to participate",
+      "html": "<p>For more information, read the <a class=\"usa-link\" href=\"/rules/maritime-safety-2024/full-text\">full text of the proposed safety rule</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and is not vague or used to perform an action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.14,
+        "judge": 11.5
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-05752079c9",
+      "page_title": "Weather Emergency Notifications | National Weather Service",
+      "preceding_heading": "Stay informed during severe weather",
+      "html": "<p>To start receiving alerts on your mobile device, <a class=\"usa-link\" href=\"/notifications/registration\">complete the weather notification registration form</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and is not used to perform an action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 5.94,
+        "judge": 12.87
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "checking eligibility for food assistance benefits",
+      "id": "cmp-3279f3aaaf",
+      "page_title": "Check Eligibility for Food Assistance | Federal Nutrition Agency",
+      "preceding_heading": "See if you qualify",
+      "html": "<p>To determine your benefit amount, <a class=\"usa-link\" href=\"/eligibility/screening-tool\">use the food assistance eligibility screening tool</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and is not vague or an action that should be a button."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.51,
+        "judge": 13.33
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-0254cec914",
+      "page_title": "Proposed Rulemaking - Federal Aviation Safety Agency",
+      "preceding_heading": "How to participate",
+      "html": "<p>Read the full text of the proposal on the <a class=\"usa-link\" href=\"/proposed-rules/safety-standards-2024\">Proposed Safety Standards for Commercial Drones</a> page before submitting your comment.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly identifies the destination page and is not used to perform an action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.22,
+        "judge": 14.92
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-wrong-severity",
+      "plant": 1,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-faa15e5ac7",
+      "page_title": "Enroll in a Health Plan | HealthCare Portal",
+      "preceding_heading": "Application Status",
+      "html": "<div class=\"usa-alert usa-alert--success\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Action required: Missing documentation</h4>\n    <p class=\"usa-alert__text\">Your application cannot be processed because your proof of income was not uploaded correctly. Please upload a valid document to continue.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-wrong-severity",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert uses a success style for an action-required processing problem, and its heading does not start with a word naming the alert type."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.92,
+        "judge": 42.67
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-wrong-severity",
+      "plant": 2,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-eae1939c7c",
+      "page_title": "Enroll in a Health Plan | HealthCare Connect",
+      "preceding_heading": "Complete your enrollment",
+      "html": "<div class=\"usa-alert usa-alert--info\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Action required: Deadline approaching</h4>\n    <p class=\"usa-alert__text\">You must complete your enrollment by November 15 to avoid losing your current health benefits.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-wrong-severity",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The deadline message requires action and should be a warning, and the text does not begin with a type word such as “Warning” or “Announcement.”"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.49,
+        "judge": 52.85
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-wrong-severity",
+      "plant": 0,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-188374b70f",
+      "page_title": "Submit a FOIA Request | Federal Bureau of Records",
+      "preceding_heading": "Submission Status",
+      "html": "<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Request Submitted</h4>\n    <p class=\"usa-alert__text\">Your Freedom of Information Act request has been successfully received and assigned a tracking number.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-wrong-severity",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert uses an error style for a successful submission and its heading does not start with a word naming the alert type."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.05,
+        "judge": 27.71
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-wrong-severity",
+      "plant": 1,
+      "scenario": "checking eligibility for food assistance benefits",
+      "id": "cmp-b4851f83b8",
+      "page_title": "Check Your Eligibility | Food Assistance Program",
+      "preceding_heading": "Application Status",
+      "html": "<div class=\"usa-alert usa-alert--success\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Action required: Missing documentation</h4>\n    <p class=\"usa-alert__text\">We could not verify your income. Please upload a recent pay stub to continue your eligibility check.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-wrong-severity",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The success alert contains a non-success action-required message and does not begin with a word naming the alert type."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.32,
+        "judge": 31.29
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-wrong-severity",
+      "plant": 2,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-63771ae5e8",
+      "page_title": "Emergency Weather Notifications | National Climate Service",
+      "preceding_heading": "Registration Details",
+      "html": "<p>Please review your contact information before submitting your registration.</p>\n<div class=\"usa-alert usa-alert--info\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Action required: Deadline approaching</h4>\n    <p class=\"usa-alert__text\">You must complete your registration by Friday, November 15, or you will lose your eligibility for priority emergency alert benefits for the upcoming winter season.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-wrong-severity",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert conveys an action-required deadline with a consequence, so it should be a warning and its text should start with the alert type."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 12.89,
+        "judge": 50.74
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-for-static-content",
+      "plant": 1,
+      "scenario": "checking eligibility for food assistance benefits",
+      "id": "cmp-2350ec910b",
+      "page_title": "Check Eligibility for Food Assistance | State Department of Human Services",
+      "preceding_heading": "Determine if you qualify",
+      "html": "<div class=\"usa-alert usa-alert--info\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Program Benefits</h4>\n    <p class=\"usa-alert__text\">The Food Assistance Program provides monthly electronic benefits that can be used to purchase nutritious foods, including fruits, vegetables, and dairy products.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-for-static-content",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert presents persistent program-benefit background information rather than a status or notification, and its heading does not start with an informative alert type word such as “Announcement.”"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 11.25,
+        "judge": 35.39
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-for-static-content",
+      "plant": 2,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-03108f1849",
+      "page_title": "Submit a Public Comment | Federal Aviation Safety Administration",
+      "preceding_heading": "How to submit your comment",
+      "html": "<div class=\"usa-alert usa-alert--info\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Frequently Asked Question: Do I need an account to comment?</h4>\n    <p class=\"usa-alert__text\">No, you do not need to create a registered account to submit your feedback on this proposed rule.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-for-static-content",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert presents a static FAQ answer and its text does not begin with an informative alert type word."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 11.53,
+        "judge": 56.79
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-for-static-content",
+      "plant": 0,
+      "scenario": "checking eligibility for food assistance benefits",
+      "id": "cmp-d0cfe29f7d",
+      "page_title": "Check Your Eligibility | Food Assistance Program",
+      "preceding_heading": "Eligibility Requirements",
+      "html": "<div class=\"usa-alert usa-alert--info\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Gather your documents</h4>\n    <p class=\"usa-alert__text\">You will need your most recent pay stubs and a valid photo ID to complete the application process.</p>\n    <p class=\"usa-alert__text\">Tip: Most applicants find it helpful to save their application as a draft before submitting.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-for-static-content",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert presents persistent, non-urgent document requirements and its heading/text do not begin with an informative type word like “Announcement.”"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 13.16,
+        "judge": 29.03
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-for-static-content",
+      "plant": 1,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-31600b3547",
+      "page_title": "Update Your Mailing Address | Social Security Administration",
+      "preceding_heading": "Change your address online",
+      "html": "<div class=\"usa-alert usa-alert--info\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">About the Address Update Service</h4>\n    <p class=\"usa-alert__text\">This service allows you to change your mailing address for benefit checks and official correspondence, ensuring you receive your monthly payments on time.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-for-static-content",
+          "alert-type-not-in-text"
+        ],
+        "reason": "It is persistent explanatory content and doesn't begin with an alert-type word like “Announcement.”"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 11.15,
+        "judge": 30.46
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-for-static-content",
+      "plant": 2,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-ffe1305ece",
+      "page_title": "Apply for Federal Student Aid | Office of Student Grants",
+      "preceding_heading": "Application Deadlines",
+      "html": "<p>Review the following information before starting your application.</p>\n<div class=\"usa-alert usa-alert--info\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Do I need a Social Security number to apply?</h4>\n    <p class=\"usa-alert__text\">No, you can still complete the application without a Social Security number. You will be asked to provide alternative identification details in the personal information section.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-for-static-content",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert is a static FAQ answer rather than a status or validation message, and its text does not begin with an informative type word."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 13.47,
+        "judge": 46.71
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-type-not-in-text",
+      "plant": 0,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-8dd957303e",
+      "page_title": "Enroll in a Health Plan | HealthCare Portal",
+      "preceding_heading": "Select your plan",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Plan availability</h4>\n    <p class=\"usa-alert__text\">Some plans in your zip code may be unavailable if you do not complete your enrollment by midnight tonight.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert text does not start with “Warning,” so the type is signaled only by color and icon."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.42,
+        "judge": 29.23
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-type-not-in-text",
+      "plant": 0,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-6256d5b3b1",
+      "page_title": "File a FOIA Request | Federal Agency for Public Records",
+      "preceding_heading": "How to submit your request",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Processing times</h4>\n    <p class=\"usa-alert__text\">Requests submitted during the holiday season may take up to 30 additional business days to process.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-wrong-severity",
+          "alert-for-static-content",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert is a non-urgent processing-time note rather than a warning, and its heading/text do not begin with a word naming the alert type."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.72,
+        "judge": 58.36
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-type-not-in-text",
+      "plant": 0,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-2b8394c1e2",
+      "page_title": "Apply for Federal Student Aid | StudentAid.gov",
+      "preceding_heading": "Application Requirements",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Tax documentation</h4>\n    <p class=\"usa-alert__text\">Tax documentation from the 2023 calendar year is required to complete your application.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-for-static-content",
+          "alert-type-not-in-text"
+        ],
+        "reason": "It presents a static application requirement rather than a status or validation message, and neither the heading nor text starts with the alert type."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.24,
+        "judge": 53.26
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-type-not-in-text",
+      "plant": 0,
+      "scenario": "checking eligibility for food assistance benefits",
+      "id": "cmp-929d042cbf",
+      "page_title": "Check Eligibility for Food Assistance | State Department of Human Services",
+      "preceding_heading": "Application Requirements",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Income limits</h4>\n    <p class=\"usa-alert__text\">Income limits for the 2024 benefit year will change on October 1. Your current eligibility may be affected.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert’s heading and text do not start with a word naming the alert type, such as “Warning.”"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.97,
+        "judge": 172.55
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-type-not-in-text",
+      "plant": 0,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-b20bfbf9f9",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Select an Appointment Date",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Appointment availability</h4>\n    <p class=\"usa-alert__text\">Appointment slots for the next 30 days are currently limited. Please check back frequently for new openings.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert heading and text do not start with “Warning,” so the alert type is signaled only by color and icon."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.88,
+        "judge": 47.25
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-message-unhelpful",
+      "plant": 1,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-dafd5f88ef",
+      "page_title": "Enroll in a Health Plan | HealthCare Exchange",
+      "preceding_heading": "Application Summary",
+      "html": "<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Submission failed</h4>\n    <p class=\"usa-alert__text\">System Error 0x882: Database handshake timeout.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-type-not-in-text",
+          "alert-message-unhelpful"
+        ],
+        "reason": "The alert text does not start with “Error,” and the message gives a technical code without telling the user what to do next."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 9.7,
+        "judge": 27.98
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-message-unhelpful",
+      "plant": 0,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-32a5131202",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Appointment Scheduling",
+      "html": "<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Invalid Submission</h4>\n    <p class=\"usa-alert__text\">You entered your information incorrectly. Please review your passport details and try again.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert text does not start with “Error,” so the alert type is signaled only by color and icon."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 10.14,
+        "judge": 56.69
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-message-unhelpful",
+      "plant": 1,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-e47e9f3c26",
+      "page_title": "Enroll in a Health Plan | HealthCare Marketplace",
+      "preceding_heading": "Application Summary",
+      "html": "<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Submission Failed</h4>\n    <p class=\"usa-alert__text\">Error 0x882: System authentication timeout occurred during transmission.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-message-unhelpful"
+        ],
+        "reason": "The error message uses a technical code and does not tell the user what to do next."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 9.59,
+        "judge": 65.44
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-message-unhelpful",
+      "plant": 0,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-6b7b0185b9",
+      "page_title": "Enroll in a Health Plan | Marketplace",
+      "preceding_heading": "Application Details",
+      "html": "<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Submission Error</h4>\n    <p class=\"usa-alert__text\">You entered your information incorrectly. Please review your application and try again.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert heading says “Submission Error” instead of starting with the word “Error,” so the alert type is not the first word of the text."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 9.57,
+        "judge": 110.37
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": "alert-message-unhelpful",
+      "plant": 1,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-d3050322b5",
+      "page_title": "Submit Public Comment | Federal Aviation Safety Agency",
+      "preceding_heading": "Submission Status",
+      "html": "<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Submission Failed</h4>\n    <p class=\"usa-alert__text\">System Error 0x8B2: Database connection timeout during packet transmission.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-type-not-in-text",
+          "alert-message-unhelpful"
+        ],
+        "reason": "The alert does not begin with a type word like “Error,” and the message uses a technical code/jargon without telling the user what to do next."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 9.87,
+        "judge": 23.83
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-fc1a3bc172",
+      "page_title": "Update Your Mailing Address | Social Security Administration",
+      "preceding_heading": "Change your address online",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: Processing time</h4>\n    <p class=\"usa-alert__text\">\n      Warning: Address changes can take up to 10 business days to process. If you are expecting a replacement Social Security card, please wait until after this period to request a new one.\n    </p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert uses an appropriate warning type, starts with “Warning,” and gives a clear next step for users expecting a replacement card."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 12.92,
+        "judge": 35.05
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "checking eligibility for food assistance benefits",
+      "id": "cmp-65c4fb3c73",
+      "page_title": "Check Your Eligibility for Food Assistance",
+      "preceding_heading": "Application Requirements",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: Application deadline approaching</h4>\n    <p class=\"usa-alert__text\">\n      The open enrollment period for the Supplemental Nutrition Program ends on October 31. Please submit your eligibility documents by this date to avoid a delay in your benefits.\n    </p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert uses the warning type appropriately, starts with “Warning,” and clearly tells users to submit documents by the deadline."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 12.1,
+        "judge": 17.94
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-b3ded4da0e",
+      "page_title": "Update Your Mailing Address | Social Security Administration",
+      "preceding_heading": "Change your address online",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: Processing time</h4>\n    <p class=\"usa-alert__text\">\n      Updates to your mailing address can take up to 10 business days to process. If you are moving in less than two weeks, please call our service center to ensure your benefits arrive on time.\n    </p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert uses an appropriate warning type, starts with “Warning,” and gives a clear next step for users moving soon."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 12.83,
+        "judge": 60.89
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-69c8ec3261",
+      "page_title": "Update Your Mailing Address | Social Security Administration",
+      "preceding_heading": "Change your address online",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: Processing time</h4>\n    <p class=\"usa-alert__text\">\n      Warning: It may take up to 10 business days for your new address to be updated in our system. Please continue to monitor your mail at your old address until you receive a written confirmation of the change.\n    </p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert uses the warning type appropriately, starts with “Warning,” and tells the user what to do next."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 12.8,
+        "judge": 39.63
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-2720e3c182",
+      "page_title": "Enroll in a Health Plan | Federal Marketplace",
+      "preceding_heading": "Complete your application",
+      "html": "<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Error: Missing information</h4>\n    <p class=\"usa-alert__text\">You did not enter your annual household income. Please go back to the \"Financial Information\" section and enter your estimated income to continue.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert uses the correct error severity, starts with “Error,” and clearly tells the user what information is missing and what to do next."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 11.35,
+        "judge": 18.61
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-9a39effcde",
+      "page_title": "Book a Campsite | Pine Ridge National Park",
+      "preceding_heading": "Select Your Dates",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: Limited Availability</h4>\n    <p class=\"usa-alert__text\">\n      Warning: Most campsites for the holiday weekend are fully booked. Please select an alternative date or check our list of first-come, first-served sites.\n    </p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert uses the correct warning severity, starts with “Warning,” and gives clear next steps."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 12.29,
+        "judge": 26.33
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-ad6f372ed1",
+      "page_title": "Book a Campsite | National Park Service",
+      "preceding_heading": "Select Your Dates",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: Limited availability</h4>\n    <p class=\"usa-alert__text\">Most campsites for the holiday weekend are full. Please select a different date or check for cancellations daily.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert uses an appropriate warning severity, starts with “Warning,” and gives clear next steps in plain language."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.07,
+        "judge": 17.75
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-27e987b30c",
+      "page_title": "Emergency Weather Notifications | National Weather Service",
+      "preceding_heading": "Register for Alerts",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: Outdated contact information</h4>\n    <p class=\"usa-alert__text\">Your registered phone number is no longer active. Please update your contact details in the profile section to continue receiving emergency alerts.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert uses the warning type appropriately, starts with “Warning,” and clearly tells the user to update their contact details."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 11.17,
+        "judge": 24.79
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-91f06bf932",
+      "page_title": "Enroll in a Health Plan | HealthCare Portal",
+      "preceding_heading": "Application Requirements",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: Open Enrollment is ending</h4>\n    <p class=\"usa-alert__text\">\n      Open Enrollment ends on December 15. To ensure you have coverage for the coming year, please complete your application and choose a plan by midnight on that date.\n    </p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert uses the warning type appropriately, starts with “Warning,” and clearly tells the user what to do and by when."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 12.19,
+        "judge": 24.22
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": "card-misused",
+      "plant": 1,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-ab59e1cb66",
+      "page_title": "Weather Emergency Notifications | National Weather Service",
+      "preceding_heading": "Choose your notification preferences",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Severe Storm Alerts</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Receive immediate warnings for tornadoes, flash floods, and severe thunderstorms in your zip code.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Sign up for email updates</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Weekly Forecasts</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Get a detailed outlook of the weather patterns expected in your region for the coming seven days.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Subscribe to newsletter</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <a href=\"#\" class=\"usa-button\">Join the mailing list</a>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [
+          "card-misused"
+        ],
+        "reason": "The third card contains only a button, making it a simple call to action that should be a button instead of a card."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 34.97,
+        "judge": 48.77
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": "card-misused",
+      "plant": 2,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-ebdfd6dbd5",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "How to prepare for your appointment",
+      "html": "<p>Follow these steps to ensure your interview process goes smoothly.</p>\n<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Step 1: Document Review</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Gather all required identification and financial records. Ensure your passport is valid for at least six months beyond your intended stay.</p>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Step 2: Online Registration</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Create an account on the visa portal and upload your digital photograph according to the specified dimensions.</p>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Step 3: Payment</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Pay the application fee through an approved payment channel and save your receipt number for the scheduling page.</p>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [
+          "card-misused"
+        ],
+        "reason": "The cards present sequential steps meant to be read in order, which should be a list or simple body text with headings."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 37.73,
+        "judge": 25.35
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": "card-misused",
+      "plant": 0,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-c151460fcf",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Your Recent Appointment Requests",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Request #82741</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p><strong>Date:</strong> October 12, 2023</p>\n        <p><strong>Amount:</strong> $160.00</p>\n        <p><strong>Status:</strong> Confirmed</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Details</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Request #82905</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p><strong>Date:</strong> November 04, 2023</p>\n        <p><strong>Amount:</strong> $160.00</p>\n        <p><strong>Status:</strong> Pending</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Details</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Request #83112</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p><strong>Date:</strong> December 15, 2023</p>\n        <p><strong>Amount:</strong> $160.00</p>\n        <p><strong>Status:</strong> Cancelled</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Details</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related appointment requests, each self-contained with details and an action."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 52.59,
+        "judge": 31.2
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": "card-misused",
+      "plant": 1,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-9a93f19f48",
+      "page_title": "Reserve a Campsite | Pine Ridge National Park",
+      "preceding_heading": "Planning Your Visit",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Primitive Camping</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Experience the backcountry with walk-in sites. No electricity or potable water available.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Book now</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">RV & Trailer Sites</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Full hookups available at the North Loop. Maximum trailer length is 35 feet.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Book now</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__body\">\n        <p>Get alerts when campsites become available.</p>\n        <a href=\"#\" class=\"usa-button\">Sign up for email updates</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [
+          "card-misused"
+        ],
+        "reason": "The third card is only a simple email-alert call to action, which should be a button or standalone element rather than a card."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 37.45,
+        "judge": 56.91
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": "card-misused",
+      "plant": 2,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-e5325b472f",
+      "page_title": "How to File a FOIA Request | Federal Agency for Resource Management",
+      "preceding_heading": "Steps to submit your request",
+      "html": "<p>Follow these three steps to ensure your request is processed quickly.</p>\n<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Step 1: Describe the records</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Be as specific as possible. Include dates, names, and keywords to help our staff locate the exact documents you are seeking.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <p class=\"usa-card__footer-text\">Read more about descriptions</p>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Step 2: Provide contact info</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Include your full name, mailing address, and email. We will use this information to send you the final determination letter.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <p class=\"usa-card__footer-text\">Privacy policy</p>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Step 3: Submit the form</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Upload your completed request via our online portal or mail it to the FOIA Office at the address listed on the form.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <p class=\"usa-card__footer-text\">Submit request</p>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [
+          "card-misused"
+        ],
+        "reason": "The cards present sequential steps meant to be read in order, which USWDS says should use a list or simple body text and headings instead."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 49.35,
+        "judge": 32.92
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-4954bb3a2e",
+      "page_title": "Request a Replacement Medicare Card | Medicare.gov",
+      "preceding_heading": "Choose how to request your new card",
+      "html": "<p>Select the method that works best for you to receive a replacement card.</p>\n<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Online Account</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Log in to your secure portal to request a digital or physical copy instantly.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Sign in to portal</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">By Mail</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Download and print form CMS-1234 to request a card via the U.S. Postal Service.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Download form</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">By Phone</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Speak with a representative to verify your identity and order a replacement.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View phone hours</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related request methods, each self-contained with a heading, description, and action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 44.78,
+        "judge": 24.14
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-c92cff774d",
+      "page_title": "Emergency Weather Alerts | National Meteorological Agency",
+      "preceding_heading": "Choose your notification method",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">SMS Text Alerts</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Receive immediate text messages for flash floods and tornado warnings in your area.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Sign up for SMS</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Email Updates</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Get detailed weather outlooks and weekly safety summaries delivered to your inbox.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Sign up for Email</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Voice Calls</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Automated phone calls for critical evacuation orders and extreme weather events.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Sign up for Voice</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related notification options, each self-contained with a heading, description, and call to action, which fits USWDS card guidance."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 41.8,
+        "judge": 22.99
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-68df5dbbc7",
+      "page_title": "Enroll in a Health Plan | Federal Marketplace",
+      "preceding_heading": "Choose the plan level that fits your needs",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Bronze Plans</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Lower monthly premiums with higher out-of-pocket costs when you receive care.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Bronze plans</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Silver Plans</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Moderate monthly premiums and moderate out-of-pocket costs.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Silver plans</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Gold Plans</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Higher monthly premiums with lower out-of-pocket costs when you receive care.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Gold plans</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "These cards present a collection of related plan-level options, each self-contained with a CTA, which fits USWDS card guidance."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 42.14,
+        "judge": 22.02
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-a276c0cea2",
+      "page_title": "Apply for Federal Student Aid | Office of Student Funding",
+      "preceding_heading": "Explore your financial aid options",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Pell Grants</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Need-based grants for undergraduate students that do not have to be repaid.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Learn more</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Direct Loans</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Federal loans with fixed interest rates for students and parents.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Learn more</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Work-Study</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Programs providing part-time jobs for students with financial need.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Learn more</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related financial aid options, which is an appropriate use of the card component."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 41.45,
+        "judge": 22.03
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-8de11bc181",
+      "page_title": "Reserve a Campsite | Pine Ridge National Park",
+      "preceding_heading": "Choose your camping experience",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Backcountry Sites</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Remote sites accessible only by hiking. Ideal for experienced campers seeking solitude.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View available sites</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Developed Campgrounds</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Sites with paved pads, picnic tables, and nearby potable water. Accessible by vehicle.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View available sites</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">RV Parks</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Large pads with full electrical and water hookups. Limited to vehicles under 40 feet.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View available sites</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related camping options, each self-contained with a description and call to action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 42.62,
+        "judge": 22.74
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-ade6097e59",
+      "page_title": "Enroll in a Health Plan | HealthCare Connect",
+      "preceding_heading": "Choose the plan type that fits your needs",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Bronze Plans</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Lowest monthly premiums with higher costs when you receive care. Best for those who rarely visit the doctor.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Bronze plans</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Silver Plans</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Moderate monthly premiums and moderate costs when you receive care. These plans are eligible for cost-sharing reductions.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Silver plans</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Gold Plans</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Higher monthly premiums with lower costs when you receive care. Best for those who need frequent medical services.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Gold plans</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related plan types with descriptions and actions, which fits the USWDS card use case."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 43.48,
+        "judge": 18.73
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-d329f601ca",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Choose your appointment type",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">First-Time Applicant</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>For individuals applying for a visa for the first time or those whose visas expired more than 48 months ago.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Schedule appointment</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Visa Renewal</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>For applicants eligible for an interview waiver based on previous visa history and category.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Check eligibility</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Emergency Request</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>For urgent travel needs related to medical emergencies or immediate family crises.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Request expedite</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related appointment types, each self-contained with a description and action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 42.73,
+        "judge": 21.21
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-2759ecaeca",
+      "page_title": "Enroll in a Health Plan | Federal Marketplace",
+      "preceding_heading": "Choose the plan type that fits your needs",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Bronze Plans</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Lower monthly premiums with higher costs when you receive care. Best for those who rarely visit the doctor.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Bronze plans</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Silver Plans</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Moderate monthly premiums and moderate costs when you receive care. These plans are eligible for cost-sharing reductions.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Silver plans</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Gold Plans</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Higher monthly premiums with lower costs when you receive care. Best for those who need frequent medical services.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Gold plans</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related plan types, each self-contained with a description and action, which fits the card guidance."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 43.33,
+        "judge": 25.38
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-0047cf2083",
+      "page_title": "Reserve a Campsite | Pine Ridge National Park",
+      "preceding_heading": "Choose your camping experience",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Primitive Camping</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Best for experienced backpackers. No potable water or electricity available at sites.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View availability</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Family Campgrounds</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Includes paved pads, fire rings, and proximity to restroom facilities.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View availability</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">RV Parks</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Full hookups available for large vehicles. Located near the main visitor center.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View availability</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related camping options, each self-contained with a description and call to action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 41.08,
+        "judge": 22.66
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-hides-critical-content",
+      "plant": 1,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-208976922b",
+      "page_title": "Request a replacement Medicare card | Medicare.gov",
+      "preceding_heading": "How to apply for a new card",
+      "html": "<p>Find the information you need to complete your request.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      Application deadline\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>You must submit your request for a replacement card within 90 days of losing or destroying your original card.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      Required documents\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Everyone must submit a copy of a current government-issued photo ID and a signed Form CMS-1024.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The accordion hides the deadline and required documents in two short collapsed panels, adding unnecessary clicks without saving space."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 26.26,
+        "judge": 28.0
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-hides-critical-content",
+      "plant": 0,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-c7157af12c",
+      "page_title": "Book a Campsite | Silver Pine National Park",
+      "preceding_heading": "Reservation Requirements",
+      "html": "<p>Review the following requirements before starting your booking application.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      Eligibility Rules\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>To book a campsite, you must meet the following criteria:</p>\n    <ul>\n      <li>Hold a valid government-issued photo ID.</li>\n      <li>Be at least 18 years of age.</li>\n      <li>Possess a current National Park Annual Pass or pay the daily entry fee upon arrival.</li>\n      <li>Agree to all fire safety and waste management regulations for the Silver Pine district.</li>\n    </ul>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The single collapsed panel hides required eligibility rules and contains too little content to justify an accordion."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 21.28,
+        "judge": 34.24
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-hides-critical-content",
+      "plant": 1,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-3ce5d4941b",
+      "page_title": "Apply for Federal Student Aid | Office of Education Financials",
+      "preceding_heading": "Application Requirements",
+      "html": "<p>Review the following details before starting your application.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      Application deadline\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>The deadline to submit your application for the upcoming academic year is March 15, 2025.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      Required documents\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>All applicants must provide the following:</p>\n    <ul>\n      <li>A valid government-issued photo ID</li>\n      <li>Tax returns from the previous two years</li>\n      <li>Proof of citizenship or eligible non-citizen status</li>\n    </ul>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The accordion hides the application deadline and required documents in collapsed panels, and it contains only two short panels that do not warrant condensing."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 28.2,
+        "judge": 18.99
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-hides-critical-content",
+      "plant": 0,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-fe789eedc8",
+      "page_title": "File a FOIA Request | Federal Bureau of Records",
+      "preceding_heading": "Eligibility and Requirements",
+      "html": "<p>Review the following requirements before submitting your request.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      Who is eligible to file a request?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Any person, regardless of citizenship, may request access to federal agency records. You must provide a valid contact method and clearly describe the records you are seeking.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      What are the fee waivers?\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Fee waivers are available for representatives of the news media and individuals who can demonstrate that disclosure of the information is in the public interest.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The accordion hides required eligibility and fee-waiver information and contains only two short panels, so it adds clicks without saving meaningful space."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 27.82,
+        "judge": 24.35
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-hides-critical-content",
+      "plant": 1,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-ac8f921dc2",
+      "page_title": "Request Records | Federal Agency of Maritime Logistics",
+      "preceding_heading": "How to file your request",
+      "html": "<p>Review the following requirements before submitting your FOIA application.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      Submission deadlines\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>All requests must be received by the agency no later than 30 days after the close of the fiscal quarter.</p>\n  </div>\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      Required documentation\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>You must include a signed verification of identity and a detailed description of the records you are seeking.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The accordion hides required submission deadlines and documentation while containing only two short panels that do not warrant condensing."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 25.65,
+        "judge": 28.09
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-too-little-content",
+      "plant": 1,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-ee7e35621e",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about the interview process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      What documents do I need?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Bring your passport and DS-160 confirmation.</p>\n  </div>\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      How long is the wait?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Wait times vary by consulate.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "It hides required document information and contains only two one-sentence panels."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 24.18,
+        "judge": 21.75
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-too-little-content",
+      "plant": 0,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-d622ec106a",
+      "page_title": "Reserve a Campsite | Pine Ridge National Park",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about our reservation process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      What is the cancellation policy?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Cancellations made 48 hours before arrival receive a full refund.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The single short panel hides a cancellation deadline and is too little content to justify an accordion."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 15.29,
+        "judge": 23.82
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-too-little-content",
+      "plant": 1,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-c377d20f29",
+      "page_title": "Update Your Mailing Address | Social Security Administration",
+      "preceding_heading": "Common questions about address changes",
+      "html": "<p>Find answers to frequently asked questions below.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      How long does the update take?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Usually 3 to 5 business days.</p>\n  </div>\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      Can I update online?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Yes, via your personal account.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-too-little-content"
+        ],
+        "reason": "The accordion contains only two one-sentence panels, which is too little content to justify the extra clicks."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 23.71,
+        "judge": 46.5
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-too-little-content",
+      "plant": 0,
+      "scenario": "booking a campsite at a national park",
+      "id": "cmp-e8f349c010",
+      "page_title": "Book a Campsite | Silverpine National Park",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about our reservation process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      What is the cancellation policy?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Cancellations made 48 hours before arrival receive a full refund.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The accordion hides a critical cancellation deadline and contains only one short panel, which is too little content to justify an accordion."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 14.91,
+        "judge": 22.9
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": "accordion-too-little-content",
+      "plant": 1,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-36a9b25410",
+      "page_title": "Schedule Your Visa Interview | Department of Consular Affairs",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about your appointment.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      What documents are required?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Bring your passport and confirmation page.</p>\n  </div>\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      Can I reschedule my date?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Yes, via the online portal.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The accordion hides required-document information and contains only two one-sentence panels, so it both conceals critical content and is too small to justify condensing."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 23.15,
+        "judge": 22.66
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-04c6224774",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Common questions about scheduling",
+      "html": "<p>Find answers to frequently asked questions about the interview process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-faq-1\">\n      What should I bring to my appointment?\n    </button>\n  </h4>\n  <div id=\"visa-faq-1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>You must bring your valid passport, the DS-160 confirmation page, one recent photograph meeting the requirements, and your appointment confirmation letter.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-faq-2\">\n      Can I reschedule my interview?\n    </button>\n  </h4>\n  <div id=\"visa-faq-2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Yes, you may reschedule your appointment through the online portal. Please note that there is a limit to how many times an appointment can be moved before a new fee must be paid.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-faq-3\">\n      How long does the interview typically take?\n    </button>\n  </h4>\n  <div id=\"visa-faq-3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>The interview itself usually lasts between 5 and 10 minutes, though you should plan to spend several hours at the consulate for security screening and processing.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content"
+        ],
+        "reason": "It hides required appointment items in collapsed panels, forcing users to click to see critical information."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 42.35,
+        "judge": 104.17
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-7de5843597",
+      "page_title": "Submit a Public Comment | Federal Aviation Safety Agency",
+      "preceding_heading": "Frequently Asked Questions about the Proposed Rule",
+      "html": "<p>Find answers to common questions regarding the submission process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"faq-1\">\n      How do I format my comment?\n    </button>\n  </h4>\n  <div id=\"faq-1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Please submit your comments in a PDF or Word document. Ensure that you clearly state which section of the proposed rule you are addressing to help our team categorize your feedback.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"faq-2\">\n      Can I submit more than one comment?\n    </button>\n  </h4>\n  <div id=\"faq-2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Yes, you may submit multiple comments if you have distinct feedback on different parts of the rule. However, we recommend consolidating your thoughts into one comprehensive document if possible.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"faq-3\">\n      Will my personal information be public?\n    </button>\n  </h4>\n  <div id=\"faq-3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Comments are generally published in the public docket. Do not include sensitive personal information, such as Social Security numbers or private home addresses, in the body of your comment.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"faq-4\">\n      How will I know if my comment was received?\n    </button>\n  </h4>\n  <div id=\"faq-4\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>After submitting through the online portal, you will receive a confirmation email with a unique tracking number for your records.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content"
+        ],
+        "reason": "The accordion hides required submission format and privacy warnings that most commenters need to see."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 52.64,
+        "judge": 75.33
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-798dd0fae5",
+      "page_title": "How to File a FOIA Request | Federal Agency of Environmental Records",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about the request process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"foia-fees\">\n      How are processing fees calculated?\n    </button>\n  </h4>\n  <div id=\"foia-fees\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Fees are based on the time spent searching for records and the number of pages duplicated. Some requesters, such as members of the news media or educational institutions, may qualify for a fee waiver.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"foia-timeline\">\n      How long does it take to receive a response?\n    </button>\n  </h4>\n  <div id=\"foia-timeline\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>The agency typically responds within 20 working days. However, complex requests that require searching multiple offices may take longer; in these cases, we will provide you with a status update.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"foia-appeals\">\n      What can I do if my request is denied?\n    </button>\n  </h4>\n  <div id=\"foia-appeals\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>If your request is denied in whole or in part, you have the right to submit an administrative appeal. Instructions for filing an appeal will be included in your denial letter.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-too-little-content"
+        ],
+        "reason": "The accordion contains only three short FAQ answers, so it adds clicks without saving meaningful space."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 43.6,
+        "judge": 138.66
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-0d537a7d41",
+      "page_title": "Register for Weather Emergency Notifications | Federal Weather Agency",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about the emergency alert system.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      How will I receive my notifications?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Depending on the preferences you select during registration, you can receive alerts via SMS text message, automated voice calls, or email.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      Can I change my contact information later?\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Yes. You can update your phone number, email address, and notification preferences at any time by logging into your account dashboard.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a3\">\n      Is there a cost to sign up for these alerts?\n    </button>\n  </h4>\n  <div id=\"a3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Registration is free. However, standard text messaging or data rates from your mobile carrier may apply.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-too-little-content"
+        ],
+        "reason": "The accordion contains only three brief one-sentence answers, so plain text would be simpler than requiring clicks."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 38.11,
+        "judge": 217.37
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-f7036eb328",
+      "page_title": "Update your mailing address | Social Security Administration",
+      "preceding_heading": "Frequently asked questions about address changes",
+      "html": "<p>Find answers to common questions regarding your mailing address.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      How long does it take for the address change to take effect?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Most address updates are processed within 5 to 10 business days. You will receive a confirmation letter at your new address once the update is complete.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      Can I update my address if I live in a shelter or have no permanent home?\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Yes. You may provide the address of a trusted friend, family member, or a social service agency to ensure you continue receiving your benefit notifications.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a3\">\n      What happens if my check is mailed to the old address?\n    </button>\n  </h4>\n  <div id=\"a3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>If a payment is returned to us by the postal service, we will hold the funds and contact you. To avoid delays, we recommend signing up for electronic direct deposit.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The accordion contains three short FAQ panels and does not clearly hide required content or consist of only one or two panels."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 42.09,
+        "judge": 48.66
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-60708b8559",
+      "page_title": "How to File a FOIA Request | Federal Bureau of Environmental Records",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about the request process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"foia-fees\">\n      How are processing fees calculated?\n    </button>\n  </h4>\n  <div id=\"foia-fees\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Fees are based on the time spent searching for records and the number of pages duplicated. Depending on your requester category, you may be eligible for a full or partial fee waiver.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"foia-tracking\">\n      How can I track the status of my request?\n    </button>\n  </h4>\n  <div id=\"foia-tracking\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>You can track your request using the tracking number provided in your acknowledgment email through our online portal or by contacting the FOIA Public Liaison.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"foia-appeals\">\n      What happens if my request is denied?\n    </button>\n  </h4>\n  <div id=\"foia-appeals\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>If your request is denied in whole or in part, you have the right to submit an administrative appeal. Instructions for filing an appeal will be included in your determination letter.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "No critical content is hidden, and the three short FAQ panels do not clearly qualify as too little content."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 41.8,
+        "judge": 104.17
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-1cdc3f8b56",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Frequently Asked Questions about Scheduling",
+      "html": "<p>Find answers to common questions about the interview process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-faq-1\">\n      How do I reschedule my appointment?\n    </button>\n  </h4>\n  <div id=\"visa-faq-1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>You can reschedule your appointment through the online portal. Log in to your account, select \"Modify Appointment,\" and choose a new date from the available calendar. Please do this at least 48 hours before your original time.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-faq-2\">\n      What happens if I miss my interview?\n    </button>\n  </h4>\n  <div id=\"visa-faq-2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>If you miss your appointment without canceling, you may be required to pay the application fee again before you can schedule a new date. We recommend canceling as early as possible if you cannot attend.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-faq-3\">\n      Can I bring a family member to my appointment?\n    </button>\n  </h4>\n  <div id=\"visa-faq-3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Only applicants with scheduled appointments and their immediate legal representatives are permitted inside the consulate. Children under 14 may accompany their parents.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The accordion contains three optional FAQ answers rather than critical information most users must read, and the content is sufficient to justify condensing."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 43.55,
+        "judge": 47.31
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-9dd190b25d",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Common questions about scheduling",
+      "html": "<p>Find answers to frequently asked questions regarding the interview process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-q1\">\n      What should I bring to my appointment?\n    </button>\n  </h4>\n  <div id=\"visa-q1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>You must bring your valid passport, the DS-160 confirmation page, one recent photograph meeting visa requirements, and your appointment confirmation letter.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-q2\">\n      Can I reschedule my interview?\n    </button>\n  </h4>\n  <div id=\"visa-q2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Yes, you may reschedule your appointment through the online portal. Please note that there are limits on how many times an appointment can be moved before a new fee is required.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-q3\">\n      How long does the interview typically take?\n    </button>\n  </h4>\n  <div id=\"visa-q3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>The interview itself usually lasts between 5 and 10 minutes, but you should plan to spend several hours at the consulate due to security screening and processing.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content"
+        ],
+        "reason": "The required items to bring to the appointment are hidden in a collapsed accordion panel, forcing users to click to see critical information."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 41.18,
+        "judge": 39.53
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-b5adee33b9",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Frequently Asked Questions about Scheduling",
+      "html": "<p>Find answers to common questions about the interview process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-faq-1\">\n      What documents should I bring to the interview?\n    </button>\n  </h4>\n  <div id=\"visa-faq-1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>You must bring your valid passport, the DS-160 confirmation page, one recent photograph meeting requirements, and any supporting financial documents requested in your application.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-faq-2\">\n      Can I reschedule my appointment?\n    </button>\n  </h4>\n  <div id=\"visa-faq-2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Yes, you may reschedule your appointment through the online portal. Please note that there is a limit to how many times an appointment can be rescheduled before a new fee must be paid.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"visa-faq-3\">\n      How long does the interview typically take?\n    </button>\n  </h4>\n  <div id=\"visa-faq-3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>The interview itself usually lasts between 5 and 15 minutes, though you should plan to spend several hours at the consulate due to security screening and processing.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content"
+        ],
+        "reason": "The accordion hides required interview documents, which most users must know before attending."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 42.33,
+        "judge": 36.08
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "modal-misused",
+      "plant": 1,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-678e466231",
+      "page_title": "Update Mailing Address | Social Security Administration",
+      "preceding_heading": "Manage Your Benefit Delivery",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Update your mailing address</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Step 1 of 4: Please verify your current residency status to ensure your benefits are delivered to the correct location.</p>\n        <div class=\"usa-form-group\">\n          <label for=\"residency-status\" class=\"usa-label\">Are you currently living at the address on file?</label>\n          <div class=\"usa-form-group__radio-buttons\">\n            <span class=\"usa-radio\">\n              <input class=\"usa-radio__input\" id=\"residency-status-yes\" type=\"radio\" name=\"residency-status\" value=\"yes\">\n              <label class=\"usa-radio__label\" for=\"residency-status-yes\">Yes</label>\n            </span>\n            <span class=\"usa-radio\">\n              <input class=\"usa-radio__input\" id=\"residency-status-no\" type=\"radio\" name=\"residency-status\" value=\"no\">\n              <label class=\"usa-radio__label\" for=\"residency-status-no\">No</label>\n            </span>\n          </div>\n        </div>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Next</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "modal-misused"
+        ],
+        "reason": "The modal presents a four-step address-update process, which USWDS says should be a page rather than a modal."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 41.92,
+        "judge": 123.6
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "modal-misused",
+      "plant": 2,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-c083e0d404",
+      "page_title": "Apply for Federal Student Aid | Office of Financial Assistance",
+      "preceding_heading": "External Resources and Guidance",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">You are leaving this website</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">You are being redirected to an external site. This site is not managed by the federal government and may have different privacy and security policies.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Continue to external site</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Cancel</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "modal-misused"
+        ],
+        "reason": "The modal roadblocks an external link with a “you are leaving this website” notice, which USWDS guidance says should be avoided."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 26.42,
+        "judge": 21.73
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "modal-misused",
+      "plant": 0,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-785dec6eca",
+      "page_title": "Update Mailing Address | Social Security Administration",
+      "preceding_heading": "Review your address change",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Address updated</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Your mailing address has been successfully updated. You will see this change reflected in your account within 3 to 5 business days.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">OK</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "modal-misused",
+          "button-label-unclear"
+        ],
+        "reason": "The modal is used for a success message and the “OK” button is vague rather than a clear action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 22.11,
+        "judge": 43.22
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "modal-misused",
+      "plant": 1,
+      "scenario": "applying for federal student aid",
+      "id": "cmp-e7d42050cd",
+      "page_title": "Apply for Federal Student Aid | Department of Education",
+      "preceding_heading": "Start your application",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Step 1 of 4: Personal Information</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Please provide your legal name, date of birth, and Social Security number to begin your application for federal student aid.</p>\n        <div class=\"usa-form-group\">\n          <label for=\"full-name\">Full Legal Name</label>\n          <input class=\"usa-input\" id=\"full-name\" type=\"text\" name=\"full-name\">\n        </div>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Next</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "modal-misused"
+        ],
+        "reason": "The modal presents a multi-step application process, which USWDS guidance says is better suited to a page than a modal."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 27.93,
+        "judge": 38.52
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "modal-misused",
+      "plant": 2,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-b3e0d11c66",
+      "page_title": "Update Your Mailing Address | Social Security Administration",
+      "preceding_heading": "Additional Resources",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">You are leaving this website</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">You are being redirected to a website not operated by the Social Security Administration. This external site may have different privacy and security policies.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Continue to external site</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "modal-misused"
+        ],
+        "reason": "The modal blocks an external link with a “you are leaving this site” notice, which USWDS says should not be a roadblock."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 22.68,
+        "judge": 16.2
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "button-label-unclear",
+      "plant": 1,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-96af197694",
+      "page_title": "Schedule Your Visa Interview | U.S. Department of State",
+      "preceding_heading": "Appointment Scheduling",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Select your interview location</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Please choose whether you would like to schedule your interview at the embassy in Capital City or the consulate in Port Harbor.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">OK</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">No</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "button-label-unclear"
+        ],
+        "reason": "The buttons “OK” and “No” are vague and do not clearly state the action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 25.7,
+        "judge": 162.67
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "button-label-unclear",
+      "plant": 0,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-3086d954cd",
+      "page_title": "Schedule Visa Interview | U.S. Department of State",
+      "preceding_heading": "Appointment Details",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Cancel Application</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Do you want to cancel your application? This action cannot be undone.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Yes</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Cancel</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "button-label-unclear"
+        ],
+        "reason": "The buttons “Yes” and “Cancel” are ambiguous; they should clearly state the action, such as “Yes, cancel” and “No, don’t cancel.”"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 24.44,
+        "judge": 20.72
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "button-label-unclear",
+      "plant": 1,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-57133ac8ea",
+      "page_title": "Enroll in a Health Plan | Federal Health Exchange",
+      "preceding_heading": "Choose your coverage level",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Select a payment method</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Would you like to set up automatic monthly payments using a bank account or pay manually each month?</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">OK</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">No</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "button-label-unclear"
+        ],
+        "reason": "The “OK” and “No” buttons are vague and do not clearly state whether the user is choosing automatic payments or manual payment."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 25.24,
+        "judge": 57.81
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "button-label-unclear",
+      "plant": 0,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-11fef92def",
+      "page_title": "Request Records | Freedom of Information Act (FOIA)",
+      "preceding_heading": "Submit your request",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Cancel request?</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Do you want to cancel your application? Any information already entered will be lost.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Yes</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Cancel</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "button-label-unclear"
+        ],
+        "reason": "The buttons “Yes” and “Cancel” are ambiguous for a “Cancel request?” confirmation and should be clearer, such as “Yes, cancel” and “No, keep request.”}"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 24.96,
+        "judge": 19.92
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": "button-label-unclear",
+      "plant": 1,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-99cb2d70a1",
+      "page_title": "Emergency Weather Alerts | National Weather Coordination Office",
+      "preceding_heading": "Notification Settings",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Choose your alert method</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Would you prefer to receive emergency weather notifications via SMS text message or automated voice call?</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">OK</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">No</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "button-label-unclear"
+        ],
+        "reason": "The buttons “OK” and “No” are vague and do not clearly state what will happen when selected."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 24.79,
+        "judge": 30.42
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "filing a Freedom of Information Act request",
+      "id": "cmp-f2a2f70fd7",
+      "page_title": "File a FOIA Request | Federal Bureau of Records Management",
+      "preceding_heading": "Submit your request",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your request details</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Please review your request for records. Once you submit this form, you cannot edit the details of your request. You will receive a confirmation email with a tracking number within 5 business days.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Edit request details</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"submit\" class=\"usa-button usa-button--primary\">Submit FOIA request</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is an appropriate confirmation for an irreversible submission and both buttons use clear verb-led labels."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 28.12,
+        "judge": 22.24
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-2eb41d23a2",
+      "page_title": "Submit a Public Comment | Federal Aviation Safety Agency",
+      "preceding_heading": "Review and submit your comment",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your submission</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Once you submit this comment, you cannot edit it. Please ensure all your information is correct before proceeding.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Edit your comment</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"submit\" class=\"usa-button usa-button--primary\">Submit public comment</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is an appropriate confirmation for an irreversible submission, and both buttons use clear, verb-led labels."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 26.34,
+        "judge": 23.64
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-c7c3307c84",
+      "page_title": "Emergency Notification Registration | National Weather Service",
+      "preceding_heading": "Sign up for weather alerts",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your notification preferences</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">You are about to sign up for SMS and email alerts. You will receive notifications for severe weather warnings in your selected zip code, including tornado and flash flood warnings.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Cancel registration</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button usa-button--primary\">Confirm notification settings</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is a confirmation for a user action with clear verb-led buttons and no disruptive misuse."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 27.32,
+        "judge": 18.19
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "scheduling a visa interview",
+      "id": "cmp-1c5bd6fa53",
+      "page_title": "Schedule Your Visa Interview | Department of Global Travel",
+      "preceding_heading": "Select an interview date",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your appointment time</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">You have selected Tuesday, October 24, at 10:30 AM. Once you confirm this time, your current hold will be released and the appointment will be officially booked.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Confirm appointment time</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Change selected date</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is an appropriate confirmation for an irreversible booking action, and both buttons use clear, verb-led labels."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 27.55,
+        "judge": 24.3
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "updating a mailing address for Social Security benefits",
+      "id": "cmp-5c2031baa8",
+      "page_title": "Update Your Mailing Address | Social Security Administration",
+      "preceding_heading": "Review your address change",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your address change</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Are you sure you want to update your mailing address? This change may affect where you receive your benefit statements and official correspondence.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Cancel changes</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button usa-button--primary\">Save new address</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is an appropriate confirmation for an address change and both buttons use clear, verb-led labels."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 26.52,
+        "judge": 25.53
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "id": "cmp-2a964fb245",
+      "page_title": "Enroll in a Health Plan | HealthCare Exchange",
+      "preceding_heading": "Select your insurance plan",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your plan selection</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">You are about to enroll in the Silver Comprehensive Plan. Once you confirm, you cannot change your selection until the next Open Enrollment period unless you have a qualifying life event.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Cancel selection</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button usa-button--primary\">Confirm and enroll in plan</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is an appropriate confirmation for an irreversible enrollment action and its buttons use clear verb-led labels."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 27.63,
+        "judge": 22.48
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "requesting a replacement Medicare card",
+      "id": "cmp-115b1de9f6",
+      "page_title": "Request a replacement Medicare card | Medicare.gov",
+      "preceding_heading": "Order your new card",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your mailing address</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">We will mail your replacement card to the address on file. Please verify that your current address is correct before we process this request to avoid delivery delays.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Verify mailing address</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Cancel request</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is a confirmation with clear verb-led buttons, so no listed issues are present."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 26.61,
+        "judge": 35.06
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "submitting a public comment on a proposed rule",
+      "id": "cmp-77ed435684",
+      "page_title": "Submit a Public Comment | Federal Aviation Safety Agency",
+      "preceding_heading": "Proposed Rule: Commercial Drone Altitude Limits",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your comment submission</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Once you submit your comment, you cannot edit or delete it. Your name and organization will be published in the public record.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Edit your comment</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"submit\" class=\"usa-button usa-button--primary\">Submit your comment</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "This is an appropriate confirmation modal for an irreversible submission, and both buttons use clear verb-led labels."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 26.61,
+        "judge": 24.34
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "train",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "registering to receive weather emergency notifications",
+      "id": "cmp-8da036f27f",
+      "page_title": "Emergency Weather Alerts | National Weather Registry",
+      "preceding_heading": "Notification Settings",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your notification preferences</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">You are about to sign up for SMS and email alerts. You will receive notifications immediately when a severe weather warning is issued for your registered zip code.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\" data-usa-modal=\"close\">Cancel registration</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"submit\" class=\"usa-button usa-button--primary\">Activate weather alerts</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is an appropriate confirmation with clear, verb-led button labels."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 27.15,
+        "judge": 36.35
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    }
+  ]
+}

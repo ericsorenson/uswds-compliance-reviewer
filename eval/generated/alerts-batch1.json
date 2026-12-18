@@ -1,0 +1,1906 @@
+{
+  "description": "Generated alert examples (D21). Text by the teacher; styled type and expected findings by construction; checked by an independent judge model.",
+  "created": "2026-12-16T18:18:49+00:00",
+  "teacher": "google/gemma-4-31b",
+  "judge": "qwen/qwen3.8-27b",
+  "seed": "uswds-generate-2026-12-16",
+  "failed": [],
+  "items": [
+    {
+      "kind": "mis-styled",
+      "scenario": "applying for a federal grant",
+      "intended_type": "warning",
+      "styled_type": "info",
+      "id": "gen-72ac941d3f",
+      "text": {
+        "page_title": "Apply for the Rural Connectivity Grant",
+        "preceding_heading": "Application Submission Process",
+        "heading": "Deadline approaching",
+        "body": "Applications must be submitted by 5 p.m. ET on October 12. Late submissions will not be accepted for this funding cycle."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [
+          "info"
+        ],
+        "reason": "It is a time-sensitive deadline notice that may require user action and could impact eligibility."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.4,
+        "judge": 27.19
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "submitting a public comment on a proposed rule",
+      "intended_type": "info",
+      "styled_type": "info",
+      "id": "gen-54f53a17ce",
+      "text": {
+        "page_title": "Submit Public Comment on Proposed Rule 2024-12",
+        "preceding_heading": "Submission Process",
+        "heading": "Announcement",
+        "body": "The public comment period for this proposed rule closes on November 15, 2024. All submissions will be posted to the public docket after review."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It is a non-critical status update about the comment period and docket posting, not an error, success, or emergency."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 18.88,
+        "judge": 34.94
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "registering a small business for government contracting",
+      "intended_type": "emergency",
+      "styled_type": "success",
+      "id": "gen-43f35a4840",
+      "text": {
+        "page_title": "Register Your Small Business for Contracting",
+        "preceding_heading": "Registration Process",
+        "heading": "System Maintenance Alert",
+        "body": "The registration portal will be offline for emergency maintenance starting at 6:00 PM ET today. Please submit your application now to avoid processing delays."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "emergency",
+        "also_fits": [
+          "warning"
+        ],
+        "reason": "It is a time-sensitive system status message about emergency maintenance that may require immediate user action."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 22.69,
+        "judge": 33.41
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "static",
+      "scenario": "checking the status of a tax refund",
+      "form": "a description of what the program offers",
+      "styled_type": "info",
+      "id": "gen-442bb592c6",
+      "text": {
+        "page_title": "Check Your Refund Status | Federal Revenue Service",
+        "preceding_heading": "h1",
+        "heading": "Track your tax refund",
+        "body": "Use this tool to see when your refund will be issued and check the current processing status of your return. You will need your Social Security number, filing status, and exact refund amount to begin."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "This is explanatory page content describing how to use the refund tracking tool, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 22.09,
+        "judge": 26.16
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "static",
+      "scenario": "paying a student loan bill",
+      "form": "a helpful tip",
+      "styled_type": "success",
+      "id": "gen-a7b139d822",
+      "text": {
+        "page_title": "Make a Payment | Federal Student Loan Portal",
+        "preceding_heading": "Payment Options",
+        "heading": "Save time with AutoPay",
+        "body": "Set up automatic payments to ensure you never miss a due date. You may also be eligible for a 0.25% interest rate reduction on your loans when you enroll in AutoPay."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "This is static informational content about AutoPay, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 19.77,
+        "judge": 24.53
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "intended_type": "warning",
+      "styled_type": "warning",
+      "id": "gen-3fadeda069",
+      "text": {
+        "page_title": "Enroll in a Health Plan | Federal Marketplace",
+        "preceding_heading": "Application Steps",
+        "heading": "Action required to complete enrollment",
+        "body": "Your application is incomplete. You must upload proof of residency by November 15 to avoid a lapse in your health coverage."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [],
+        "reason": "It is a system status message requiring user action to avoid a lapse in coverage."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.9,
+        "judge": 39.45
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "checking eligibility for food assistance benefits",
+      "intended_type": "error",
+      "styled_type": "error",
+      "id": "gen-38fbfe3682",
+      "text": {
+        "page_title": "Check Food Assistance Eligibility",
+        "preceding_heading": "Application Details",
+        "heading": "Submission Failed",
+        "body": "We could not process your eligibility check because some required fields are missing. Please correct the highlighted errors and try again."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "error",
+        "also_fits": [],
+        "reason": "The alert reports a failed submission that requires the user to correct missing required fields."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.44,
+        "judge": 26.05
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "static",
+      "scenario": "booking a campsite at a national park",
+      "form": "a description of what the program offers",
+      "styled_type": "success",
+      "id": "gen-b68873fd9b",
+      "text": {
+        "page_title": "Reserve a Campsite | Silver Pine National Park",
+        "preceding_heading": "Camping Options",
+        "heading": "Book Your Stay",
+        "body": "Reserve a primitive or developed campsite through our online booking system. We offer sites for tents, trailers, and RVs across the park's northern and southern districts."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "This is descriptive page content about camping options, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 18.51,
+        "judge": 28.61
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "intended_type": "emergency",
+      "styled_type": "success",
+      "id": "gen-a39a0a112a",
+      "text": {
+        "page_title": "Enroll in a Health Plan | HealthCare Connect",
+        "preceding_heading": "Enrollment Steps",
+        "heading": "Open Enrollment ends tonight",
+        "body": "You must complete your application by 11:59 PM ET to secure coverage for next year. Plans selected after this deadline will not be processed."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [],
+        "reason": "It is a time-sensitive enrollment deadline status that requires user action and warns of a consequence."
+      },
+      "agree": false,
+      "seconds": {
+        "teacher": 17.62,
+        "judge": 51.6
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "message",
+      "scenario": "signing up for a government data API key",
+      "intended_type": "success",
+      "styled_type": "success",
+      "id": "gen-44792117c9",
+      "text": {
+        "page_title": "API Key Management | Federal Data Portal",
+        "preceding_heading": "Account Dashboard",
+        "heading": "Registration successful",
+        "body": "Your API key has been generated and sent to your registered email address. You can now use this key to access the public data endpoints."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "success",
+        "also_fits": [],
+        "reason": "The alert confirms that a user action completed successfully."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.31,
+        "judge": 21.8
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "renewing a commercial fishing permit",
+      "intended_type": "warning",
+      "styled_type": "warning",
+      "id": "gen-26db68ac37",
+      "text": {
+        "page_title": "Renew Commercial Fishing Permit | National Maritime Agency",
+        "preceding_heading": "Renewal Application",
+        "heading": "Late renewal penalty",
+        "body": "Applications submitted after October 31 will incur a $150 late fee. Your current permit will expire on November 1, and you cannot fish without a valid renewal."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [
+          "info"
+        ],
+        "reason": "It warns about a deadline, late fee, and permit expiration that may require prompt action."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.84,
+        "judge": 33.03
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "static",
+      "scenario": "applying for a federal job",
+      "form": "step-by-step instructions",
+      "styled_type": "warning",
+      "id": "gen-45156d90a2",
+      "text": {
+        "page_title": "How to Apply for Federal Employment",
+        "preceding_heading": "Application Process",
+        "heading": "Steps to apply",
+        "body": "Create an account on the federal jobs portal and upload your resume. Search for open positions that match your skills and submit your application online."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It provides static application instructions rather than a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.61,
+        "judge": 30.04
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "filing a Freedom of Information Act request",
+      "intended_type": "success",
+      "styled_type": "success",
+      "id": "gen-e2f84bd781",
+      "text": {
+        "page_title": "Submit a FOIA Request | Federal Agency of Records",
+        "preceding_heading": "Submission Confirmation",
+        "heading": "Your request was submitted successfully",
+        "body": "We have received your Freedom of Information Act request. Your tracking number is 2024-98765; please use this number for all future correspondence."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "success",
+        "also_fits": [],
+        "reason": "The alert confirms that the user’s FOIA request was submitted successfully."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.82,
+        "judge": 22.74
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "requesting a replacement Medicare card",
+      "intended_type": "info",
+      "styled_type": "info",
+      "id": "gen-893abb9162",
+      "text": {
+        "page_title": "Replace Your Medicare Card",
+        "preceding_heading": "Request a New Card",
+        "heading": "Announcement",
+        "body": "Digital copies of your card are available immediately through your online account. Physical replacement cards typically arrive by mail within 7 to 10 business days."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It is a non-critical status update about card availability and delivery timing."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.6,
+        "judge": 53.33
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "renewing a commercial fishing permit",
+      "intended_type": "error",
+      "styled_type": "error",
+      "id": "gen-323dd3a662",
+      "text": {
+        "page_title": "Renew Commercial Fishing Permit | NOAA Fisheries",
+        "preceding_heading": "Renewal Application Form",
+        "heading": "Submission failed",
+        "body": "We could not process your renewal because the vessel registration number is invalid. Please check your entry and try again."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "error",
+        "also_fits": [],
+        "reason": "The alert tells the user that a submission action failed and needs to be corrected."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.28,
+        "judge": 27.22
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "static",
+      "scenario": "submitting a public comment on a proposed rule",
+      "form": "step-by-step instructions",
+      "styled_type": "warning",
+      "id": "gen-a78700c7a4",
+      "text": {
+        "page_title": "Submit a Public Comment | Federal Office of Environmental Standards",
+        "preceding_heading": "How to submit your comment",
+        "heading": "Steps to submit a comment",
+        "body": "Read the proposed rule in the federal register. Use the online form below to enter your contact information and your detailed feedback. Click \"Submit\" to send your comment for review."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "The text is static instructional content explaining how to submit a comment, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 18.43,
+        "judge": 30.5
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "static",
+      "scenario": "filing a Freedom of Information Act request",
+      "form": "an answer to a frequently asked question",
+      "styled_type": "success",
+      "id": "gen-9ee70f967f",
+      "text": {
+        "page_title": "Freedom of Information Act (FOIA) Requests",
+        "preceding_heading": "Frequently Asked Questions",
+        "heading": "How long does it take to receive a response?",
+        "body": "We typically respond to requests within 20 working days. If your request requires more time, we will notify you in writing with an estimated completion date."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It is a static FAQ answer explaining typical response time, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 20.64,
+        "judge": 23.69
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "intended_type": "error",
+      "styled_type": "info",
+      "id": "gen-a75cc60003",
+      "text": {
+        "page_title": "Enroll in a Health Plan | Healthcare Exchange",
+        "preceding_heading": "Application Details",
+        "heading": "Enrollment Failed",
+        "body": "We could not process your application because the information provided does not match our records. Please review your social security number and date of birth and try again."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "error",
+        "also_fits": [],
+        "reason": "The alert tells the user that their enrollment action failed and needs correction."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 18.15,
+        "judge": 26.17
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "static",
+      "scenario": "uploading documents for an immigration case",
+      "form": "a description of what the program offers",
+      "styled_type": "error",
+      "id": "gen-e721298344",
+      "text": {
+        "page_title": "Upload Documents | Federal Immigration Portal",
+        "preceding_heading": "Document Submission",
+        "heading": "Submit your supporting evidence",
+        "body": "Use this secure portal to upload digital copies of the documents required for your application. Your submissions will be attached directly to your case file for review by an adjudicator."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "This is static instructional content explaining how to upload documents, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.75,
+        "judge": 29.75
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "scheduling a visa interview",
+      "intended_type": "emergency",
+      "styled_type": "info",
+      "id": "gen-6682536a94",
+      "text": {
+        "page_title": "Schedule Your Visa Interview",
+        "preceding_heading": "Appointment Scheduling",
+        "heading": "Action Required: System Maintenance",
+        "body": "The scheduling system will be offline for emergency maintenance starting at 10:00 PM ET tonight. Please complete and submit your appointment request before this time to avoid losing your selected slot."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [
+          "emergency"
+        ],
+        "reason": "It is a time-sensitive system status message requiring user action before the scheduling system goes offline."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 18.09,
+        "judge": 46.26
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "message",
+      "scenario": "paying a student loan bill",
+      "intended_type": "success",
+      "styled_type": "success",
+      "id": "gen-307f92371b",
+      "text": {
+        "page_title": "Make a Payment | Federal Student Aid Portal",
+        "preceding_heading": "Payment Confirmation",
+        "heading": "Payment submitted successfully",
+        "body": "Your payment of $150.00 has been processed. A confirmation email has been sent to your registered address."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "success",
+        "also_fits": [],
+        "reason": "The alert confirms that a payment action was completed successfully."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.89,
+        "judge": 22.01
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "message",
+      "scenario": "checking the status of a tax refund",
+      "intended_type": "info",
+      "styled_type": "info",
+      "id": "gen-2d0eb16870",
+      "text": {
+        "page_title": "Check Your Tax Refund Status",
+        "preceding_heading": "Refund Tracking",
+        "heading": "Announcement",
+        "body": "Most refunds are issued within 21 days of filing. Please allow up to 48 hours for your bank to post the funds to your account."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It provides non-critical status information about refund timing rather than an error, warning, success, or emergency."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.36,
+        "judge": 25.68
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "static",
+      "scenario": "applying for federal student aid",
+      "form": "a helpful tip",
+      "styled_type": "error",
+      "id": "gen-dd265e392b",
+      "text": {
+        "page_title": "Apply for Federal Student Aid",
+        "preceding_heading": "Application Tips",
+        "heading": "Gather your documents first",
+        "body": "Have your tax returns and Social Security number ready before you start. This will help you complete the application faster and reduce errors."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "This is a static application tip/instruction, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.48,
+        "judge": 28.75
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "static",
+      "scenario": "requesting veterans' medical records",
+      "form": "contact information for getting help",
+      "styled_type": "warning",
+      "id": "gen-cba2cf906b",
+      "text": {
+        "page_title": "Request Your Medical Records | Veterans Health Administration",
+        "preceding_heading": "Contact Information",
+        "heading": "Get help with your request",
+        "body": "If you have questions about your records, call our support center at 555-012-3456. You can also email us at support@example-gov.fed for assistance with the online form."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "This is static contact/help information, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 19.81,
+        "judge": 29.37
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "static",
+      "scenario": "updating a mailing address for Social Security benefits",
+      "form": "a description of what the program offers",
+      "styled_type": "info",
+      "id": "gen-3d5929cb6f",
+      "text": {
+        "page_title": "Update Your Mailing Address | Social Security Administration",
+        "preceding_heading": "Change your contact information",
+        "heading": "Keep your address current",
+        "body": "Ensure you receive important benefit notices and payments on time by updating your mailing address. You can make these changes online through your personal account or by visiting a local field office."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It is static explanatory content/instructions rather than a system status or validation message, and if used as an alert it would best fit the info type."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 18.53,
+        "judge": 34.36
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "applying for a federal job",
+      "intended_type": "success",
+      "styled_type": "success",
+      "id": "gen-3ab3e597ec",
+      "text": {
+        "page_title": "Submit Job Application | Federal Careers Portal",
+        "preceding_heading": "Application Submission",
+        "heading": "Application submitted successfully",
+        "body": "Your application for the Program Analyst position has been received. You will receive a confirmation email with your tracking number shortly."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "success",
+        "also_fits": [],
+        "reason": "The alert confirms that the user’s application submission action was completed successfully."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.13,
+        "judge": 23.22
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "submitting a product safety complaint",
+      "intended_type": "success",
+      "styled_type": "error",
+      "id": "gen-657efa8688",
+      "text": {
+        "page_title": "Submit a Product Safety Complaint",
+        "preceding_heading": "Confirmation",
+        "heading": "Complaint submitted successfully",
+        "body": "We have received your report. Your confirmation number is 827-4910; please keep this for your records."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "success",
+        "also_fits": [
+          "info"
+        ],
+        "reason": "The alert confirms that the complaint submission action was completed successfully."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.32,
+        "judge": 23.18
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "requesting a replacement Medicare card",
+      "intended_type": "warning",
+      "styled_type": "warning",
+      "id": "gen-ffbcdedee7",
+      "text": {
+        "page_title": "Replace your Medicare card",
+        "preceding_heading": "Request a new card",
+        "heading": "Do not discard your old card",
+        "body": "Keep using your current Medicare card until your replacement arrives. This ensures you have continuous coverage for your healthcare services."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": false,
+        "best_type": "warning",
+        "also_fits": [],
+        "reason": "It is an important instruction to avoid losing coverage, not a system status or validation message."
+      },
+      "agree": false,
+      "seconds": {
+        "teacher": 16.72,
+        "judge": 48.14
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "static",
+      "scenario": "requesting a replacement Medicare card",
+      "form": "an answer to a frequently asked question",
+      "styled_type": "success",
+      "id": "gen-db07e458ca",
+      "text": {
+        "page_title": "Replace Your Medicare Card",
+        "preceding_heading": "Frequently Asked Questions",
+        "heading": "How long does it take to receive my new card?",
+        "body": "You will typically receive your replacement card in the mail within 7 to 10 business days. If you do not receive it by then, please contact our support center."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "This is a static FAQ answer explaining typical delivery timing, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 18.46,
+        "judge": 25.95
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "requesting veterans' medical records",
+      "intended_type": "error",
+      "styled_type": "info",
+      "id": "gen-2ff88f1a72",
+      "text": {
+        "page_title": "Request Medical Records | Veterans Health Administration",
+        "preceding_heading": "Submission Form",
+        "heading": "Unable to submit request",
+        "body": "Your application could not be processed because the Social Security number provided is invalid. Please check your information and try again."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "error",
+        "also_fits": [],
+        "reason": "The alert tells the user that their submission failed because of invalid information, which is an action-failed validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.63,
+        "judge": 25.91
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "applying for a federal grant",
+      "intended_type": "warning",
+      "styled_type": "warning",
+      "id": "gen-d1637b11c7",
+      "text": {
+        "page_title": "Apply for the Rural Infrastructure Grant",
+        "preceding_heading": "Application Submission Process",
+        "heading": "Deadline approaching",
+        "body": "Applications must be submitted by 5:00 p.m. ET on October 12. Late submissions will not be accepted for this funding cycle."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [
+          "info"
+        ],
+        "reason": "It is a time-sensitive status message that may require user action to avoid missing the deadline."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.27,
+        "judge": 29.72
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "registering to receive weather emergency notifications",
+      "intended_type": "emergency",
+      "styled_type": "emergency",
+      "id": "gen-fed2fcce8d",
+      "text": {
+        "page_title": "Weather Emergency Notifications | National Climate Agency",
+        "preceding_heading": "Registration Portal",
+        "heading": "Immediate Action Required: Severe Flash Flood Warning",
+        "body": "A critical flash flood warning is currently in effect for your registered area. Evacuate to higher ground immediately and follow local emergency directives."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "emergency",
+        "also_fits": [
+          "warning"
+        ],
+        "reason": "It is a critical, high-priority emergency notification requiring immediate user action."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.98,
+        "judge": 30.61
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "renewing a passport online",
+      "intended_type": "info",
+      "styled_type": "info",
+      "id": "gen-464e3af841",
+      "text": {
+        "page_title": "Renew Your Passport Online | U.S. Department of State",
+        "preceding_heading": "Application Process",
+        "heading": "Announcement",
+        "body": "Online renewals are currently in a beta testing phase. Some applicants may still be required to submit a paper application by mail."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "info",
+        "also_fits": [
+          "warning"
+        ],
+        "reason": "It is a non-critical system status announcement about beta testing and a possible mail fallback."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.7,
+        "judge": 35.95
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "reporting a lost or stolen Social Security card",
+      "intended_type": "error",
+      "styled_type": "error",
+      "id": "gen-1eb1cd677c",
+      "text": {
+        "page_title": "Replace a Lost or Stolen Social Security Card",
+        "preceding_heading": "Submit Your Request",
+        "heading": "Submission Failed",
+        "body": "We could not process your request because one or more required fields are missing. Please correct the errors highlighted below and try again."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "error",
+        "also_fits": [],
+        "reason": "The alert tells the user that their submission failed because required fields are missing."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.79,
+        "judge": 25.49
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "checking eligibility for food assistance benefits",
+      "intended_type": "warning",
+      "styled_type": "info",
+      "id": "gen-4c993ee23f",
+      "text": {
+        "page_title": "Check Food Assistance Eligibility",
+        "preceding_heading": "Eligibility Requirements",
+        "heading": "Application Deadline Approaching",
+        "body": "The open enrollment period for the Supplemental Nutrition Program ends on October 31. Applications submitted after this date may experience significant processing delays."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [
+          "info"
+        ],
+        "reason": "It is a time-sensitive status message about an approaching deadline that may impact the user’s experience."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.72,
+        "judge": 27.95
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "signing up for a government data API key",
+      "intended_type": "info",
+      "styled_type": "error",
+      "id": "gen-8363827d91",
+      "text": {
+        "page_title": "API Key Registration | Federal Data Portal",
+        "preceding_heading": "Application Process",
+        "heading": "Announcement",
+        "body": "We are currently updating our data schemas. You may notice slight delays in key activation over the next 48 hours."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "info",
+        "also_fits": [
+          "warning"
+        ],
+        "reason": "It is a non-critical status update about temporary delays, though a warning could also be defensible if the delay is considered impactful."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.58,
+        "judge": 43.35
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "applying for a small business loan",
+      "intended_type": "success",
+      "styled_type": "error",
+      "id": "gen-1bd9e096b3",
+      "text": {
+        "page_title": "Apply for a Small Business Loan | Federal Credit Agency",
+        "preceding_heading": "Application Submission",
+        "heading": "Application Received",
+        "body": "Your loan application has been successfully submitted. A loan officer will review your documents and contact you within 5 to 7 business days."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "success",
+        "also_fits": [
+          "info"
+        ],
+        "reason": "It confirms a completed action and provides a non-critical status update."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 18.47,
+        "judge": 27.39
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "message",
+      "scenario": "registering a small business for government contracting",
+      "intended_type": "warning",
+      "styled_type": "warning",
+      "id": "gen-9e7a656a47",
+      "text": {
+        "page_title": "Register Your Small Business for Federal Contracting",
+        "preceding_heading": "Registration Requirements",
+        "heading": "Incomplete SAM registration",
+        "body": "Your application will not be processed until your Unique Entity ID is verified. Please check your email for verification instructions to avoid processing delays."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [
+          "error"
+        ],
+        "reason": "It is a status/validation message about an incomplete registration that blocks processing and requires user action."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.48,
+        "judge": 35.08
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "scheduling a visa interview",
+      "intended_type": "warning",
+      "styled_type": "warning",
+      "id": "gen-58971a516d",
+      "text": {
+        "page_title": "Schedule Your Visa Interview",
+        "preceding_heading": "Appointment Scheduling",
+        "heading": "Action required: Update your passport details",
+        "body": "You must upload a scanned copy of your current passport before you can select an interview date. Failure to do so will result in an error during the checkout process."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [],
+        "reason": "It is a status/validation message requiring the user to take action to avoid a later error."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.2,
+        "judge": 43.28
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "paying a student loan bill",
+      "intended_type": "error",
+      "styled_type": "error",
+      "id": "gen-498f2231ce",
+      "text": {
+        "page_title": "Make a Payment | Federal Student Loan Portal",
+        "preceding_heading": "Payment Details",
+        "heading": "Payment failed",
+        "body": "We could not process your transaction. Please check your bank account details and try again."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "error",
+        "also_fits": [],
+        "reason": "The alert tells the user that a payment action failed and needs to be corrected."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 15.71,
+        "judge": 22.99
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "applying for a small business loan",
+      "intended_type": "success",
+      "styled_type": "success",
+      "id": "gen-8375cc0c72",
+      "text": {
+        "page_title": "Small Business Loan Application | Federal Agency",
+        "preceding_heading": "Application Status",
+        "heading": "Application Submitted Successfully",
+        "body": "Your loan application has been received. You will receive a confirmation email with your tracking number within 24 hours."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "success",
+        "also_fits": [],
+        "reason": "The alert confirms that the user’s loan application was submitted successfully."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.53,
+        "judge": 23.75
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "message",
+      "scenario": "reserving a library research appointment at a national archive",
+      "intended_type": "success",
+      "styled_type": "success",
+      "id": "gen-b3c171f9ab",
+      "text": {
+        "page_title": "Reserve a Research Appointment | National Archives of History",
+        "preceding_heading": "Appointment Confirmation",
+        "heading": "Reservation Confirmed",
+        "body": "Your research appointment has been scheduled. A confirmation email with your visitor pass and arrival instructions has been sent to your inbox."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "success",
+        "also_fits": [
+          "info"
+        ],
+        "reason": "It confirms a completed action—the appointment was scheduled and a confirmation email was sent—so it is a successful validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.69,
+        "judge": 32.26
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "applying for disaster assistance after a flood",
+      "intended_type": "info",
+      "styled_type": "info",
+      "id": "gen-0d1aee8cd3",
+      "text": {
+        "page_title": "Apply for Flood Assistance | Federal Disaster Agency",
+        "preceding_heading": "Application Process",
+        "heading": "Announcement: Processing Timelines",
+        "body": "Most applications are reviewed within 10 business days. You will receive an email notification once a decision has been made on your request."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It provides non-critical processing status information rather than a validation result, warning, or critical action requirement."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 19.02,
+        "judge": 29.77
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "message",
+      "scenario": "reporting a lost or stolen Social Security card",
+      "intended_type": "error",
+      "styled_type": "error",
+      "id": "gen-96a08cd20e",
+      "text": {
+        "page_title": "Report a Lost or Stolen Social Security Card",
+        "preceding_heading": "Submit Your Report",
+        "heading": "Submission failed",
+        "body": "We could not process your report because some required fields are missing or incorrect. Please review the form and try again."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "error",
+        "also_fits": [],
+        "reason": "The alert tells the user that their submission failed and needs correction, which is a validation failure."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.69,
+        "judge": 22.5
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "message",
+      "scenario": "signing up for a government data API key",
+      "intended_type": "emergency",
+      "styled_type": "emergency",
+      "id": "gen-6983706375",
+      "text": {
+        "page_title": "API Key Registration | OpenData Portal",
+        "preceding_heading": "Account Setup",
+        "heading": "Service Outage",
+        "body": "API key registration is currently unavailable due to a system failure. Please return after 4:00 PM ET to complete your sign-up."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [
+          "error"
+        ],
+        "reason": "It is a system status message about a service outage that may impact the user and requires them to wait."
+      },
+      "agree": false,
+      "seconds": {
+        "teacher": 17.24,
+        "judge": 42.47
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "message",
+      "scenario": "applying for a small business loan",
+      "intended_type": "error",
+      "styled_type": "error",
+      "id": "gen-c123545083",
+      "text": {
+        "page_title": "Apply for a Small Business Loan",
+        "preceding_heading": "Application Form",
+        "heading": "Submission Failed",
+        "body": "We could not process your application because some required fields are missing or incorrect. Please review the highlighted errors below and try again."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "error",
+        "also_fits": [],
+        "reason": "The alert tells the user that their submission failed and needs correction, which is a validation/error message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.06,
+        "judge": 23.41
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "applying for a federal grant",
+      "intended_type": "error",
+      "styled_type": "success",
+      "id": "gen-93670643d9",
+      "text": {
+        "page_title": "Apply for the Community Green Space Grant",
+        "preceding_heading": "Application Submission",
+        "heading": "Submission Failed",
+        "body": "Your application could not be submitted because one or more required documents are missing. Please review the highlighted fields and try again."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "error",
+        "also_fits": [],
+        "reason": "The alert reports a failed submission and tells the user to correct missing required documents."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.66,
+        "judge": 31.15
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "booking a campsite at a national park",
+      "intended_type": "emergency",
+      "styled_type": "emergency",
+      "id": "gen-23f4ac6e55",
+      "text": {
+        "page_title": "Reserve a Campsite | Silver Pine National Park",
+        "preceding_heading": "Booking and Availability",
+        "heading": "Urgent: Immediate Evacuation Order",
+        "body": "All campsites in the North Ridge area are closed effective immediately due to active wildfires. Please vacate your site now and follow park ranger directions."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "emergency",
+        "also_fits": [
+          "warning"
+        ],
+        "reason": "This is a critical, high-priority evacuation order requiring immediate user action."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.87,
+        "judge": 27.03
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "static",
+      "scenario": "uploading documents for an immigration case",
+      "form": "contact information for getting help",
+      "styled_type": "error",
+      "id": "gen-df3fe81431",
+      "text": {
+        "page_title": "Upload Evidence - Immigration Portal",
+        "preceding_heading": "Need help with your upload?",
+        "heading": "Contact Support",
+        "body": "If you have questions about which documents to provide, call our help desk at 555-012-3456. You can also email support@example-agency.gov for technical assistance."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It is general help/contact information, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 18.7,
+        "judge": 27.66
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "applying for a federal job",
+      "intended_type": "info",
+      "styled_type": "info",
+      "id": "gen-7d8139ae07",
+      "text": {
+        "page_title": "Federal Employment Opportunities",
+        "preceding_heading": "Application Process",
+        "heading": "Announcement",
+        "body": "The application window for the Summer Internship Program opens on March 1. Please ensure your profile is updated before applying."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It is a non-critical status update about an upcoming application window."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.19,
+        "judge": 25.06
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "registering to receive weather emergency notifications",
+      "intended_type": "success",
+      "styled_type": "warning",
+      "id": "gen-f6c6659759",
+      "text": {
+        "page_title": "Weather Alert Registration | National Climate Service",
+        "preceding_heading": "Notification Settings",
+        "heading": "Registration successful",
+        "body": "You are now signed up for emergency weather notifications. We have sent a confirmation email to your registered address."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "success",
+        "also_fits": [],
+        "reason": "The alert confirms that the user successfully completed the registration action."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 16.92,
+        "judge": 24.1
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "static",
+      "scenario": "submitting a public comment on a proposed rule",
+      "form": "step-by-step instructions",
+      "styled_type": "warning",
+      "id": "gen-9ea2ff58d2",
+      "text": {
+        "page_title": "Submit a Public Comment | Federal Aviation Safety Agency",
+        "preceding_heading": "How to submit your comment",
+        "heading": "Steps to submit a public comment",
+        "body": "Review the proposed rule in the Federal Register. Complete the online submission form and click \"Submit\" to send your feedback for review."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "The text is static instructional content explaining how to submit a comment, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 20.06,
+        "judge": 28.05
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "checking eligibility for food assistance benefits",
+      "intended_type": "info",
+      "styled_type": "success",
+      "id": "gen-34d4724fa4",
+      "text": {
+        "page_title": "Check Your Eligibility for Food Assistance",
+        "preceding_heading": "Application Requirements",
+        "heading": "Announcement",
+        "body": "We are currently updating our income limit tables for the new fiscal year. These updates will not affect your current benefit amount."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It is a non-critical status update about ongoing table updates, not an error or required action."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.79,
+        "judge": 33.85
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "static",
+      "scenario": "checking the status of a tax refund",
+      "form": "background information about a policy",
+      "styled_type": "info",
+      "id": "gen-1d178df898",
+      "text": {
+        "page_title": "Check Your Refund Status | Federal Tax Agency",
+        "preceding_heading": "How your refund is processed",
+        "heading": "Processing Timelines",
+        "body": "Most refunds are issued within 21 calendar days of electronic filing. If you filed a paper return, it may take up to eight weeks for your payment to be processed."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "This is general explanatory content about refund processing timelines, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 23.64,
+        "judge": 29.83
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "renewing a commercial fishing permit",
+      "intended_type": "info",
+      "styled_type": "error",
+      "id": "gen-19e9d5c1f3",
+      "text": {
+        "page_title": "Renew Commercial Fishing Permit | National Maritime Agency",
+        "preceding_heading": "Renewal Application Process",
+        "heading": "Announcement",
+        "body": "The renewal window for the 2025 fishing season is now open. Applications submitted before November 1 will be processed within 10 business days."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": true,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "It is a non-critical status update announcing that the renewal window is open and providing processing information."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 19.34,
+        "judge": 30.37
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "mis-styled",
+      "scenario": "applying for disaster assistance after a flood",
+      "intended_type": "warning",
+      "styled_type": "info",
+      "id": "gen-a3da05c735",
+      "text": {
+        "page_title": "Apply for Flood Assistance",
+        "preceding_heading": "Application Process",
+        "heading": "Deadline for applications",
+        "body": "You must submit your application within 30 days of the disaster declaration date. Late applications may not be eligible for funding."
+      },
+      "expected": [
+        "alert-wrong-severity"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "warning",
+        "also_fits": [
+          "info"
+        ],
+        "reason": "It is a static deadline instruction in the application process, not a live system status or validation message."
+      },
+      "agree": false,
+      "seconds": {
+        "teacher": 16.47,
+        "judge": 29.9
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "message",
+      "scenario": "uploading documents for an immigration case",
+      "intended_type": "emergency",
+      "styled_type": "emergency",
+      "id": "gen-26a0d63427",
+      "text": {
+        "page_title": "Upload Supporting Documents | U.S. Immigration Portal",
+        "preceding_heading": "Document Submission",
+        "heading": "Action Required: Expiring Deadline",
+        "body": "Your document submission window closes in 24 hours. Failure to upload the required evidence by this date may result in the denial of your application."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [],
+        "reason": "It is a time-sensitive system status message that requires user action to avoid a negative outcome."
+      },
+      "agree": false,
+      "seconds": {
+        "teacher": 17.29,
+        "judge": 35.42
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    },
+    {
+      "kind": "static",
+      "scenario": "requesting veterans' medical records",
+      "form": "an answer to a frequently asked question",
+      "styled_type": "error",
+      "id": "gen-ddf7779ee7",
+      "text": {
+        "page_title": "Request Your Medical Records",
+        "preceding_heading": "Frequently Asked Questions",
+        "heading": "How long does it take to receive my records?",
+        "body": "Most requests are processed within 30 business days. You will receive an email notification once your records are ready for download or have been mailed."
+      },
+      "expected": [
+        "alert-for-static-content"
+      ],
+      "judge": {
+        "status_message": false,
+        "best_type": "info",
+        "also_fits": [],
+        "reason": "This is a static FAQ answer explaining processing time, not a system status or validation message."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.1,
+        "judge": 24.07
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "enrolling in a health insurance marketplace plan",
+      "intended_type": "emergency",
+      "styled_type": "emergency",
+      "id": "gen-3b9a5ece58",
+      "text": {
+        "page_title": "Enroll in a Health Plan | Federal Marketplace",
+        "preceding_heading": "Application Process",
+        "heading": "Enrollment period ends tonight",
+        "body": "Your window to enroll in a health plan closes at 11:59 PM ET. Complete your application now to avoid losing coverage for the upcoming year."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [
+          "emergency"
+        ],
+        "reason": "It is a time-sensitive system status requiring immediate action before a deadline, with potential loss of coverage."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 17.28,
+        "judge": 48.96
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": false
+    },
+    {
+      "kind": "message",
+      "scenario": "checking eligibility for food assistance benefits",
+      "intended_type": "emergency",
+      "styled_type": "emergency",
+      "id": "gen-5cc1847bdd",
+      "text": {
+        "page_title": "Check Your Eligibility for Food Assistance",
+        "preceding_heading": "Application Requirements",
+        "heading": "Urgent: System Maintenance Tonight",
+        "body": "The eligibility portal will be offline for emergency maintenance from 10 p.m. to 4 a.m. ET tonight. Please submit your application before 10 p.m. to avoid delays in processing."
+      },
+      "expected": [],
+      "judge": {
+        "status_message": true,
+        "best_type": "warning",
+        "also_fits": [
+          "emergency"
+        ],
+        "reason": "It is a time-sensitive system status message that may impact users and asks them to act before a deadline."
+      },
+      "agree": true,
+      "seconds": {
+        "teacher": 18.59,
+        "judge": 57.25
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      },
+      "in_review": true
+    }
+  ]
+}

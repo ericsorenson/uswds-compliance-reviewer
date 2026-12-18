@@ -1,0 +1,1420 @@
+{
+  "cmp-876827de04": {
+    "button-for-navigation": {
+      "evidence": "The `<a>` tags are styled with the `usa-button` class to navigate to \"/apply-now\" and \"/about-our-office\".",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"About our office\" does not lead with a verb.",
+      "applies": true
+    }
+  },
+  "cmp-5111186190": {
+    "button-for-navigation": {
+      "evidence": "The `<a>` tag uses the `usa-button` class to navigate to `/visa/appointment-confirmation`.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Interview scheduling\" does not lead with a verb.",
+      "applies": true
+    }
+  },
+  "cmp-c510459c68": {
+    "button-for-navigation": {
+      "evidence": "The `type=\"submit\"` attribute indicates the button is for form submission rather than navigation.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Submit public comment\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-a13f064c6a": {
+    "vague-link-text": {
+      "evidence": "The link text is \"click here\", which does not describe the destination.",
+      "applies": true
+    },
+    "link-for-action": {
+      "evidence": "The link navigates to \"/visa-services/schedule\" rather than performing a functional action.",
+      "applies": false
+    }
+  },
+  "cmp-0cd2b425bc": {
+    "vague-link-text": {
+      "evidence": "The text \"delete this draft\" clearly describes the link's purpose.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element triggers a `deleteDraft()` function, which is an action that requires a button.",
+      "applies": true
+    }
+  },
+  "cmp-a27f36267f": {
+    "vague-link-text": {
+      "evidence": "The link text \"schedule your visa interview appointment\" clearly describes the destination.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element navigates to a new page rather than performing an on-page action.",
+      "applies": false
+    }
+  },
+  "cmp-dee2dbce2c": {
+    "alert-wrong-severity": {
+      "evidence": "The \"usa-alert--error\" class is used for a successful request message.",
+      "applies": true
+    },
+    "alert-for-static-content": {
+      "evidence": "The text describes a specific transaction result rather than persistent background content.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Request submitted\" does not begin with a type label like \"Error\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly explains that the request was successful and provides a delivery timeline.",
+      "applies": false
+    }
+  },
+  "cmp-7ddfde038b": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--info` class matches the helpful tip provided in the text.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content is a general \"Tip for faster processing\" that serves as persistent guidance rather than an urgent notification.",
+      "applies": true
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Tip for faster processing\" identifies the nature of the alert.",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly instructs users to log into their secure account for faster processing.",
+      "applies": false
+    }
+  },
+  "cmp-82e9356d72": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class is appropriate for a message about reservation limits.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The text \"Reservations are limited to 14 consecutive days\" is a persistent policy rather than an urgent notification.",
+      "applies": true
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Reservation limits\" does not begin with a type keyword like \"Warning\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly explains the specific limitation in plain language.",
+      "applies": false
+    }
+  },
+  "cmp-965553e4f9": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the \"Warning\" heading and deadline notice.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content regarding a \"Deadline approaching\" is urgent and time-sensitive.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading text begins with the word \"Warning\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text provides a clear deadline and instructs the user to \"submit your application by this date\".",
+      "applies": false
+    }
+  },
+  "cmp-76e966df43": {
+    "card-misused": {
+      "evidence": "The cards are used to display structured data like \"ID\", \"Date\", and \"Status\" which would be better suited for a table.",
+      "applies": true
+    }
+  },
+  "cmp-5863dac861": {
+    "card-misused": {
+      "evidence": "The component uses a `usa-card-group` containing three distinct options for submitting requests.",
+      "applies": false
+    }
+  },
+  "cmp-5955f72e95": {
+    "accordion-hides-critical-content": {
+      "evidence": "The accordion contains essential \"requirements\" and \"fee limits\" that users must read before submitting a request.",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "The component contains three separate content panels, which is sufficient to justify the use of an accordion.",
+      "applies": false
+    }
+  },
+  "cmp-b89dec6d0d": {
+    "accordion-hides-critical-content": {
+      "evidence": "The hidden content in `div id=\"a1\"` contains essential information regarding when coverage begins.",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "The `usa-accordion` contains only one single panel.",
+      "applies": true
+    }
+  },
+  "cmp-525733d050": {
+    "modal-misused": {
+      "evidence": "The modal is used to display a \"Request Submitted\" success message.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The button label is the vague text \"OK\".",
+      "applies": true
+    }
+  },
+  "cmp-58607f0d8e": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation action, \"Cancel Application,\" which is an appropriate use case.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The button label \"Yes\" is vague and does not lead with a verb.",
+      "applies": true
+    }
+  },
+  "cmp-b93c530987": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation step, as seen in the \"Confirm your mailing address\" heading.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons use clear, verb-led labels like \"Update mailing address\" and \"Confirm and order card\".",
+      "applies": false
+    }
+  },
+  "cmp-a849fc078d": {
+    "button-for-navigation": {
+      "evidence": "The `onclick` attribute triggers a navigation to `/contact-us`.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Contact the FOIA Office\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-9d24bdb0c9": {
+    "button-for-navigation": {
+      "evidence": "The `onclick` attribute triggers a navigation to `/contact-us`.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Contact the FOIA Office\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-71fedc2ca9": {
+    "button-for-navigation": {
+      "evidence": "The `<a>` tag uses the `usa-button` class to navigate to `/about-our-office`.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"About our office\" does not lead with a verb.",
+      "applies": true
+    }
+  },
+  "cmp-4194292184": {
+    "button-for-navigation": {
+      "evidence": "The `onclick` attribute triggers a navigation to `/contact-us`.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Enroll Now\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-b7c2f92f74": {
+    "button-for-navigation": {
+      "evidence": "The element uses `class=\"usa-button\"` but functions as a link to `/my-account/replacement-card`.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The label starts with the vague phrase \"Click here\".",
+      "applies": true
+    }
+  },
+  "cmp-0726ef4a04": {
+    "button-for-navigation": {
+      "evidence": "The element is an `<a>` tag, which is a link.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Application submission\" does not lead with a verb.",
+      "applies": true
+    }
+  },
+  "cmp-6c82e372ea": {
+    "button-for-navigation": {
+      "evidence": "The `<a>` tag uses the `usa-button` class to navigate to `/visa/confirm-appointment`.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The link text begins with the vague phrase \"Click here\".",
+      "applies": true
+    }
+  },
+  "cmp-9e49ba6742": {
+    "button-for-navigation": {
+      "evidence": "The `type=\"submit\"` attribute indicates the button is for form submission rather than navigation.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Submit public comment\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-66bd1e60cc": {
+    "button-for-navigation": {
+      "evidence": "The `type=\"submit\"` attribute indicates the button is for form submission, not navigation.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Update my mailing address\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-a11be5f0f0": {
+    "button-for-navigation": {
+      "evidence": "The `type=\"submit\"` attribute indicates the button is for form submission rather than navigation.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Confirm appointment date\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-9d06d97117": {
+    "button-for-navigation": {
+      "evidence": "The element is an `<a>` tag, which is a link rather than a button.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Order a replacement card\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-e2c37f9122": {
+    "button-for-navigation": {
+      "evidence": "The element is an `<a>` tag, which is a link rather than a button.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Download your replacement card\" starts with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-d7eb836fb8": {
+    "button-for-navigation": {
+      "evidence": "The `type=\"submit\"` attribute indicates the button is for form submission rather than navigation.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Confirm interview appointment\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-2b01f5bd4f": {
+    "button-for-navigation": {
+      "evidence": "The `type=\"submit\"` attribute indicates the button is used to submit a form rather than navigate.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Confirm and enroll in plan\" leads with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-e607edda57": {
+    "button-for-navigation": {
+      "evidence": "The element is an `<a>` tag, which is a link rather than a button.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The label \"Request a replacement card\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-8b771aedeb": {
+    "vague-link-text": {
+      "evidence": "The link text \"Learn more\" does not describe the destination page out of context.",
+      "applies": true
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element points to a details page rather than performing an action.",
+      "applies": false
+    }
+  },
+  "cmp-6374e3d8db": {
+    "vague-link-text": {
+      "evidence": "The link text \"here\" does not describe the destination out of context.",
+      "applies": true
+    },
+    "link-for-action": {
+      "evidence": "The link navigates to a portal rather than performing an action like submitting or deleting.",
+      "applies": false
+    }
+  },
+  "cmp-e0902eadac": {
+    "vague-link-text": {
+      "evidence": "The link text is \"click here\", which does not describe the destination.",
+      "applies": true
+    },
+    "link-for-action": {
+      "evidence": "The link points to a registration page via \"/notifications/register\" rather than triggering a functional action.",
+      "applies": false
+    }
+  },
+  "cmp-57cea60880": {
+    "vague-link-text": {
+      "evidence": "The link text \"learn more\" does not describe the destination out of context.",
+      "applies": true
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element navigates to a details page rather than performing an action.",
+      "applies": false
+    }
+  },
+  "cmp-e4885d2c04": {
+    "vague-link-text": {
+      "evidence": "The link text is \"here\", which does not describe the destination.",
+      "applies": true
+    },
+    "link-for-action": {
+      "evidence": "The link points to a URL for a proposed rule rather than performing an action.",
+      "applies": false
+    }
+  },
+  "cmp-03d3010dc9": {
+    "vague-link-text": {
+      "evidence": "The link text contains the phrase \"click here\".",
+      "applies": true
+    },
+    "link-for-action": {
+      "evidence": "The `onclick` attribute uses a script to `.submit()` the 'appointment-form'.",
+      "applies": true
+    }
+  },
+  "cmp-eb25d75ac7": {
+    "vague-link-text": {
+      "evidence": "The text \"delete this draft\" clearly describes the link's purpose.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element triggers a \"deleteDraft()\" function, which is an action that requires a button.",
+      "applies": true
+    }
+  },
+  "cmp-2251531107": {
+    "vague-link-text": {
+      "evidence": "The text \"resume your application here\" describes the destination of the link.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `onclick` attribute triggers a form submission, which is an action that requires a button.",
+      "applies": true
+    }
+  },
+  "cmp-f1b3f3ff93": {
+    "vague-link-text": {
+      "evidence": "The text \"delete this draft\" clearly describes the link's purpose.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` tag triggers a `deleteRequest()` function, which is an action that requires a button.",
+      "applies": true
+    }
+  },
+  "cmp-22a2e0e8a3": {
+    "vague-link-text": {
+      "evidence": "The link text contains the phrase \"click here\".",
+      "applies": true
+    },
+    "link-for-action": {
+      "evidence": "The `href=\"javascript:void(0)\"` attribute indicates the link is being used to trigger a script action.",
+      "applies": true
+    }
+  },
+  "cmp-16f7f12b94": {
+    "vague-link-text": {
+      "evidence": "The text \"create an account on the HealthCare Nexus portal\" clearly describes the destination.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The link navigates to a new page via `href=\"/enrollment/start-application\"` rather than performing an on-page action.",
+      "applies": false
+    }
+  },
+  "cmp-2a02c16a0c": {
+    "vague-link-text": {
+      "evidence": "The link text \"FOIA request filing guide\" clearly describes the destination.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The link navigates to a page rather than performing an action, as indicated by the href \"/foia/filing-guide\".",
+      "applies": false
+    }
+  },
+  "cmp-99be2f9e1a": {
+    "vague-link-text": {
+      "evidence": "The link text \"requirements for mailing address updates\" clearly describes the destination.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element navigates to a page rather than performing an action.",
+      "applies": false
+    }
+  },
+  "cmp-ceaec8f8f2": {
+    "vague-link-text": {
+      "evidence": "The link text \"complete the weather notification registration form\" clearly describes its destination.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The link navigates to a registration form page rather than performing an immediate action.",
+      "applies": false
+    }
+  },
+  "cmp-5671522439": {
+    "vague-link-text": {
+      "evidence": "The text \"create an account on the HealthCare Marketplace portal\" clearly describes the destination.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element navigates to a new page rather than performing an on-page action.",
+      "applies": false
+    }
+  },
+  "cmp-3e7edc97bf": {
+    "vague-link-text": {
+      "evidence": "The link text \"full text of the proposed safety rule\" clearly describes the destination.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element navigates to a page rather than performing an action.",
+      "applies": false
+    }
+  },
+  "cmp-05752079c9": {
+    "vague-link-text": {
+      "evidence": "The link text \"complete the weather notification registration form\" clearly describes the destination.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element navigates to a registration page rather than triggering a functional action.",
+      "applies": false
+    }
+  },
+  "cmp-3279f3aaaf": {
+    "vague-link-text": {
+      "evidence": "The text \"use the food assistance eligibility screening tool\" clearly describes the destination.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element navigates to a new page rather than performing an on-page action.",
+      "applies": false
+    }
+  },
+  "cmp-0254cec914": {
+    "vague-link-text": {
+      "evidence": "The link text \"Proposed Safety Standards for Commercial Drones\" clearly describes the destination page.",
+      "applies": false
+    },
+    "link-for-action": {
+      "evidence": "The `<a>` element navigates to a page rather than performing an action.",
+      "applies": false
+    }
+  },
+  "cmp-faa15e5ac7": {
+    "alert-wrong-severity": {
+      "evidence": "The \"usa-alert--success\" class is used for a message stating that \"Action required: Missing documentation.\"",
+      "applies": true
+    },
+    "alert-for-static-content": {
+      "evidence": "The text describes a specific processing error regarding \"proof of income,\" which is urgent.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Action required: Missing documentation\" does not begin with a type keyword like \"Success\" or \"Error.\"",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text explicitly tells the user to \"Please upload a valid document to continue.\"",
+      "applies": false
+    }
+  },
+  "cmp-eae1939c7c": {
+    "alert-wrong-severity": {
+      "evidence": "The \"Action required\" heading indicates a warning, but the markup uses `usa-alert--info`.",
+      "applies": true
+    },
+    "alert-for-static-content": {
+      "evidence": "The text regarding a November 15 deadline describes an urgent, time-sensitive event.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Action required: Deadline approaching\" does not begin with a type label like \"Info\" or \"Warning\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly instructs the user to \"complete your enrollment by November 15\".",
+      "applies": false
+    }
+  },
+  "cmp-188374b70f": {
+    "alert-wrong-severity": {
+      "evidence": "The success message \"Request Submitted\" is placed inside a `usa-alert--error` container.",
+      "applies": true
+    },
+    "alert-for-static-content": {
+      "evidence": "The alert provides a specific status update regarding a submitted request.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Request Submitted\" does not begin with a type keyword like \"Error\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly informs the user that their request was received and assigned a tracking number.",
+      "applies": false
+    }
+  },
+  "cmp-b4851f83b8": {
+    "alert-wrong-severity": {
+      "evidence": "The \"usa-alert--success\" class is used for a message about missing documentation and required action.",
+      "applies": true
+    },
+    "alert-for-static-content": {
+      "evidence": "The text describes a specific, urgent requirement to upload a pay stub.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Action required: Missing documentation\" does not begin with a type word like \"Success\", \"Error\", or \"Warning\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly instructs the user to \"upload a recent pay stub to continue\".",
+      "applies": false
+    }
+  },
+  "cmp-63771ae5e8": {
+    "alert-wrong-severity": {
+      "evidence": "The \"Action required\" deadline message is urgent but uses the `usa-alert--info` class.",
+      "applies": true
+    },
+    "alert-for-static-content": {
+      "evidence": "The text describes a time-sensitive deadline for registration eligibility.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Action required: Deadline approaching\" does not begin with a type label like \"Info\" or \"Warning\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly instructs the user to complete their registration by November 15.",
+      "applies": false
+    }
+  },
+  "cmp-2350ec910b": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--info` class is appropriate for the general information provided.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The text describes \"Program Benefits,\" which is persistent background information rather than a timely alert.",
+      "applies": true
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Program Benefits\" does not begin with a word like \"Info\" or \"Announcement.\"",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly explains what the program provides in plain language.",
+      "applies": false
+    }
+  },
+  "cmp-03108f1849": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--info` class is appropriate for providing general information.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content is a \"Frequently Asked Question,\" which is persistent background information rather than an urgent alert.",
+      "applies": true
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Frequently Asked Question\" does not use a standard alert type word like \"Info\" or \"Announcement.\"",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly answers the question in plain language.",
+      "applies": false
+    }
+  },
+  "cmp-d0cfe29f7d": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--info` class is appropriate for providing helpful guidance.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content provides general tips and document lists that are persistent rather than urgent.",
+      "applies": true
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Gather your documents\" does not begin with a type label like \"Info\" or \"Announcement\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly tells the user to gather pay stubs and a photo ID.",
+      "applies": false
+    }
+  },
+  "cmp-31600b3547": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--info` class matches the informative nature of the text.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content provides general background information about the \"Address Update Service\" rather than a timely notification.",
+      "applies": true
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"About the Address Update Service\" does not begin with a type label like \"Info\" or \"Announcement\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly explains the purpose of the service in plain language.",
+      "applies": false
+    }
+  },
+  "cmp-ffe1305ece": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--info` class is appropriate for the provided informational text.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content provides general FAQ information about Social Security numbers rather than an urgent system notification.",
+      "applies": true
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Do I need a Social Security number to apply?\" does not begin with a word like \"Info\" or \"Announcement\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly explains that users can apply without a Social Security number and where to provide alternative details.",
+      "applies": false
+    }
+  },
+  "cmp-8dd957303e": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the urgent nature of the plan availability message.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The warning about a midnight deadline indicates time-sensitive, urgent content.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Plan availability\" does not begin with the word \"Warning\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly explains that plans may become unavailable if enrollment is not completed by midnight.",
+      "applies": false
+    }
+  },
+  "cmp-6256d5b3b1": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class is used for a general informational notice about processing times.",
+      "applies": true
+    },
+    "alert-for-static-content": {
+      "evidence": "The alert contains persistent information regarding holiday processing times that would be better suited as a summary box.",
+      "applies": true
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The text \"Processing times\" does not begin with a word like \"Warning\" to identify the alert type.",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly explains that holiday requests may take 30 additional business days.",
+      "applies": false
+    }
+  },
+  "cmp-2b8394c1e2": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the cautionary nature of the required documentation message.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content regarding \"Tax documentation\" is a persistent requirement rather than an urgent, timely notification.",
+      "applies": true
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The text \"Tax documentation\" does not begin with a word like \"Warning\" to identify the alert type.",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly states that 2023 documentation \"is required to complete your application.\"",
+      "applies": false
+    }
+  },
+  "cmp-929d042cbf": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the cautionary nature of changing income limits.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content regarding upcoming date changes is time-sensitive and urgent.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Income limits\" does not include the word \"Warning\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text clearly explains how the user's eligibility may be affected.",
+      "applies": false
+    }
+  },
+  "cmp-b20bfbf9f9": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the cautionary nature of limited appointment availability.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The message regarding current slot limitations is urgent and timely rather than static background content.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Appointment availability\" does not begin with a type keyword like \"Warning\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text provides clear instructions to \"check back frequently for new openings.\"",
+      "applies": false
+    }
+  },
+  "cmp-dafd5f88ef": {
+    "alert-wrong-severity": {
+      "evidence": "The \"usa-alert--error\" class matches the failure message.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The \"Submission failed\" heading indicates a dynamic, urgent event.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The text \"Submission failed\" does not start with the word \"Error\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text uses technical jargon and a code, \"System Error 0x882\", without providing next steps.",
+      "applies": true
+    }
+  },
+  "cmp-e47e9f3c26": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--error` class matches the \"Submission Failed\" heading.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content describes a specific system failure rather than persistent background information.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The text begins with the word \"Error\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The message uses a technical code \"0x882\" and jargon like \"authentication timeout\" without providing next steps.",
+      "applies": true
+    }
+  },
+  "cmp-d3050322b5": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--error` class matches the \"Submission Failed\" heading.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content describes a specific system failure rather than persistent background information.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading \"Submission Failed\" does not start with the word \"Error\".",
+      "applies": true
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text uses technical jargon like \"0x8B2\" and \"packet transmission\" without providing instructions.",
+      "applies": true
+    }
+  },
+  "cmp-fc1a3bc172": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the warning message regarding processing time.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content provides an urgent time-sensitive warning about processing delays.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "Both the `usa-alert__heading` and `usa-alert__text` begin with the word \"Warning\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text provides a clear instruction to \"wait until after this period\" before requesting a new card.",
+      "applies": false
+    }
+  },
+  "cmp-65c4fb3c73": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the urgent deadline message.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content regarding a specific deadline is time-sensitive rather than static.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading begins with the word \"Warning\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text tells users to \"submit your eligibility documents by this date\" to resolve the issue.",
+      "applies": false
+    }
+  },
+  "cmp-b3ded4da0e": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the warning about processing times.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content provides an urgent time-sensitive warning about benefit delivery.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading text begins with the word \"Warning\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text provides a clear instruction to call the service center if moving in less than two weeks.",
+      "applies": false
+    }
+  },
+  "cmp-69c8ec3261": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the warning message regarding processing time.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The alert provides urgent, time-sensitive information about address updates.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "Both the `usa-alert__heading` and `usa-alert__text` begin with the word \"Warning\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text provides a clear instruction to \"continue to monitor your mail at your old address\".",
+      "applies": false
+    }
+  },
+  "cmp-2720e3c182": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--error` class matches the \"Error\" message content.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The text describes a specific missing input required to continue the application process.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading text begins with the word \"Error\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text explicitly tells the user to go back to the \"Financial Information\" section.",
+      "applies": false
+    }
+  },
+  "cmp-9a39effcde": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the warning message regarding limited availability.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The alert provides urgent, time-sensitive information about holiday weekend bookings.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "Both the `usa-alert__heading` and `usa-alert__text` begin with the word \"Warning\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text instructs users to \"select an alternative date or check our list of first-come, first-served sites.\"",
+      "applies": false
+    }
+  },
+  "cmp-ad6f372ed1": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the \"Warning\" heading and urgent availability message.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content regarding limited holiday availability is time-sensitive and urgent.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading text begins with the word \"Warning\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text instructs users to \"select a different date or check for cancellations daily.\"",
+      "applies": false
+    }
+  },
+  "cmp-27e987b30c": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the \"Warning\" heading and outdated information message.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content regarding an inactive phone number is urgent and situational rather than static.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading `usa-alert__heading` begins with the word \"Warning\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The `usa-alert__text` explicitly instructs the user to \"update your contact details in the profile section\".",
+      "applies": false
+    }
+  },
+  "cmp-91f06bf932": {
+    "alert-wrong-severity": {
+      "evidence": "The `usa-alert--warning` class matches the warning message about enrollment ending.",
+      "applies": false
+    },
+    "alert-for-static-content": {
+      "evidence": "The content regarding a December 15 deadline is urgent and time-sensitive.",
+      "applies": false
+    },
+    "alert-type-not-in-text": {
+      "evidence": "The heading text begins with the word \"Warning\".",
+      "applies": false
+    },
+    "alert-message-unhelpful": {
+      "evidence": "The text instructs users to \"complete your application and choose a plan by midnight on that date.\"",
+      "applies": false
+    }
+  },
+  "cmp-ab59e1cb66": {
+    "card-misused": {
+      "evidence": "The third card contains only a single call to action, \"Join the mailing list\".",
+      "applies": true
+    }
+  },
+  "cmp-ebdfd6dbd5": {
+    "card-misused": {
+      "evidence": "The cards contain sequential steps (\"Step 1\", \"Step 2\", \"Step 3\") that should be read in order.",
+      "applies": true
+    }
+  },
+  "cmp-9a93f19f48": {
+    "card-misused": {
+      "evidence": "The third card contains only a single call to action, \"Sign up for email updates.\"",
+      "applies": true
+    }
+  },
+  "cmp-e5325b472f": {
+    "card-misused": {
+      "evidence": "The cards are used for a numbered sequence of steps (\"Step 1\", \"Step 2\", \"Step 3\") that should be read in order.",
+      "applies": true
+    }
+  },
+  "cmp-4954bb3a2e": {
+    "card-misused": {
+      "evidence": "The component uses a `usa-card-group` to present three distinct, parallel options for requesting a card.",
+      "applies": false
+    }
+  },
+  "cmp-c92cff774d": {
+    "card-misused": {
+      "evidence": "The `usa-card-group` contains three distinct, related options for notification methods.",
+      "applies": false
+    }
+  },
+  "cmp-68df5dbbc7": {
+    "card-misused": {
+      "evidence": "The `usa-card-group` contains multiple related options for plan levels, which is a correct use of the card pattern.",
+      "applies": false
+    }
+  },
+  "cmp-a276c0cea2": {
+    "card-misused": {
+      "evidence": "The `usa-card-group` contains multiple related items (\"Pell Grants\", \"Direct Loans\", and \"Work-Study\") that are not meant to be read in a linear sequence.",
+      "applies": false
+    }
+  },
+  "cmp-8de11bc181": {
+    "card-misused": {
+      "evidence": "The `usa-card-group` contains multiple related options for camping experiences, which is a correct use of the card pattern.",
+      "applies": false
+    }
+  },
+  "cmp-ade6097e59": {
+    "card-misused": {
+      "evidence": "The `usa-card-group` contains multiple related options for plan types, which is a correct use of the card pattern.",
+      "applies": false
+    }
+  },
+  "cmp-d329f601ca": {
+    "card-misused": {
+      "evidence": "The `usa-card-group` contains multiple distinct options for appointment types, which is a correct use of the card pattern.",
+      "applies": false
+    }
+  },
+  "cmp-2759ecaeca": {
+    "card-misused": {
+      "evidence": "The `usa-card-group` contains multiple related options for plan types, which is a correct use of the card pattern.",
+      "applies": false
+    }
+  },
+  "cmp-0047cf2083": {
+    "card-misused": {
+      "evidence": "The `usa-card-group` contains multiple related options for camping experiences, which is a correct use of the card pattern.",
+      "applies": false
+    }
+  },
+  "cmp-208976922b": {
+    "accordion-hides-critical-content": {
+      "evidence": "The \"Application deadline\" and \"Required documents\" are placed inside hidden accordion panels.",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "The component contains only two short content panels.",
+      "applies": true
+    }
+  },
+  "cmp-c7157af12c": {
+    "accordion-hides-critical-content": {
+      "evidence": "The \"Eligibility Rules\" required to book a campsite are hidden within the accordion.",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "The component contains only one panel, as indicated by the single `usa-accordion__heading` and content div.",
+      "applies": true
+    }
+  },
+  "cmp-3ce5d4941b": {
+    "accordion-hides-critical-content": {
+      "evidence": "The \"Application deadline\" and \"Required documents\" are placed inside collapsed panels.",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "There are only two accordion panels, \"Application deadline\" and \"Required documents,\" which is too few to justify condensing.",
+      "applies": true
+    }
+  },
+  "cmp-fe789eedc8": {
+    "accordion-hides-critical-content": {
+      "evidence": "The \"Eligibility and Requirements\" information is hidden within the `usa-accordion` panels.",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "The component contains only two short content panels, as seen in the `usa-accordion__content` divs.",
+      "applies": true
+    }
+  },
+  "cmp-ac8f921dc2": {
+    "accordion-hides-critical-content": {
+      "evidence": "The \"Submission deadlines\" and \"Required documentation\" are placed inside hidden accordion panels.",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "The component contains only two short content panels, as seen by the `div` elements with IDs \"a1\" and \"a2\".",
+      "applies": true
+    }
+  },
+  "cmp-ee7e35621e": {
+    "accordion-hides-critical-content": {
+      "evidence": "The accordion hides essential requirements, such as \"Bring your passport and DS-160 confirmation.\"",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "The component contains only two short panels, each consisting of a single sentence.",
+      "applies": true
+    }
+  },
+  "cmp-d622ec106a": {
+    "accordion-hides-critical-content": {
+      "evidence": "The \"cancellation policy\" regarding refunds is hidden within a collapsed panel.",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "There is only one accordion panel containing a single short sentence.",
+      "applies": true
+    }
+  },
+  "cmp-c377d20f29": {
+    "accordion-hides-critical-content": {
+      "evidence": "The content in the `usa-accordion__content` divs consists of general FAQs rather than critical requirements or deadlines.",
+      "applies": false
+    },
+    "accordion-too-little-content": {
+      "evidence": "There are only two short panels containing single sentences of text.",
+      "applies": true
+    }
+  },
+  "cmp-e8f349c010": {
+    "accordion-hides-critical-content": {
+      "evidence": "The \"cancellation policy\" regarding refunds is hidden within a collapsed panel.",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "There is only one accordion panel containing a single short sentence.",
+      "applies": true
+    }
+  },
+  "cmp-36a9b25410": {
+    "accordion-hides-critical-content": {
+      "evidence": "The required documents are hidden within the \"What documents are required?\" accordion panel.",
+      "applies": true
+    },
+    "accordion-too-little-content": {
+      "evidence": "The component contains only two short panels with minimal text.",
+      "applies": true
+    }
+  },
+  "cmp-f7036eb328": {
+    "accordion-hides-critical-content": {
+      "evidence": "The content consists of general \"Frequently asked questions\" rather than mandatory requirements or deadlines.",
+      "applies": false
+    },
+    "accordion-too-little-content": {
+      "evidence": "The component contains three separate panels, which justifies the use of an accordion to save space.",
+      "applies": false
+    }
+  },
+  "cmp-60708b8559": {
+    "accordion-hides-critical-content": {
+      "evidence": "The content in the `usa-accordion__content` divs consists of general FAQ answers rather than critical requirements or deadlines.",
+      "applies": false
+    },
+    "accordion-too-little-content": {
+      "evidence": "The component contains three separate panels, which is sufficient to justify the use of an accordion.",
+      "applies": false
+    }
+  },
+  "cmp-1cdc3f8b56": {
+    "accordion-hides-critical-content": {
+      "evidence": "The content consists of general \"Frequently Asked Questions\" rather than mandatory requirements or deadlines.",
+      "applies": false
+    },
+    "accordion-too-little-content": {
+      "evidence": "The component contains three separate panels, which is sufficient to justify condensing the content.",
+      "applies": false
+    }
+  },
+  "cmp-678e466231": {
+    "modal-misused": {
+      "evidence": "The text \"Step 1 of 4\" indicates this modal is being used for a multi-step process.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The button uses the verb \"Next\" to clearly describe the action.",
+      "applies": false
+    }
+  },
+  "cmp-c083e0d404": {
+    "modal-misused": {
+      "evidence": "The heading \"You are leaving this website\" indicates the modal is being used for an external link notice.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons \"Continue to external site\" and \"Cancel\" both lead with clear verbs.",
+      "applies": false
+    }
+  },
+  "cmp-785dec6eca": {
+    "modal-misused": {
+      "evidence": "The modal is used to display a success message stating \"Your mailing address has been successfully updated.\"",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The button label \"OK\" is vague and does not lead with a verb.",
+      "applies": true
+    }
+  },
+  "cmp-e7d42050cd": {
+    "modal-misused": {
+      "evidence": "The heading \"Step 1 of 4\" indicates a multi-step process is being handled within the modal.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The button uses the clear, verb-led label \"Next\".",
+      "applies": false
+    }
+  },
+  "cmp-b3e0d11c66": {
+    "modal-misused": {
+      "evidence": "The heading \"You are leaving this website\" indicates the modal is being used for an external link notice.",
+      "applies": true
+    },
+    "button-label-unclear": {
+      "evidence": "The button text \"Continue to external site\" begins with a verb and clearly describes the action.",
+      "applies": false
+    }
+  },
+  "cmp-96af197694": {
+    "modal-misused": {
+      "evidence": "The content asks the user to select an interview location, which is a standard interaction not listed as a misuse.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons labeled \"OK\" and \"No\" are vague and do not lead with a verb.",
+      "applies": true
+    }
+  },
+  "cmp-3086d954cd": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation action (\"Cancel Application\") rather than a success, error, or external link notice.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The button label \"Yes\" is vague and does not lead with a verb.",
+      "applies": true
+    }
+  },
+  "cmp-57133ac8ea": {
+    "modal-misused": {
+      "evidence": "The modal is used for a payment method selection, which does not match the listed disruptive patterns.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons \"OK\" and \"No\" are vague and do not lead with a verb.",
+      "applies": true
+    }
+  },
+  "cmp-11fef92def": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation action, \"Cancel request?\", which is an appropriate use case.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons are labeled \"Yes\" and \"Cancel\", which do not lead with descriptive verbs.",
+      "applies": true
+    }
+  },
+  "cmp-99cb2d70a1": {
+    "modal-misused": {
+      "evidence": "The modal is used to ask a preference for alert methods, which does not match the listed disruptive patterns.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons labeled \"OK\" and \"No\" are vague and do not lead with a verb.",
+      "applies": true
+    }
+  },
+  "cmp-f2a2f70fd7": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation step, as indicated by the heading \"Confirm your request details\".",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons use clear, verb-led labels like \"Edit request details\" and \"Submit FOIA request\".",
+      "applies": false
+    }
+  },
+  "cmp-2eb41d23a2": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation step before final submission, as indicated by the \"Confirm your submission\" heading.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons use clear, verb-led labels like \"Edit your comment\" and \"Submit public comment\".",
+      "applies": false
+    }
+  },
+  "cmp-c7c3307c84": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation step, as indicated by the heading \"Confirm your notification preferences\".",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons use clear, verb-led labels like \"Cancel registration\" and \"Confirm notification settings\".",
+      "applies": false
+    }
+  },
+  "cmp-1c5bd6fa53": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation step, as indicated by the heading \"Confirm your appointment time\".",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons use clear, verb-led labels like \"Confirm appointment time\" and \"Change selected date\".",
+      "applies": false
+    }
+  },
+  "cmp-5c2031baa8": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation action, as indicated by the heading \"Confirm your address change\".",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons use clear, verb-led labels \"Cancel changes\" and \"Save new address\".",
+      "applies": false
+    }
+  },
+  "cmp-2a964fb245": {
+    "modal-misused": {
+      "evidence": "The modal is used for a critical confirmation step, as indicated by the \"Confirm your plan selection\" heading.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons use clear, verb-led labels like \"Cancel selection\" and \"Confirm and enroll in plan\".",
+      "applies": false
+    }
+  },
+  "cmp-115b1de9f6": {
+    "modal-misused": {
+      "evidence": "The modal is used for a specific address confirmation step rather than a success message or external link notice.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons \"Verify mailing address\" and \"Cancel request\" both lead with clear verbs.",
+      "applies": false
+    }
+  },
+  "cmp-77ed435684": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation step, as indicated by the heading \"Confirm your comment submission\".",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "Both buttons lead with verbs, specifically \"Edit your comment\" and \"Submit your comment\".",
+      "applies": false
+    }
+  },
+  "cmp-8da036f27f": {
+    "modal-misused": {
+      "evidence": "The modal is used for a confirmation of notification preferences, which is an appropriate use case.",
+      "applies": false
+    },
+    "button-label-unclear": {
+      "evidence": "The buttons \"Cancel registration\" and \"Activate weather alerts\" both lead with clear verbs.",
+      "applies": false
+    }
+  }
+}

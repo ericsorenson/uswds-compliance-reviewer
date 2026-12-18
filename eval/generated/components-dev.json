@@ -1,0 +1,797 @@
+{
+  "description": "Generated component examples for the RAG reviewer (D24). Markup by the teacher with one planted problem (check) or none; checked by an independent judge shown all of the component's checks.",
+  "created": "2026-12-16T20:58:04+00:00",
+  "teacher": "google/gemma-4-31b",
+  "judge": "qwen/qwen3.8-27b",
+  "seed": "uswds-components-2026-12-16",
+  "scenarios": [
+    "reporting a lost or stolen Social Security card",
+    "applying for a federal grant",
+    "requesting veterans' medical records",
+    "registering a small business for government contracting",
+    "applying for a small business loan"
+  ],
+  "failed": [],
+  "items": [
+    {
+      "split": "dev",
+      "component": "button",
+      "check": "button-for-navigation",
+      "plant": 0,
+      "scenario": "applying for a small business loan",
+      "id": "cmp-e84c9bf6cb",
+      "page_title": "Small Business Loan Application | Federal Credit Agency",
+      "preceding_heading": "Ready to apply?",
+      "html": "<p>Review the application requirements before you begin. <a href=\"/about-our-office\" class=\"usa-button\">Learn more about our office</a></p>",
+      "judge": {
+        "problems": [
+          "button-for-navigation"
+        ],
+        "reason": "The element is styled as a button and navigates to another page, so it should be a regular link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 17.68,
+        "judge": 35.84
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "button",
+      "check": "button-label-unclear",
+      "plant": 0,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-ae9e4e65a8",
+      "page_title": "Report a Lost or Stolen Card | Social Security Administration",
+      "preceding_heading": "Request a replacement card",
+      "html": "<p>If you no longer have your original document, please complete the request form.</p>\n<a class=\"usa-button\" href=\"/replacement-card/apply\">Replacement card application</a>",
+      "judge": {
+        "problems": [
+          "button-for-navigation",
+          "button-label-unclear"
+        ],
+        "reason": "It is a button-styled link used to navigate to another page, and the label “Replacement card application” does not lead with a verb."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 18.75,
+        "judge": 66.69
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-52b17d225e",
+      "page_title": "Replace a Lost or Stolen Social Security Card | Fictional Agency",
+      "preceding_heading": "Start your replacement application",
+      "html": "<p>If you have your account credentials ready, you can begin the process online.</p>\n<a class=\"usa-button\" href=\"/replace-card/apply\">Request a replacement card</a>",
+      "judge": {
+        "problems": [
+          "button-for-navigation"
+        ],
+        "reason": "It is a button-styled link used to navigate to another page, which should be a regular link."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 19.29,
+        "judge": 77.77
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "applying for a federal grant",
+      "id": "cmp-0c53a4d5f1",
+      "page_title": "Apply for Federal Research Grants | Agency of Science and Innovation",
+      "preceding_heading": "Submit your application",
+      "html": "<p>Review your application for accuracy before sending it to the agency.</p>\n<button type=\"submit\" class=\"usa-button\">Submit grant application</button>",
+      "judge": {
+        "problems": [],
+        "reason": "The button uses a clear, verb-led label for a submit action rather than navigation."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.64,
+        "judge": 8.07
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "button",
+      "check": null,
+      "plant": null,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-0689b5951b",
+      "page_title": "Replace a lost or stolen Social Security card | Federal Benefits Agency",
+      "preceding_heading": "Start your replacement application",
+      "html": "<p>You can request a new card online if you have a verified account.</p>\n<a class=\"usa-button\" href=\"/replace-card/apply\">Request a replacement card</a>",
+      "judge": {
+        "problems": [],
+        "reason": "It is a link with a clear verb-led label, so neither listed problem is present."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 7.0,
+        "judge": 75.1
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "link",
+      "check": "vague-link-text",
+      "plant": 0,
+      "scenario": "registering a small business for government contracting",
+      "id": "cmp-920d381cba",
+      "page_title": "Small Business Registration | Federal Procurement Portal",
+      "preceding_heading": "Get Started with SAM.gov",
+      "html": "<p>To begin your entity registration and obtain a Unique Entity ID, please <a class=\"usa-link\" href=\"/registration/start\">click here</a>.</p>",
+      "judge": {
+        "problems": [
+          "vague-link-text"
+        ],
+        "reason": "The link text “click here” does not describe the destination or purpose of the link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.47,
+        "judge": 10.27
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "link",
+      "check": "link-for-action",
+      "plant": 0,
+      "scenario": "applying for a small business loan",
+      "id": "cmp-f70637e403",
+      "page_title": "Apply for a Small Business Loan | Federal Business Administration",
+      "preceding_heading": "Save your progress",
+      "html": "<p>If you no longer wish to apply, you can <a class=\"usa-link\" href=\"#\" onclick=\"deleteDraft(); return false;\">delete this draft</a> and start over.</p>",
+      "judge": {
+        "problems": [
+          "link-for-action"
+        ],
+        "reason": "The link triggers a delete action via JavaScript, so it should be a button rather than a link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.94,
+        "judge": 8.86
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-b7b1271fb1",
+      "page_title": "Replace a Lost or Stolen Social Security Card | Federal Social Security Administration",
+      "preceding_heading": "How to report your card as missing",
+      "html": "<p>For more information on protecting your identity, read the <a class=\"usa-link\" href=\"/identity-theft/reporting-stolen-cards\">guide to reporting stolen Social Security cards</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and is not used to perform an action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 8.2,
+        "judge": 7.09
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "applying for a small business loan",
+      "id": "cmp-d736192f43",
+      "page_title": "Small Business Loan Application | Federal Agency",
+      "preceding_heading": "How to apply",
+      "html": "<p>To begin your application, please <a class=\"usa-link\" href=\"/loans/application-portal\">complete the Small Business Loan Application form</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and is a navigation link rather than an action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 6.19,
+        "judge": 8.76
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "link",
+      "check": null,
+      "plant": null,
+      "scenario": "applying for a small business loan",
+      "id": "cmp-bbc6dd4c02",
+      "page_title": "Small Business Loan Application | Federal Business Agency",
+      "preceding_heading": "How to apply",
+      "html": "<p>To begin your application, please <a class=\"usa-link\" href=\"/loans/application-portal\">fill out the Small Business Loan Application form</a>.</p>",
+      "judge": {
+        "problems": [],
+        "reason": "The link text clearly describes its destination and is not a vague or action-only link."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 5.88,
+        "judge": 7.86
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "alert",
+      "check": "alert-wrong-severity",
+      "plant": 0,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-e23ba494cb",
+      "page_title": "Report a Lost or Stolen Card | Social Security Administration",
+      "preceding_heading": "Report your card",
+      "html": "<p>Your report has been submitted successfully.</p>\n<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Submission Successful</h4>\n    <p class=\"usa-alert__text\">We have received your report. Your confirmation number is 82931-XJ.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-wrong-severity",
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert uses an error type for a successful submission and its heading does not start with the alert type."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 11.95,
+        "judge": 26.29
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "alert",
+      "check": "alert-for-static-content",
+      "plant": 0,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-0fd65f1f70",
+      "page_title": "Replace a Lost or Stolen Social Security Card | SSA.gov",
+      "preceding_heading": "How to report your card as stolen",
+      "html": "<p>Follow these steps to secure your identity and request a replacement card.</p>\n<div class=\"usa-alert usa-alert--info\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Important Tip</h4>\n    <p class=\"usa-alert__text\">Most people find it helpful to keep a digital photocopy of their card in a secure, encrypted folder for quick reference while waiting for a replacement to arrive in the mail.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-type-not-in-text"
+        ],
+        "reason": "The alert heading “Important Tip” does not begin with a word naming the alert type, such as “Announcement” or “Information.”"
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 14.23,
+        "judge": 39.22
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "alert",
+      "check": "alert-type-not-in-text",
+      "plant": 0,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-5a572d1409",
+      "page_title": "Report a Lost or Stolen Card | Social Security Administration",
+      "preceding_heading": "Request a replacement card",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Social Security numbers cannot be changed</h4>\n    <p class=\"usa-alert__text\">Your number remains the same even if you report your card as stolen or request a replacement.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "alert-wrong-severity",
+          "alert-for-static-content",
+          "alert-type-not-in-text"
+        ],
+        "reason": "It uses a warning alert for static, non-urgent informational content, and the text does not begin with a word naming the alert type."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 10.95,
+        "judge": 42.37
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "alert",
+      "check": "alert-message-unhelpful",
+      "plant": 0,
+      "scenario": "applying for a small business loan",
+      "id": "cmp-b34915ed92",
+      "page_title": "Apply for a Small Business Loan | Federal Business Agency",
+      "preceding_heading": "Application Details",
+      "html": "<div class=\"usa-alert usa-alert--error\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Submission Error</h4>\n    <p class=\"usa-alert__text\">You entered your information incorrectly. Please review the form and try again.</p>\n  </div>\n</div>",
+      "judge": null,
+      "valid": null,
+      "seconds": {
+        "teacher": 9.95
+      },
+      "attempts": {
+        "teacher": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "registering a small business for government contracting",
+      "id": "cmp-37bf8b7643",
+      "page_title": "Register Your Small Business for Contracting | Federal Procurement Portal",
+      "preceding_heading": "Required Documentation",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: SAM registration expiration</h4>\n    <p class=\"usa-alert__text\">Your System for Award Management (SAM) registration expires in less than 30 days. To avoid delays in receiving contract payments, renew your registration now through the SAM.gov portal.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert uses the warning type appropriately, starts with “Warning,” and clearly tells the user to renew their SAM registration through SAM.gov."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 12.6,
+        "judge": 15.62
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "registering a small business for government contracting",
+      "id": "cmp-e783efc7f1",
+      "page_title": "Register Your Small Business for Contracting | Federal Procurement Portal",
+      "preceding_heading": "Registration Requirements",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: SAM.gov account required</h4>\n    <p class=\"usa-alert__text\">You cannot complete this registration without an active System for Award Management (SAM) account. Please create your account at SAM.gov before continuing with this application.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert is a warning that starts with “Warning,” matches the severity, and tells users to create a SAM.gov account before continuing."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 11.59,
+        "judge": 15.54
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "alert",
+      "check": null,
+      "plant": null,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-53f4cbdcb3",
+      "page_title": "Replace a lost or stolen Social Security card | Federal Benefits Agency",
+      "preceding_heading": "Report your missing card",
+      "html": "<div class=\"usa-alert usa-alert--warning\">\n  <div class=\"usa-alert__body\">\n    <h4 class=\"usa-alert__heading\">Warning: Protect your identity</h4>\n    <p class=\"usa-alert__text\">If your card was stolen, you may be at risk of identity theft. Visit the Identity Protection Portal to set up a fraud alert on your credit report.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The alert is appropriately a warning, starts with “Warning,” and gives a clear next step."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 12.65,
+        "judge": 19.32
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "card",
+      "check": "card-misused",
+      "plant": 0,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-7c280083b0",
+      "page_title": "Report a Lost or Stolen Social Security Card | SSA.gov",
+      "preceding_heading": "Your recent report history",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Report #82910</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p><strong>Date:</strong> October 12, 2023</p>\n        <p><strong>Amount:</strong> $0.00</p>\n        <p><strong>Status:</strong> Processed</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Details</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Report #74102</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p><strong>Date:</strong> May 04, 2021</p>\n        <p><strong>Amount:</strong> $0.00</p>\n        <p><strong>Status:</strong> Closed</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Details</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Report #61039</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p><strong>Date:</strong> January 15, 2019</p>\n        <p><strong>Amount:</strong> $0.00</p>\n        <p><strong>Status:</strong> Processed</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View Details</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [
+          "card-misused"
+        ],
+        "reason": "The cards present repeated report records with date, amount, and status, which is tabular data better suited to a table."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 52.81,
+        "judge": 15.5
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "applying for a small business loan",
+      "id": "cmp-0ac64b1185",
+      "page_title": "Small Business Loan Options | Federal Agency for Commerce",
+      "preceding_heading": "Choose the loan program that fits your business needs",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Startup Capital Loan</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Funding for new businesses to cover initial equipment, inventory, and lease costs.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View requirements</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Expansion Grant</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Financial assistance for established businesses looking to open new locations or scale operations.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View requirements</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Working Capital Line</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Flexible credit lines to manage day-to-day cash flow and short-term operational expenses.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View requirements</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related loan program options, each self-contained with a description and action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 43.27,
+        "judge": 11.49
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "applying for a federal grant",
+      "id": "cmp-1dad36d9e3",
+      "page_title": "Grant Opportunities | Federal Research Agency",
+      "preceding_heading": "Available Funding Programs",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Rural Connectivity Grant</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Funding for expanding broadband infrastructure in underserved rural communities.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View guidelines</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Urban Ecology Initiative</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Grants for city-based projects focusing on sustainable green space and biodiversity.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View guidelines</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Youth STEM Fellowship</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Support for educational programs introducing high school students to federal research.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">View guidelines</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related grant programs, each self-contained with a heading, description, and action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 42.32,
+        "judge": 11.27
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "card",
+      "check": null,
+      "plant": null,
+      "scenario": "requesting veterans' medical records",
+      "id": "cmp-990f05e1d6",
+      "page_title": "Request Your Medical Records | Veterans Health Administration",
+      "preceding_heading": "Choose how to request your records",
+      "html": "<ul class=\"usa-card-group\">\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">Online Portal</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>The fastest way to view and download your health records digitally.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Access Portal</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">By Mail</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Submit a written request for paper copies to be sent to your home address.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Download Form</a>\n      </div>\n    </div>\n  </li>\n  <li class=\"usa-card tablet:grid-col-4\">\n    <div class=\"usa-card__container\">\n      <div class=\"usa-card__header\">\n        <h3 class=\"usa-card__heading\">In Person</h3>\n      </div>\n      <div class=\"usa-card__body\">\n        <p>Visit a Release of Information office at your local medical center.</p>\n      </div>\n      <div class=\"usa-card__footer\">\n        <a href=\"#\" class=\"usa-button\">Find a Location</a>\n      </div>\n    </div>\n  </li>\n</ul>",
+      "judge": {
+        "problems": [],
+        "reason": "The cards present a collection of related request methods, each self-contained with a heading, description, and action."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 43.66,
+        "judge": 10.09
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "accordion",
+      "check": "accordion-hides-critical-content",
+      "plant": 0,
+      "scenario": "applying for a small business loan",
+      "id": "cmp-3c3b6eab52",
+      "page_title": "Small Business Loan Application | Federal Agency",
+      "preceding_heading": "Eligibility Requirements",
+      "html": "<p>Review the requirements below to see if your business qualifies for a loan.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      Business Ownership and Structure\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>The business must be registered as a legal entity in the United States and at least 51% owned by U.S. citizens or permanent residents.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      Revenue and Credit Standards\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Applicants must demonstrate a minimum annual gross revenue of $50,000 and provide tax returns from the previous two fiscal years.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a3\">\n      Industry Restrictions\n    </button>\n  </h4>\n  <div id=\"a3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Businesses engaged in gambling, speculative investments, or illegal activities are not eligible for this funding program.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The collapsed panels hide essential eligibility requirements and contain only three short paragraphs, adding unnecessary clicks without saving meaningful space."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 38.08,
+        "judge": 70.47
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "accordion",
+      "check": "accordion-too-little-content",
+      "plant": 0,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-d90647b235",
+      "page_title": "Report a Lost or Stolen Social Security Card | SSA.gov",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about replacing your card.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      What should I do if my card was stolen?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Contact your local police department to file a report.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content",
+          "accordion-too-little-content"
+        ],
+        "reason": "The collapsed single-panel accordion hides a required stolen-card step and is too short to justify condensing."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 15.77,
+        "judge": 68.95
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-e504efd0c3",
+      "page_title": "Replace a Lost or Stolen Social Security Card | Federal Benefits Agency",
+      "preceding_heading": "Frequently Asked Questions",
+      "html": "<p>Find answers to common questions about replacing your card.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      How long does it take to receive a replacement card?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Most applicants receive their replacement card by mail within 14 business days after the agency processes the application.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      Can I request a replacement card online?\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Yes, if you have a verified digital account and meet the eligibility requirements, you can request a replacement through your online portal.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a3\">\n      What should I do if my card was stolen?\n    </button>\n  </h4>\n  <div id=\"a3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>In addition to requesting a replacement, you should report the theft to your local police department and monitor your credit reports for unauthorized activity.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-too-little-content"
+        ],
+        "reason": "The accordion contains only three short FAQ answers, so it adds clicks without saving meaningful space."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 39.75,
+        "judge": 116.83
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-593db4e447",
+      "page_title": "Replace a Lost or Stolen Social Security Card",
+      "preceding_heading": "Frequently asked questions about replacement cards",
+      "html": "<p>Find answers to common questions about the replacement process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      How long does it take to receive a new card?\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Most applicants receive their replacement card in the mail within 14 business days after the application is processed.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      Can I get a temporary card while I wait?\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>No, the agency does not provide temporary Social Security cards. However, you can print a confirmation receipt of your application for certain employer requirements.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a3\">\n      What if my card was stolen in a crime?\n    </button>\n  </h4>\n  <div id=\"a3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>If your card was stolen, we recommend filing a police report and contacting the Federal Trade Commission (FTC) to protect yourself from identity theft.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content"
+        ],
+        "reason": "The collapsed panels hide key replacement details, including the 14-business-day delivery time and the no-temporary-card rule."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 39.99,
+        "judge": 175.9
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "accordion",
+      "check": null,
+      "plant": null,
+      "scenario": "applying for a small business loan",
+      "id": "cmp-1a2fcdf738",
+      "page_title": "Apply for a Small Business Loan | Federal Business Administration",
+      "preceding_heading": "Additional Application Details",
+      "html": "<p>Review the following sections for more information on the application process.</p>\n<div class=\"usa-accordion\">\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n      Commonly requested documents\n    </button>\n  </h4>\n  <div id=\"a1\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>While the online portal allows for digital uploads, having these documents ready will speed up your application:</p>\n    <ul>\n      <li>Three years of federal income tax returns</li>\n      <li>Current business profit and loss statements</li>\n      <li>A detailed business plan including financial projections</li>\n      <li>Personal financial statements for all owners with 20% or more equity</li>\n    </ul>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n      Loan disbursement timeline\n    </button>\n  </h4>\n  <div id=\"a2\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>Once your application is submitted, the review process typically takes 15 to 30 business days. If approved, funds are generally deposited into your registered business account within 5 to 10 business days after the final loan agreement is signed.</p>\n  </div>\n\n  <h4 class=\"usa-accordion__heading\">\n    <button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a3\">\n      Appeal process for denied applications\n    </button>\n  </h4>\n  <div id=\"a3\" class=\"usa-accordion__content usa-prose\" hidden>\n    <p>If your application is denied, you will receive a written explanation of the decision. You may submit a request for reconsideration within 30 calendar days if you have new information or believe there was an error in the review process.</p>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "accordion-hides-critical-content"
+        ],
+        "reason": "The accordion hides application documents and key deadlines that applicants need to read."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 47.28,
+        "judge": 68.27
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "modal",
+      "check": "modal-misused",
+      "plant": 0,
+      "scenario": "reporting a lost or stolen Social Security card",
+      "id": "cmp-182feb8b31",
+      "page_title": "Report a Lost or Stolen Card | Social Security Administration",
+      "preceding_heading": "Submit your report",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Report submitted</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Your report has been successfully submitted. A confirmation email has been sent to your registered address.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">OK</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "modal-misused",
+          "button-label-unclear"
+        ],
+        "reason": "The modal is used for a page-level success confirmation and the “OK” button does not clearly state what will happen when selected."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 22.34,
+        "judge": 27.28
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "modal",
+      "check": "button-label-unclear",
+      "plant": 0,
+      "scenario": "registering a small business for government contracting",
+      "id": "cmp-77a98a4f15",
+      "page_title": "Register Your Business | Federal Procurement Portal",
+      "preceding_heading": "Application Review",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm Cancellation</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">Do you want to cancel your application? Any unsaved progress will be lost.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Yes</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Cancel</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "button-label-unclear"
+        ],
+        "reason": "The “Yes” and “Cancel” buttons are ambiguous for a cancellation confirmation and should clearly state the outcome, such as “Yes, cancel” and “No, keep my application.”"
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 24.7,
+        "judge": 10.56
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "applying for a federal grant",
+      "id": "cmp-4c11fd9e1d",
+      "page_title": "Apply for a Federal Grant | Office of Community Development",
+      "preceding_heading": "Application Requirements",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm application submission</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">You are about to submit your grant application. Once submitted, you cannot edit your responses or upload additional documents.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Return to application</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"submit\" class=\"usa-button usa-button--primary\">Submit application</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is an appropriate confirmation for an irreversible submission and its buttons use clear verb-led labels."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 26.41,
+        "judge": 7.48
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "applying for a federal grant",
+      "id": "cmp-24d80d99f9",
+      "page_title": "Apply for the Rural Community Development Grant | Federal Agency",
+      "preceding_heading": "Application Requirements",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Confirm your application draft</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">You have unsaved changes in your grant application. If you leave this page now, your recent progress will be lost.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Save draft and continue</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\">Discard changes</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [],
+        "reason": "The modal is a confirmation for unsaved changes with clear, verb-led buttons, so it matches USWDS modal guidance."
+      },
+      "valid": true,
+      "seconds": {
+        "teacher": 25.56,
+        "judge": 15.15
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    },
+    {
+      "split": "dev",
+      "component": "modal",
+      "check": null,
+      "plant": null,
+      "scenario": "registering a small business for government contracting",
+      "id": "cmp-4326cd6897",
+      "page_title": "Register Your Small Business for Contracting | Federal Procurement Agency",
+      "preceding_heading": "Start Your Registration",
+      "html": "<div class=\"usa-modal\" id=\"m1\" aria-labelledby=\"m1-heading\" aria-describedby=\"m1-desc\">\n  <div class=\"usa-modal__content\">\n    <div class=\"usa-modal__main\">\n      <h2 class=\"usa-modal__heading\" id=\"m1-heading\">Verify your Unique Entity ID (UEI)</h2>\n      <div class=\"usa-prose\">\n        <p id=\"m1-desc\">To continue with your registration, you must provide a valid Unique Entity ID issued by the federal government. This ensures your business is recognized across all agency systems.</p>\n      </div>\n      <div class=\"usa-modal__footer\">\n        <ul class=\"usa-button-group\">\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\" data-usa-modal=\"close\">Cancel registration</button>\n          </li>\n          <li class=\"usa-button-group__item\">\n            <button type=\"button\" class=\"usa-button\" data-usa-modal=\"close\">Enter your UEI</button>\n          </li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>",
+      "judge": {
+        "problems": [
+          "modal-misused"
+        ],
+        "reason": "The modal gates a required registration step that should be handled inline on the registration page rather than as a disruptive modal."
+      },
+      "valid": false,
+      "seconds": {
+        "teacher": 29.11,
+        "judge": 94.31
+      },
+      "attempts": {
+        "teacher": 1,
+        "judge": 1
+      }
+    }
+  ]
+}
