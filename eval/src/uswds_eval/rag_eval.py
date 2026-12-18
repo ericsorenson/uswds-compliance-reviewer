@@ -143,8 +143,11 @@ class Nano:
 class Local:
     """A local model with the same prompt and schema: Ollama (`ollama:`) or LM Studio (`lmstudio:`)."""
 
-    def __init__(self, name: str, ollama: str, lmstudio: str):
+    def __init__(self, name: str, ollama: str, lmstudio: str, temperature: float = 0.0, constrained: bool = True):
         self.name = name
+        self.temperature = temperature
+        self.constrained = constrained  # JSON-schema-constrained decoding; off measures the valid-output rate
+        self.sampling = f"temperature {temperature}" + ("" if constrained else ", no schema")
         self.lmstudio = name.startswith("lmstudio:")
         self.model = name.split(":", 1)[1]
         self.client = httpx.Client(base_url=lmstudio if self.lmstudio else ollama, timeout=900)
@@ -152,7 +155,7 @@ class Local:
     def __enter__(self):
         return self
 
-    def ask(self, system: str, user: str, schema: dict, examples: list[dict] = ()) -> str:
+    def ask(self, system: str, user: str, schema: dict, examples: list[dict] = (), seed: int = 0) -> str:
         turns = [
             t
             for e in examples
@@ -163,23 +166,25 @@ class Local:
             body = {
                 "model": self.model,
                 "messages": messages,
-                "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "schema": schema}},
-                "temperature": 0,
-                "seed": 0,
+                "temperature": self.temperature,
+                "seed": seed,
                 "max_tokens": 6000,
                 "stream": False,
             }
+            if self.constrained:
+                body["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": schema}}
             response = self.client.post("/v1/chat/completions", json=body)
             response.raise_for_status()
             return response.json()["choices"][0]["message"]["content"]
         body = {
             "model": self.model,
             "messages": messages,
-            "format": schema,
             "stream": False,
             "think": False,
-            "options": {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": 1500},
+            "options": {"temperature": self.temperature, "seed": seed, "num_ctx": 8192, "num_predict": 1500},
         }
+        if self.constrained:
+            body["format"] = schema
         response = self.client.post("/api/chat", json=body)
         response.raise_for_status()
         return response.json()["message"]["content"]
@@ -215,6 +220,21 @@ def _variant_per_check(component: str, checks: list[dict]) -> tuple[str, dict]:
     return reviewer_prompt(component, checks), reviewer_schema(checks)
 
 
+def parse_answer(raw: str, checks: list[dict]) -> dict:
+    """The model's JSON answer. Without a schema the model may wrap it in a code fence or leave out checks; an
+    answer that isn't a JSON object, or is missing a check, is invalid (counted in the valid-output rate)."""
+    text = raw.strip()
+    fenced = re.search(r"```(?:json)?\s*(.*?)```", text, re.S)
+    answer = json.loads(fenced.group(1) if fenced else text)
+    if not isinstance(answer, dict):
+        raise ValueError("answer is not a JSON object")
+    if "problems" not in answer:
+        missing = [c["id"] for c in checks if not isinstance(answer.get(c["id"]), dict)]
+        if missing:
+            raise ValueError(f"answer is missing checks: {missing}")
+    return answer
+
+
 VARIANTS = {"list": _variant_list, "reason-first": _variant_reason_first, "per-check": _variant_per_check}
 
 
@@ -231,10 +251,15 @@ def run(
         start = time.perf_counter()
         instructions, schema = VARIANTS[variant](item["component"], checks)
         answers, errors = [], []
-        for _ in range(votes):
+        for vote in range(votes):
             try:
                 shots = (examples or {}).get(item["component"], [])
-                answers.append(json.loads(system.ask(instructions, review_prompt(item), schema, shots)))
+                raw = (
+                    system.ask(instructions, review_prompt(item), schema, shots, seed=vote)
+                    if isinstance(system, Local)
+                    else system.ask(instructions, review_prompt(item), schema, shots)
+                )
+                answers.append(parse_answer(raw, checks))
             except Exception as exc:  # a failed answer is a missing vote; all failed is scored as a miss
                 errors.append(f"{type(exc).__name__}: {exc}"[:300])
         error, problems = (errors[0] if errors and not answers else None), None
@@ -293,6 +318,8 @@ def main() -> None:
         action="store_true",
         help="Put the worked examples (eval/guidance/rag-examples.json) in the prompt",
     )
+    parser.add_argument("--temperature", type=float, default=0.0, help="Local models only (Nano's can't be set)")
+    parser.add_argument("--no-schema", action="store_true", help="Don't constrain the answer to the JSON schema")
     parser.add_argument("--votes", type=int, default=1, help="Ask each example N times and keep majority problems")
     parser.add_argument("--ollama", default="http://localhost:11434")
     parser.add_argument("--lmstudio", default="http://localhost:1234")
@@ -309,12 +336,20 @@ def main() -> None:
     for name in args.systems:
         print(f"\n{name} ({args.prompt}) on {len(items)} judge-confirmed {args.split} examples", flush=True)
         system = (
-            Nano() if name == "nano" else Local(name if ":" in name else f"ollama:{name}", args.ollama, args.lmstudio)
+            Nano()
+            if name == "nano"
+            else Local(
+                name if ":" in name else f"ollama:{name}",
+                args.ollama,
+                args.lmstudio,
+                temperature=args.temperature,
+                constrained=not args.no_schema,
+            )
         )
         with system as running:
             examples = load_examples() if args.examples else None
             results = run(running, items, args.prompt, args.votes, examples)
-            sampling = getattr(running, "sampling", "temperature 0")
+            sampling = running.sampling
         summary = score(items, results)
         print(f"Sampling: {sampling}")
         print(json.dumps(summary, indent=2))
@@ -322,6 +357,8 @@ def main() -> None:
         suffix = (
             f"-{args.prompt}"
             + ("-examples" if args.examples else "")
+            + (f"-t{args.temperature:g}" if args.temperature else "")
+            + ("-noschema" if args.no_schema else "")
             + (f"-vote{args.votes}" if args.votes > 1 else "")
         )
         out = OUT_DIR / f"rag-{args.split}-{slug}{suffix}.json"

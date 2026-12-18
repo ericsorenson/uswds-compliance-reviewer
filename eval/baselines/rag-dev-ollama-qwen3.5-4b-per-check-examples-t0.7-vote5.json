@@ -1,0 +1,1574 @@
+{
+  "system": "ollama:qwen3.5:4b",
+  "split": "dev",
+  "prompt": "per-check",
+  "votes": 5,
+  "examples": true,
+  "sampling": "temperature 0.7",
+  "summary": {
+    "recall": "11/11",
+    "clean_accuracy": "13/13",
+    "planted_with_extra_findings": 2,
+    "errors": 0,
+    "median_seconds": 9.73,
+    "recall_by_check": {
+      "accordion/accordion-hides-critical-content": "1/1",
+      "accordion/accordion-too-little-content": "1/1",
+      "alert/alert-type-not-in-text": "1/1",
+      "alert/alert-wrong-severity": "1/1",
+      "button/button-for-navigation": "1/1",
+      "button/button-label-unclear": "1/1",
+      "card/card-misused": "1/1",
+      "link/link-for-action": "1/1",
+      "link/vague-link-text": "1/1",
+      "modal/button-label-unclear": "1/1",
+      "modal/modal-misused": "1/1"
+    },
+    "clean_by_component": {
+      "alert": "3/3",
+      "button": "2/2",
+      "card": "3/3",
+      "link": "3/3",
+      "modal": "2/2"
+    }
+  },
+  "results": [
+    {
+      "id": "cmp-e84c9bf6cb",
+      "problems": [
+        "button-for-navigation"
+      ],
+      "error": null,
+      "seconds": 10.08,
+      "answers": [
+        {
+          "button-for-navigation": {
+            "evidence": "The markup contains an `<a>` element with a `class=\"usa-button\"`. This is a button used to navigate to another page (`/about-our-office`), which violates the guidance that navigation should be a regular link, not a button.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The button label is \"Learn more about our office,\" which starts with the verb \"Learn\" and clearly describes the action of providing information. It does not use vague terms like \"Submit\" or \"Yes\".",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The markup contains an anchor tag `<a>` with a `class=\"usa-button\"` attribute and a link destination (`href=\"/about-our-office\"`). According to USWDS guidance, buttons used for navigation should be regular links, not styled as buttons. Using a button class on a navigational link violates the principle that important actions use buttons while linking between pages uses regular links.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The visible label is \"Learn more about our office\" which starts with the verb \"Learn\" and clearly describes what will happen when selected.",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The element is an `<a>` tag with a `href` attribute, which functions as a navigation link.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The label 'Learn more about our office' starts with the verb 'Learn'. It clearly explains that the user will learn information about the office.",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The element is an anchor tag `<a>` with `href=\"/about-our-office\"` but styled as a button. While it navigates, the guidance prefers using regular links for navigation and buttons for actions. Since this is specifically a link to another page, it should be a standard `<a>`, not a `<button>`. Using a `<button>` element here is incorrect markup.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The label `Learn more about our office` is vague and doesn't lead with a verb. It describes information rather than an action. A clearer label would be `Read about our mission` or `Visit our office page`.",
+            "applies": true
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The element is an anchor tag `<a>` with a `href` attribute pointing to `/about-our-office`, which indicates navigation to another page. According to USWDS guidance, linking between pages should use regular links (`<a>`) rather than buttons (`<button>`). Since this element uses the correct HTML structure for navigation (an `<a>` tag), it does not violate the rule.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The label is 'Learn more about our office', which begins with the verb 'Learn' and clearly explains the action of providing information about the agency.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-ae9e4e65a8",
+      "problems": [
+        "button-label-unclear"
+      ],
+      "error": null,
+      "seconds": 9.97,
+      "answers": [
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is an anchor element with a button class: `<a class=\"usa-button\" href=\"/replacement-card/apply\">...</a>`. It navigates to another page, but it is already implemented as a link rather than a `<button>` element.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The visible label is `Replacement card application`, which is a noun phrase. The guidance requires button text to lead with a verb (e.g., `Apply for replacement` or `Request replacement`) rather than using a vague noun phrase.",
+            "applies": true
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is an anchor element with a button class: `<a class=\"usa-button\" ...>`. This is a link used for navigation, which is the correct pattern according to guidance.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The visible label is `Replacement card application`, which is a noun phrase and does not lead with a verb. The guidance prefers labels that start with a verb (e.g., `Apply for replacement card`) rather than passive or descriptive nouns.",
+            "applies": true
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is an anchor element (`<a>`) with a button class: `<a class=\"usa-button\" href=\"/replacement-card/apply\">Replacement card application</a>`. It navigates to another page, but it is already implemented as a link rather than a `<button>` element.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The visible label is `Replacement card application`, which is a noun phrase and does not lead with a verb. The guidance requires the button text to start with an action verb (e.g., `File` or `Apply`).",
+            "applies": true
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is an anchor element with a button class: `<a class=\"usa-button\" href=\"/replacement-card/apply\">Replacement card application</a>`. Since the guidance specifies that navigation should be a link, and this element acts as a link for navigation, it does not violate the rule against using buttons for navigation.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The visible label is `Replacement card application`, which is a noun phrase. It fails to lead with a verb (such as 'File', 'Apply', or 'Request') and does not clearly explain the action required from the user.",
+            "applies": true
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The markup uses an anchor tag `<a>` with a `href` attribute to navigate to `/replacement-card/apply`, which violates the guidance that navigation should use regular links instead of buttons.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The visible label is `Replacement card application`, which is a noun phrase and does not lead with a verb. The guidance prefers informative labels starting with an action verb, such as `Apply for replacement`.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-0c53a4d5f1",
+      "problems": [],
+      "error": null,
+      "seconds": 7.32,
+      "answers": [
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is a `<button type=\"submit\">` element. While buttons can be used for navigation if they have an `href` attribute, this specific button only has a `type=",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The label is 'Submit grant application,' which starts with the verb 'Submit' and clearly describes the action of sending the application.",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The element is a `<button>` with `type=\"submit\"` used within a form context. Navigation should be a link, but this button submits the form rather than navigating to another page.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The label is \"Submit grant application\", which leads with the verb \"Submit\" and clearly explains what will happen (the application being sent).",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The element is a `<button>` with `type=\"submit\"`. It submits a form rather than navigating to another page.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The label is \"Submit grant application\", which begins with the verb \"Submit\" and clearly describes the action of sending the application.",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The element is a `<button>` with `type=\"submit\"`, which submits a form rather than navigating to another page.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The button label 'Submit grant application' starts with the verb 'Submit' and clearly describes the action of submitting an application.",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The element is a `<button>` with `type=\"submit\"`, which submits a form rather than navigating to another page. The label 'Submit grant application' describes a form action.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The button label 'Submit grant application' leads with the verb 'Submit', clearly explains what happens (granting the application), and avoids vague terms like 'Yes' or 'Click here'.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-0689b5951b",
+      "problems": [],
+      "error": null,
+      "seconds": 9.73,
+      "answers": [
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is an anchor element with a button class: `<a class=\"usa-button\" href=\"/replace-card/apply\">Request a replacement card</a>`. It navigates to another page, but it is already implemented as a link rather than a `<button>` element.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The visible label is `Request a replacement card`, which starts with the verb `Request` and clearly describes the action. This meets the guidance for leading with a verb and being meaningful.",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is an anchor element with a button class: `<a class=\"usa-button\" ...>`. While the guidance states 'Use regular links instead' for navigation, this specific instance uses a link where a button was expected (based on previous context), but strictly speaking, using a link *for* navigation is compliant with 'Linking between a site\u2019s pages: Use regular links instead.' There is no clear evidence of an error here.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The visible label is `Request a replacement card`, which starts with the verb 'Request' and clearly describes the action.",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is an anchor element with a button class: `<a class=\"usa-button\" href=\"/replace-card/apply\">Request a replacement card</a>`. It navigates to another page, but it is already implemented as a link rather than a `<button>` element.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The visible label is `Request a replacement card`, which starts with the verb 'Request' and clearly describes the action users will take.",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The markup is an anchor element with a button class: `<a class=\"usa-button\" href=\"/replace-card/apply\">Request a replacement card</a>`. While it functions as navigation, the guidance states that linking between pages should use regular links instead of buttons. However, since this *is* a link (an `<a>`), it technically complies with 'Use regular links instead'.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The visible label is `Request a replacement card`, which starts with the verb `Request` and clearly explains what will happen when selected.",
+            "applies": false
+          }
+        },
+        {
+          "button-for-navigation": {
+            "evidence": "The markup uses an anchor tag `<a>` with `href` attribute to navigate to `/replace-card/apply`. This is appropriate for navigation; the element should not be a `<button>` if it links to another page.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The button label is 'Request a replacement card', which starts with the verb 'Request' and clearly explains the action users will take.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-920d381cba",
+      "problems": [
+        "vague-link-text"
+      ],
+      "error": null,
+      "seconds": 6.53,
+      "answers": [
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \"click here\", which does not describe the destination or purpose of the link.",
+            "applies": true
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at \"/registration/start\" rather than directly performing an action such as submitting, deleting, or toggling something.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is 'click here', which does not describe the destination or purpose of the link.",
+            "applies": true
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at '/registration/start' rather than directly performing an action such as submitting, deleting, or toggling something.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \"click here\", which is explicitly identified as vague and unhelpful because it does not describe the destination or purpose of the link.",
+            "applies": true
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at \"/registration/start\" rather than performing an action like submitting, deleting, or toggling something directly in place.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \"click here\", which is vague and does not describe the destination or purpose of the link.",
+            "applies": true
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at \"/registration/start\" rather than directly performing an action like submitting, deleting, or toggling something.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \"click here\", which does not describe the destination or purpose of the link.",
+            "applies": true
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at \"/registration/start\" rather than directly performing an action such as submitting, deleting, or toggling something.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-f70637e403",
+      "problems": [
+        "link-for-action"
+      ],
+      "error": null,
+      "seconds": 6.86,
+      "answers": [
+        {
+          "vague-link-text": {
+            "evidence": "The link text 'delete this draft' clearly describes the action of removing a draft, providing context for the user.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The markup uses an anchor element with `href=\"#\"` and `onclick=\"deleteDraft(); return false;\"` to perform a delete action. Actions should be buttons.",
+            "applies": true
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is 'delete this draft', which clearly describes the destination (the action performed).",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The markup uses an anchor element with href='#' and onclick='deleteDraft(); return false;' to perform a delete action.",
+            "applies": true
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text 'delete this draft' clearly describes the destination (the action being taken).",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The markup uses an anchor element with `href=\"#\"` and `onclick=\"deleteDraft(); return false;\"` to perform a delete action.",
+            "applies": true
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \u201cdelete this draft,\u201d which describes the action rather than the destination. While acceptable for internal actions, it lacks context about what happens after deletion (e.g., 'start over' or 'return to home').",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The markup uses an anchor element with `href=\"#\"` and `onclick=\"deleteDraft(); return false;\"` to perform a delete action.",
+            "applies": true
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is 'delete this draft', which clearly describes the destination/action of the link.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The markup uses an anchor element with href='#' and onclick='deleteDraft(); return false;' to perform a delete action, rather than using a button for actions like submit or delete.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-b7b1271fb1",
+      "problems": [],
+      "error": null,
+      "seconds": 6.82,
+      "answers": [
+        {
+          "vague-link-text": {
+            "evidence": "The link text 'guide to reporting stolen Social Security cards' clearly describes the destination and provides context.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at '/identity-theft/reporting-stolen-cards' rather than directly performing an action like submitting, deleting, or toggling.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is 'guide to reporting stolen Social Security cards,' which clearly describes the destination and explains where the user will go.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to an informational page at '/identity-theft/reporting-stolen-cards' rather than directly performing a submit, delete, or toggle action.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text 'guide to reporting stolen Social Security cards' describes the destination and is specific, not generic.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at '/identity-theft/reporting-stolen-cards' rather than performing an action like submit or delete.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \u201cguide to reporting stolen Social Security cards,\u201d which clearly describes the destination and provides context.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at \u201c/identity-theft/reporting-stolen-cards\u201d rather than directly performing an action like submitting, deleting, or toggling something.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is 'guide to reporting stolen Social Security cards', which clearly describes the destination (the content at the URL) and explains where users will go.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page ('/identity-theft/reporting-stolen-cards') rather than performing an action like submitting or deleting.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-d736192f43",
+      "problems": [],
+      "error": null,
+      "seconds": 8.72,
+      "answers": [
+        {
+          "vague-link-text": {
+            "evidence": "The link text 'complete the Small Business Loan Application form' describes the action but fails to explicitly state that it will navigate users away from the current page. While it is not vague like 'click here', USWDS guidance for external links states: 'When possible, use the content of the link text itself to indicate where it goes... By itself, an external link indicator (like an icon) can be ambiguous. Adding plain text can help make any link destination more clear.' A clearer destination indicator would be something like 'complete the Small Business Loan Application form [external]' or simply 'form'.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a URL ('/loans/application-portal') rather than performing a direct action like submitting, deleting, or toggling an element on the current page.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \u201ccomplete the Small Business Loan Application form\u201d, which clearly describes the destination and action.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to an external page at \"/loans/application-portal\", which is a navigation action, not a direct action like submit or toggle.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is 'complete the Small Business Loan Application form', which describes the content of the destination rather than just navigating there. While not generic like 'click here', it is slightly verbose for a simple navigation link, but acceptable as context.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to '/loans/application-portal' to open a form; it does not directly submit or delete content on the current page.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is 'complete the Small Business Loan Application form', which describes the destination and purpose clearly.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at '/loans/application-portal' rather than directly performing an action like submitting or deleting.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \u201ccomplete the Small Business Loan Application form,\u201d which describes the destination and explains the user's action. It is not vague or generic like 'click here' or 'read more'.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to an external page at '/loans/application-portal', which does not constitute a direct action (submit, delete, toggle) that requires a button.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-bbc6dd4c02",
+      "problems": [],
+      "error": null,
+      "seconds": 8.62,
+      "answers": [
+        {
+          "vague-link-text": {
+            "evidence": "The link text 'fill out the Small Business Loan Application form' describes a specific action rather than just the destination. However, it is not vague like 'click here'. It clearly explains where the user will go (the application portal) and what they need to do. While slightly verbose, it meets the USWDS requirement for meaningful link text which explains the purpose.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at '/loans/application-portal' rather than directly performing an action like submit or delete.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \u201cfill out the Small Business Loan Application form,\u201d which clearly describes both the destination (the form) and the action required.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a URL at /loans/application-portal, which implies navigation rather than a direct button-like action such as submit or delete.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text 'fill out the Small Business Loan Application form' is specific and meaningful, but it implies an action ('fill out') rather than a navigation destination. While not generic like 'click here', it describes an action that should typically be performed by a button.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link text 'fill out the Small Business Loan Application form' suggests an action (submitting or completing a form) rather than simply navigating to a page. The destination '/loans/application-portal' is a page, not an immediate action trigger.",
+            "applies": true
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is 'fill out the Small Business Loan Application form', which describes the destination and purpose clearly.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to '/loans/application-portal' rather than directly performing an action like submit or delete.",
+            "applies": false
+          }
+        },
+        {
+          "vague-link-text": {
+            "evidence": "The link text is \u201cfill out the Small Business Loan Application form,\u201d which describes the action to be performed rather than the destination. While it provides context, USWDS guidance prefers using content of the link itself (the URL) or simpler descriptive text like 'Small Business Loan Application portal' instead of verb phrases when possible.",
+            "applies": false
+          },
+          "link-for-action": {
+            "evidence": "The link navigates to a page at '/loans/application-portal' rather than directly performing an action like submitting or deleting.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-e23ba494cb",
+      "problems": [
+        "alert-type-not-in-text",
+        "alert-wrong-severity"
+      ],
+      "error": null,
+      "seconds": 18.03,
+      "answers": [
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--error`, but the message states 'Your report has been submitted successfully' and 'Submission Successful'. This indicates a successful action, which should use a success alert type.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is used to confirm a specific user action (reporting a card) was completed. While it could be static, its primary purpose here is validation/confirmation of an action, not persistent background status.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading contains 'Submission', which does not explicitly name the alert type ('Success'). The body text starts with 'We have received...', which also fails to start with a word naming the alert type like 'Success' or 'Confirmation'.",
+            "applies": true
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message is polite, uses plain language, and provides helpful context (the confirmation number) without blaming the user.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--error`, but the message states \"Your report has been submitted successfully\" and provides a confirmation number. This is a success state, not an error.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert contains a simple confirmation of a completed action. While alerts can be used for validation, a plain text paragraph (already present above the component) or a more specific status message would often fit better than an error-styled box for a routine success confirmation.",
+            "applies": true
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with \"Submission Successful,\" which includes the concept of success, but it does not start with a word naming the alert type (such as \"Success\", \"Confirmation\", or \"Note\"). The current text describes the event rather than explicitly labeling it as a Success alert.",
+            "applies": true
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message is clear and provides the confirmation number. It does not blame the user, use jargon, or lack next steps; therefore, this rule is not violated.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--error` (red color, typically for failure), but the message says 'Submission Successful' and 'Your report has been submitted successfully.' This is a success state, not an error.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "While this could be considered static content since it's a confirmation, the primary issue here is the mismatch between the severity class ('error') and the message type ('success'). A success alert would be more appropriate than an error one for a successful submission.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading 'Submission Successful' and body text 'We have received your report...' do not start with a word naming the alert type (like 'Success' or 'Error'). However, since the severity class is wrong, this rule is secondary to the severity mismatch.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message clearly states the action was successful and provides a confirmation number. It does not blame the user or use jargon.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--error` while the message states 'Submission Successful' and confirms receipt. This is a success message, but it is displayed using an error severity class.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is used to confirm a specific action (report submission) was completed successfully. While informative alerts exist, the presence of a confirmation number ('82931-XJ') and the explicit 'Submission Successful' text indicates this serves as a validation message for a user action rather than just static background content.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading explicitly starts with 'Submission', which names the type of event, but does not start with a word naming the alert type (such as 'Success' or 'Error'). The text relies on the class name and color to signal it is a success state.",
+            "applies": true
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message confirms the action was successful and provides a confirmation number. It does not require user action, blame the user, use jargon, or rely on codes (the code is actually absent here).",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--error`, but the message states 'Submission Successful' and provides a confirmation number. Success messages should use the success alert type.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is used to confirm an action was completed successfully, which fits the guidance for using alerts for validation messages indicating successful tasks.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with 'Submission Successful' and the body text begins with 'We have received...', neither of which starts with a word naming the alert type (e.g., 'Success'). The user must rely on color/icon to identify it as a success alert.",
+            "applies": true
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message is not an error or warning; it is a success notification that provides context and does not require corrective action from the user.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-5a572d1409",
+      "problems": [
+        "alert-for-static-content",
+        "alert-type-not-in-text",
+        "alert-wrong-severity"
+      ],
+      "error": null,
+      "seconds": 18.47,
+      "answers": [
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, but the message states that SSNs cannot be changed and remains the same even if a card is stolen. This is non-critical, informative information rather than potentially critical information requiring action.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The message provides background information (that an SSN cannot be changed) which does not require user response or action. It fits better as plain text or a summary box for persistent background content.",
+            "applies": true
+          },
+          "alert-type-not-in-text": {
+            "evidence": "Neither the heading 'Social Security numbers cannot be changed' nor the body text starts with a word naming the alert type (such as 'Warning').",
+            "applies": true
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message is informative but does not describe an error or warning condition that requires user action; it simply states a fact about policy.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, but the message states that SSNs cannot be changed and explains what remains the same. This is informative, non-critical information about system behavior, not a warning or error requiring action.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The content is persistent background information explaining how the system works (that SSN doesn't change) rather than a time-sensitive alert about status, validation, or an immediate issue requiring user response.",
+            "applies": true
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading text 'Social Security numbers cannot be changed' does not start with a word naming the alert type (such as 'Warning' or 'Info'). The alert type is only conveyed through the `usa-alert--warning` class and icon.",
+            "applies": true
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message provides informational context but does not instruct the user on what to do next, nor does it blame them or use jargon. However, since this is an error of severity (wrong alert type), this check is secondary.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning` (potentially critical information requiring action), but the message 'Social Security numbers cannot be changed' is an informative statement about a system rule. It does not indicate a failed action, an emergency, or something that might impact user experience negatively enough to warrant a warning; it simply informs the user of a fact.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The message is static background information explaining a policy rule ('Your number remains the same...'). It does not require immediate action, nor does it describe an error or status change. An informative alert with 'Announcement' or similar would be more appropriate than a warning for this type of content.",
+            "applies": true
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading 'Social Security numbers cannot be changed' and the body text do not start with a word naming the alert type (such as 'Warning', 'Error', 'Announcement'). The severity is conveyed solely by the class and color.",
+            "applies": true
+          },
+          "alert-message-unhelpful": {
+            "evidence": "This is an informative alert, not an error or warning requiring a next step. Therefore, the criterion of whether it provides helpful next steps does not apply in the same way as for error/warning alerts.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, but the message states that Social Security numbers cannot be changed and remains the same. This is factual, non-critical information that does not require immediate action or imply a risk to the user. It should be an informative alert.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The content is static background information regarding the permanence of a Social Security number. An alert component is too strong for this type of persistent, non-urgent guidance; plain text or a summary box would be more appropriate.",
+            "applies": true
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading 'Social Security numbers cannot be changed' and the body text do not start with a word naming the alert type (such as 'Warning'). The user must rely on the red color to understand this is a warning.",
+            "applies": true
+          },
+          "alert-message-unhelpful": {
+            "evidence": "This is an informative message, not an error or warning. Therefore, it does not need to provide next steps or avoid blaming the user; the content itself is clear and helpful context.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, but the message states that Social Security numbers cannot be changed. This is informative, non-critical information regarding system behavior, not potentially critical information requiring action.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The content explains a fixed rule about how the system works ('numbers cannot be changed') and does not require user action in response to it. It fits better as plain text or part of general guidance than as an alert component.",
+            "applies": true
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading is 'Social Security numbers cannot be changed' and the body begins with 'Your number...'. Neither starts with a word naming the alert type (such as 'Warning').",
+            "applies": true
+          },
+          "alert-message-unhelpful": {
+            "evidence": "This is an informative alert, not an error or warning, so it does not require next steps, blame, or plain language corrections.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-37bf8b7643",
+      "problems": [],
+      "error": null,
+      "seconds": 17.34,
+      "answers": [
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the message describes a potentially critical situation (SAM registration expiring in less than 30 days) that impacts the user's ability to receive contract payments. This fits the definition of 'Potentially critical information that might impact the experience or require action'.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is used for a time-sensitive, urgent notification regarding an expiration date and potential payment delays. It is not merely persistent, non-urgent background content.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with 'Warning:', and the body text starts with 'Your System...', so the alert type is clearly named in the first word of the text.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message provides a clear next step: 'renew your registration now through the SAM.gov portal'. It avoids blaming the user and explains the impact ('avoid delays in receiving contract payments').",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the message states that the SAM registration expires in less than 30 days, which could impact contract payments. This is potentially critical information requiring action.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert conveys time-sensitive information about an impending expiration date and requires user action (renewing the registration) to avoid delays. It is not suitable for persistent, non-urgent background content.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The alert heading begins with 'Warning:', explicitly naming the alert type in the first word of the text.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message explains the issue (registration expiring) and provides a clear next step: 'renew your registration now through the SAM.gov portal.' It avoids blame and uses plain language.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning` and the message discusses an expiration and potential delays in payments. This is potentially critical information that might impact experience or require action, fitting the warning severity.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The message is time-sensitive (expires in less than 30 days) and requires immediate user action to avoid consequences. It is not merely persistent background content.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with 'Warning', explicitly naming the alert type as required by USWDS guidance.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message clearly states what happened (registration expires in 30 days) and provides specific next steps: 'renew your registration now through the SAM.gov portal'. It avoids jargon and blame.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning` and the message describes a potential issue (registration expiration) that impacts the user's ability to receive payments. This fits the definition of 'Potentially critical information that might impact the experience or require action.'",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is used for urgent, time-sensitive background content regarding an upcoming deadline (expiration in less than 30 days). While it provides context, it serves as a notification of status that requires user response. However, per the specific guidance example provided in the system prompt ('a summary box or plain text fits better'), this could be considered a problem because it is persistent background content about status rather than an urgent error/warning requiring immediate action to prevent failure.",
+            "applies": true
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with 'Warning:' and the body text begins with 'Your...', so the alert type is explicitly named in the text.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message provides clear next steps: 'To avoid delays... renew your registration now through the SAM.gov portal.' It does not blame the user or use jargon.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the message states that a registration expires in less than 30 days, which impacts the ability to receive payments. This is potentially critical information requiring immediate action.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert describes a time-sensitive expiration event that requires user action (renewing registration). It is not merely persistent background content or a general summary box.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with \"Warning\", and the body text begins with \"Your System...\". The alert type name is present in the heading, satisfying the requirement to start the text with a word naming the type.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message clearly explains the situation (expiration in 30 days) and provides a direct next step (renew through SAM.gov portal). It uses plain language and does not blame the user or use jargon.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-e783efc7f1",
+      "problems": [],
+      "error": null,
+      "seconds": 15.58,
+      "answers": [
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the message describes a critical requirement for completing the registration (an active SAM account). This is potentially critical information that might impact the experience, so warning severity is appropriate.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert conveys urgent, conditional information ('You cannot complete this registration...') that requires user action ('Please create your account...'). It is not merely persistent background content or a static summary box.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with the word \"Warning,\" which explicitly names the alert type. This satisfies the guidance to start the text with a word describing the alert type.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message clearly explains why the action is needed (cannot complete registration without SAM account) and provides specific next steps: create an account at SAM.gov before continuing. It avoids blame and uses plain language.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the message states that the user cannot complete registration without an active account. This is potentially critical information requiring immediate action to proceed.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The message is time-sensitive and requires user action (creating a SAM account). It is not persistent, non-urgent background content.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with 'Warning', which explicitly names the alert type in the first word of the text.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message clearly explains why the action failed (missing account) and provides a specific next step: create an account at SAM.gov before continuing.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning` and the message describes a critical condition (missing required account) that prevents completion of the task. This requires immediate action by the user, which fits the definition of a warning.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is used to inform the user about a specific requirement needed to proceed with a registration process. It is not merely persistent background content or a general summary box.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with \"Warning\", which names the type of alert and follows USWDS guidance for informative alerts to start with the type name when appropriate.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message explains the issue (cannot complete without SAM account) and provides a clear next step: 'Please create your account at SAM.gov before continuing with this application.'",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning` and the message states that registration cannot be completed without an active SAM account. This is potentially critical information requiring user action, which fits the warning severity.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert conveys time-sensitive requirements for completing a specific registration process. It is not merely persistent, non-urgent background content or a general summary box.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with 'Warning,' explicitly naming the alert type in the first word of the text.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message clearly explains the problem (cannot complete without SAM account) and provides a specific next step ('create your account at SAM.gov'). It avoids jargon and does not blame the user.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the message states that registration cannot be completed without a specific account, requiring immediate action to proceed. This fits the definition of potentially critical information.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert conveys time-sensitive requirement information needed for the current action, rather than being persistent, non-urgent background content or a summary box.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with 'Warning,' and the body text begins with 'You cannot complete...'. The alert type is clearly named in the text without relying solely on color/icon.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message explains why the action failed and provides a clear next step: create an account at SAM.gov. It avoids jargon (explaining what SAM is) and does not blame the user.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-53f4cbdcb3",
+      "problems": [],
+      "error": null,
+      "seconds": 17.46,
+      "answers": [
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the message discusses identity theft risk and provides an action (visit the portal). This is potentially critical information requiring action, which fits a warning.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is used to inform users of a specific risk and provide immediate actionable guidance. It is not merely persistent background content or a summary box.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with \"Warning\", which names the alert type, satisfying the guidance requirement to start the text with a word describing the alert type.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message explains the risk of identity theft and clearly provides next steps: visit the Identity Protection Portal to set up a fraud alert. It does not blame the user or use jargon.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the text describes a risk of identity theft and suggests visiting a portal to set up a fraud alert. This is potentially critical information that might impact the user's experience or require action, fitting the definition of a warning.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The message warns about potential identity theft consequences if a card is stolen and provides a specific action to take (visit the Identity Protection Portal). It is not merely persistent background content or a general summary box; it is actionable guidance for a security concern.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with \"Warning: Protect your identity,\" starting with the word \"Warning\" which names the alert type. The body text also starts with \"If...\", but the presence of the word \"Warning\" in the first word of the heading satisfies the requirement.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message explains the risk (identity theft) and clearly tells the user what to do: \"Visit the Identity Protection Portal to set up a fraud alert on your credit report.\" It avoids jargon and does not blame the user.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning` and the text is about identity theft risk. This is critical, high-priority information that impacts the user's experience and requires immediate action (visiting a portal), which fits the definition of an Emergency severity better than Warning.",
+            "applies": true
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is urgent and time-sensitive regarding identity theft risk, not persistent background content or a general summary box.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with 'Warning:', so the alert type is named in the first word of the text.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message clearly states the risk and provides a direct next step: 'Visit the Identity Protection Portal to set up a fraud alert on your credit report.'",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning` and the message discusses identity theft risk and suggests visiting a portal to set up a fraud alert. This is critical, high-priority information that impacts the user's security and requires immediate action.",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert describes a specific situation (stolen card) with time-sensitive consequences (identity theft risk) and provides an immediate call to action (visit the portal). It is not merely persistent background content or a general summary box.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with 'Warning:', which names the alert type. The body text starts with 'If your card was stolen...', which does not start with the type, but the guidance allows including the type in the heading if leading with it makes the alert unclear.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message explains the risk and provides a clear next step: 'Visit the Identity Protection Portal to set up a fraud alert on your credit report.' It is written in plain language without jargon or blame.",
+            "applies": false
+          }
+        },
+        {
+          "alert-wrong-severity": {
+            "evidence": "The alert uses `usa-alert--warning`, and the message discusses identity theft risk and recommends taking immediate action to set up a fraud alert. This fits the guidance for 'Warning: Potentially critical information that might impact the experience or require action.'",
+            "applies": false
+          },
+          "alert-for-static-content": {
+            "evidence": "The alert is time-sensitive and related to security risks requiring specific user action (visiting a portal). It is not merely persistent background content or a summary box.",
+            "applies": false
+          },
+          "alert-type-not-in-text": {
+            "evidence": "The heading begins with 'Warning', so the alert type is explicitly stated in the first word of the text, satisfying the requirement to name the type.",
+            "applies": false
+          },
+          "alert-message-unhelpful": {
+            "evidence": "The message tells the user they may be at risk and provides a clear next step: visit the Identity Protection Portal to set up a fraud alert. It avoids jargon and does not blame the user.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-7c280083b0",
+      "problems": [
+        "card-misused"
+      ],
+      "error": null,
+      "seconds": 6.5,
+      "answers": [
+        {
+          "card-misused": {
+            "evidence": "The markup shows three cards containing tabular data (Date, Amount, Status) for report history. The USWDS guidance explicitly states: 'Tabular data: Don't use a card as a substitute for a table row.' While the cards are grouped together and present related content, using a card pattern to display structured list-like data like this violates the specific rule against substituting cards for tables.",
+            "applies": true
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The cards contain structured tabular data (Report ID, Date, Amount, Status) rather than modular, self-contained content suitable for a card. The guidance explicitly states: 'Tabular data: Don't use a card as a substitute for a table row.' While there are buttons in the footer, the primary content is best presented as rows within a table.",
+            "applies": true
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup displays a collection of related items (report history entries) organized as cards with headings, body text, and footers. This fits the USWDS guidance for using cards to present 'Collections of related content' rather than using a card as a substitute for a table row or other pattern.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup uses a card component (`<li class=\"usa-card\">`) to present tabular data consisting of key-value pairs (Date, Amount, Status). The USWDS guidance explicitly states: 'Tabular data: Don't use a card as a substitute for a table row.' While the cards are part of a group, their primary function here is displaying structured data rows rather than independent blocks of related content.",
+            "applies": true
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The component uses cards to present tabular data (Report #, Date, Amount, Status). The guidance explicitly states: 'Tabular data: Don't use a card as a substitute for a table row.'",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-0ac64b1185",
+      "problems": [],
+      "error": null,
+      "seconds": 6.69,
+      "answers": [
+        {
+          "card-misused": {
+            "evidence": "All three cards are well-formed with headings, body text, and footer links. They present a collection of related loan options ('Startup Capital Loan', 'Expansion Grant', 'Working Capital Line') which fits the guidance for using cards to present a collection of related content.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup shows three cards, each containing a heading (e.g., 'Startup Capital Loan'), a description paragraph, and a button. The nearest heading is 'Choose the loan program that fits your business needs.' This structure presents a collection of related options for selection, which aligns with the guidance for using cards to present collections of content.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup shows a `usa-card-group` containing three cards, each with a title, description, and a 'View requirements' button. The nearest heading is 'Choose the loan program that fits your business needs.' This structure presents a collection of related options (Startup Capital, Expansion Grant, Working Capital Line) which aligns with USWDS guidance for using cards to present collections of content.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup shows three cards, each containing a heading (`h3`), a descriptive paragraph (`p`), and a button. The nearest heading is 'Choose the loan program that fits your business needs.' This structure presents a collection of related options (loan types) with descriptions and links to details, which aligns perfectly with the guidance for using cards to present collections of related content.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup displays three cards, each containing a heading (e.g., 'Startup Capital Loan'), a paragraph of explanatory text describing the option, and a button. The nearest heading is 'Choose the loan program that fits your business needs.' This pattern presents a collection of related options where the reader should scan across the content to make a decision, rather than reading sequentially from card to card.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-1dad36d9e3",
+      "problems": [],
+      "error": null,
+      "seconds": 6.5,
+      "answers": [
+        {
+          "card-misused": {
+            "evidence": "All three cards are self-contained and modular, containing a heading, description, and call to action. They collectively present a collection of related funding programs under the context 'Available Funding Programs.' There is no misuse as table rows, standalone items for sequential text, or decorative borders.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup shows three cards within a `usa-card-group` collection, each containing a title, description, and a button. The nearest heading is 'Available Funding Programs,' which describes the collection of these options. There are no standalone items, tables, or decorative borders used inappropriately.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup shows a `usa-card-group` containing three cards, each with a title, description, and a link to 'View guidelines.' This is a collection of related content (grant opportunities) presented as modular items. It does not resemble a table row, a standalone aside, or sequential text meant to be read card-to-card.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup shows three cards within a `usa-card-group` that present distinct funding programs (Rural Connectivity Grant, Urban Ecology Initiative, Youth STEM Fellowship) under the heading 'Available Funding Programs.' Each card contains a heading, body text, and a link. This usage aligns with USWDS guidance for presenting 'Collections of related content' rather than serving as a table row, standalone item, or simple call to action.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup uses a `usa-card-group` containing three cards, each with a heading, body text, and footer button. The nearest heading is 'Available Funding Programs,' which matches the guidance for using cards to present collections of related content (grant opportunities). There are no instances of misuse such as using cards as table rows, standalone items, or simple calls to action.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-990f05e1d6",
+      "problems": [],
+      "error": null,
+      "seconds": 7.1,
+      "answers": [
+        {
+          "card-misused": {
+            "evidence": "All three cards in the `usa-card-group` contain related content: each has a heading, descriptive text, and an action button. The nearest heading is 'Choose how to request your records,' which matches the card's purpose of presenting a collection of options. There are no instances where a card is used as a table row, standalone element, simple call to action (without context), or for sequential text.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup shows three cards within a `usa-card-group` collection, each presenting a method to request records (Online Portal, By Mail, In Person) with corresponding actions. This aligns with the guidance for 'Collections of related content,' where cards are used to present multiple options or sections rather than as standalone items or simple calls to action.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup shows three cards within a `usa-card-group`, each presenting a distinct option (Online Portal, By Mail, In Person) with a heading and description. The nearest heading is 'Choose how to request your records,' which indicates this is a collection of related choices. There are no issues such as using it for tabular data, standalone text, or simple calls to action.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup shows three cards within a `usa-card-group` containing related options for requesting records (Online Portal, By Mail, In Person). Each card contains self-contained content including a heading, descriptive text, and a button. The nearest heading is 'Choose how to request your records,' which aligns with the card component's purpose of presenting collections of related groups of content.",
+            "applies": false
+          }
+        },
+        {
+          "card-misused": {
+            "evidence": "The markup uses `usa-card` components to present three distinct options (Online Portal, By Mail, In Person) for a user to choose from. Each card contains a heading, descriptive text, and a button, which aligns with the guidance for presenting 'Collections of related content'. It does not appear to be used as a table row, standalone item, or decorative border.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-3c3b6eab52",
+      "problems": [
+        "accordion-hides-critical-content"
+      ],
+      "error": null,
+      "seconds": 9.99,
+      "answers": [
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The intro text states 'Review the requirements below to see if your business qualifies for a loan.' The accordion panels contain critical eligibility criteria (ownership structure, revenue thresholds, industry restrictions) that users must read to determine if they qualify.",
+            "applies": true
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion contains three short panels. While each panel has some content, the problem definition notes that accordions increase cognitive load when there is 'not enough content to warrant condensing.' Three distinct requirements are sufficient to warrant an accordion, unlike a single or two-panel structure where it would be considered 'too little'.",
+            "applies": false
+          }
+        },
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The accordion is under 'Eligibility Requirements.' The intro text explicitly states, 'Review the requirements below to see if your business qualifies for a loan.' The content inside the panels (ownership structure, revenue standards, industry restrictions) details these critical requirements that users must review before proceeding.",
+            "applies": true
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion has three panels containing substantial lists of criteria. This does not meet the threshold for 'too little content' which requires one or two very short panels where condensing adds unnecessary cognitive load.",
+            "applies": false
+          }
+        },
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The intro text states 'Review the requirements below to see if your business qualifies for a loan.' The accordion contains three critical eligibility criteria: ownership/structure, revenue standards, and industry restrictions. These are essential requirements that users must read to determine qualification.",
+            "applies": true
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion has three panels of content, which exceeds the threshold of 'one or two short panels' defined as too little content for an accordion.",
+            "applies": false
+          }
+        },
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The accordion is under the heading 'Eligibility Requirements' and contains critical criteria for loan eligibility: ownership structure, revenue thresholds, tax requirements, and industry restrictions. The intro text explicitly states users must 'Review the requirements below to see if your business qualifies.' These are essential details users need to know before applying.",
+            "applies": true
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion contains three panels with distinct, substantive content (ownership, revenue/credit, industry restrictions). This is sufficient content to warrant condensing into an accordion format.",
+            "applies": false
+          }
+        },
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The accordion is under 'Eligibility Requirements' with an intro stating 'Review the requirements below to see if your business qualifies for a loan.' The panels contain specific, critical criteria (ownership structure, revenue thresholds, industry restrictions) that users must read to determine eligibility.",
+            "applies": true
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion has three short panels, each containing one paragraph. The problem definition specifies 'one or two short panels,' and having three distinct sections does not meet the threshold for this specific violation.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-d90647b235",
+      "problems": [
+        "accordion-too-little-content"
+      ],
+      "error": null,
+      "seconds": 9.21,
+      "answers": [
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The accordion contains only one short panel with a single sentence about reporting a stolen card. While this is critical safety information, the problem definition requires that 'most or all of the information on a page' be hidden. With only one FAQ item and no other content visible, it does not clearly show that users will need to see 'most' information in an accordion format.",
+            "applies": false
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion contains only one short panel with a single sentence. The guidance explicitly states: 'If there is not enough content to warrant condensing: Accordions increase cognitive load and interaction cost because users have to make decisions about what headers to click on.' A single question and answer does not justify the extra clicks required by an accordion.",
+            "applies": true
+          }
+        },
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The accordion contains only one short panel with a single sentence. The surrounding context is a FAQ, and the markup does not clearly show that this is information most users must read.",
+            "applies": false
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion contains only one short panel with a single sentence, which is too little content to justify the extra click and interaction cost.",
+            "applies": true
+          }
+        },
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The accordion contains only one short panel answering what to do if a card was stolen. The surrounding context is a FAQ, and the markup does not clearly show that this is information most users must read.",
+            "applies": false
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion contains only one short panel with a single sentence, which is too little content to justify the extra click and interaction cost.",
+            "applies": true
+          }
+        },
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The accordion contains only one short panel answering how to handle a stolen card. The surrounding context is a FAQ, and the markup does not clearly show that this is information most users must read.",
+            "applies": false
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion contains only one short panel with a single sentence. This falls under 'one or two short panels', which adds clicks without saving space.",
+            "applies": true
+          }
+        },
+        {
+          "accordion-hides-critical-content": {
+            "evidence": "The accordion contains only one short panel with a single sentence. It does not clearly show that the user must read this specific piece of information (police contact) to complete a task or meet a requirement, as it is buried in an accordion instead of being visible.",
+            "applies": false
+          },
+          "accordion-too-little-content": {
+            "evidence": "The accordion contains only one short panel with a single sentence. This is too little content to warrant the condensation provided by an accordion, which increases cognitive load without saving space.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-182feb8b31",
+      "problems": [
+        "modal-misused"
+      ],
+      "error": null,
+      "seconds": 11.06,
+      "answers": [
+        {
+          "modal-misused": {
+            "evidence": "The modal displays a success message ('Report submitted') with no actionable options to proceed or make a decision. It should be displayed as an alert at the top of the page instead, per USWDS guidance for success messages.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The button is labeled 'OK,' which is vague and does not lead with a verb. While it follows a common pattern for closing modals, USWDS guidance prefers more informative labels like 'Close' or 'Got it.'",
+            "applies": true
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal displays a success message ('Report submitted') after an action is complete. According to USWDS guidance, success or error messages should appear as alerts at the top of the page where the user is taken next, not inside a modal. Modals for success states are disruptive and should be avoided.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The only button uses 'OK', which is standard and acceptable for closing a simple confirmation dialog. There are no other action buttons requiring clearer verb-led labels.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal content states 'Your report has been successfully submitted' and explains that a confirmation email was sent. This is a page-level success message, which USWDS guidance indicates should appear as an alert at the top of the page rather than in a disruptive modal.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The button label 'OK' is acceptable for a success confirmation where no further action is required from the user.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal displays a success message: 'Report submitted' with the text 'Your report has been successfully submitted.' According to USWDS guidance, page-level success messages should appear as an alert at the top of the page where the user is taken next, rather than using a modal.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The only button present in the footer is labeled 'OK'. While short and acceptable for a simple acknowledgment, it lacks context. However, this is less critical than the misused modal pattern. Given the strictness of the guidance against vague labels like 'Yes' or 'Cancel', 'OK' is borderline but often considered acceptable for success states where no other action is needed.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The content of the modal is a success message: 'Report submitted' and 'Your report has been successfully submitted.' According to USWDS guidance, success messages for form submissions should appear as an alert at the top of the page where the user is taken next, not inside a blocking modal. Using a modal here is disruptive.",
+            "applies": true
+          },
+          "button-label-unclear": {
+            "evidence": "The button is labeled 'OK'. While this is common in UI, USWDS guidance suggests using clear action verbs or descriptive labels. However, for a simple success state with no other options, 'OK' or 'Close' is often acceptable to dismiss the modal without confusion, unlike complex decision modals where specific actions are required. Given the simplicity (only one button), it does not clearly violate the 'unclear' guidance as much as the modal misuse violation.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-77a98a4f15",
+      "problems": [
+        "button-label-unclear"
+      ],
+      "error": null,
+      "seconds": 11.09,
+      "answers": [
+        {
+          "modal-misused": {
+            "evidence": "The modal is a confirmation dialog: heading \u201cConfirm Cancellation,\u201d description asking if the user wants to cancel, and two action buttons. This matches the USWDS confirmation modal pattern for an action that may be irreversible.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The modal asks if the user wants to cancel, but the buttons are labeled \u201cYes\u201d and \u201cCancel.\u201d The guidance states that instead of using \u201cyes\u201d and \u201ccancel,\u201d labels should be clearer, such as \u201cYes, cancel\u201d and \u201cNo, don\u2019t cancel.\u201d",
+            "applies": true
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal is a confirmation dialog for an action that can be undone (cancellation). The content provides two options ('Yes' and 'Cancel') and warns about loss of progress. This fits the USWDS guidance for modals used to force users to complete a task or make a decision outside the main workflow.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The button labels 'Yes' and 'Cancel' are vague. The USWDS guidance explicitly states that buttons should lead with a verb and be more descriptive (e.g., 'Confirm cancellation' instead of 'Yes').",
+            "applies": true
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal is a confirmation dialog for an action ('Cancel') that involves losing unsaved progress. It uses two clear options ('Yes' and 'Cancel'). This fits the USWDS guidance for modals used to confirm user actions or tasks that can't be undone.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The modal asks the user if they want to cancel, but the buttons are labeled 'Yes' and 'Cancel'. The USWDS guidance states: 'the button options should not be \u201cyes\u201d and \u201ccancel\u201d \u2014 instead use something like \u201cYes, cancel\u201d and \u201cNo, don\u2019t cancel.\u201d', which means these labels are unclear/vague.",
+            "applies": true
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal is a confirmation dialog with two distinct actions (Yes/Cancel) to prevent an irreversible action. It fits the USWDS guidance for modals used to confirm user actions that cannot be undone.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The modal asks \"Do you want to cancel your application?\" but uses the labels \"Yes\" and \"Cancel.\" USWDS guidance requires leading with a verb and avoiding ambiguity; these should be \"Yes, cancel\" and \"No, don't cancel.\"",
+            "applies": true
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal asks 'Do you want to cancel your application?' with two options: 'Yes' and 'Cancel.' This matches the USWDS confirmation pattern for forcing a decision on an action that may be irreversible.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The heading states 'Confirm Cancellation' and the question is 'Do you want to cancel your application?'. The buttons are labeled 'Yes' and 'Cancel.' According to USWDS guidance, these labels should lead with a verb and be more specific. Instead of 'Yes', it should say 'Yes, cancel'. Instead of 'Cancel', it should say 'No, don't cancel'.",
+            "applies": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-4c11fd9e1d",
+      "problems": [],
+      "error": null,
+      "seconds": 9.35,
+      "answers": [
+        {
+          "modal-misused": {
+            "evidence": "The modal is used to confirm a user action (submitting the application) before they proceed. It offers two distinct choices ('Return to application' and 'Submit application') and matches the confirmation pattern for actions that cannot be undone.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The button labels 'Return to application' and 'Submit application' are clear, verb-led, and accurately describe the action. They do not violate USWDS guidance.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal is a confirmation dialog: heading \u201cConfirm application submission,\u201d description explains the irreversible action, and offers two options to proceed (Submit) or abort (Return). This matches the USWDS guidance for modals used to confirm user actions that cannot be undone.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The button labeled \u201cReturn to application\u201d leads with a verb and clearly explains the action of navigating back to the form. The primary button \u201cSubmit application\u201d also clearly states what happens when selected. Both labels are meaningful and avoid ambiguity.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal confirms the submission of a grant application, explaining that data cannot be edited or documents uploaded after submission. This fits the USWDS guidance for using modals to confirm user actions that cannot be undone.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The buttons use clear, verb-led labels: \u201cReturn to application\u201d and \u201cSubmit application.\u201d These align with USWDS guidance to lead with a verb and provide meaningful action descriptions.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal is a confirmation dialog with two clear options (submit and return) for an action that cannot be undone. It fits the USWDS guidance for using modals to confirm user actions outside the main workflow.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "Both buttons use clear, verb-led labels: \u201cReturn to application\u201d and \u201cSubmit application.\u201d These clearly explain the action without ambiguity.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal uses a confirmation pattern (heading 'Confirm application submission', description about irreversibility) for a user action that is not irreversible or critical. The guidance states modals should be used to force users to complete a task requiring full attention, but simpler actions like submitting a form should typically be handled by the native submit button without a modal gate.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The buttons 'Return to application' and 'Submit application' are clear, verb-led labels that explain the action. They do not violate the guidance for vague or non-action-oriented labels.",
+            "applies": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp-24d80d99f9",
+      "problems": [],
+      "error": null,
+      "seconds": 11.26,
+      "answers": [
+        {
+          "modal-misused": {
+            "evidence": "The modal is a confirmation dialog: heading 'Confirm your application draft,' description explains unsaved changes will be lost, and buttons offer two distinct choices ('Save draft and continue' vs. 'Discard changes'). This fits the USWDS confirmation pattern for an action that cannot be undone.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The button labels 'Save draft and continue' and 'Discard changes' are clear, verb-led actions that explain what will happen. They do not suffer from vague or ambiguous labeling like 'Yes' or 'Cancel' found in other examples.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal is used to confirm a user's decision regarding unsaved changes with two distinct options: 'Save draft and continue' and 'Discard changes.' This fits the USWDS guidance for confirmation modals used to force users to make a decision outside of the main workflow.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The buttons use clear, action-led labels: 'Save draft and continue' (verb first) and 'Discard changes.' The heading 'Confirm your application draft' clearly states the context. There are no vague or missing verb labels.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal presents unsaved changes and warns that progress will be lost if the user leaves. The buttons allow the user to 'Save draft and continue' or 'Discard changes.' This fits the USWDS guidance for a confirmation modal: it forces attention, offers more than one option (save vs. discard), and is triggered by a user action before proceeding.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The buttons are labeled 'Save draft and continue' and 'Discard changes.' These labels clearly explain the action that will happen when selected. They do not start with vague verbs like 'Click here' or 'Yes', nor are they ambiguous.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal is used to confirm user actions: it alerts the user about unsaved changes and offers two distinct options ('Save draft and continue' vs 'Discard changes'). This fits the USWDS guidance for confirmation modals that require full attention outside the main workflow.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The buttons use clear, verb-led labels: 'Save draft and continue' and 'Discard changes'. These clearly explain what will happen when selected.",
+            "applies": false
+          }
+        },
+        {
+          "modal-misused": {
+            "evidence": "The modal serves as a confirmation dialog for an action ('Save draft and continue' vs 'Discard changes'). The content warns about unsaved changes being lost if the user leaves, which is typical for a confirmation modal rather than a success/error or multi-step process. It fits the 'Confirmation' use case where the user must make a decision before proceeding.",
+            "applies": false
+          },
+          "button-label-unclear": {
+            "evidence": "The buttons are labeled with clear verbs and meaningful actions: 'Save draft and continue' and 'Discard changes'. These labels clearly explain what will happen when selected, avoiding ambiguity. The guidance suggests using verbs like 'Yes'/'No' only when they are part of a specific Yes/No question pattern (e.g., 'Yes, cancel'), but here the buttons describe distinct outcomes.",
+            "applies": false
+          }
+        }
+      ]
+    }
+  ]
+}
