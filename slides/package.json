@@ -1,0 +1,11 @@
+{
+  "name": "uswds-compliance-reviewer-slides",
+  "private": true,
+  "description": "Presentation slides (reveal.js)",
+  "scripts": {
+    "start": "npx --yes http-server -p 8000 -c-1 -o ."
+  },
+  "dependencies": {
+    "reveal.js": "^6.0.2"
+  }
+}

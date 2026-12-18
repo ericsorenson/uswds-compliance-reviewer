@@ -62,6 +62,7 @@ step, including Firefox: [Deployment](docs/DEPLOYMENT.md).
 | [Deployment](docs/DEPLOYMENT.md) | Running it locally; reproducing the evaluation and the LoRA |
 | [Evaluation](docs/EVALUATION.md) | How the test set was made, metrics, all results, limitations |
 | [Extension README](extension/README.md) | The rules, development and tests |
+| [Demo script](docs/DEMO.md) | The 15-minute presentation: talk, demo steps, likely questions |
 | [Decisions](docs/DECISIONS.md) | Every design decision with its options, evidence and who decided |
 | [Tasks](docs/TASKS.md) | The project's task list |
 
@@ -75,6 +76,7 @@ step, including Firefox: [Deployment](docs/DEPLOYMENT.md).
 | [`eval/baselines/`](eval/baselines/) | Every scored result as JSON |
 | [`eval/guidance/`](eval/guidance/) | USWDS guidance passages, the checks, worked examples, the exported prompts |
 | [`scripts/`](scripts/) | `try-local-server.sh` |
+| [`slides/`](slides/) | The presentation (reveal.js): `npm install && npm start` |
 | [`docs/`](docs/) | The documents above |
 
 USWDS guidance text comes from the public-domain [uswds-site](https://github.com/uswds/uswds-site) repository.

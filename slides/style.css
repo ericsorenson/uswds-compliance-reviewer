@@ -1,0 +1,184 @@
+/* Plain, high-contrast styling on top of reveal.js's white theme, readable from the back of a room. */
+:root {
+  --r-main-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r-heading-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r-main-font-size: 30px;
+  --r-heading-text-transform: none;
+  --r-heading-font-weight: 700;
+  --r-main-color: #1b1b1b;
+  --r-heading-color: #1b1b1b;
+  --r-link-color: #005ea2;
+  --accent: #005ea2;
+  --accent-bg: #e7f2fb;
+  --muted: #565c65;
+  --line: #dfe1e2;
+  --win-bg: #ecf3ec;
+  --win: #00a91c;
+}
+
+.reveal h2 {
+  font-size: 1.6em;
+  margin-bottom: 0.6em;
+}
+.reveal h3 {
+  font-size: 0.9em;
+  margin: 0 0 0.3em;
+}
+.reveal section {
+  text-align: left;
+}
+.reveal .small {
+  font-size: 0.7em;
+  color: var(--muted);
+}
+.reveal ul.small {
+  color: var(--r-main-color);
+}
+.reveal .footnote {
+  font-size: 0.68em;
+  color: var(--muted);
+  margin-top: 1em;
+}
+
+/* Title */
+.reveal .title-slide h1 {
+  font-size: 2.2em;
+  color: var(--accent);
+}
+.reveal .lead {
+  font-size: 1.05em;
+}
+.reveal .byline {
+  margin-top: 1.5em;
+  color: var(--muted);
+}
+.reveal .disclaimer {
+  font-size: 0.55em;
+  color: var(--muted);
+  margin-top: 2em;
+}
+
+/* Two columns of cards */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8em;
+}
+.card {
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6em 0.8em;
+}
+.card.accent,
+.step.accent {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.reveal .card ul {
+  margin: 0.3em 0 0 1em;
+  font-size: 0.85em;
+}
+
+/* Left-to-right flow */
+.flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4em;
+}
+.step {
+  flex: 1;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 0.5em 0.6em;
+}
+.reveal .step p {
+  margin: 0.3em 0;
+  font-size: 0.8em;
+}
+.reveal .step ul {
+  margin: 0.3em 0 0 1em;
+}
+.step .tag {
+  display: inline-block;
+  font-size: 0.6em;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.arrow {
+  align-self: center;
+  font-size: 1.2em;
+  color: var(--muted);
+}
+.reveal .big-number {
+  font-size: 1em;
+  margin-top: 1em;
+}
+
+/* Tables */
+.reveal table {
+  width: 100%;
+  font-size: 0.75em;
+  border-collapse: collapse;
+}
+.reveal table th,
+.reveal table td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.4em 0.5em;
+}
+.reveal table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+.reveal table tr.win td {
+  background: var(--win-bg);
+  font-weight: 700;
+}
+.pill {
+  display: inline-block;
+  font-size: 0.65em;
+  font-weight: 700;
+  color: #fff;
+  background: var(--win);
+  border-radius: 999px;
+  padding: 0.1em 0.6em;
+  vertical-align: middle;
+}
+
+/* Bars, scaled to 46 problems */
+.bars {
+  display: grid;
+  gap: 0.5em;
+  margin-top: 0.6em;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 11.5em 1fr 5.5em;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.8em;
+}
+.bar {
+  height: 1.1em;
+  width: calc(var(--v) / 46 * 100%);
+  background: #a9aeb1;
+  border-radius: 4px;
+}
+.bar-row.win .bar {
+  background: var(--win);
+}
+.bar-row.win {
+  font-weight: 700;
+}
+
+.reveal .todo {
+  background: #fff3c2;
+  padding: 0 0.2em;
+}
+.reveal .cta {
+  text-align: right;
+  font-size: 1.1em;
+  font-weight: 700;
+  color: var(--accent);
+}

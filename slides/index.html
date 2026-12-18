@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>USWDS Compliance Reviewer</title>
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/reset.css" />
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/white.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- 1. Title -->
+        <section class="title-slide">
+          <h1>USWDS Compliance Reviewer</h1>
+          <p class="lead">Checking how design-system components are <em>used</em>, with rules and a small local model</p>
+          <p class="byline">Eric Sorenson · Final project · December 2026</p>
+          <p class="disclaimer">Independent student project. Not affiliated with or endorsed by GSA or the USWDS team.</p>
+          <aside class="notes">Introduce yourself and the project in one sentence.</aside>
+        </section>
+
+        <!-- 2. The gap -->
+        <section>
+          <h2>The gap</h2>
+          <div class="columns">
+            <div class="card">
+              <h3>Accessibility checkers see</h3>
+              <p class="small">axe, WAVE, Lighthouse: what the markup proves</p>
+              <ul>
+                <li>A form field with no label</li>
+                <li>Missing alt text</li>
+                <li>Low color contrast</li>
+              </ul>
+            </div>
+            <div class="card accent">
+              <h3>They can't see</h3>
+              <p class="small">How a USWDS component is used</p>
+              <ul>
+                <li>A success message in a red <strong>error</strong> alert</li>
+                <li>A <strong>button</strong> that goes to another page</li>
+                <li>An <strong>accordion</strong> hiding the deadline everyone needs</li>
+              </ul>
+            </div>
+          </div>
+          <p class="footnote">USWDS tests its components in isolation. Checking how they're used on a real page is left to each team.</p>
+          <aside class="notes">
+            Federal websites are built with the U.S. Web Design System: shared components like alerts, buttons and
+            accordions, with guidance on how to use each one. Accessibility checkers are good at what the markup
+            proves, but they don't know USWDS. That's the gap this project fills.
+          </aside>
+        </section>
+
+        <!-- 3. How it works -->
+        <section>
+          <h2>One button, two steps</h2>
+          <div class="flow">
+            <div class="step">
+              <span class="tag">1 · Rules</span>
+              <p><strong>14 USWDS rules + 4 axe rules</strong></p>
+              <p class="small">Class typos, removed classes, an accordion button that isn't a button. Instant and certain.</p>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step accent">
+              <span class="tag">2 · AI review</span>
+              <p><strong>Each button, link, alert, card, accordion and modal</strong></p>
+              <ul class="small">
+                <li>its checks + the USWDS guidance they cite</li>
+                <li>18 worked examples</li>
+                <li>a JSON schema: evidence, then yes or no, per check</li>
+              </ul>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step">
+              <span class="tag">One list</span>
+              <p><strong>Side panel</strong></p>
+              <p class="small">Click a finding to outline its element on the page.</p>
+            </div>
+          </div>
+          <p class="footnote">
+            Model: <strong>Qwen3.5 4B</strong> in Ollama, behind a local FastAPI endpoint. Page code never leaves the
+            computer. Gemini Nano in Chrome can run the same prompt.
+          </p>
+          <aside class="notes">
+            Rules first: instant, certain. Then the AI review. The model is small on purpose and runs locally. It gets
+            the checks for that component type with their guidance (the retrieval step), 18 worked examples, and a JSON
+            schema that forces one answer per check. A local FastAPI service wraps it as an endpoint the extension calls.
+          </aside>
+        </section>
+
+        <!-- 4. The test set -->
+        <section>
+          <h2>A test set with known answers</h2>
+          <div class="flow">
+            <div class="step">
+              <span class="tag">Spec</span>
+              <p class="small">component + government-service scenario + one problem to plant (or none)</p>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step">
+              <span class="tag">Teacher</span>
+              <p class="small"><strong>Gemma 4 31B</strong> writes the markup, page title and heading</p>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step accent">
+              <span class="tag">Judge</span>
+              <p class="small"><strong>Qwen3.8 27B</strong>, not told the answer, must find exactly the planted problem, or the example is dropped</p>
+            </div>
+          </div>
+          <p class="big-number"><strong>78</strong> test components: <strong>46</strong> with a planted problem, <strong>32</strong> clean</p>
+          <p class="footnote">Split by scenario, locked before scoring. Real pages almost never contain the mistakes worth testing.</p>
+          <aside class="notes">
+            Real pages almost never contain the mistakes worth testing, so I generated the test set. A teacher model
+            wrote each component with one known problem, or none. A separate judge, which doesn't know the planted
+            problem, had to find exactly it, or the example was thrown out.
+          </aside>
+        </section>
+
+        <!-- 5. Results -->
+        <section>
+          <h2>Results on the test set</h2>
+          <table>
+            <thead>
+              <tr><th>Reviewer</th><th>Problems found</th><th>Clean left alone</th><th>Per component</th></tr>
+            </thead>
+            <tbody>
+              <tr class="win"><td>Qwen3.5 4B + guidance + examples <span class="pill">shipped</span></td><td>45/46</td><td>30/32</td><td>2.0 s</td></tr>
+              <tr><td>Gemini Nano, same prompt</td><td>43/46</td><td>21/32</td><td>2.7 s</td></tr>
+              <tr><td>Qwen3.5 4B, guidance only</td><td>39/46</td><td>23/32</td><td>2.4 s</td></tr>
+            </tbody>
+          </table>
+          <p class="footnote">Worked examples cut false alarms most: 23 → 30 of 32 clean components left alone.</p>
+          <aside class="notes">
+            On 78 test components, the shipped setup found 45 of 46 planted problems and left 30 of 32 clean components
+            alone, at about 2 seconds each. Nano finds almost as many but raises far more false alarms.
+          </aside>
+        </section>
+
+        <!-- 6. LoRA vs prompting -->
+        <section>
+          <h2>Fine-tuning vs. worked examples</h2>
+          <p class="small">Qwen3 4B, problems found out of 46 (LoRA: rank 16, MLX, the training split)</p>
+          <div class="bars" role="img" aria-label="LoRA 30 of 46, untrained 31 of 46, untrained with worked examples 43 of 46">
+            <div class="bar-row"><span class="label">LoRA fine-tune</span><span class="bar" style="--v: 30"></span><span class="value">30 · 2.4 s</span></div>
+            <div class="bar-row"><span class="label">Untrained</span><span class="bar" style="--v: 31"></span><span class="value">31 · 8.6 s</span></div>
+            <div class="bar-row win"><span class="label">Untrained + examples</span><span class="bar" style="--v: 43"></span><span class="value">43 · 4.8 s</span></div>
+          </div>
+          <p class="footnote">The LoRA made the model <strong>faster, not more accurate</strong>. Examples in the prompt won, with no training to maintain.</p>
+          <aside class="notes">
+            I also fine-tuned a LoRA on the training split, on Qwen 3 4B with MLX. Qwen3.5 ran out of memory in training,
+            so this comparison uses Qwen 3. The LoRA was faster but no more accurate than the untrained model. The same
+            model with worked examples found 43.
+          </aside>
+        </section>
+
+        <!-- 7. Sampling -->
+        <section>
+          <h2>Sampling method</h2>
+          <table>
+            <thead>
+              <tr><th>Decoding</th><th>Found</th><th>Clean left alone</th><th>Per component</th></tr>
+            </thead>
+            <tbody>
+              <tr class="win"><td>Greedy + JSON schema <span class="pill">chosen</span></td><td>45/46</td><td>30/32</td><td>2.0 s</td></tr>
+              <tr><td>Temperature 0.7 + schema</td><td>43/46</td><td>28/32</td><td>2.3 s</td></tr>
+              <tr><td>Temperature 0.7, 5-vote majority</td><td>43/46</td><td>30/32</td><td>10.5 s</td></tr>
+              <tr><td>Greedy, no schema</td><td>45/46</td><td>30/32</td><td>2.0 s</td></tr>
+            </tbody>
+          </table>
+          <p class="footnote">One right answer per check: randomness only added mistakes, and voting took five times as long.</p>
+          <aside class="notes">
+            For sampling, I compared greedy decoding, temperature 0.7, and five-vote majority. Greedy with the schema was
+            best. The schema didn't change accuracy for this model, but it guarantees a parseable answer.
+          </aside>
+        </section>
+
+        <!-- 8. Limits and next -->
+        <section>
+          <h2>Limits and next steps</h2>
+          <div class="columns">
+            <div class="card">
+              <h3>Limits</h3>
+              <ul>
+                <li>Scores assume the judge's labels. Spot-check: <span class="todo">[result]</span></li>
+                <li>Gemini Nano raises too many false alarms to recommend (21/32)</li>
+                <li>Button text is the weak spot</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Next</h3>
+              <ul>
+                <li>Hand-labeled real government pages</li>
+                <li>Split the button-text check in two</li>
+                <li>LoRA on planted-only labels</li>
+              </ul>
+            </div>
+          </div>
+          <p class="footnote">Docs: model card, inference pipeline and sampling, API, deployment, evaluation, decisions.</p>
+          <p class="cta">Demo →</p>
+          <aside class="notes">
+            Say the spot-check result. Everything is documented in the repository. Then switch to the browser.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="node_modules/reveal.js/dist/reveal.js"></script>
+    <script src="node_modules/reveal.js/dist/plugin/notes.js"></script>
+    <script>
+      Reveal.initialize({ hash: true, transition: 'fade', plugins: [RevealNotes] });
+    </script>
+  </body>
+</html>
