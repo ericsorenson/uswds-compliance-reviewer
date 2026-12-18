@@ -183,6 +183,9 @@ Short answers. Point to the doc for detail.
 - **Why Gemini Nano at all, if it's worse?** It needs nothing installed, so anyone with recent Chrome can use it. It's
   only worse on modals and accordions; on the other four components it matched the server exactly, so that's all it
   reviews (D30). The server is the default when it's running.
+- **Why no comparison with a frontier model like Claude?** At 45 of 46 found and 30 of 32 clean left alone, a
+  frontier model could only tie or win by a couple of examples. The open question was whether the remaining errors
+  are label mistakes, and I checked the labels by hand instead (D31).
 - **Why not more data or a bigger LoRA?** Time. The comparison answered the question that mattered: whether
   fine-tuning beat prompting for this task. It didn't.
 - **What would you do with another month?** Test on real government pages with hand labels, split the button-text

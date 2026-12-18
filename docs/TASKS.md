@@ -77,8 +77,8 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
   - Dec 18: script in `docs/DEMO.md` and slides in `slides/` (axe on the demo test page, not a real site). Still
     to do: the spot-check result and a recorded rehearsal.
 - [x] Decide: drop the axe-core slice (show axe separately in the demo) *(D29, Dec 18)*
-- [ ] *If time allows:* Claude on Bedrock as the frontier baseline, same prompt and schema (D15, promised but not
-  run; Innovation: "where the field currently sits") `eval`
+- [~] Claude on Bedrock as the frontier baseline, same prompt and schema *(dropped, D31: the local model leaves
+  little room above it, and the spot-check checks the labels; revisit if the spot-check finds many bad labels)*
 - [ ] *If time allows:* split `button-label-unclear` into `button-label-no-verb` (noun-phrase plant) and
   `button-label-vague` (vague or 10+ word plants) `eval` `extension`
   - **Why:** Nano flagged "Renew your permit" as not leading with a verb (owner's screenshot, Dec 18). On test,
@@ -139,7 +139,7 @@ system. Items marked *(replaced by D24)* are kept for the record; the rest still
   - The generator plants one problem per example; rule-catchable problems are left to the extension's rules.
 - [~] Run them through axe-core, the extension's rules, 1–2 candidate ~3B base models (from models WebLLM supports), and Claude on Bedrock *(replaced by D24)*
   - Feasibility runs with Ollama models informed the base model (D8); Qwen3.5 4B was then chosen on the D24 eval.
-    Claude on Bedrock wasn't run; it's an optional Finish line item.
+    Claude on Bedrock wasn't run (D31).
 - **Done when:** a base model is picked and the go / switch-to-fallback decision is made
 
 ### Data pipeline `data`
@@ -157,7 +157,7 @@ system. Items marked *(replaced by D24)* are kept for the record; the rest still
     The rules are scored separately ([Evaluation](EVALUATION.md#rule-checks)).
 - [x] Baseline results: axe-core, the extension's rules, the base model, Claude on Bedrock
   - Done: untrained Qwen3 4B, Qwen3.5 4B with guidance only, Gemini Nano, the rules; axe is shown in the demo
-    (D29). Not done: Claude on Bedrock (optional Finish line item).
+    (D29). Not done: Claude on Bedrock (dropped, D31).
 - [~] **Lock the eval set** *(replaced by D24)*
   - The test split is fixed by scenario in `component_generate.py` (seeded); judged test examples are the locked set.
 - **Done when:** the baseline rows of the results table are filled in

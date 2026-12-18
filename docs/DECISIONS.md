@@ -33,7 +33,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D12 | Survey crawl: homepage + 2 linked pages | Decided | Constraint | Model functionality (evaluation) |
 | D13 | Judge every site against USWDS 3; outdated classes are their own issue | Decided | Measured | Evaluation, product |
 | D14 | Code checks what code can; the LLM makes judgment calls only | Decided | Measured, reasoning | Innovation, model functionality |
-| D15 | Claude on Bedrock is a baseline, run through the eval harness | Decided | Reasoning | Innovation |
+| D15 | Claude on Bedrock is a baseline, run through the eval harness | Replaced by D31 | Reasoning | Innovation |
 | D16 | Issues are grounded in the official USWDS guidance, pinned to one commit | Decided | Measured | Evaluation, documentation |
 | D17 | 17 judgment issues: the 8 existing plus 9 new; 10 low-priority dropped | Decided | Measured (guidance citations) | Model functionality, evaluation |
 | D18 | Finish all 13 rule-catchable issues before the first judgment slice | Decided, done | Measured | Model functionality, environment |
@@ -49,6 +49,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D28 | Side panel instead of a popup; one "Check this page" runs the rules and the AI review together | Decided | Owner trial of the extension | Demo, innovation |
 | D29 | Drop slice 2 (the full axe-core run in the extension); keep the four mapped axe rules | Decided | Reasoning, deadline | Innovation, demo |
 | D30 | Gemini Nano reviews only buttons, links, cards and alerts; modals and accordions need the reviewer server | Decided | Nano vs. Qwen analysis (NANO_GAP.md) | Model functionality, demo |
+| D31 | No Claude-on-Bedrock baseline; the owner's spot-check checks the labels instead | Decided | Test results, deadline | Innovation, model functionality |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -362,6 +363,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
     schema the other models get, can't be re-run identically, and doesn't produce latency or cost numbers.
 - **Decision:** Option 3. The development session can still be used to prototype prompts and draft the
   judgment issue list (with the student reviewing), but its output is never scored as the baseline.
+- **Update (Dec 18):** never run; replaced by D31.
 
 ### D16. Issues are grounded in the official USWDS guidance, pinned to one commit
 *Dec 11 · Joint (the student proposed using a USWDS source; using the website repository rather than an MCP server was recommended → accepted)*
@@ -981,6 +983,29 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   Firefox (one new: a stand-in Gemini Nano reviews the button and reports the modal and accordion it left out).
 - **Would change our mind:** a larger dev set for modals and accordions on which a Nano fix (greedy sampling,
   more clean worked examples) leaves clean ones alone (NANO_GAP.md, opportunities 2, 3 and 6).
+
+### D31. No Claude-on-Bedrock baseline
+*Dec 18 · Owner (recommendation from Claude Code)*
+
+- **Question:** D15 planned to run Claude on Bedrock through the same harness, prompt and schema as a frontier
+  baseline. It was never run. Is it still worth doing before the deadline?
+- **Evidence:**
+  - The shipped reviewer (Qwen3.5 4B with worked examples) found 45 of 46 planted problems and left 30 of 32
+    clean examples alone on test. A frontier model could at best tie or win by one to three examples, which
+    wouldn't change any conclusion.
+  - Its other use was a second opinion on the remaining errors, which might be label mistakes rather than model
+    mistakes. The owner's blind spot-check of the judge answers that directly.
+  - The innovation case already rests on other comparisons: what axe can't catch, rules vs. AI, worked examples
+    vs. LoRA vs. guidance alone, local vs. Gemini Nano (NANO_GAP.md), and the sampling experiment (D27).
+  - Cost: about half a day, an AWS sign-in and model charges, three days before the deadline, competing with
+    the spot-check and the rehearsal.
+- **Options:**
+  1. run it as D15 planned;
+  2. drop it, and say openly that the test set leaves little room above the local model.
+- **Decision:** Option 2. Reported as a limit in the demo Q&A. The Bedrock client from the feasibility harness
+  (`eval/src/uswds_eval/llm.py`) stays, so the run remains a small job.
+- **Would change our mind:** the spot-check finding many questionable judge labels. A frontier model's view of
+  the disputed examples would then help separate label errors from model errors.
 
 ---
 
