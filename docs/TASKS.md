@@ -75,10 +75,10 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
   evaluation results; README entry point (Technical documentation) `docs`
   - Dec 18: `docs/ARCHITECTURE.md`, `MODEL.md`, `INFERENCE.md` (with sampling), `API.md`, `DEPLOYMENT.md`,
     `EVALUATION.md`; README rewritten as the entry point; extension README updated for the side panel.
-  - Update the scores once the owner's spot-check of the judge is done.
+  - Dec 18: spot-check results added to `EVALUATION.md`.
 - [ ] Demo: script (axe next to the extension on a real page, Nano vs. API), rehearsal (recorded, as the fallback) `docs`
-  - Dec 18: script in `docs/DEMO.md` and slides in `slides/` (axe on the demo test page, not a real site). Still
-    to do: the spot-check result and a recorded rehearsal.
+  - Dec 18: script in `docs/DEMO.md` and slides in `slides/` (axe on the demo test page, not a real site); the
+    spot-check result is in the talk and slides. Still to do: a recorded rehearsal.
 - [x] Decide: drop the axe-core slice (show axe separately in the demo) *(D29, Dec 18)*
 - [~] Claude on Bedrock as the frontier baseline, same prompt and schema *(dropped, D31: the local model leaves
   little room above it, and the spot-check checks the labels; revisit if the spot-check finds many bad labels)*
