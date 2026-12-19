@@ -1,9 +1,9 @@
 # USWDS Compliance Reviewer – browser extension
 
 Checks the current page for incorrect use of [USWDS](https://designsystem.digital.gov/) components, outlines the
-problem elements, and lists each finding with what to do. Runs in Chrome and Firefox from one codebase using
-[WXT](https://wxt.dev/). The project overview, results and full documentation are in the
-[repository README](../README.md).
+problem elements, and lists each finding with what to do. Runs in Chrome, built with [WXT](https://wxt.dev/).
+Firefox support was removed for now to keep the project simple (D32). The project overview, results and full
+documentation are in the [repository README](../README.md).
 
 ## How it works
 
@@ -77,25 +77,22 @@ uses as the extension and toolbar icons.
 ```sh
 npm install
 npm run dev            # Chrome, with live reload (opens a browser with the extension loaded)
-npm run dev:firefox    # Firefox, with live reload
 npm run test-page      # serves a page of correct and broken components at http://localhost:8080/test-pages/
 ```
 
 ### Loading a build by hand
 
 ```sh
-npm run build:all      # writes .output/chrome-mv3 and .output/firefox-mv3
+npm run build          # writes .output/chrome-mv3
 ```
 
 - **Chrome:** `chrome://extensions` → turn on Developer mode → **Load unpacked** → choose `.output/chrome-mv3`.
-- **Firefox (140+):** `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → choose
-  `.output/firefox-mv3/manifest.json`. It is removed when Firefox quits.
 
 ## Tests
 
 ```sh
 npm test               # unit tests: rules and AI helpers (Vitest + happy-dom)
-npm run test:e2e       # builds, then tests the content script and side panel in Chromium and Firefox (Playwright)
+npm run test:e2e       # builds, then tests the content script and side panel in Chromium (Playwright)
 npm run typecheck
 npm run lint           # Biome: lint + formatting check (npm run lint:fix to apply fixes)
 npm run check          # typecheck + lint + unit tests

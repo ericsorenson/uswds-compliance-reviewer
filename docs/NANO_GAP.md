@@ -118,7 +118,7 @@ the free fix, then the data fix.
 
 ## Beyond Nano: cloud models with the user's own account or key
 
-Another route to zero-install accuracy, on every component and in every browser (Firefox has no built-in model),
+Another route to zero-install accuracy, on every component and in any browser (Firefox, if support returns, has no built-in model),
 is a cloud model paid for by the user. Checked Dec 18; not planned before the deadline.
 
 | Option | How it would work | Who pays | Allowed |

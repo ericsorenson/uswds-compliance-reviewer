@@ -51,7 +51,7 @@ to each team. That's the gap this project fills."
 
 ### What I built (0:45–1:30)
 
-"It's a Chrome and Firefox extension. One button checks the page in two steps. First, 14 USWDS rules and 4
+"It's a Chrome extension. One button checks the page in two steps. First, 14 USWDS rules and 4
 accessibility rules find problems the markup proves: a typo in a class name, a class removed in an older version, an
 accordion button that isn't a button. Those are instant and certain. Second, an AI review reads each button, link,
 alert, card, accordion and modal next to the USWDS guidance for it, and answers judgment questions. Both kinds of

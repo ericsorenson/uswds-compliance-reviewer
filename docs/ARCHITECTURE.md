@@ -16,7 +16,7 @@ that gap.
 ## System overview
 
 ```
-┌──────────────────────── Browser (Chrome or Firefox) ─────────────────────────┐
+┌─────────────────────────────────── Chrome ───────────────────────────────────┐
 │                                                                              │
 │  Side panel  ── "Check this page" ──▶  Content script (injected on click)    │
 │    │   ▲                                 ├─ Rule checks + 4 axe-core rules   │
@@ -79,7 +79,7 @@ harness (`uv run rag-export` writes `eval/guidance/rag-prompts.json`; the extens
   (`chrome-extension://`, `moz-extension://`). Markup goes from the browser to a process on the same computer.
 - **No credentials** are stored in the extension, and no cloud service is called. D26 explains why the model
   isn't hosted in the cloud.
-- The Firefox manifest declares no data collection (`data_collection_permissions: none`).
+- Chrome only for now; Firefox support was removed to keep the project simple (D32).
 
 ## Design decisions
 

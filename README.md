@@ -2,7 +2,7 @@
 
 > Independent student project. Not affiliated with or endorsed by GSA or the U.S. Web Design System (USWDS) team.
 
-A Chrome and Firefox extension that checks whether a page uses [USWDS](https://designsystem.digital.gov/)
+A Chrome extension that checks whether a page uses [USWDS](https://designsystem.digital.gov/)
 components the way the design system's guidance says to, combining deterministic rules with a small language
 model that reads each component alongside its guidance.
 
@@ -49,7 +49,7 @@ scripts/try-local-server.sh      # starts Ollama + the reviewer API, builds the 
 
 Then load `extension/.output/chrome-mv3` in `chrome://extensions` (Developer mode → **Load unpacked**), open
 `http://127.0.0.1:8080/test-pages/ai-components.html`, click the toolbar icon and click **Check this page**. Step by
-step, including Firefox: [Deployment](docs/DEPLOYMENT.md).
+step: [Deployment](docs/DEPLOYMENT.md).
 
 ## Documentation
 

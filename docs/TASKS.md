@@ -6,7 +6,7 @@ Check items off as they're done, and add notes under each task.
 **Due:** Dec 21, 2026
 
 **Approach (decided Dec 9):** build in small vertical slices, each one working end to end before the next starts.
-The extension comes first, without AI, and runs in Chrome and Firefox (Safari dropped Dec 9). Model work follows. The model,
+The extension comes first, without AI, and runs in Chrome and Firefox (Safari dropped Dec 9; Firefox dropped Dec 18, D32). Model work follows. The model,
 its evaluation and the sampling experiment are worth 40+ of the 100 rubric points, so keep extension slices short.
 
 Labels: `data` `model` `eval` `infra` `extension` `docs` `stretch` `blocker`
@@ -65,7 +65,8 @@ Checked against the rubric on Dec 18. Order matters: each item feeds the docs an
   stops what it started on Ctrl-C `infra`
 - [x] Extension in a side panel; one "Check this page" for rules and AI with combined results; clicking a finding
   outlines its element (D28) `extension`
-- [ ] Owner checks the side panel in Firefox, and the "click the icon on this tab" message after switching tabs
+- [~] Owner checks the side panel in Firefox *(dropped with Firefox, D32)*
+- [ ] Owner checks the "click the icon on this tab" message after switching tabs (can be done during the rehearsal)
 - [x] Owner spot-check of the judge, about 60 test examples (Model functionality: "thoughtful evaluation") `eval`
   - Dec 18: owner agreed with 44 of 53 scored labels (83%), under D24's 1-in-5 limit. Against the owner's
     answers, Qwen3.5 found 22/22 and left 21/28 alone. D31's condition (many bad labels) isn't met.

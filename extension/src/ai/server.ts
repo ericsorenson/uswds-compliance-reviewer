@@ -1,6 +1,6 @@
 /** The local reviewer API (D26): the same checks, prompt and worked examples as Gemini Nano gets, served by
- * `uv run reviewer-api` on this computer with a stronger local model. Works in Chrome and Firefox; page markup
- * goes to 127.0.0.1 only. No manifest permission: the server allows extension origins through CORS. */
+ * `uv run reviewer-api` on this computer with a stronger local model. Page markup goes to
+ * 127.0.0.1 only. No manifest permission: the server allows extension origins through CORS. */
 
 import { type AiFinding, aiFinding, type CheckProgress, type CheckResult } from './component-check';
 import type { ComponentContext } from './components';

@@ -21,7 +21,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 |---|---|---|---|---|
 | D1 | Build a USWDS compliance reviewer | Decided | Reasoning, constraint | Innovation |
 | D2 | Deliver it as a browser extension | Decided | Reasoning | Demo, innovation |
-| D3 | Chrome and Firefox only | Decided (reversed Safari) | Prototype | Environment |
+| D3 | Chrome and Firefox only | Replaced by D32 (Chrome only) | Prototype | Environment |
 | D4 | WXT as the extension framework | Decided | Prototype | Environment |
 | D5 | Rules first, AI second | Decided | Reasoning, measured | Model functionality, innovation |
 | D6 | Biome for lint and formatting | Decided | Reasoning | Documentation (code quality) |
@@ -50,6 +50,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D29 | Drop slice 2 (the full axe-core run in the extension); keep the four mapped axe rules | Decided | Reasoning, deadline | Innovation, demo |
 | D30 | Gemini Nano reviews only buttons, links, cards and alerts; modals and accordions need the reviewer server | Decided | Nano vs. Qwen analysis (NANO_GAP.md) | Model functionality, demo |
 | D31 | No Claude-on-Bedrock baseline; the owner's spot-check checks the labels instead | Decided | Test results, deadline | Innovation, model functionality |
+| D32 | Chrome only for now; Firefox support removed | Decided | Simplicity, deadline | Environment, demo |
 | O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
 | O5 | Where training runs | **Open** | — | Model functionality |
@@ -1006,6 +1007,24 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   (`eval/src/uswds_eval/llm.py`) stays, so the run remains a small job.
 - **Would change our mind:** the spot-check finding many questionable judge labels. A frontier model's view of
   the disputed examples would then help separate label errors from model errors.
+
+### D32. Chrome only for now; Firefox support removed
+*Dec 18 · Owner*
+
+- **Question:** D3 kept Chrome and Firefox. With three days left, is Firefox worth the extra builds, tests, docs and
+  manual checks?
+- **Evidence:**
+  - Gemini Nano is Chrome only, so in Firefox the AI review needed the local server; Firefox users got a smaller
+    product either way.
+  - Firefox doubled the end-to-end runs and added a build, a launch-script option, a manifest block, a separate
+    sidebar call and an open manual check, with no rubric criterion asking for a second browser.
+- **Decision:** Chrome only. Removed: the Firefox manifest settings, the sidebar branch in `background.ts`, the
+  `*:firefox` and `build:all` scripts, the Firefox Playwright project and `try-local-server.sh --firefox`. Docs
+  now describe Chrome only. Checked: 88 unit tests and 12 end-to-end tests in Chromium.
+- **How to add it back:** revert the commit that made this change. WXT builds both from one codebase, so the
+  extension code itself needs no Firefox-specific work beyond what that commit removed.
+- **Would change our mind:** users who need Firefox, or a cloud model option (NANO_GAP.md), which would give
+  Firefox users the full AI review without the local server.
 
 ---
 

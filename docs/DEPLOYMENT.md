@@ -5,7 +5,7 @@ locally; no cloud account is needed. D26 explains why the model isn't hosted in 
 [cloud models with the user's own account or key](NANO_GAP.md#beyond-nano-cloud-models-with-the-users-own-account-or-key)
 compares the options for adding one later (ChatGPT sign-in, a Gemini or Claude API key).
 
-**Developed on:** macOS on an Apple M5 Pro laptop, with Chrome 159, Firefox 140 or later, Node 26, Python 3.13 with
+**Developed on:** macOS on an Apple M5 Pro laptop, with Chrome 159, Node 26, Python 3.13 with
 [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com/) 0.19 or later. LM Studio is needed only to reproduce
 the evaluation or serve the LoRA.
 
@@ -14,8 +14,7 @@ the evaluation or serve the LoRA.
 From the repository root:
 
 ```sh
-scripts/try-local-server.sh            # Chrome
-scripts/try-local-server.sh --firefox  # Firefox
+scripts/try-local-server.sh
 ```
 
 The script starts Ollama, downloading and loading `qwen3.5:4b` the first time. Then it starts the reviewer API,
@@ -53,15 +52,13 @@ To serve the LoRA instead, load `uswds-reviewer-qwen3-4b-lora` in LM Studio and 
 ```sh
 cd extension
 npm install                  # once
-npm run build:all            # writes .output/chrome-mv3 and .output/firefox-mv3
+npm run build                # writes .output/chrome-mv3
 ```
 
 - **Chrome:** open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, and choose
   `extension/.output/chrome-mv3`.
-- **Firefox (140 or later):** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and
-  choose `extension/.output/firefox-mv3/manifest.json`. Firefox removes it when it quits.
 
-After a rebuild, click the extension's reload icon (Chrome) or **Reload** (Firefox).
+The extension is Chrome only for now (D32). After a rebuild, click the extension's reload icon.
 
 ## 4. Use it
 
@@ -69,9 +66,8 @@ After a rebuild, click the extension's reload icon (Chrome) or **Reload** (Firef
    open `http://127.0.0.1:8080/test-pages/`.
 2. Click the toolbar icon. The side panel opens; this click is also what lets the extension read the page.
 3. Leave **Also review how components are used, with AI** ticked, and choose the model if both are available:
-   - **Reviewer server (this computer):** the API from step 2. Default when it's running; works in Chrome and
-     Firefox.
-   - **Gemini Nano (built into Chrome):** Chrome only. It needs 22 GB of free disk space, and either a GPU with
+   - **Reviewer server (this computer):** the API from step 2. Default when it's running.
+   - **Gemini Nano (built into Chrome):** It needs 22 GB of free disk space, and either a GPU with
      more than 4 GB of memory or 16 GB of RAM. The first review downloads the model. Reviews buttons, links, cards
      and alerts; modals and accordions need the reviewer server (D30).
 4. Click **Check this page**. Rule findings appear at once and AI findings follow. Click a finding to outline its
@@ -81,7 +77,7 @@ After a rebuild, click the extension's reload icon (Chrome) or **Reload** (Firef
 
 | Symptom | Fix |
 |---|---|
-| No AI review box in Firefox | The reviewer API isn't running, or isn't on port 8787. Check `curl http://127.0.0.1:8787/health`, then reopen the panel |
+| No AI review box | Neither model is available: the reviewer API isn't running (check `curl http://127.0.0.1:8787/health`, then reopen the panel) and Gemini Nano isn't available in this Chrome |
 | "The reviewer server isn't responding" | The API stopped. Restart `uv run reviewer-api` |
 | API returns 502 | Ollama isn't running or the model isn't pulled: `ollama serve`, `ollama pull qwen3.5:4b` |
 | "The extension can read a page only after you click its icon" | You switched tabs or the page navigated. Click the toolbar icon on this tab |
@@ -91,8 +87,8 @@ After a rebuild, click the extension's reload icon (Chrome) or **Reload** (Firef
 
 ```sh
 cd extension
-npm run check                # typecheck, Biome lint, 86 unit tests (Vitest)
-npm run test:e2e             # builds, then 20 Playwright tests in Chromium and Firefox
+npm run check                # typecheck, Biome lint, 88 unit tests (Vitest)
+npm run test:e2e             # builds, then 12 Playwright tests in Chromium
 
 cd ../eval
 uv run ruff check . && uv run ruff format --check .

@@ -1,5 +1,5 @@
 /** A thin wrapper around Chrome's built-in Prompt API (Gemini Nano), used from the side panel (D24, O9 option 2).
- * Chrome 138+ for extensions; no manifest permission. Not available in Firefox, where the check is hidden. */
+ * Chrome 138+ for extensions; no manifest permission. */
 
 import {
   type AiFinding,

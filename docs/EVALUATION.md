@@ -197,4 +197,4 @@ The extension's rules are deterministic, so they're tested directly rather than 
   must report nothing, apart from a short documented list of stale templates.
 - **Each rule fires on broken markup:** unit tests and the test page (`extension/test-pages/index.html`) cover every
   rule, and an end-to-end test checks the real content script finds exactly the 17 expected problems there.
-- **86 unit tests and 20 end-to-end tests** in Chromium and Firefox ([Deployment](DEPLOYMENT.md#tests)).
+- **88 unit tests and 12 end-to-end tests** in Chromium ([Deployment](DEPLOYMENT.md#tests)).

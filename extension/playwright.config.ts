@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Runs the built content script in Chromium and Firefox.
+// Runs the built content script and side panel in Chromium.
 // Build first: `npm run build`.
 export default defineConfig({
   testDir: 'e2e',
@@ -10,8 +10,5 @@ export default defineConfig({
     url: 'http://127.0.0.1:8080/test-pages/',
     reuseExistingServer: true,
   },
-  projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-  ],
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 });

@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Start everything needed to try the extension's "Reviewer server" model option, then wait.
 #
-#   scripts/try-local-server.sh            # Chrome build
-#   scripts/try-local-server.sh --firefox  # Firefox build
+#   scripts/try-local-server.sh
 #   MODEL=qwen3.5:4b scripts/try-local-server.sh
 #
 # It starts Ollama, the reviewer API (port 8787) and the test-page server (port 8080) only if they
@@ -12,8 +11,6 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MODEL="${MODEL:-qwen3.5:4b}"
-BROWSER=chrome
-[[ "${1:-}" == "--firefox" ]] && BROWSER=firefox
 LOGS="$(mktemp -d -t uswds-local-server)"
 STARTED=()
 
@@ -60,14 +57,9 @@ else
   echo "Started (pid $!): $(curl -fsS http://127.0.0.1:8787/health)"
 fi
 
-say "3/5 Building the extension for $BROWSER"
-if [[ "$BROWSER" == firefox ]]; then
-  (cd "$ROOT/extension" && npm run --silent build:firefox) >"$LOGS/build.log" 2>&1
-  OUT="$ROOT/extension/.output/firefox-mv3"
-else
-  (cd "$ROOT/extension" && npm run --silent build) >"$LOGS/build.log" 2>&1
-  OUT="$ROOT/extension/.output/chrome-mv3"
-fi
+say "3/5 Building the extension"
+(cd "$ROOT/extension" && npm run --silent build) >"$LOGS/build.log" 2>&1
+OUT="$ROOT/extension/.output/chrome-mv3"
 echo "Built: $OUT"
 
 say "4/5 Test page (http://127.0.0.1:8080)"
@@ -80,17 +72,10 @@ else
 fi
 
 say "5/5 Your turn"
-if [[ "$BROWSER" == firefox ]]; then
-  cat <<STEPS
-  1. Open about:debugging#/runtime/this-firefox -> "Load Temporary Add-on..." -> pick
-     $OUT/manifest.json   (or click "Reload" if it's already loaded)
-STEPS
-else
-  cat <<STEPS
+cat <<STEPS
   1. Open chrome://extensions -> turn on Developer mode -> "Load unpacked" -> pick
      $OUT   (or click the reload icon if it's already loaded)
 STEPS
-fi
 cat <<STEPS
   2. Open http://127.0.0.1:8080/test-pages/ai-components.html
   3. Click the extension icon to open the side panel. With "Also review how components are used, with AI" ticked

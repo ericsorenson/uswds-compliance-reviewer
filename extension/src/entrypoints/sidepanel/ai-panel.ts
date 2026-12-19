@@ -1,6 +1,7 @@
 /** The AI review section (D24, D26), run after the rules by the same button: Gemini Nano through Chrome's Prompt API,
  * or the local reviewer API (`uv run reviewer-api`), both with each component's USWDS guidance and worked examples in
- * the prompt. Hidden when neither is available (for example Firefox without the local server). */
+ * the prompt. Hidden when neither is available (for example, Chrome without Gemini Nano and
+ * without the local server). */
 import type { AiFinding, CheckProgress } from '../../ai/component-check';
 import { availability, checkComponents, nanoTargets } from '../../ai/nano';
 import { checkWithServer, ServerError, type ServerInfo, serverInfo } from '../../ai/server';
