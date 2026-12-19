@@ -1,5 +1,9 @@
 # Evaluation expectations
 
+> **Historical (Dec 19):** an early draft, kept for the record and never finished. The evaluation that was run
+> uses generated, judge-confirmed test sets instead of the datasets below (D24), and the Claude baseline it waits
+> for was dropped (D31). Current method and results: [docs/EVALUATION.md](../docs/EVALUATION.md).
+
 What we expect each system to do, written **before** the locked test set is scored, so results
 can't be reinterpreted after the fact. Status: **draft**. Model targets are still to be set (see the end).
 

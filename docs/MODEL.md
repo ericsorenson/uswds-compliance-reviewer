@@ -47,16 +47,16 @@ The full prompt, schema and decoding settings are in [Inference](INFERENCE.md).
 ## Why a prompted small model
 
 - **Accuracy:** with the component's guidance and worked examples, Qwen3.5 4B gets 45/46 and 30/32 on test. Without
-  examples it got 39/46 and 23/32, so the examples matter more than the model's size.
+  examples it got 39/46 and 23/32, so the examples mattered more than anything else we changed (including fine-tuning, below).
 - **Privacy:** it runs on the same computer as the browser. Page markup never goes to a cloud service.
-- **Cost and speed:** free to run, and about 2 seconds per component on a laptop.
+- **Cost and speed:** free to run, and about 2 seconds per component on an Apple M5 Pro laptop.
 - **One configuration everywhere:** the API, the extension and the evaluation share one exported prompt file, so
   the scored setup is the shipped setup.
 
 Gemini Nano is offered because it needs no install at all, but it raises more false alarms: it left 21 of 32 clean
 components alone, against 30 of 32 for Qwen3.5 ([results](EVALUATION.md#results)). Its whole gap was on modals
-and accordions, so in the extension Nano reviews only buttons, links, cards and alerts, where it matched Qwen
-exactly; modals and accordions need the reviewer server (D30, [analysis](NANO_GAP.md)).
+and accordions, so in the extension Nano reviews only buttons, links, cards and alerts, where it got the same scores
+as Qwen; modals and accordions need the reviewer server (D30, [analysis](NANO_GAP.md)).
 
 ## LoRA fine-tune
 
@@ -83,13 +83,13 @@ D25).
 | Method | LoRA on all layers, rank 16, scale 20, dropout 0.05 |
 | Optimizer | AdamW, learning rate 1e-4 |
 | Batch | 1, with 4-step gradient accumulation (effective 4) |
-| Steps | 333 (about 3 passes) |
+| Steps | 333 iterations (about 3 passes; about 83 optimizer updates with accumulation) |
 | Loss | On the answers only (`mask_prompt`) |
 | Max length | 2,048 tokens (longest example 1,463), gradient checkpointing |
 | Framework | Apple MLX (`mlx-lm` 0.32.2) on an M5 Pro laptop, about 10 minutes |
 | Config | `eval/lora/config.yaml` |
 
-Validation loss fell from 3.11 to 0.32 (0.53 after one pass). The final adapter was merged into the base weights
+Validation loss fell from 3.11 to 0.32 (0.65 after one pass, at iteration 111). The final adapter was merged into the base weights
 (`mlx_lm fuse`) and served by LM Studio.
 
 **Why Qwen3 and not Qwen3.5:** the shipped model couldn't be trained on this laptop. In training, `mlx-lm` runs
@@ -105,7 +105,7 @@ with the same prompt, so the before-and-after comparison is like-for-like.
 | LoRA | 30/46 | 29/32 | 2.4 s |
 | Untrained + 18 worked examples | 43/46 | 30/32 | 4.8 s |
 
-- **Training made the model faster, not more accurate.** It learned the short answer style, about 3.5 times faster,
+- **Training made the model faster, not more accurate.** It learned the short answer style, about 3.6 times faster,
   but not better judgment. 30 vs. 31 is a tie at this size.
 - **Worked examples beat fine-tuning** by 13 planted problems on the same model. That met the condition set in
   advance (D25) for deciding training wasn't worth it here, so the shipped reviewer uses examples, not the adapter.

@@ -21,8 +21,8 @@ documentation are in the [repository README](../README.md).
    AI findings join the same list, tagged "AI" and counted under "To review".
 4. Clicking a finding scrolls to its element and keeps a blue outline on it.
 
-**Permissions:** `activeTab`, `scripting` and, in Chrome, `sidePanel`. The extension reads a page only after you
-click its icon on that page, and never runs in the background. Markup goes only to Gemini Nano on the device, or to
+**Permissions:** `activeTab`, `scripting` and `sidePanel` (WXT adds the last one for the side panel). The extension reads a page only after you
+click its icon on that page, and never reads pages in the background (the background script only opens the panel). Markup goes only to Gemini Nano on the device, or to
 the reviewer server on `127.0.0.1`.
 
 ## Rules
@@ -77,7 +77,7 @@ uses as the extension and toolbar icons.
 ```sh
 npm install
 npm run dev            # Chrome, with live reload (opens a browser with the extension loaded)
-npm run test-page      # serves a page of correct and broken components at http://localhost:8080/test-pages/
+npm run test-page      # serves a page of correct and broken components at http://127.0.0.1:8080/test-pages/
 ```
 
 ### Loading a build by hand
@@ -105,8 +105,8 @@ correct markup.
 
 The end-to-end tests load the built content script into the test page, and the built side panel into a page, with
 stand-ins for the extension APIs and the reviewer server. They cover the rule findings, highlighting, the combined
-rules-and-AI results and selecting a finding. Opening the side panel from the toolbar and script injection in the
-real browsers still need a manual check.
+rules-and-AI results and selecting a finding. Opening the side panel from the toolbar and script injection in
+Chrome still need a manual check.
 
 `npm run generate:guidance` copies the reviewer's prompts, checks and worked examples from
 `eval/guidance/rag-prompts.json` into `src/ai/rag-prompts.json`, so the extension uses exactly what the evaluation

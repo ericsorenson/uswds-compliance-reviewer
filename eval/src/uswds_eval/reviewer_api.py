@@ -91,10 +91,10 @@ def build_app(model: str, ollama: str, lmstudio: str, examples: bool, temperatur
         "student project; not affiliated with GSA or the USWDS team.",
         version="0.1.0",
     )
-    # The extension calls from its side panel (a chrome-extension:// or moz-extension:// origin).
+    # The extension calls from its side panel (a chrome-extension:// origin). Any installed extension can call it.
     app.add_middleware(
         CORSMiddleware,
-        allow_origin_regex=r"^(chrome|moz)-extension://.*$",
+        allow_origin_regex=r"^chrome-extension://.*$",
         allow_methods=["GET", "POST"],
         allow_headers=["content-type"],
     )

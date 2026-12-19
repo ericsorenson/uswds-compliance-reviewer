@@ -1,8 +1,8 @@
 # Demo script
 
 15 minutes: 5 talking, 5 demo, 5 questions. Spoken parts are in quotes; aim for about 130 words a minute. The
-timings add up to 5:00 per section, so there's no slack: rehearse with a timer and cut the lines marked *(cut if
-short)* first.
+talk runs about 4:50 with pauses; rehearse with a timer and cut the lines marked *(cut if short)* first if it runs
+long.
 
 Numbers below are from the locked test set (78 examples). The owner's spot-check (Dec 18) left them standing: 44 of 53
 labels agreed.
@@ -33,8 +33,7 @@ remotely or on another computer, also copy the recording to a USB stick or cloud
 - [ ] Other tabs, notifications and bookmarks bar hidden. Zoom 125% so the room can read the panel.
 - [ ] The rehearsal recording open in a player, paused at the start of the demo
 - [ ] Slides open: `cd slides && npm install && npm start` (reveal.js, works offline once installed). Press **S**
-      for the speaker view with notes and a timer, **F** for full screen. Fill in the spot-check result on the last
-      slide first.
+      for the speaker view with notes and a timer, **F** for full screen.
 
 ---
 
@@ -53,7 +52,7 @@ to each team. That's the gap this project fills."
 
 "It's a Chrome extension. One button checks the page in two steps. First, 14 USWDS rules and 4
 accessibility rules find problems the markup proves: a typo in a class name, a class removed in an older version, an
-accordion button that isn't a button. Those are instant and certain. Second, an AI review reads each button, link,
+accordion button that isn't a button. Those are instant and deterministic. Second, an AI review reads each button, link,
 alert, card, accordion and modal next to the USWDS guidance for it, and answers judgment questions. Both kinds of
 finding land in one list, and clicking one outlines the element on the page."
 
@@ -61,8 +60,8 @@ finding land in one list, and clicking one outlines the element on the page."
 
 "The model is small on purpose: Qwen 3.5, 4 billion parameters, running locally in Ollama, so page code never
 leaves the computer. It gets three things. The checks for that component type, each with the USWDS guidance it
-comes from. That's the retrieval step. Then 18 worked examples, one clean and one per check, so it sees the answer
-format and how cautious to be. And a JSON schema that forces one answer per check: a sentence of evidence, then yes
+comes from. That's the retrieval step. Then worked examples, 18 in all: each component type gets one clean example and
+one per check, so it sees the answer format and how cautious to be. And a JSON schema that forces one answer per check: a sentence of evidence, then yes
 or no. A local FastAPI service wraps all of this as an endpoint, which the extension calls. Gemini Nano, built into
 Chrome, can run the same prompt with nothing installed."
 
@@ -85,7 +84,7 @@ the task has one right answer per check, so randomness only added mistakes, and 
 
 ### Limits and what's next (4:00–5:00)
 
-"I checked the judge's labels by hand, blind: I agreed with 44 of 53, and the model found every problem I saw.
+"I checked the judge's labels by hand, blind: I agreed with 44 of 53, and in that sample the model found every problem I saw.
 The hardest part wasn't the model, it was deciding what's right. That's why AI findings are suggestions for a
 person to review, and the rules handle what's certain. Gemini Nano matched the server model on four components but
 flagged every clean modal and accordion, so in Nano mode it reviews only those four. Everything is documented in the
@@ -107,7 +106,7 @@ Let me show you."
 
 ### 2. AI review (1:15–3:15), tab 2: `ai-components.html`
 
-1. Click **Check this page**. While it runs: "This page has one clean example and one planted problem per check.
+1. Click **Check this page**. While it runs: "This page has twelve components: three clean ones and nine with a planted problem.
    The labels saying 'Expected' are mine, so you can see the answers. The model doesn't see them." *(The labels are
    outside the components the model reads.)*
 2. When it finishes, open the **Alert type doesn't fit the message** group. Read the evidence aloud: "'Payment
@@ -140,7 +139,7 @@ spotted.
 
 ### 3. What a standard checker sees (3:15–4:00)
 
-Run axe DevTools on the same page. "axe reports a color-contrast issue on three elements, and none of the twelve
+Run axe DevTools on the same page. "axe reports a color-contrast issue on three elements, and none of the nine
 usage problems. That's not a flaw in axe; it doesn't know USWDS. It's the gap."
 
 ### 4. The API and the other engine (4:00–5:00), tab 3: `/docs`
@@ -161,7 +160,7 @@ Short answers. Point to the doc for detail.
 - **Why not just use a big model like Claude or GPT?** Page code would leave the computer, and every check would
   cost money and need a network. A 4B model locally found 45 of 46. (MODEL.md)
 - **Isn't a test set written by a model circular?** The teacher wrote it, a different model judged it without knowing
-  the answer, and failed examples were dropped. I checked 53 by hand, blind, and agreed with 44 of the labels; most disagreements were planted problems I
+  the answer, and failed examples were dropped. I answered 60 by hand, blind; on the 53 that were scored I agreed with 44 of the labels; most disagreements were planted problems I
   found arguable.
   (EVALUATION.md)
 - **Why did the LoRA not help?** 111 training examples is small, and its labels included second problems the judge
@@ -171,7 +170,7 @@ Short answers. Point to the doc for detail.
   machine, so the LoRA comparison used Qwen 3 4B, untrained and trained, on the same prompt.
 - **What does "retrieval" mean here?** Lookup by component type: an alert gets the alert checks and the guidance they
   cite. With six component types, no vector search is needed. (INFERENCE.md)
-- **How fast is it?** About 2 seconds per component; the extension reviews up to a set number per page and says if
+- **How fast is it?** About 2 seconds per component; the extension reviews up to 10 of each type and 40 per page, and says if
   it skipped any.
 - **Does page content leave the computer?** No. The API listens on 127.0.0.1 only, and Nano runs in Chrome. The
   extension can only read a page after you click its icon on it. (ARCHITECTURE.md)
@@ -182,7 +181,7 @@ Short answers. Point to the doc for detail.
   allow third-party apps to use Claude.ai logins, and Google sign-in would bill my project. Every cloud option
   sends page markup off the computer, so local stays the default ([cloud options](NANO_GAP.md#beyond-nano-cloud-models-with-the-users-own-account-or-key)).
 - **Why Gemini Nano at all, if it's worse?** It needs nothing installed, so anyone with recent Chrome can use it. It's
-  only worse on modals and accordions; on the other four components it matched the server exactly, so that's all it
+  only worse on modals and accordions; on the other four components it got the same scores as the server, so that's all it
   reviews (D30). The server is the default when it's running.
 - **Why no comparison with a frontier model like Claude?** At 45 of 46 found and 30 of 32 clean left alone, a
   frontier model could only tie or win by a couple of examples. The open question was whether the remaining errors

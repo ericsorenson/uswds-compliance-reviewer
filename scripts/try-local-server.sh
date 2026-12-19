@@ -75,8 +75,6 @@ say "5/5 Your turn"
 cat <<STEPS
   1. Open chrome://extensions -> turn on Developer mode -> "Load unpacked" -> pick
      $OUT   (or click the reload icon if it's already loaded)
-STEPS
-cat <<STEPS
   2. Open http://127.0.0.1:8080/test-pages/ai-components.html
   3. Click the extension icon to open the side panel. With "Also review how components are used, with AI" ticked
      (and "Reviewer server (this computer)" chosen if the Model row shows), click "Check this page".

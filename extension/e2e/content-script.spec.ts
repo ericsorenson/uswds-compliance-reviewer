@@ -3,8 +3,8 @@ import type { ComponentsResult, FocusResult, PanelMessage, ScanResult } from '..
 
 // Loads the built content script into the test page with a minimal stand-in for the
 // extension messaging API, then drives it the way the side panel does. This checks the real
-// bundle and the highlighting in each browser engine; the side panel and executeScript
-// injection still need a manual check in the real browsers.
+// bundle and the highlighting in Chromium; the side panel and executeScript injection
+// still need a manual check in Chrome.
 const SCANNER = '.output/chrome-mv3/content-scripts/scanner.js';
 
 type Listener = (message: unknown, sender: unknown, sendResponse: (response: unknown) => void) => void;

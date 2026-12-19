@@ -6,7 +6,7 @@ of prompts:
 | Where | Code | Model |
 |---|---|---|
 | Reviewer API (default for the extension when running) | `eval/src/uswds_eval/reviewer_api.py` | Qwen3.5 4B in Ollama (or any model in LM Studio) |
-| Extension, on-device | `extension/src/ai/nano.ts` | Gemini Nano in Chrome |
+| Extension, on-device | `extension/src/ai/nano.ts` | Gemini Nano in Chrome (buttons, links, cards and alerts only, D30) |
 | Evaluation harness | `eval/src/uswds_eval/rag_eval.py` | Any of the above, scored on the eval sets |
 
 The Python side of every step (retrieval, prompts, worked examples, model client, parsing, voting) is in
@@ -21,7 +21,7 @@ component markup + page title + nearest heading
   ├─ 1. Retrieve   the component's checks and the USWDS guidance each one cites   (guidance/checks.json)
   ├─ 2. Retrieve   worked examples for that component                            (guidance/rag-examples.json)
   ├─ 3. Prompt     system = checks + guidance + instructions; prior turns = examples; user = the component
-  ├─ 4. Generate   greedy decoding, output constrained to a per-check JSON schema
+  ├─ 4. Generate   greedy decoding (Nano: Chrome's defaults), output constrained to a per-check JSON schema
   ├─ 5. Parse      {check: {evidence, applies}} → the checks that apply
   └─ 6. Cite       attach each check's USWDS guidance titles and documentation link
 ```
@@ -31,7 +31,7 @@ component markup + page title + nearest heading
 Each component type has its own checks: 12 checks in all, with 13 component–check pairs, since unclear button
 text applies to buttons and modals. Each check cites the passages of USWDS guidance it rests on. Those passages
 come from the USWDS website's source (`uswds/uswds-site` at a pinned commit, public domain): 561 guidance items
-in `eval/guidance/guidance.json`, built by `uv run guidance`.
+in `eval/guidance/guidance.json`, built by `uv run guidance extract`.
 
 | Component | Checks |
 |---|---|
@@ -94,7 +94,7 @@ problems first left 2 of 13 clean examples alone; asking per check left 11 of 13
 
 | Setting | Value | Why |
 |---|---|---|
-| Decoding | Greedy (temperature 0), fixed seed | Most accurate in the sampling comparison below; same answer every time |
+| Decoding | Greedy (temperature 0), fixed seed (API and eval; Nano below) | Most accurate in the sampling comparison below; same answer every time |
 | Output | Constrained to a JSON schema: an object with one required `{evidence: string, applies: boolean}` per check | Guarantees a parseable answer that covers every check |
 | Thinking | Off (`think: false` for Ollama) | Keeps answers to about 2 s; the evidence field already makes the model explain before it answers. Thinking mode wasn't compared |
 | Context and length | `num_ctx` 8192, at most 1500 new tokens | The prompt plus examples fits well inside; answers are short |
@@ -103,13 +103,16 @@ problems first left 2 of 13 clean examples alone; asking per check left 11 of 13
 Ollama receives the schema as `format`; LM Studio as an OpenAI-style `response_format: json_schema`. Gemini Nano
 receives it as `responseConstraint`.
 
-**Gemini Nano** runs with Chrome's sampling settings. Its `topK` and `temperature` can be set only from an
-extension: in the eval's web page they're silently ignored, so Nano results vary from run to run (D24).
+**Gemini Nano** runs with Chrome's default sampling, not greedy decoding. Its `topK` and `temperature` can be set
+only from an extension, and in the eval's web page they're silently ignored (D24); the extension doesn't set them
+either, so it runs Nano the way it was scored. Nano's answers can vary from run to run.
 
 ### 5. Parse
 
-`parse_answer` (Python) and `parseAnswer` (TypeScript) read the answer object, tolerate a Markdown code fence
-around it, and reject an answer that leaves out a check. The problems are the checks with `applies: true`. With
+`parse_answer` (Python, used by the API and the eval) reads the answer object, tolerates a Markdown code fence
+around it, and rejects an answer that leaves out a check. `parseAnswer` (TypeScript, used for Gemini Nano) is
+looser: it expects plain JSON (the schema constraint means Nano doesn't add a fence), needs at least one of the
+component's checks, and treats a missing check as not applying. The problems are the checks with `applies: true`. With
 votes, a problem is kept when more than half of the votes report it (`reviewer.majority`, shared by the
 eval and the API; a failed vote counts as reporting nothing), and the first matching vote's evidence is shown.
 
@@ -135,8 +138,8 @@ The reviewer's model (Qwen3.5 4B with worked examples) ran on dev (24 examples) 
 
 - **Temperature only added mistakes.** At 0.7 the model missed two more problems and raised two more false
   alarms. The task has one right answer per check; there is nothing to gain from variety.
-- **Voting recovered the false alarms but not the misses,** and took five times as long. On Gemini Nano, voting
-  made false alarms worse (6/32 to 1/32 clean examples left alone), because Nano's mistakes are a steady bias, not
+- **Voting recovered the false alarms but not the misses,** and took five times as long. On Gemini Nano (without
+  worked examples), voting made false alarms worse (6/32 to 1/32 clean examples left alone), because Nano's mistakes are a steady bias, not
   random noise (D24).
 - **The schema didn't change accuracy here,** and with worked examples the model never produced invalid JSON even
   without it. It stays on as a guarantee: it costs nothing, and the earliest feasibility run and Nano both produced

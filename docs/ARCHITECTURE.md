@@ -24,7 +24,7 @@ that gap.
 │    │                                     └─ Collects components for the AI   │
 │    │                                        (markup, page title, heading)    │
 │    │                                                                         │
-│    ├─▶ Gemini Nano (Chrome's Prompt API, on-device)     ── option A          │
+│    ├─▶ Gemini Nano (on-device; buttons, links, cards, alerts)  ── option A   │
 │    │                                                                         │
 └────┼─────────────────────────────────────────────────────────────────────────┘
      │  HTTP, 127.0.0.1 only                                    ── option B
@@ -39,7 +39,7 @@ that gap.
 
 Both AI options use the **same prompt, worked examples and answer schema**, exported once from the evaluation
 harness (`uv run rag-export` writes `eval/guidance/rag-prompts.json`; the extension copies it with
-`npm run generate:guidance`). The configuration the evaluation scores is the configuration that ships.
+`npm run generate:guidance`). The configuration the evaluation scores is the configuration that ships (in Nano mode, for a subset of components, D30).
 
 ## Components
 
@@ -58,13 +58,14 @@ harness (`uv run rag-export` writes `eval/guidance/rag-prompts.json`; the extens
 ## What happens on "Check this page"
 
 1. **Permission.** The extension can read a page only after the user clicks its toolbar icon on that page
-   (`activeTab`). That click opens the side panel. There are no host permissions, and nothing runs in the
-   background.
+   (`activeTab`). That click opens the side panel. There are no host permissions, and nothing reads pages in the
+   background (the background script only opens the panel).
 2. **Rules.** The side panel injects the content script into the tab, which runs the rules against the live
    page, outlines flagged elements (solid red error, dashed amber warning, dotted teal to review) and returns
    the findings. This takes well under a second, and results appear right away.
 3. **Components.** If the AI review is on, the content script collects up to 10 of each component type and 40
-   in all: buttons, links, alerts, cards, accordions and modals. For each it sends the component's markup
+   in all: buttons, links, alerts, cards, accordions and modals (with Gemini Nano, only buttons, links, cards and
+   alerts; the panel says how many it skipped, D30). For each it sends the component's markup
    (with the sentence around a button or link), the page title and the nearest heading above it.
 4. **AI review.** The side panel sends the components to the chosen model (details in
    [Inference pipeline](INFERENCE.md)) and adds the AI findings to the same list. They're tagged "AI" and
@@ -75,8 +76,8 @@ harness (`uv run rag-export` writes `eval/guidance/rag-prompts.json`; the extens
 ## Privacy and security
 
 - **On-device (Gemini Nano):** the page's markup never leaves the computer.
-- **Reviewer API:** listens on `127.0.0.1` only, and its CORS policy admits only browser-extension origins
-  (`chrome-extension://`, `moz-extension://`). Markup goes from the browser to a process on the same computer.
+- **Reviewer API:** listens on `127.0.0.1` only, and its CORS policy admits only Chrome extension origins
+  (`chrome-extension://`). Markup goes from the browser to a process on the same computer.
 - **No credentials** are stored in the extension, and no cloud service is called. D26 explains why the model
   isn't hosted in the cloud.
 - Chrome only for now; Firefox support was removed to keep the project simple (D32).
@@ -94,3 +95,5 @@ the architecture:
 | D26 | The reviewer as a local API, and a server option in the extension |
 | D27 | Greedy decoding with a JSON schema |
 | D28 | Side panel; one button for rules and AI together |
+| D30 | Gemini Nano reviews only buttons, links, cards and alerts |
+| D32 | Chrome only for now; Firefox support removed |

@@ -77,11 +77,12 @@ The extension is Chrome only for now (D32). After a rebuild, click the extension
 
 | Symptom | Fix |
 |---|---|
-| No AI review box | Neither model is available: the reviewer API isn't running (check `curl http://127.0.0.1:8787/health`, then reopen the panel) and Gemini Nano isn't available in this Chrome |
+| No AI review box | This Chrome has no Prompt API and the reviewer API isn't running. Start it (check `curl http://127.0.0.1:8787/health`), then reopen the panel |
+| "AI review isn't available on this computer" | Chrome has the Prompt API but this computer can't run Gemini Nano. Start the reviewer API, then reopen the panel |
 | "The reviewer server isn't responding" | The API stopped. Restart `uv run reviewer-api` |
 | API returns 502 | Ollama isn't running or the model isn't pulled: `ollama serve`, `ollama pull qwen3.5:4b` |
 | "The extension can read a page only after you click its icon" | You switched tabs or the page navigated. Click the toolbar icon on this tab |
-| Nano option missing in Chrome | The computer doesn't meet Chrome's requirements, or the model is still downloading |
+| Nano option missing in Chrome | The model row appears only when both engines are usable. If the server is running, Nano isn't available on this computer (Chrome's hardware requirements) |
 
 ## Tests
 

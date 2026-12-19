@@ -13,15 +13,30 @@ how they're used on their own pages. This reviewer does that check.
 
 ## How it works
 
-1. **Rule checks** (instant, certain): 14 USWDS rules and 4 axe-core rules find problems the markup proves, such as
+1. **Rule checks** (instant, deterministic): 14 USWDS rules and 4 axe-core rules find problems the markup proves, such as
    an alert with no type, an accordion button that isn't a `<button>`, a typo in a `usa-` class, or a class removed
    in an older USWDS version.
-2. **AI review** (judgment): for buttons, links, alerts, cards, accordions and modals, a 4-billion-parameter model is
-   given the component, the USWDS guidance for it and worked examples. It answers each check with evidence and a
-   yes or no. It runs on a reviewer API on the same computer (Qwen3.5 4B in Ollama) or in Chrome (Gemini Nano).
+2. **AI review** (judgment): for buttons, links, alerts, cards, accordions and modals, a small model (Qwen3.5 4B, 4.5 billion
+   parameters) is given the component, the USWDS guidance for it and worked examples. It answers each check with evidence and a
+   yes or no. It runs on a reviewer API on the same computer (Qwen3.5 4B in Ollama) or in Chrome (Gemini Nano, which reviews only buttons, links, cards
+   and alerts, D30).
 3. **One list:** both kinds of findings appear in a side panel. Click one to outline its element on the page.
 
 More detail: [Architecture](docs/ARCHITECTURE.md).
+
+## What's new
+
+- **It checks usage, not just markup.** Accessibility checkers test markup against WCAG rules. USWDS's own tests
+  cover each component in isolation. Neither asks whether a component is the right one for its content on a real
+  page, which is what most USWDS guidance is about. We didn't find an existing tool that checks this.
+- **Judgment calls from a small, private model.** A 4B model, grounded in the guidance text for each component,
+  runs on the same computer (or inside Chrome), so page markup never leaves the machine and checks cost nothing.
+- **A test set for a task with no labeled data.** Real pages rarely contain these mistakes, and nobody has labeled
+  them. A teacher model planted one known problem per component, a separate judge had to find it independently,
+  and the owner spot-checked the labels blind ([Evaluation](docs/EVALUATION.md)).
+- **Measured choices, not defaults.** Rules vs. AI, worked examples vs. a LoRA fine-tune vs. guidance only, a local
+  model vs. Chrome's built-in Gemini Nano, and greedy decoding vs. temperature sampling vs. voting were each
+  compared on the same locked test set; every decision is logged with its evidence ([Decisions](docs/DECISIONS.md)).
 
 ## Results
 
@@ -32,12 +47,13 @@ On a locked test set of 78 generated, judge-confirmed components (46 with a plan
 | **Qwen3.5 4B + guidance + 18 worked examples (shipped)** | **45/46 (98%)** | **30/32 (94%)** | **2.0 s** |
 | Gemini Nano + the same prompt | 43/46 (93%) | 21/32 (66%) | 2.7 s |
 | Qwen3.5 4B, guidance only (no examples) | 39/46 (85%) | 23/32 (72%) | 2.4 s |
+| Qwen3 4B untrained, guidance only | 31/46 (67%) | 29/32 (91%) | 8.6 s |
 | Qwen3 4B LoRA fine-tune | 30/46 (65%) | 29/32 (91%) | 2.4 s |
 | Qwen3 4B untrained + 18 worked examples | 43/46 (93%) | 30/32 (94%) | 4.8 s |
 
 Worked examples in the prompt did more than fine-tuning: the LoRA made the model faster, not more accurate. Greedy
 decoding with a JSON schema beat temperature sampling and voting. The scores use a judge model's labels; in a blind
-spot-check, the owner agreed with 44 of 53 of them, and the model found every problem the owner saw. Full results and limits: [Evaluation](docs/EVALUATION.md).
+spot-check, the owner agreed with 44 of 53 of them, and in that sample the model found every problem the owner saw. Full results and limits: [Evaluation](docs/EVALUATION.md).
 
 ## Quick start
 

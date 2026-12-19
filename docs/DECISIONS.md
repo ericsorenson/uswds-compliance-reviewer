@@ -39,7 +39,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D18 | Finish all 13 rule-catchable issues before the first judgment slice | Decided, done | Measured | Model functionality, environment |
 | D19 | First judgment slice: `alert-wrong-severity`, end to end | Decided | Reasoning | Model functionality, innovation |
 | D20 | Custom `usa-` classes are a notice, not a defect; typos stay warnings | Decided | Official docs, measured | Model functionality, documentation |
-| D21 | LoRA fine-tuning with Claude as teacher, tested against three cheaper approaches | Decided | Reasoning, rubric | Model functionality, innovation |
+| D21 | LoRA fine-tuning with Claude as teacher, tested against three cheaper approaches | Decided; teacher and training replaced by D24 and D25 | Reasoning, rubric | Model functionality, innovation |
 | D22 | Alert labels are blind to the styled type; the outcome is derived | Decided | Reasoning (anchoring), measured | Evaluation design |
 | D23 | Alerts judged only against the USWDS guidance; real alerts don't check teachers | Decided | Measured (train sample) | Evaluation design, model functionality |
 | D24 | RAG reviewer first, scored on generated, model-checked examples; LoRA compared after | Decided | Reasoning, rubric, trial | Evaluation design, model functionality |
@@ -51,14 +51,14 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 | D30 | Gemini Nano reviews only buttons, links, cards and alerts; modals and accordions need the reviewer server | Decided | Nano vs. Qwen analysis (NANO_GAP.md) | Model functionality, demo |
 | D31 | No Claude-on-Bedrock baseline; the owner's spot-check checks the labels instead | Decided | Test results, deadline | Innovation, model functionality |
 | D32 | Chrome only for now; Firefox support removed | Decided | Simplicity, deadline | Environment, demo |
-| O3 | What the model sees: markup only vs. with text | **Open** | — | Innovation, environment |
+| O3 | What the model sees: markup only vs. with text | Resolved: markup with text, kept on the device (D24, D26) | — | Innovation, environment |
 | O4 | Training data source | Decided in D21 (alert slice) | — | Model functionality |
-| O5 | Where training runs | **Open** | — | Model functionality |
-| O6 | Serving architecture | **Open** | — | Environment, inference pipeline |
-| O7 | Sampling methods to compare | **Open** | — | Inference pipeline, documentation |
-| O8 | Eval size vs. labeling time | **Open** | — | Evaluation |
-| O9 | In-browser model (stretch) | **Open** | — | Innovation |
-| O10 | Guidance in the prompt vs. learned by fine-tuning | **Open** | — | Innovation, inference pipeline |
+| O5 | Where training runs | Resolved: local GPU with MLX (D25) | — | Model functionality |
+| O6 | Serving architecture | Resolved: local FastAPI service over Ollama (D26) | — | Environment, inference pipeline |
+| O7 | Sampling methods to compare | Resolved: compared, greedy chosen (D27) | — | Inference pipeline, documentation |
+| O8 | Eval size vs. labeling time | Resolved: generated sets with an owner spot-check (D24) | — | Evaluation |
+| O9 | In-browser model (stretch) | Resolved: option 2, Gemini Nano (D24, D30) | — | Innovation |
+| O10 | Guidance in the prompt vs. learned by fine-tuning | Resolved: prompt with worked examples beat the LoRA (D25) | — | Innovation, inference pipeline |
 
 ---
 
@@ -114,6 +114,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   That is a lot of ongoing cost for a browser few federal developers test in first.
 - **Decision:** Chrome and Firefox. Safari support was removed (commit `871ebe1`).
 - **Would change our mind:** a grader or user requirement for Safari.
+- **Update (Dec 18):** replaced by D32; the extension is Chrome only for now.
 
 ### D4. WXT as the extension framework
 *Dec 9 · Recommended → accepted*
@@ -597,6 +598,8 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
     almost all info (what real sites show a crawler), so it can't test the cases a teacher is for (error,
     success, emergency). Next: the student labels a type-balanced sample of about 40 train-split alerts
     (allowed by D10, since train isn't scored) to compare teacher candidates, Claude included.
+- **Update (Dec 18):** the teacher became Gemma 4 31B with Qwen3.8 27B as judge (D24), and the LoRA was trained
+  as D25 describes. The comparison D21 called for was run: worked examples in the prompt beat the LoRA.
 
 ### D22. Alert labels are blind to the styled type; the outcome is derived
 *Dec 11 proposed by Claude Code · Dec 14 owner decided, after labeling the test split*
@@ -670,7 +673,8 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
      guidance, across six components: button, link, alert, card, accordion, modal. The first five are the
      most common content components on the 87 USWDS sites in the survey (accordion 79, button 73, link 39,
      alert 33, card 28); modal is rare there but its guidance is almost all about content.
-  3. **Checks are the taxonomy's judgment issues (D17)**, 13 of them across the six components
+  3. **Checks are the taxonomy's judgment issues (D17)**, 12 checks across the six components (13
+     component–check pairs, since `button-label-unclear` applies to buttons and modals)
      (`eval/guidance/checks.json`), with their guidance citations. Problems a rule can catch (sentence case,
      file type and size on file links, duplicate link text) stay with the extension's rules.
   4. **Generated, model-checked examples become the main eval for the RAG reviewer.** Each example has one
@@ -769,6 +773,10 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
     Nano is right on every clean button and card and nearly every clean link and alert, but still wrong on
     every clean accordion (0/3) and modal (0/6), even with a clean example of each in the prompt: there, the
     example alone doesn't override its bias. Not yet weighed against the owner's spot-check of the judge.
+- **Spot-check (Dec 18):** the owner answered 60 test examples (10 per component) blind. On the 53 that were
+  scored, the judge's label agreed with the owner on 44 (83%): 9 disagreements, about 1 in 6, under this
+  decision's 1-in-5 limit. Against the owner's answers, Qwen3.5 4B with examples found 22 of 22 problems the
+  owner saw and left 21 of 28 alone. Details in EVALUATION.md (Owner spot-check).
 
 
 ### D25. LoRA on Qwen3 4B with MLX, trained on per-check answers from the train split
@@ -803,10 +811,10 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 - **Would change our mind:** if the LoRA doesn't beat the untrained bf16 model given the same prompt, or
   only matches the prompted model with worked examples, training isn't earning its place for this task
   (D21's condition).
-- **Known limits:** 111 training examples is small; the judge's labels are not yet checked against the
-  owner's spot-check; the generated markup is cleaner than real pages.
+- **Known limits:** 111 training examples is small; the judge's labels were later spot-checked by the
+  owner (44 of 53 agreed, D24); the generated markup is cleaner than real pages.
 - **Training (Dec 18):** 333 steps (about 3 passes) in about 10 minutes on the M5 Pro, batch 1 with 4-step
-  accumulation. Validation loss fell from 3.11 to 0.32 at the last step (0.53 after one pass), so the final
+  accumulation. Validation loss fell from 3.11 to 0.32 at the last step (0.65 after one pass, at iteration 111), so the final
   adapter was used. Merged into the base model and served by LM Studio as `uswds-reviewer-qwen3-4b-lora`.
 - **Results (Dec 18, same prompt and server for every row; 78 judge-confirmed test examples, 46 planted, 32
   clean):**
@@ -822,7 +830,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   13/13; LoRA with examples was worst (7/11, 7/13), as it was trained without them.
 - **What it shows:**
   - **Training didn't make the model more accurate; it made it faster.** The LoRA learned the short answer
-    style (2.4 s against 8.6 s per component, about 3.5 times faster) but not better judgment.
+    style (2.4 s against 8.6 s per component, about 3.6 times faster) but not better judgment.
   - **Retrieved worked examples beat fine-tuning by far** on the same model (43 against 30 of 46 found).
     This is D25's "would change our mind" condition: for this task and data size, training isn't earning its
     place on accuracy. It's the clearest O10 result.
@@ -858,6 +866,8 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   laptop. A cloud endpoint would add cost and send page markup off the computer for no accuracy gain.
 - **Would change our mind:** if the course requires a cloud deployment; the API would then run unchanged in a
   container next to a model server.
+- **Update (Dec 18):** the popup became a side panel (D28), where the option is labelled "Reviewer server (this
+  computer)"; Firefox support was removed (D32), and the API's CORS now admits only Chrome extension origins.
 
 ### D27. Greedy decoding with a JSON schema, one answer per component
 *Dec 18 · Claude Code, from the sampling comparison (owner approved running it)*
@@ -936,6 +946,8 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   - if a browser stops granting `activeTab` when the icon opens the panel; the fallback is option 2, the
     report tab;
   - if a model ever needs minutes per page; the AI review would then go back to its own button.
+- **Update (Dec 18):** Firefox support was removed (D32), so the `sidebar_action` build and the Firefox checks no
+  longer apply. The end-to-end suite is now 12 tests in Chromium, and the unit tests number 88.
 
 ### D29. Drop slice 2: no full axe-core run in the extension
 *Dec 18 · Owner (recommendation from Claude Code)*
@@ -949,7 +961,7 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   - axe already has a dedicated browser extension (axe DevTools), so a second copy inside ours adds nothing for
     users.
   - The project's point is what general checkers miss. Running axe on the demo page found one kind of issue
-    (color contrast, 3 elements) and none of the 12 planted usage problems; that contrast is clearer with axe
+    (color contrast, 3 elements) and none of the 9 planted usage problems (the page's other 3 components are clean); that contrast is clearer with axe
     beside the extension than inside it.
   - The time is better spent on the spot-check, the demo and the rehearsal.
 - **Decision:** Option 2. The four axe-core rules the extension already runs (`label`, `select-name`,
@@ -1007,6 +1019,8 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
   (`eval/src/uswds_eval/llm.py`) stays, so the run remains a small job.
 - **Would change our mind:** the spot-check finding many questionable judge labels. A frontier model's view of
   the disputed examples would then help separate label errors from model errors.
+- **Update (Dec 18):** the spot-check found 9 disagreements in 53 (about 1 in 6), under D24's limit, so this
+  condition wasn't met and the decision stands.
 
 ### D32. Chrome only for now; Firefox support removed
 *Dec 18 · Owner*
@@ -1028,9 +1042,13 @@ they are made, and reversed decisions stay in the log (marked as reversed) rathe
 
 ---
 
-## Open
+## Open questions
+
+Raised early in the project. All were resolved by later decisions, as noted under each and in the summary table.
 
 ### O3. What the model sees: markup only vs. markup with text
+*Resolved: markup with text (option 3 in effect). Text is needed for most checks, and it goes only to Gemini Nano on the device or to the reviewer API on the same computer (D24, D26).*
+
 - **Context:** Several judgment issues depend on the text, such as `alert-wrong-severity`,
   `vague-link-text` and `alert-for-static-content`. Sending page text to a server is a privacy concern for
   government users.
@@ -1054,6 +1072,8 @@ widening to other issues.*
 - **Constraint:** no training data from test-split sites (D9).
 
 ### O5. Where training runs
+*Resolved: local GPU (option 3), Apple MLX on the M5 Pro (D25).*
+
 - **Options:**
   1. SageMaker training jobs
   2. EC2 GPU instances
@@ -1064,6 +1084,8 @@ widening to other issues.*
   3–4B model.
 
 ### O6. Serving architecture
+*Resolved: a local FastAPI service over Ollama or LM Studio, not SageMaker (D26).*
+
 - **Options:**
   1. SageMaker real-time endpoint (a vLLM container serving the LoRA) behind API Gateway and Lambda
   2. SageMaker called more directly
@@ -1076,6 +1098,8 @@ widening to other issues.*
   - GPU endpoints cost money while running.
 
 ### O7. Sampling methods to compare
+*Resolved: all four compared on dev and test; greedy decoding with the schema chosen (D27).*
+
 - **Options:**
   - greedy decoding
   - temperature / top-p sampling
@@ -1085,6 +1109,8 @@ widening to other issues.*
   once even with a schema, and once produced runaway output, so the valid-output rate is worth measuring.
 
 ### O8. Eval size vs. labeling time
+*Resolved: generated, judge-confirmed sets (78 test examples) instead of hand labeling, with a 60-example owner spot-check of the labels (D24).*
+
 - **Options:**
   1. About 150 synthetic and 50 real-world cases
   2. About 100 cases in total
@@ -1092,6 +1118,8 @@ widening to other issues.*
   student's labeling time.
 
 ### O9. In-browser model (stretch)
+*Resolved: option 2, Gemini Nano through Chrome's Prompt API (D24), limited to four components (D30).*
+
 - **Options:**
   1. Run our own fine-tuned model with WebGPU. Merge the adapter, quantize to 4-bit, then compile it with
      MLC for WebLLM, or export it to ONNX for Transformers.js. About a day of work.
@@ -1157,6 +1185,8 @@ widening to other issues.*
     in about 2 minutes. First call per component about 45 s (session set-up), then about 2 s per element.
 
 ### O10. Guidance in the prompt vs. learned by fine-tuning
+*Resolved: guidance plus worked examples in the prompt beat the LoRA on accuracy (D25).*
+
 - **Context:** with the guidance extracted (D16), the relevant items for a component could be put in the
   model's prompt at inference time, instead of (or as well as) being learned through fine-tuning.
 - **Options:**
@@ -1179,5 +1209,5 @@ widening to other issues.*
   43 of 46 and left 25 of 32 alone: retrieved examples helped the smallest model most. With examples for 18 of 19 checks: Qwen 45/46
   and 30/32, Nano 43/46 and 21/32.
 - **Options 1–3 compared (Dec 18, D25, Qwen3 4B, test):** guidance in the prompt only, 31/46 found and 29/32
-  clean left alone; guidance plus a LoRA, 30/46 and 29/32 but 3.5 times faster; guidance plus retrieved worked
+  clean left alone; guidance plus a LoRA, 30/46 and 29/32 but about 3.6 times faster; guidance plus retrieved worked
   examples, 43/46 and 30/32. At this data size, examples in the prompt beat fine-tuning on accuracy.

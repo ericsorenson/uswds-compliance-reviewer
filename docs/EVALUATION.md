@@ -50,8 +50,8 @@ spec:  component + government-service scenario + one check to violate (or none)
 - **Splits are by scenario.** Train, dev and test never share a government-service scenario (10 test scenarios, such
   as "renewing a commercial fishing permit" and "applying for disaster assistance after a flood").
 - **Test is for scoring, dev for developing.** Prompts and settings were tried on dev, and each configuration was
-  run once on test. Two later choices did follow test results: adding worked examples, and filling the empty example
-  slots. D24 records both, and the examples come only from the train split.
+  run once on test. Three later choices did follow test results: adding worked examples and filling the empty example
+  slots (D24; the examples come only from the train split), and limiting Gemini Nano to four components (D30).
 - **Every decision is logged** with its options and evidence in [DECISIONS.md](DECISIONS.md).
 
 ### Size
@@ -59,7 +59,7 @@ spec:  component + government-service scenario + one check to violate (or none)
 | Split | Generated | Judge-confirmed | Used for |
 |---|---|---|---|
 | Train | 138 | 123 | Worked examples, LoRA training data |
-| Dev | 30 | 24 (11 planted, 13 clean) | Developing prompts and settings |
+| Dev | 31 | 24 (11 planted, 13 clean) | Developing prompts and settings |
 | Test | 88 | **78 (46 planted, 32 clean)** | Final scores |
 
 Test examples by component (planted / clean): button 7/6, link 8/6, alert 15/5, card 1/6, accordion 7/3, modal 8/6.
@@ -104,7 +104,7 @@ alone). Going through the checks one at a time, evidence before answer, fixed it
 
 Filling the missing example slots (11 to 18) helped both models. Nano is right on every clean button and card, but
 still wrong on every clean accordion (0/3) and modal (0/6), even with a clean example of each in the prompt.
-On buttons, links, cards and alerts it matches Qwen exactly; the whole gap is in modals and accordions. Patterns
+On buttons, links, cards and alerts it gets the same scores as Qwen (not always on the same examples); the whole gap is in modals and accordions. Patterns
 and ways to close the gap: [Where Gemini Nano falls behind](NANO_GAP.md).
 
 ### Fine-tuning (LoRA) vs. worked examples
@@ -117,7 +117,7 @@ Qwen3 4B Instruct, the same prompt and server for every row (D25; details in the
 | LoRA | 30/46 (65%) | 29/32 (91%) | 25 | 2.4 s |
 | Untrained + 18 worked examples | 43/46 (93%) | 30/32 (94%) | 15 | 4.8 s |
 
-Training made the model about 3.5 times faster, by teaching it the short answer style, but not more accurate.
+Training made the model about 3.6 times faster, by teaching it the short answer style, but not more accurate.
 Worked examples beat it by 13 planted problems on the same model.
 
 ### Sampling

@@ -59,7 +59,7 @@
             <div class="step">
               <span class="tag">1 · Rules</span>
               <p><strong>14 USWDS rules + 4 axe rules</strong></p>
-              <p class="small">Class typos, removed classes, an accordion button that isn't a button. Instant and certain.</p>
+              <p class="small">Class typos, removed classes, an accordion button that isn't a button. Instant and deterministic.</p>
             </div>
             <div class="arrow" aria-hidden="true">→</div>
             <div class="step accent">
@@ -67,7 +67,7 @@
               <p><strong>Each button, link, alert, card, accordion and modal</strong></p>
               <ul class="small">
                 <li>its checks + the USWDS guidance they cite</li>
-                <li>18 worked examples</li>
+                <li>worked examples: one clean + one per check (18 in all)</li>
                 <li>a JSON schema: evidence, then yes or no, per check</li>
               </ul>
             </div>
@@ -80,11 +80,11 @@
           </div>
           <p class="footnote">
             Model: <strong>Qwen3.5 4B</strong> in Ollama, behind a local FastAPI endpoint. Page code never leaves the
-            computer. Gemini Nano in Chrome can run the same prompt.
+            computer. Gemini Nano in Chrome can run the same prompt on buttons, links, cards and alerts.
           </p>
           <aside class="notes">
-            Rules first: instant, certain. Then the AI review. The model is small on purpose and runs locally. It gets
-            the checks for that component type with their guidance (the retrieval step), 18 worked examples, and a JSON
+            Rules first: instant, deterministic. Then the AI review. The model is small on purpose and runs locally. It gets
+            the checks for that component type with their guidance (the retrieval step), worked examples (one clean and one per check, 18 in all), and a JSON
             schema that forces one answer per check. A local FastAPI service wraps it as an endpoint the extension calls.
           </aside>
         </section>
@@ -133,8 +133,8 @@
           <p class="footnote">Worked examples cut false alarms most: 23 → 30 of 32 clean components left alone.</p>
           <aside class="notes">
             On 78 test components, the shipped setup found 45 of 46 planted problems and left 30 of 32 clean components
-            alone, at about 2 seconds each. Nano finds almost as many but raises far more false alarms, all of them on
-            modals and accordions; on the other four components it matched Qwen exactly.
+            alone, at about 2 seconds each. Nano finds almost as many but raises far more false alarms; all of its extra ones are on
+            modals and accordions. On the other four components it got the same scores as Qwen.
           </aside>
         </section>
 

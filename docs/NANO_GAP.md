@@ -6,19 +6,19 @@ Dec 18, from the committed results in `eval/baselines/` (`rag-{dev,test}-nano-pe
 
 **Method note.** The test set is locked, so test results are used here only as counts by component and check. The
 patterns in what the models wrote come from the dev split and the worked examples, so that any fix designed from
-this report isn't tuned on test. Dev is small (24 examples) and has no accordions, which limits how far those
+this report isn't tuned on test. Dev is small (24 examples) and has no clean accordions, which limits how far those
 patterns can be checked.
 
 ## Summary
 
-- **The whole gap is in two components.** On buttons, links, cards and alerts, Nano matched Qwen exactly on test.
+- **The whole gap is in two components.** On buttons, links, cards and alerts, Nano got the same scores as Qwen on test (30/31 found, 21/23 left alone), though not on exactly the same examples.
   On modals and accordions, Nano flagged every clean component and missed two planted problems.
 - **The pattern:** Nano marks a problem as present when the case calls for judgment about context (is this
   interruption warranted? is this content critical?), and its own evidence often argues the opposite of its
   answer. Worked examples fixed this for the simpler components, but one clean example per component wasn't
   enough for modals and accordions.
-- **The cheapest fix** is to use Nano only for the four components where it's at parity, and to leave modals and
-  accordions to the rules (or the server). The **most promising untested fix** is greedy sampling, which the
+- **The cheapest fix**, now done (D30), is to use Nano only for the four components where it's at parity, and to
+  leave modals and accordions to the rules (or the server). The **most promising untested fix** is greedy sampling, which the
   extension can set but the eval couldn't.
 
 ## Where the gap is
@@ -97,12 +97,12 @@ than random noise (D24).
 
 ### 6. The dev split couldn't show this
 
-Dev has two clean modals and no accordions, so the accordion problem was invisible until test, and the modal one
+Dev has two clean modals and no clean accordions, so the accordion problem was invisible until test, and the modal one
 showed up only as 1 of 2. Any fix needs a larger dev set for these two components before it's measured on test.
 
 ## Opportunities to close the gap
 
-Ranked by evidence and cost. None of these has been measured yet.
+Ranked by evidence and cost. Only the first is done; none has been measured yet.
 
 | # | Opportunity | Expected effect | Cost | Caveat |
 |---|---|---|---|---|

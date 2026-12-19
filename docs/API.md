@@ -146,8 +146,8 @@ curl -X POST http://127.0.0.1:8787/review \
 ## Security
 
 - **Local only:** the service binds to `127.0.0.1`, so other computers can't reach it.
-- **Browser origins:** CORS admits only browser-extension origins (`chrome-extension://…` and
-  `moz-extension://…`), so ordinary web pages can't call it from a browser. Command-line tools such as `curl`
+- **Browser origins:** CORS admits only Chrome extension origins (`chrome-extension://…`, any installed
+  extension, not just this one), so ordinary web pages can't call it from a browser. Command-line tools such as `curl`
   aren't subject to CORS.
 - **No authentication:** anything running on the same computer can call it. That's acceptable for a local
   developer tool. A shared deployment would need an API key or a proxy in front.
