@@ -6,6 +6,15 @@ A Chrome extension that checks whether a page uses [USWDS](https://designsystem.
 components the way the design system's guidance says to, combining deterministic rules with a small language
 model that reads each component alongside its guidance.
 
+**Why it matters.** Nobody visits a government website for fun. People come because they have to: disaster help
+after a flood, a permit they need for work, benefits for their family, often stressed and short on time. USWDS
+components carry meaning for them, the way a car's lights do: cars don't all look the same, but a flashing blue light
+means something, and adding one for the look would cause panic. A success message styled as a red error alert tells
+someone their application failed. And usage is slipping: of 122 reachable sites on USWDS's own showcase, 35 show
+little sign of USWDS today, and 51 of the 85 that use `usa-` classes still use classes removed in USWDS 2.0 or 3.0
+([survey](eval/realworld/survey.md), [class audit](eval/realworld/class-audit.md)). Many fixes are easy once someone
+points them out, and the people publishing pages aren't all designers.
+
 **The gap it fills.** Accessibility checkers such as axe, WAVE and Lighthouse don't know USWDS. They can't tell
 that a success message is styled as an error alert, that a button is used to go to another page, or that an
 accordion hides the deadline everyone needs. USWDS tests its components in isolation, and leaves teams to check
