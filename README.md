@@ -97,3 +97,7 @@ step: [Deployment](docs/DEPLOYMENT.md).
 | [`docs/`](docs/) | The documents above |
 
 USWDS guidance text comes from the public-domain [uswds-site](https://github.com/uswds/uswds-site) repository.
+
+## License
+
+[Apache License 2.0](LICENSE).

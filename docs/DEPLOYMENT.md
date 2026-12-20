@@ -93,6 +93,7 @@ npm run test:e2e             # builds, then 12 Playwright tests in Chromium
 
 cd ../eval
 uv run ruff check . && uv run ruff format --check .
+uv run pytest               # 44 tests: parsing, voting, scoring, and every committed result rescored
 ```
 
 ## Reproducing the evaluation

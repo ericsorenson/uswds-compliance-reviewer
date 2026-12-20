@@ -52,6 +52,9 @@ spec:  component + government-service scenario + one check to violate (or none)
 - **Test is for scoring, dev for developing.** Prompts and settings were tried on dev, and each configuration was
   run once on test. Three later choices did follow test results: adding worked examples and filling the empty example
   slots (D24; the examples come only from the train split), and limiting Gemini Nano to four components (D30).
+- **The scoring code is tested.** 44 Python tests (`uv run pytest`) cover answer parsing, majority voting and
+  scoring, and check that each of the 27 committed result files in `eval/baselines/` still scores to the summary
+  saved with it.
 - **Every decision is logged** with its options and evidence in [DECISIONS.md](DECISIONS.md).
 
 ### Size

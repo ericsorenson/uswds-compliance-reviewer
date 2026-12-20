@@ -3,7 +3,7 @@ name = "uswds-eval"
 version = "0.1.0"
 description = "Evaluation harness for the USWDS compliance reviewer"
 authors = [
-    { name = "Eric Sorenson", email = "eric@sorenson.software" }
+    { name = "Eric Sorenson" }
 ]
 requires-python = ">=3.13"
 dependencies = [
@@ -48,6 +48,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
 train = [
