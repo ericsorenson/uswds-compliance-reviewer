@@ -1,8 +1,8 @@
 # Demo script
 
 15 minutes: 5 talking, 5 demo, 5 questions. Spoken parts are in quotes; aim for about 130 words a minute. The
-talk runs about 4:50 with pauses; rehearse with a timer and cut the lines marked *(cut if short)* first if it runs
-long.
+talk is about 610 words, about 4:45 spoken and close to 5:00 with pauses; rehearse with a timer and cut the
+lines marked *(cut if short)* first if it runs long.
 
 Numbers below are from the locked test set (78 examples). The owner's spot-check (Dec 18) left them standing: 44 of 53
 labels agreed.
@@ -39,16 +39,18 @@ remotely or on another computer, also copy the recording to a USB stick or cloud
 
 ## Part 1: Talk (5:00)
 
-### The problem (0:00–0:45)
+### The problem (0:00–0:50)
 
-"Federal websites are built with the U.S. Web Design System: shared components like alerts, buttons and
-accordions, with guidance on how to use each one. Accessibility checkers such as axe and Lighthouse are good at
-what the markup proves, like a missing label. But they don't know USWDS. They can't tell that a success message is
-styled as a red error alert, that a button is being used to go to another page, or that an accordion hides the
-deadline everyone needs. USWDS tests its components in isolation; checking how they're used on a real page is left
-to each team. That's the gap this project fills."
+"Nobody visits a government website for fun. People come because they have to: disaster help after a flood, a
+permit they need for work, benefits for their family. They're often stressed and short on time. Sooner or later,
+that will be you, or someone you care about.
 
-### What I built (0:45–1:30)
+Federal sites are built with the U.S. Web Design System, which has guidance for each component. Checkers
+like axe catch a missing label, but they don't know that guidance. They can't tell that a success message
+is styled as a red error alert, so someone thinks their application failed, or that an accordion hides the
+deadline everyone needs. That's the gap this project fills."
+
+### What I built (0:50–1:30)
 
 "It's a Chrome extension. One button checks the page in two steps. First, 14 USWDS rules and 4
 accessibility rules find problems the markup proves: a typo in a class name, a class removed in an older version, an
@@ -86,10 +88,12 @@ the task has one right answer per check, so randomness only added mistakes, and 
 
 "I checked the judge's labels by hand, blind: I agreed with 44 of 53, and in that sample the model found every problem I saw.
 The hardest part wasn't the model, it was deciding what's right. That's why AI findings are suggestions for a
-person to review, and the rules handle what's certain. Gemini Nano matched the server model on four components but
-flagged every clean modal and accordion, so in Nano mode it reviews only those four. Everything is documented in the
-repository. *(cut if short:)* Next steps would be testing on real pages and splitting the button-text check in two.
-Let me show you."
+person to review, and the rules handle what's certain. Gemini Nano was unreliable on modals and accordions, so in
+Nano mode it reviews only the other four. *(cut if short:)* Next steps would be testing on real pages and splitting
+the button-text check in two.
+
+The goal is simple: the person applying for help after a flood should see a success message when they've
+succeeded. Let me show you."
 
 ---
 
