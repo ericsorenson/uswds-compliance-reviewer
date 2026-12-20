@@ -49,8 +49,10 @@
             Nobody visits a government website for fun. People come because they have to: disaster help after a
             flood, a permit they need for work, benefits for their family. They're often stressed and short on time.
             Sooner or later, that will be you, or someone you care about.
-            Federal sites are built with USWDS, which has guidance on how to use each component. Checkers like axe
-            catch a missing label, but they don't know that guidance. A success message styled as a red error alert
+            Federal sites are built with USWDS, which has guidance on how to use each component. But the system is
+            slipping: of 122 sites on USWDS's own showcase, 35 show little sign of it today, and more than half of the
+            rest still use classes removed years ago. Teams are busy, and many fixes are easy.
+            Checkers like axe catch a missing label, but they don't know USWDS guidance. A success message styled as a red error alert
             means someone thinks their application failed. That's the gap this project fills.
           </aside>
         </section>
@@ -86,7 +88,7 @@
             computer. Gemini Nano in Chrome can run the same prompt on buttons, links, cards and alerts.
           </p>
           <aside class="notes">
-            Rules first: instant, deterministic. Then the AI review. The model is small on purpose and runs locally. It gets
+            A Chrome extension for anyone who publishes pages, not just designers. Rules first: instant, deterministic. Then the AI review. The model is small on purpose and runs locally. It gets
             the checks for that component type with their guidance (the retrieval step), worked examples (one clean and one per check, 18 in all), and a JSON
             schema that forces one answer per check. A local FastAPI service wraps it as an endpoint the extension calls.
           </aside>

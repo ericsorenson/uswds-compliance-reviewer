@@ -1,8 +1,8 @@
 # Demo script
 
 15 minutes: 5 talking, 5 demo, 5 questions. Spoken parts are in quotes; aim for about 130 words a minute. The
-talk is about 610 words, about 4:45 spoken and close to 5:00 with pauses; rehearse with a timer and cut the
-lines marked *(cut if short)* first if it runs long.
+talk is about 660 words, about 5:05 spoken and 5:30 with pauses; running a little long is fine. Rehearse with a
+timer so you know where you stand.
 
 Numbers below are from the locked test set (78 examples). The owner's spot-check (Dec 18) left them standing: 44 of 53
 labels agreed.
@@ -37,28 +37,31 @@ remotely or on another computer, also copy the recording to a USB stick or cloud
 
 ---
 
-## Part 1: Talk (5:00)
+## Part 1: Talk (about 5:30)
 
-### The problem (0:00–0:50)
+### The problem (about 1:10)
 
 "Nobody visits a government website for fun. People come because they have to: disaster help after a flood, a
 permit they need for work, benefits for their family. They're often stressed and short on time. Sooner or later,
 that will be you, or someone you care about.
 
-Federal sites are built with the U.S. Web Design System, which has guidance for each component. Checkers
-like axe catch a missing label, but they don't know that guidance. They can't tell that a success message
+Federal sites are built with the U.S. Web Design System, which has guidance for each component. But the system is
+slipping. Of 122 sites on USWDS's own showcase, 35 show little sign of it today, and more than half of the rest
+still use classes removed years ago. Teams are busy, and many fixes are easy, if someone points them out.
+
+Checkers like axe catch a missing label, but they don't know USWDS guidance. They can't tell that a success message
 is styled as a red error alert, so someone thinks their application failed, or that an accordion hides the
 deadline everyone needs. That's the gap this project fills."
 
-### What I built (0:50–1:30)
+### What I built (about 0:45)
 
-"It's a Chrome extension. One button checks the page in two steps. First, 14 USWDS rules and 4
+"It's a Chrome extension, for anyone who publishes pages, not just designers. One button checks the page in two steps. First, 14 USWDS rules and 4
 accessibility rules find problems the markup proves: a typo in a class name, a class removed in an older version, an
 accordion button that isn't a button. Those are instant and deterministic. Second, an AI review reads each button, link,
 alert, card, accordion and modal next to the USWDS guidance for it, and answers judgment questions. Both kinds of
 finding land in one list, and clicking one outlines the element on the page."
 
-### How the AI review works (1:30–2:30)
+### How the AI review works (about 0:55)
 
 "The model is small on purpose: Qwen 3.5, 4 billion parameters, running locally in Ollama, so page code never
 leaves the computer. It gets three things. The checks for that component type, each with the USWDS guidance it
@@ -67,7 +70,7 @@ one per check, so it sees the answer format and how cautious to be. And a JSON s
 or no. A local FastAPI service wraps all of this as an endpoint, which the extension calls. Gemini Nano, built into
 Chrome, can run the same prompt with nothing installed."
 
-### How I know it works (2:30–4:00)
+### How I know it works (about 1:25)
 
 "Real pages almost never contain the mistakes worth testing, so I generated the test set. A 31-billion-parameter
 teacher model wrote each component with one known problem, or none. A separate judge model, which doesn't know the
@@ -84,13 +87,13 @@ task, examples in the prompt beat fine-tuning, with no training to maintain.
 For sampling, I compared greedy decoding, temperature 0.7, and five-vote majority. Greedy with the schema was best:
 the task has one right answer per check, so randomness only added mistakes, and voting took five times as long."
 
-### Limits and what's next (4:00–5:00)
+### Limits, next steps and the goal (about 0:50)
 
 "I checked the judge's labels by hand, blind: I agreed with 44 of 53, and in that sample the model found every problem I saw.
 The hardest part wasn't the model, it was deciding what's right. That's why AI findings are suggestions for a
 person to review, and the rules handle what's certain. Gemini Nano was unreliable on modals and accordions, so in
-Nano mode it reviews only the other four. *(cut if short:)* Next steps would be testing on real pages and splitting
-the button-text check in two.
+Nano mode it reviews only the other four. Next steps would be testing on real pages and splitting the
+button-text check in two.
 
 The goal is simple: the person applying for help after a flood should see a success message when they've
 succeeded. Let me show you."
@@ -161,6 +164,10 @@ usage problems. That's not a flaw in axe; it doesn't know USWDS. It's the gap."
 
 Short answers. Point to the doc for detail.
 
+- **Where do the showcase numbers come from?** A polite crawl of the 146 sites on USWDS's showcase: 122 were
+  reachable and 87 had 5 or more `usa-` elements; 51 of 85 still use classes removed in USWDS 2.0 or 3.0, on 2,680
+  elements. "Little sign" is careful on purpose: a site might load USWDS in a way the crawler missed.
+  (`eval/realworld/survey.md`, `class-audit.md`)
 - **Why not just use a big model like Claude or GPT?** Page code would leave the computer, and every check would
   cost money and need a network. A 4B model locally found 45 of 46. (MODEL.md)
 - **Isn't a test set written by a model circular?** The teacher wrote it, a different model judged it without knowing
