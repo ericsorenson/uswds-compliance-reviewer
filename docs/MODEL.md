@@ -9,7 +9,7 @@ A LoRA fine-tune was trained and compared, and didn't beat the prompted model.
 
 | | |
 |---|---|
-| **Shipped model** | Qwen3.5 4B (`qwen3.5:4b` in Ollama, 4.5 billion parameters, `nvfp4` quantization), served by the [reviewer API](API.md) |
+| **Default model** | Qwen3.5 4B (`qwen3.5:4b` in Ollama, 4.5 billion parameters, `nvfp4` quantization), served by the [reviewer API](API.md) |
 | **On-device alternative** | Gemini Nano in Chrome (`v3Nano` 2025.06.30.1229 for every result here), through Chrome's Prompt API |
 | **Trained and compared** | LoRA on Qwen3 4B Instruct 2507 (bf16), `uswds-reviewer-qwen3-4b-lora` |
 | **Adaptation** | Retrieved guidance and 18 worked examples in the prompt; greedy decoding with a JSON schema |
@@ -92,7 +92,7 @@ D25).
 Validation loss fell from 3.11 to 0.32 (0.65 after one pass, at iteration 111). The final adapter was merged into the base weights
 (`mlx_lm fuse`) and served by LM Studio.
 
-**Why Qwen3 and not Qwen3.5:** the shipped model couldn't be trained on this laptop. In training, `mlx-lm` runs
+**Why Qwen3 and not Qwen3.5:** the default model couldn't be trained on this laptop. In training, `mlx-lm` runs
 Qwen3.5's linear-attention layers as a token-by-token loop instead of its GPU kernel, and ran out of GPU memory even
 with LoRA on 8 layers at batch 1. Qwen3 4B is the same size with standard attention. Its untrained copy is scored
 with the same prompt, so the before-and-after comparison is like-for-like.
@@ -108,7 +108,7 @@ with the same prompt, so the before-and-after comparison is like-for-like.
 - **Training made the model faster, not more accurate.** It learned the short answer style, about 3.6 times faster,
   but not better judgment. 30 vs. 31 is a tie at this size.
 - **Worked examples beat fine-tuning** by 13 planted problems on the same model. That met the condition set in
-  advance (D25) for deciding training wasn't worth it here, so the shipped reviewer uses examples, not the adapter.
+  advance (D25) for deciding training wasn't worth it here, so the reviewer uses examples, not the adapter.
 - **It mixed up which check applied.** It caught none of the alerts with the wrong type (0/4) or the unclear modal
   buttons (0/4), and added more second findings. The likely cause is that its labels included the judge's second
   problems.

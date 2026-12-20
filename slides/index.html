@@ -134,14 +134,14 @@
               <tr><th>Reviewer</th><th>Problems found</th><th>Clean left alone</th><th>Per component</th></tr>
             </thead>
             <tbody>
-              <tr class="win"><td>Qwen3.5 4B + guidance + examples <span class="pill">shipped</span></td><td>45/46</td><td>30/32</td><td>2.0 s</td></tr>
-              <tr><td>Gemini Nano, same prompt</td><td>43/46</td><td>21/32</td><td>2.7 s</td></tr>
+              <tr class="win"><td>Qwen3.5 4B + guidance + examples <span class="pill">install required</span></td><td>45/46</td><td>30/32</td><td>2.0 s</td></tr>
+              <tr><td>Gemini Nano, same prompt <span class="pill">no install</span></td><td>43/46</td><td>21/32</td><td>2.7 s</td></tr>
               <tr><td>Qwen3.5 4B, guidance only</td><td>39/46</td><td>23/32</td><td>2.4 s</td></tr>
             </tbody>
           </table>
           <p class="footnote">Worked examples cut false alarms most: 23 → 30 of 32 clean components left alone.</p>
           <aside class="notes">
-            On 78 test components, the shipped setup found 45 of 46 planted problems and left 30 of 32 clean components
+            On 78 test components, the default setup, the reviewer server, found 45 of 46 planted problems and left 30 of 32 clean components
             alone, at about 2 seconds each. Nano finds almost as many but raises far more false alarms; all of its extra ones are on
             modals and accordions. On the other four components it got the same scores as Qwen.
           </aside>

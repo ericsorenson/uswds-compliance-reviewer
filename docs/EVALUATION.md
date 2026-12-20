@@ -5,7 +5,7 @@ answers are certain.
 
 ## Summary
 
-On the locked test set (78 examples: 46 with a planted problem, 32 clean), the shipped configuration, Qwen3.5 4B
+On the locked test set (78 examples: 46 with a planted problem, 32 clean), the default configuration, Qwen3.5 4B
 with retrieved guidance and worked examples, found **45 of 46** planted problems and left **30 of 32** clean
 components alone, at about 2 seconds per component. Gemini Nano with the same prompt found 43 of 46, but left only
 21 of 32 clean components alone. A LoRA fine-tune of Qwen3 4B was faster but no more accurate than the untrained
@@ -102,8 +102,8 @@ alone). Going through the checks one at a time, evidence before answer, fixed it
 |---|---|---|---|---|
 | Qwen3.5 4B + 11 examples | 43/46 (93%) | 25/32 (78%) | 21 | 2.1 s |
 | Gemini Nano + 11 examples | 36/46 (78%) | 20/32 (62%) | 17 | 2.6 s |
-| **Qwen3.5 4B + 18 examples (shipped)** | **45/46 (98%)** | **30/32 (94%)** | 17 | **2.0 s** |
-| Gemini Nano + 18 examples | 43/46 (93%) | 21/32 (66%) | 18 | 2.7 s |
+| **Qwen3.5 4B + 18 examples (default)** | **45/46 (98%)** | **30/32 (94%)** | 17 | **2.0 s** |
+| Gemini Nano + 18 examples (in Chrome, 4 components) | 43/46 (93%) | 21/32 (66%) | 18 | 2.7 s |
 
 Filling the missing example slots (11 to 18) helped both models. Nano is right on every clean button and card, but
 still wrong on every clean accordion (0/3) and modal (0/6), even with a clean example of each in the prompt.
@@ -128,7 +128,7 @@ Worked examples beat it by 13 planted problems on the same model.
 The sampling comparison (greedy vs. temperature 0.7 vs. 5-vote majority, with and without the schema) is in
 [Inference](INFERENCE.md#sampling-method). Greedy decoding with the schema was best: 45/46 and 30/32 at 2.0 s.
 
-### Where the shipped configuration still fails
+### Where the default configuration still fails
 
 - **Missed:** one planted problem out of 46.
 - **False alarms:** two clean components out of 32.
@@ -158,12 +158,12 @@ problems the owner saw; "left alone" counts the 28 examples where the owner saw 
 
 | System | Judge labels: found | Judge labels: left alone | Owner: found | Owner: left alone |
 |---|---|---|---|---|
-| Qwen3.5 4B + 18 examples (shipped) | 28/28 | 23/25 | **22/22** | 21/28 |
+| Qwen3.5 4B + 18 examples (default) | 28/28 | 23/25 | **22/22** | 21/28 |
 | Gemini Nano + 18 examples | 27/28 | 16/25 | 21/22 | 16/28 |
 | Qwen3 4B + 18 examples | 25/28 | 24/25 | 21/22 | 23/28 |
 | Qwen3 4B LoRA | 18/28 | 22/25 | 15/22 | 24/28 |
 
-- **The conclusions hold:** the shipped reviewer finds every problem the owner sees, Nano raises the most false
+- **The conclusions hold:** the default reviewer finds every problem the owner sees, Nano raises the most false
   alarms, and worked examples beat the LoRA on finding problems.
 - **False alarms are higher by the owner's standard** (21 of 28 left alone for Qwen3.5), mostly because the model
   agrees with the judge on the 6 planted problems the owner didn't see.

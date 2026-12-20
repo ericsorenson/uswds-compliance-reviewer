@@ -53,8 +53,8 @@ On a locked test set of 78 generated, judge-confirmed components (46 with a plan
 
 | Reviewer | Planted problems found | Clean components left alone | Per component |
 |---|---|---|---|
-| **Qwen3.5 4B + guidance + 18 worked examples (shipped)** | **45/46 (98%)** | **30/32 (94%)** | **2.0 s** |
-| Gemini Nano + the same prompt | 43/46 (93%) | 21/32 (66%) | 2.7 s |
+| **Qwen3.5 4B + guidance + 18 worked examples (reviewer server: install required; the default when running)** | **45/46 (98%)** | **30/32 (94%)** | **2.0 s** |
+| Gemini Nano + the same prompt (in Chrome: no install; used for buttons, links, cards and alerts) | 43/46 (93%) | 21/32 (66%) | 2.7 s |
 | Qwen3.5 4B, guidance only (no examples) | 39/46 (85%) | 23/32 (72%) | 2.4 s |
 | Qwen3 4B untrained, guidance only | 31/46 (67%) | 29/32 (91%) | 8.6 s |
 | Qwen3 4B LoRA fine-tune | 30/46 (65%) | 29/32 (91%) | 2.4 s |

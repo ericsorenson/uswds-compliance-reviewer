@@ -82,7 +82,7 @@ teacher model wrote each component with one known problem, or none. A separate j
 planted problem, had to find exactly it, or the example was thrown out. The test set was split by scenario and
 locked.
 
-On 78 test components, the shipped setup found 45 of 46 planted problems and left 30 of 32 clean components alone,
+On 78 test components, the default setup found 45 of 46 planted problems and left 30 of 32 clean components alone,
 at about 2 seconds each.
 
 I also fine-tuned a LoRA on the training split, on Qwen 3 4B with MLX. It was faster, but not more accurate: 30 of 46,
@@ -182,7 +182,7 @@ Short answers. Point to the doc for detail.
 - **Why did the LoRA not help?** 111 training examples is small, and its labels included second problems the judge
   found, which likely taught it to mix checks up (D25). Worked examples give the same signal without training.
   Training on the planted problem only is one option away (`lora-data --labels planted`).
-- **Why is Qwen3.5 the shipped model but the LoRA used Qwen 3?** Qwen3.5 4B ran out of memory during training on this
+- **Why is Qwen3.5 the default model but the LoRA used Qwen 3?** Qwen3.5 4B ran out of memory during training on this
   machine, so the LoRA comparison used Qwen 3 4B, untrained and trained, on the same prompt.
 - **What does "retrieval" mean here?** Lookup by component type: an alert gets the alert checks and the guidance they
   cite. With six component types, no vector search is needed. (INFERENCE.md)
