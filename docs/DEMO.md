@@ -1,7 +1,7 @@
 # Demo script
 
 15 minutes: 5 talking, 5 demo, 5 questions. Spoken parts are in quotes; aim for about 130 words a minute. The
-talk is about 660 words, about 5:05 spoken and 5:30 with pauses; running a little long is fine. Rehearse with a
+talk is about 740 words, about 5:40 spoken and 6:00 with pauses; running a little long is fine. Rehearse with a
 timer so you know where you stand.
 
 Numbers below are from the locked test set (78 examples). The owner's spot-check (Dec 18) left them standing: 44 of 53
@@ -37,9 +37,9 @@ remotely or on another computer, also copy the recording to a USB stick or cloud
 
 ---
 
-## Part 1: Talk (about 5:30)
+## Part 1: Talk (about 6:00)
 
-### The problem (about 1:10)
+### The problem (about 1:45)
 
 "Nobody visits a government website for fun. People come because they have to: disaster help after a flood, a
 permit they need for work, benefits for their family. They're often stressed and short on time. Sooner or later,
@@ -51,7 +51,12 @@ still use classes removed years ago. Teams are busy, and many fixes are easy, if
 
 Checkers like axe catch a missing label, but they don't know USWDS guidance. They can't tell that a success message
 is styled as a red error alert, so someone thinks their application failed, or that an accordion hides the
-deadline everyone needs. That's the gap this project fills."
+deadline everyone needs.
+
+Think of cars. They don't all look the same, but they share a shape: a steering wheel, pedals, the same lights in
+the same places. That's why you can drive a rental car. And if someone put flashing blue lights on their car because
+they liked the look, people would panic. USWDS components work the same way. They're not decoration; they carry
+meaning. A success message in a red error alert is a flashing blue light. That's the gap this project fills."
 
 ### What I built (about 0:45)
 
