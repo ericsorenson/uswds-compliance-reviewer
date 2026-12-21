@@ -20,6 +20,8 @@ that a success message is styled as an error alert, that a button is used to go 
 accordion hides the deadline everyone needs. USWDS tests its components in isolation, and leaves teams to check
 how they're used on their own pages. This reviewer does that check.
 
+<img width="1366" height="1089" alt="Screenshot 2026-12-21 at 10 27 05 AM" src="https://github.com/user-attachments/assets/d97afc19-8341-4887-88da-b74f67c3bccb" />
+
 ## How it works
 
 1. **Rule checks** (instant, deterministic): 14 USWDS rules and 4 axe-core rules find problems the markup proves, such as
